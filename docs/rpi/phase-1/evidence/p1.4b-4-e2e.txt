@@ -1,0 +1,9 @@
+catalog: 3 rice listings, no floors exposed
+REST offers: Iya Basira Foodstuff ₦169,600 (list ₦184,000, 24h); Chika Provisions ₦172,800 (list ₦178,000, 6h)
+receipt rct_8hM03wcbF5ioIwmY signed by key 685a95f24d5c71f5; verifies, tampered copy fails
+same terms, new budget -> 409 identical_terms
+MCP offers: Alhaji Musa Grains ₦141,600; Iya Basira Foodstuff ₦144,000
+MCP low bid -> agreement=false: "No seller could meet these terms. Neither side's limits are revealed."
+audit chain intact: 19 events
+E2E OK
+exit: 0

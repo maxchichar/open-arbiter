@@ -1,0 +1,14 @@
+HTTP/2 200 
+date: Sun, 20 Dec 2026 15:15:27 GMT
+content-type: text/html
+cf-cache-status: HIT
+cache-control: public, max-age=0, must-revalidate
+etag: "653a89fbe081e1d7f557a38953fe091c"
+content-security-policy: default-src 'none'; script-src 'self'; style-src-elem 'self' 'sha256-cInCcVTzIwlAW/42yPHZKk4sbZHVNv7RM9LUQR14NT8='; style-src-attr 'unsafe-inline'; img-src 'self'; connect-src 'self' https://open-arbiter-staging.openarbiter.workers.dev https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://otari.ai https://api.openai.com https://api.anthropic.com; worker-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types agentify-website
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AiAXQLdIw8W5b0J18vDZObrGxtpQzv9wze2Iw4OyYUTpaKe0HKScQVQfrDjm4x7YQQ50X1JTFnfGvmsIWYShxaPzzfqz6Vp6PiwS3ezblg5A874Z5D%2FPTjogQtIbQsvtBCKwLLKvTWy%2FAyRE%2BAGxlmw%2F4cyTiiw%3D%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a6cf9a428e6b30ec-AMS
+alt-svc: h3=":443"; ma=86400
+
+exit: 0

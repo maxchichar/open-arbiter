@@ -7,7 +7,15 @@
         "kty": "EC",
         "crv": "P-256",
         "x": "o_4_7KvbBi4okSLYUtzFF3RP02hh7Hgy2vRogIEG_Wo",
-        "y": "ON8cjVXQmQ-0NaNJfLM6u9YFHc9uI9XhQtpDmlP7tRU"
+        "y": "ON8cjVXQmQ-0NaNJfLM6u9YFHc9uI9XhQtpDmlP7tRU",
+        "retired_at": "2026-12-20T21:31:00Z"
+      },
+      {
+        "kid": "07b28474641bdfb3",
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "kPUNJOow84dDQk8TfM_CZZLY3ZGC2kvtv0B1Z0e8b6k",
+        "y": "CTyV3U3bSJsf68_0X15Ng_OQDviUdgTs3HCZ9wyjfvg"
       }
     ]
   },

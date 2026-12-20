@@ -1,0 +1,37 @@
+
+ ⛅️ wrangler 4.166.0 (update available 4.176.0)
+───────────────────────────────────────────────
+Resource location: remote 
+
+Migrations to be applied:
+┌───────────────────────┐
+│ name                  │
+├───────────────────────┤
+│ 0002_read_indexes.sql │
+├───────────────────────┤
+│ 0003_checkpoints.sql  │
+└───────────────────────┘
+? About to apply 2 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on remote database open-arbiter-staging (922441f6-7046-437e-8a7a-b7c1ac2e2c6f):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 3 commands in 0.58ms
+┌───────────────────────┬────────┐
+│ name                  │ status │
+├───────────────────────┼────────┤
+│ 0002_read_indexes.sql │ ✅     │
+├───────────────────────┼────────┤
+│ 0003_checkpoints.sql  │ 🕒️    │
+└───────────────────────┴────────┘
+🌀 Executing on remote database open-arbiter-staging (922441f6-7046-437e-8a7a-b7c1ac2e2c6f):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 7 commands in 0.87ms
+┌───────────────────────┬────────┐
+│ name                  │ status │
+├───────────────────────┼────────┤
+│ 0002_read_indexes.sql │ ✅     │
+├───────────────────────┼────────┤
+│ 0003_checkpoints.sql  │ ✅     │
+└───────────────────────┴────────┘
+exit: 0
