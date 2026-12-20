@@ -29,8 +29,8 @@ A migration that rebuilds a table (create new, copy, drop, rename) **must** do a
 Template and tests: `arbiter/test/fixtures/rebuild-mandates.sql`, `arbiter/test/migrations.test.mjs` (AC-2.6), `npm run test:migrations-d1`.
 
 ### R3. Before any migration on a database with data (ADR 0005 points 5, 6, 9)
-1. Take a Time Travel bookmark (`wrangler d1 time-travel info <db> --env <env>`) and record it. Read it before going on: the call can time out, and a pipe through `grep` hides that (P1.4b, 2026-12-20). `--timestamp` finds a bookmark for a past time.
-2. Run `node arbiter/scripts/premigrate-check.mjs --d1 <db> --env <env> --remote`. It must exit 0.
+1. `npm run migrate:arbiter -- <env>` is the only way to migrate a hosted database; never run `wrangler d1 migrations apply --remote` by hand. In one run it takes a Time Travel bookmark, records it in `~/.config/open-arbiter/<env>/bookmarks.log`, runs `premigrate-check.mjs`, and applies. It stops at the first failure and applies nothing without a bookmark from that run. On staging on 2026-12-20 a bookmark call timed out unseen and the migration ran anyway.
+2. Try it first with `--dry-run`: everything except the apply.
 3. `npm run test:m2` passes on the commit being deployed.
 4. Migrate, then deploy (never the reverse).
 5. Production: owner approval at this step, manual, never from CI.
@@ -47,6 +47,9 @@ Template and tests: `arbiter/test/fixtures/rebuild-mandates.sql`, `arbiter/test/
 **Why this order:** the arbiter is told only about keys that have a `retired_at`. Switching to B before A has one leaves a gap in which A's receipts fail at `/v1/receipts/verify` and a cron run raises a false rewind. AC-4.12 (before production) removes the gap with a verify-only key list; update this step then. Allow time for the PR and CI, and abort before step 2 if under 30 minutes remain.
 
 A compromised key is different: its holder can backdate `issued_at`. Remove the key instead of retiring it, and expect its old receipts to stop verifying.
+
+### R6. Stop at the first failure
+Run each step on its own and read its exit status, or put the steps in a file that starts with `set -euo pipefail` and run it with `bash`. Never decide a step passed from output piped through `grep` or `tail`. A Cloudflare API timeout changes nothing in a deploy that did not print a version id: check `wrangler deployments list`, then rerun.
 
 ## After a deploy
 

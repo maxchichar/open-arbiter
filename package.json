@@ -11,6 +11,7 @@
     "e2e": "node arbiter/scripts/e2e.mjs",
     "test:worker": "node arbiter/scripts/worker-harness.mjs",
     "deploy:arbiter": "node arbiter/scripts/deploy.mjs",
+    "migrate:arbiter": "node arbiter/scripts/migrate.mjs",
     "deploy:oja": "node scripts/deploy-oja.mjs",
     "build:oja": "node scripts/build-oja.mjs",
     "test:m2": "node --test arbiter/test/m2/*.test.mjs",

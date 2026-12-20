@@ -69,7 +69,7 @@ There are two environments, `staging` and `production`, each its own Worker (`op
 cd arbiter
 npx wrangler d1 create open-arbiter-staging                      # paste the id into [[env.staging.d1_databases]]
 npx wrangler kv namespace create AUDIT_ANCHOR --env staging      # paste the id into [[env.staging.kv_namespaces]]
-npx wrangler d1 migrations apply open-arbiter-staging --env staging --remote   # after a Time Travel bookmark and premigrate-check (ADR 0005)
+(cd .. && npm run migrate:arbiter -- staging)                    # bookmark, premigrate check, then apply (runbook R3)
 npx wrangler secret put ADMIN_TOKEN --env staging
 npx wrangler secret put BUYER_SALT --env staging
 node scripts/keygen.mjs --out ~/keys/open-arbiter-staging.jwk    # outside the repo; one key per environment
