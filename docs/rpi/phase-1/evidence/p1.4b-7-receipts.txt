@@ -1,0 +1,6 @@
+rct_I4lxJlRvDzi6qMkK | signed by 685a95f24d5c71f5 | page: Valid: signed by the arbiter. 2 × White garri, 50 kg bag from Alhaji Musa Grains for ₦94,400. | arbiter verify: True
+rct_8hM03wcbF5ioIwmY | signed by 685a95f24d5c71f5 | page: Valid: signed by the arbiter. 2 × Local parboiled rice, 50 kg bag from Iya Basira Foodstuff for ₦169,600. | arbiter verify: True
+rct_1V1qDYqQbRJWVma4 | signed by 07b28474641bdfb3 | page: Valid: signed by the arbiter. 2 × White garri, 50 kg bag from Alhaji Musa Grains for ₦94,400. | arbiter verify: True
+checkpoint line: No checkpoint has been published yet.
+RECEIPTS OK
+exit: 0
