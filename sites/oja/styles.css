@@ -21,6 +21,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; 
 .small { font-size: .85rem; }
 
 .top { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 5; }
+.demo-banner { margin: 0; padding: 6px 20px; background: var(--clay); color: #fff; font-weight: 700; text-align: center; }
 .bar { display: flex; align-items: center; justify-content: space-between; height: 60px; }
 .brand { font-weight: 800; font-size: 1.35rem; color: var(--ink); text-decoration: none; letter-spacing: -.02em; }
 .brand .mark { color: var(--clay); }

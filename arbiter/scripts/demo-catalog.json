@@ -1,0 +1,16 @@
+[
+  { "seller_key": "tundolari-foodstuff", "name": "Tundolari Foodstuff", "listings": [
+    { "sku": "rice-50kg", "title": "Local parboiled rice, 50 kg bag", "unit": "bag", "ask": 92000, "floor": 81000, "delivery_hours": 24, "stock": 40 },
+    { "sku": "beans-oloyin-50kg", "title": "Oloyin honey beans, 50 kg bag", "unit": "bag", "ask": 118000, "floor": 104000, "delivery_hours": 24, "stock": 15 },
+    { "sku": "garri-ijebu-50kg", "title": "Ijebu garri, 50 kg bag", "unit": "bag", "ask": 54000, "floor": 47000, "delivery_hours": 24, "stock": 25 }
+  ] },
+  { "seller_key": "okapemi-provisions", "name": "Okapemi Provisions", "listings": [
+    { "sku": "rice-50kg", "title": "Ofada rice, 50 kg bag", "unit": "bag", "ask": 89000, "floor": 84000, "delivery_hours": 6, "stock": 8 },
+    { "sku": "palm-oil-25l", "title": "Red palm oil, 25 L keg", "unit": "keg", "ask": 61000, "floor": 55000, "delivery_hours": 6, "stock": 12 }
+  ] },
+  { "seller_key": "zuvaleko-grains", "name": "Zuvaleko Grains", "listings": [
+    { "sku": "rice-50kg", "title": "Long-grain rice, 50 kg bag", "unit": "bag", "ask": 95000, "floor": 78000, "delivery_hours": 72, "stock": 120 },
+    { "sku": "beans-oloyin-50kg", "title": "Oloyin beans, 50 kg bag", "unit": "bag", "ask": 112000, "floor": 101000, "delivery_hours": 72, "stock": 60 },
+    { "sku": "garri-ijebu-50kg", "title": "White garri, 50 kg bag", "unit": "bag", "ask": 50000, "floor": 45500, "delivery_hours": 48, "stock": 80 }
+  ] }
+]

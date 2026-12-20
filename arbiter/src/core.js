@@ -22,6 +22,7 @@ const sqliteMessage = (e) => `${e?.message ?? ""} ${e?.cause?.message ?? ""}`;
 const isPrevHashConflict = (e) => sqliteMessage(e).includes("UNIQUE constraint failed: events.prev_hash");
 const isTermsConflict = (e) => sqliteMessage(e).includes("UNIQUE constraint failed: mandates.buyer_key, mandates.terms_key");
 const isStockCheck = (e) => sqliteMessage(e).includes("CHECK constraint failed: stock_nonneg");
+const isVendorConflict = (e) => /UNIQUE constraint failed: (vendors\.key_hash|seller_keys\.(seller_key|vendor_id))/.test(sqliteMessage(e));
 const isTokenConflict = (e) => sqliteMessage(e).includes("UNIQUE constraint failed: mandates.token_hash");
 
 /**
@@ -30,7 +31,7 @@ const isTokenConflict = (e) => sqliteMessage(e).includes("UNIQUE constraint fail
  * oversell), UNIQUE events.prev_hash (linear chain), UNIQUE mandates.token_hash (idempotent create);
  * 0001_settle_attempt the R6 settle marker. Always every migration in this tree (a test checks it).
  */
-export const REQUIRED_MIGRATIONS = ["0000_baseline.sql", "0001_settle_attempt.sql", "0002_read_indexes.sql", "0003_checkpoints.sql"];
+export const REQUIRED_MIGRATIONS = ["0000_baseline.sql", "0001_settle_attempt.sql", "0002_read_indexes.sql", "0003_checkpoints.sql", "0004_seller_keys.sql"];
 /**
  * Negotiations per item per caller (salted IP hash) per rolling 24 h, unless the environment sets
  * MANDATES_PER_ITEM_PER_DAY. Load protection only: the price leakage bound comes from the nested
@@ -236,13 +237,23 @@ export class Arbiter {
   }
 
   // ---------- vendors ----------
-  async createVendor({ name, origin }) {
+  /**
+   * Register a seller. With `seller_key` and `api_key_hash` (the SHA-256 of an API key the caller made and
+   * keeps) it is an insert-or-update: repeating it changes nothing, and the answer never holds a key.
+   * Without them the arbiter makes the API key and returns it once.
+   */
+  async createVendor({ name, origin, seller_key, api_key_hash }) {
     if (typeof name !== "string" || !name.trim() || name.length > 80) throw new ArbiterError("invalid", "name must be 1-80 characters.");
     if (origin !== undefined && origin !== null) {
       let u;
       try { u = new URL(origin); } catch { throw new ArbiterError("invalid", "origin must be a URL."); }
       if (!/^https?:$/.test(u.protocol)) throw new ArbiterError("invalid", "origin must be http(s).");
       origin = u.origin;
+    }
+    if (seller_key !== undefined || api_key_hash !== undefined) {
+      if (typeof seller_key !== "string" || !/^[a-z0-9][a-z0-9-]{0,63}$/.test(seller_key)) throw new ArbiterError("invalid", "seller_key must be 1-64 lowercase letters, digits or hyphens, and comes with api_key_hash.");
+      if (typeof api_key_hash !== "string" || !/^[0-9a-f]{64}$/.test(api_key_hash)) throw new ArbiterError("invalid", "api_key_hash must be the lowercase hex SHA-256 of the seller's API key, and comes with seller_key.");
+      return this.upsertVendor({ name: name.trim(), origin: origin || null, sellerKey: seller_key, keyHash: api_key_hash });
     }
     const id = newId("ven");
     const apiKey = newToken("vk");
@@ -252,6 +263,37 @@ export class Arbiter {
       statements: () => [this.q("INSERT INTO vendors (id, name, origin, key_hash, created_at) VALUES (?,?,?,?,?)", id, name.trim(), origin || null, keyHash, this.clock())],
     });
     return { vendor_id: id, api_key: apiKey };
+  }
+
+  /** Insert-or-update on the unique seller_keys.seller_key. A seller registered without one is adopted by its API key's hash. */
+  async upsertVendor({ name, origin, sellerKey, keyHash }) {
+    await this.ensureSchema();
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const rows = (await this.q(
+        `SELECT v.id, v.name, v.origin, v.key_hash, s.seller_key FROM vendors v LEFT JOIN seller_keys s ON s.vendor_id = v.id
+         WHERE v.key_hash = ? OR v.id = (SELECT vendor_id FROM seller_keys WHERE seller_key = ?)`, keyHash, sellerKey).all()).results;
+      const v = rows[0];
+      if (v && (rows.length > 1 || v.key_hash !== keyHash || (v.seller_key !== null && v.seller_key !== sellerKey))) {
+        throw new ArbiterError("seller_key_taken", "This seller_key belongs to a seller with another API key, or this API key to another seller. Nothing changed.");
+      }
+      if (v && v.name === name && v.origin === origin && v.seller_key === sellerKey) return { vendor_id: v.id, created: false, changed: false };
+      const id = v ? v.id : newId("ven");
+      const payload = { vendor_id: id, name, origin, seller_key: sellerKey };
+      try {
+        await this.commit({
+          events: [{ mandateId: null, kind: v ? "VENDOR_UPDATED" : "VENDOR_REGISTERED", payload }],
+          statements: () => [
+            v ? this.q("UPDATE vendors SET name = ?, origin = ? WHERE id = ?", name, origin, id)
+              : this.q("INSERT INTO vendors (id, name, origin, key_hash, created_at) VALUES (?,?,?,?,?)", id, name, origin, keyHash, this.clock()),
+            ...(v?.seller_key ? [] : [this.q("INSERT INTO seller_keys (seller_key, vendor_id) VALUES (?,?)", sellerKey, id)]),
+          ],
+        });
+        return { vendor_id: id, created: !v, changed: true };
+      } catch (e) {
+        if (!isVendorConflict(e)) throw e; // a concurrent request registered it first: read it and compare
+      }
+    }
+    throw new ArbiterError("busy", "The arbiter's audit log is busy. Try again in a moment.");
   }
 
   async vendorByKey(apiKey) {

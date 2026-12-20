@@ -21,7 +21,7 @@ const run = Date.now() % 1000; // vary terms so reruns are not refused as identi
 const hl = await call("GET", "/health");
 assert.equal(hl.status, 200, JSON.stringify(hl.data));
 assert.equal(hl.data.rate_limit, "binding+instance", "the IP_RATE_LIMIT binding is live under workerd (P1.7)");
-assert.equal(hl.data.migrations.applied, "0003_checkpoints.sql");
+assert.equal(hl.data.migrations.applied, "0004_seller_keys.sql");
 const cat = await call("GET", "/v1/catalog?sku=rice-50kg");
 assert.equal(cat.status, 200);
 assert.equal(cat.cors, "*");

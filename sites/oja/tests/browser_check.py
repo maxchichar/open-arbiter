@@ -2,7 +2,7 @@
 
 Needs: arbiter on :8787 (seeded; the site's DEFAULT_ARBITER_URL is http://localhost:8787),
 site on :8080, tests/fake-llm.mjs on :8799.
-    python3 tests/browser_check.py <screenshot dir>
+    python3 tests/browser_check.py [screenshot dir]
 
 The local file server does not send _headers, so this script applies the page CSP from _headers
 to each HTML page itself, adding only the scripted LLM's origin to connect-src (it stands in for
@@ -29,7 +29,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 from playwright.sync_api import sync_playwright, expect
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp"
+OUT = sys.argv[1] if len(sys.argv) > 1 else None  # no directory, no screenshots (CI gives none)
 LIVE = os.environ.get("OJA_URL", "").rstrip("/")
 ORIGIN = LIVE or "http://127.0.0.1:8080"
 SITE = f"{ORIGIN}/"
@@ -139,6 +139,20 @@ def style_hashes_allowed(page):
 
 
 violations = []
+def shot(page, name):
+    if OUT:
+        page.screenshot(path=f"{OUT}/{name}.png", full_page=False)
+
+
+def banner(page, where):
+    """The demo banner is on screen at the top and after scrolling to the end of the page."""
+    b = page.locator(".demo-banner")
+    expect(b).to_have_text("Demo: no real payment")
+    for y in ("document.body.scrollHeight", "0"):
+        page.evaluate(f"window.scrollTo(0, {y})")
+        expect(b, where).to_be_in_viewport(ratio=1)
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-proxy-server"])
     context = browser.new_context(viewport={"width": 1280, "height": 900})
@@ -157,7 +171,8 @@ with sync_playwright() as p:
     assert cards >= 4, cards
     assert "floor" not in page.locator("#catalog-body").inner_text().lower()
     expect(page.locator("#assistant-status")).to_contain_text("connected", timeout=15000)
-    page.screenshot(path=f"{OUT}/1-market.png", full_page=False)
+    banner(page, "index")
+    shot(page, "1-market")
     print(f"catalogue: {cards} items; assistant: {page.locator('#assistant-status').inner_text()}")
     if os.environ.get("TT_PROBE") == "1":
         # Negative control: a raw HTML write must be refused and reported under the page CSP.
@@ -176,7 +191,7 @@ with sync_playwright() as p:
     print("manual offers:", " | ".join(page.locator(".offers li").all_inner_texts()).replace("\n", " "))
     page.locator(".offers li button").first.click()
     expect(page.locator("#confirm")).to_be_visible()
-    page.screenshot(path=f"{OUT}/2-confirm.png")
+    shot(page, "2-confirm")
     page.click("#confirm button[value=confirm]")
     expect(page.locator(".receipt").first).to_contain_text("Signature verified", timeout=10000)
     badge = page.locator(".receipt .badge").first.inner_text()
@@ -189,7 +204,7 @@ with sync_playwright() as p:
     page.click("#verify-form button")
     expect(page.locator("#v-out")).to_contain_text("Valid", timeout=10000)
     page.locator("#haggle").scroll_into_view_if_needed()
-    page.screenshot(path=f"{OUT}/3-settled.png")
+    shot(page, "3-settled")
 
     # 4. The assistant: read market, negotiate (visitor confirms), show offers.
     page.locator("#assistant").scroll_into_view_if_needed()
@@ -199,7 +214,7 @@ with sync_playwright() as p:
     expect(dialog).to_be_visible(timeout=20000)
     dtext = dialog.inner_text()
     assert "Send this sealed bid" in dtext and "170,000" in dtext, dtext
-    page.screenshot(path=f"{OUT}/4-agent-bid-dialog.png")
+    shot(page, "4-agent-bid-dialog")
     dialog.locator("button", has_text="Seal and negotiate").click()
     expect(page.locator("#ns-msgs .ns-msg.bot").last).to_contain_text("Which one", timeout=20000)
     print("agent offers:", page.locator("#ns-msgs .ns-msg.bot").last.inner_text().replace("\n", " ")[:300])
@@ -212,7 +227,7 @@ with sync_playwright() as p:
     dialog.locator("button", has_text="Accept and settle").click()
     expect(page.locator("#ns-msgs .ns-msg.bot").last).to_contain_text("rct_", timeout=20000)
     print("agent:", page.locator("#ns-msgs .ns-msg.bot").last.inner_text())
-    page.screenshot(path=f"{OUT}/5-agent-settled.png")
+    shot(page, "5-agent-settled")
     assert page.locator(".receipt").count() == 2
     assert style_hashes_allowed(page), "a live <style> element is not allowed by the policy's hashes"
     violations += collect_csp(page, "index (after the full flow)")
@@ -221,7 +236,8 @@ with sync_playwright() as p:
     page.set_viewport_size({"width": 390, "height": 844})
     page.goto(SITE)
     expect(page.locator(".item-card").first).to_be_visible(timeout=15000)
-    page.screenshot(path=f"{OUT}/6-mobile.png", full_page=False)
+    banner(page, "index (phone)")
+    shot(page, "6-mobile")
     violations += collect_csp(page, "index (phone)")
 
     # 7. The seller console, whose script moved out of the HTML for the CSP.
@@ -230,7 +246,9 @@ with sync_playwright() as p:
     # P1.6: the seller console checks the arbiter's /health first.
     expect(page.locator("#arbiter-health")).to_contain_text("Arbiter healthy", timeout=10000)
     print("vendor page health line:", page.locator("#arbiter-health").inner_text())
-    page.screenshot(path=f"{OUT}/7-vendor.png", full_page=False)
+    banner(page, "vendor")
+    shot(page, "7-vendor")
+    print("demo banner: visible on the market (desktop, phone) and seller pages, also after scrolling")
     violations += collect_csp(page, "vendor")
 
     # 8. A custom Provider URL the page CSP blocks: the settings panel says so and names the allowed
@@ -256,7 +274,7 @@ with sync_playwright() as p:
     expect(bpage.locator("#assistant-status")).to_contain_text("security policy blocks https://llm.blocked.example", timeout=15000)
     expect(notice).to_be_visible()
     bpage.locator("#oja-router-blocked").scroll_into_view_if_needed()
-    bpage.screenshot(path=f"{OUT}/8-provider-blocked.png", full_page=False)
+    shot(bpage, "8-provider-blocked")
     expected = bpage.evaluate("window.__csp || []")
     print("blocked provider, violations (expected):", expected)
     assert expected and all(v.startswith("connect-src blocked https://llm.blocked.example") for v in expected), expected
@@ -338,7 +356,7 @@ with sync_playwright() as p:
     expect(opage.locator("#assistant-status")).to_contain_text("connected", timeout=5000)
     opage.evaluate("document.querySelector('details.ns-settings').open = true")
     opage.locator("#assistant").scroll_into_view_if_needed()
-    opage.screenshot(path=f"{OUT}/9-otari-connected.png", full_page=False)
+    shot(opage, "9-otari-connected")
     violations += collect_csp(opage, "index (Connect with Otari)")
     otari_ctx.close()
     browser.close()

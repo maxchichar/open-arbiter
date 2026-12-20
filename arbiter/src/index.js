@@ -168,7 +168,8 @@ async function route(req, env, rec) {
       // ---- admin ----
       if (req.method === "POST" && path === "/v1/vendors") {
         if (!env.ADMIN_TOKEN || bearer(req) !== env.ADMIN_TOKEN) throw new ArbiterError("unauthorized", "Admin token required.");
-        return json(await arb.createVendor(await body(req)), 201);
+        const made = await arb.createVendor(await body(req));
+        return json(made, made.created === false ? 200 : 201);
       }
 
       // ---- vendors (Bearer vk_...) ----

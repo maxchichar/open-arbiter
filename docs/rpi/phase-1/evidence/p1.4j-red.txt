@@ -1,0 +1,45 @@
+file:///home/maxchichar/open-arbiter/arbiter/test/seed.test.mjs:10
+import { seed, CATALOG } from "../scripts/seed.mjs";
+               ^^^^^^^
+SyntaxError: The requested module '../scripts/seed.mjs' does not provide an export named 'CATALOG'
+    at ModuleJobSync.instantiateSync (node:internal/modules/esm/module_job:635:19)
+    at node:internal/modules/esm/loader:375:11
+    at TracingChannel.traceSync (node:diagnostics_channel:557:14)
+    at ModuleLoader.importForEntryPoint (node:internal/modules/esm/loader:372:21)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:184:34)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.15.1
+✖ arbiter/test/seed.test.mjs (49.560997ms)
+✖ every page a visitor sees starts with the demo banner, inside the sticky header (1.762629ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 73.241653
+
+✖ failing tests:
+
+test at arbiter/test/seed.test.mjs:1:1
+✖ arbiter/test/seed.test.mjs (49.560997ms)
+  'test failed'
+
+test at sites/oja/tests/demo-banner.test.mjs:9:1
+✖ every page a visitor sees starts with the demo banner, inside the sticky header (1.762629ms)
+  AssertionError [ERR_ASSERTION]: index.html
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/demo-banner.test.mjs:13:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: `<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Oja: fair-price market, settled by an open arbiter</title>\n  <meta name="description" content="Buy foodstuff from Lagos market sellers at a fair price. You and the seller each seal a limit; a deterministic open arbiter finds a fair price on a fixed price step, or says no deal.">\n  <link rel="icon" href="favicon.svg" type="image/svg+xml">\n  <link rel="stylesheet" href="styles.css">\n  <link rel="stylesheet" href="assistant.css">\n  <script type="module" src="js/app.js"></script>\n  <script type="module" src="site.js"></script>\n</head>\n<body>\n  <header class="top">\n    <div class="wrap bar">\n      <a class="brand" href="./"><span class="mark" aria-hidden="true">◆</span> Oja</a>\n      <nav aria-label="Sections">\n        <a href="#catalog">Market</a>\n        <a href="#haggle">Haggle</a>\n        <a href="#assistant">Ask Oja</a>\n        <a href="#trust">Trust</a>\n      </nav>\n    </div>\n  </header>\n\n  <main>\n    <section class="hero wrap">\n      <h1>Haggle without the stress. <span>Get the fair price.</span></h1>\n      <p class="lead">You seal the most you will pay. Each seller has sealed the least they will take. An open arbiter, plain code rather than an AI, offers the midpoint of where you overlap, on a price step of 1.25–2.5% of the list price, or says no deal. Neither number is ever shown; an agreed price only tells each side which step the other's limit is in.</p>\n      <ol class="steps">\n        <li><strong>Seal your maximum</strong><span>Pick an item, a quantity and how fast you need it.</span></li>\n        <li><strong>The arbiter matches</strong><span>Every seller is checked at once. You see ranked offers and your saving.</span></li>\n        <li><strong>Accept and keep a signed receipt</strong><span>Your browser checks it against the arbiter key pinned in this site.</span></li>\n      </ol>\n    </section>\n\n    <section id="catalog" class="wrap" aria-labelledby="catalog-h">\n      <h2 id="catalog-h">Today in the market</h2>\n      <p class="muted">List prices are public. Sellers' lowest prices are sealed with the arbiter. Demo sellers and prices.</p>\n      <div id="catalog-body" class="grid"><p class="muted">Loading the market…</p></div>\n    </section>\n\n    <section id="haggle" class="wrap two" aria-labelledby="haggle-h">\n      <div>\n        <h2 id="haggle-h">Haggle by hand</h2>\n        <form id="haggle-form" class="card">\n          <label>Item <select id="h-sku" required></select></label>\n          <div class="row">\n            <label>Quantity <input id="h-qty" type="number" min="1" max="10000" value="1" required></label>\n            <label>Deliver within (hours) <input id="h-hours" type="number" min="0" max="2160" value="48" required></label>\n          </div>\n          <label>Most you will pay in total (₦) <input id="h-max" type="number" min="1" step="1" required placeholder="e.g. 170000"></label>\n          <p class="muted small">Sealed: sellers never see it. These exact terms can be negotiated once.</p>\n          <button type="submit">Seal and negotiate</button>\n          <p id="flash" class="flash" role="status"></p>\n        </form>\n      </div>\n      <div>\n        <h2>Your negotiations</h2>\n        <div id="negotiations" aria-live="polite"></div>\n        <h2>Receipts</h2>\n        <div id="receipts"></div>\n      </div>\n    </section>\n\n    <section id="assistant" class="assistant wrap" aria-labelledby="assistant-heading">\n      <h2 id="assistant-heading">Ask Oja</h2>\n      <p>Tell Oja what you need, such as "two bags of rice by tomorrow, no more than ₦170,000". It reads the market, seals your bid with the arbiter after you approve, and accepts an offer only when you confirm.</p>\n      <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below, on your own key, so the AI provider sees any maximum you type in the chat. Sellers never see it. You confirm every bid and every purchase.</p>\n      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>\n      <div id="agent-app">\n        <div data-ns-slot="header"></div>\n        <div class="assistant-panels">\n          <div data-ns-slot="chat"></div>\n          <div data-ns-slot="agents"></div>\n        </div>\n        <div data-ns-slot="settings"></div>\n      </div>\n    </section>\n\n    <section id="trust" class="wrap two" aria-labelledby="trust-h">\n      <div>\n        <h2 id="trust-h">Why you can trust the price</h2>\n        <p>A verified checkpoint proves the arbiter signed the audit log’s count and hash at the stated time. It does not prove that goods were delivered or that later events are intact.</p>\n        <p id="checkpoint-status" role="status">Checking the latest checkpoint…</p>\n        <ul class="ticks">\n          <li>The arbiter at <code id="arbiter-host">…</code> is open-source deterministic code. Same inputs, same price, every time.</li>\n          <li>Price = midpoint between the seller's sealed floor and the lower of your maximum and the list price, on a price step of ₦100, ₦200, ₦400 … per unit: the largest that is at most 2.5% of the list price.</li>\n          <li>Neither limit is ever returned or logged in public. An agreed price narrows each limit to one price step, however many deals are made; "no deal" says only that there was no overlap. Your AI provider sees what you tell the assistant.</li>\n          <li>Rebidding the same terms with a new maximum is refused, so no one can map a seller's floor.</li>\n          <li>Every step is written to a hash-chained audit log, and receipts are signed with ECDSA P-256 and checked against the key pinned in this site (<a id="jwks-link" href="#">arbiter's published key</a>).</li>\n          <li>Other agents can use it too, over MCP at <code id="mcp-url">…</code>, or by calling this site's network.</li>\n        </ul>\n      </div>\n      <div>\n        <h2>Check a receipt</h2>\n        <form id="verify-form" class="card">\n          <label>Receipt id <input id="v-id" required placeholder="rct_…"></label>\n          <button type="submit">Verify signature</button>\n          <p id="v-out" role="status"></p>\n        </form>\n      </div>\n    </section>\n  </main>\n\n  <footer class="wrap foot">\n    <p>Oja is a demo for the <a href="https://worldwideagenticweb.org">Open Agentic Web</a> challenge. Sellers, stock and prices are illustrative; settlement is simulated and no money moves. Sellers: <a href="vendor.html">seal your prices</a>.</p>\n  </footer>\n\n  <dialog id="confirm" class="assistant-review" aria-labelledby="confirm-title">\n    <form method="dialog">\n      <h2 id="confirm-title">Accept this offer?</h2>\n      <p>This is binding: the seller reserves the stock and the arbiter issues a signed receipt.</p>\n      <dl id="confirm-details"></dl>\n      <button value="confirm">Accept and settle</button>\n      <button value="cancel" class="assistant-decline">Don't accept</button>\n    </form>\n  </dialog>\n</body>\n</html>\n`,
+    expected: /<body>\s*<header class="top">\s*<p class="demo-banner" role="note">Demo: no real payment<\/p>/,
+    operator: 'match',
+    diff: 'simple'
+  }
+exit: 1

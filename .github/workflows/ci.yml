@@ -105,12 +105,4 @@ jobs:
       - name: browser check (scripted LLM, page CSP from _headers, 0 violations)
         env:
           AGENTIC_WEB: ${{ github.workspace }}/.agentic-web
-          BROWSER_OUT: ${{ runner.temp }}/oja-shots
         run: node arbiter/scripts/worker-harness.mjs --port 8787 browser
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: oja-screenshots
-          path: ${{ runner.temp }}/oja-shots
-          retention-days: 7
-          if-no-files-found: ignore
