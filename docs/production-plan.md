@@ -1,8 +1,25 @@
 # OpenArbiter Production Plan (RPI)
 
-Copied from the plan doc on 27 Nov 2026 (https://claude.ai/artifact/A8BxpztxPy9dSt6EGzQxx9). The doc is the working copy; update this file when the doc changes.
+Copied from the plan doc on 27 Nov 2026, re-plan section added 20 Dec 2026 (https://claude.ai/artifact/A8BxpztxPy9dSt6EGzQxx9). The doc is the working copy; update this file when the doc changes.
 
 Nine phases, 49 days at 3 hours a day (147 hours), from 23 Nov 2026 to the Devpost deadline on 11 Jan 2027 at 17:00 Lagos time. Every phase ends deployable, tested and documented, so there is always something submittable.
+
+## Re-plan, 20 Dec: what fits in the last 22 days
+
+Phase 1 slipped from 3 Dec to about 22 Dec. About 22 days remain (roughly 45 working hours after the holidays). The phases below this section stay as the long-term roadmap; this section decides what ships for the submission. Rule: every step ends deployed, so the last green deploy is always submittable.
+
+| Dates | Ship | From the plan | Why it matters for judging |
+| --- | --- | --- | --- |
+| 20 to 23 Dec | Staging live, rotation fix and AC-1.7, runtime re-pin to upstream main, production deploy, tag v0.1 | P1.4, P1.8 (short), P1.9, new re-pin slice | Public URL; security fixes from upstream |
+| 24 to 28 Dec | Two-agent Oja network; one supplier storefront on its own origin calling Oja; publisher-funded proxy so judges need no key | P5.1, P4.5 (static, bridge reads), P5.2 (minimal), P5.7 | Spec conformance; "interacts with other agentic websites"; judges can try it instantly |
+| 29 Dec to 2 Jan | §6 proofs on upstream's linking harness (consent, key isolation, private context, denied origin, invalid network); 10 real-model journeys on Otari and fixes; 5-case injection eval | P5.4 to P5.6 (subset), P7.1, P6.2 (subset) | Technical implementation; Otari feedback for the form |
+| 3 to 6 Jan | Offline receipt verifier CLI; quick accessibility and phone pass; error states; developer quickstart; upstream issues filed; PR to the community list | P3.6 (receipts only), P7.4 to P7.6, P8.3 to P8.5 | Design; Potential Impact (shared tools) |
+| 7 to 9 Jan | Code freeze; screenshots; video; Devpost text with differentiators vs OpenRFQ and AegisWeave; **submit 9 Jan** | P8.6 to P8.9 | Required submission items |
+| 10 to 11 Jan | Buffer only | | |
+
+**Cut for the submission, kept as roadmap:** mechanism spec and JSON Schemas (P2.1, P2.2), state machine module (P2.5), agreement records with supplier signatures (P3.2 to P3.5, P3.10), supplier bid adapters and capabilities (P4.1 to P4.4), second storefront (P4.6), supplier MCP (P4.8), full security phase beyond the subset (P6), performance (P7.7). The README states these as next steps, not as done.
+
+**Upstream on 20 Dec:** spec text unchanged; 400 new commits, including removal of the visitor's key from provider error replies, a 90-second stop on model calls, and site actions that can keep private values from the model (a way to keep the buyer's budget away from the AI). 198 sites are now listed, so the differentiators must be explicit in the video and description.
 
 ## How to use this plan
 
