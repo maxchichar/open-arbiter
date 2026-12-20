@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "version": {
+    "worker": "23cecf51-1dda-4652-bbae-715af628038f",
+    "tag": "d8ab96984c17",
+    "mechanism": "3.0.0",
+    "git": "d8ab96984c17aa088fe10e0613996e266c89b922"
+  },
+  "db": "ok",
+  "key": {
+    "loaded": true,
+    "kid": "685a95f24d5c71f5",
+    "source": "secret"
+  },
+  "migrations": {
+    "latest": "0003_checkpoints.sql",
+    "applied": "0003_checkpoints.sql"
+  },
+  "schema": "ok",
+  "rate_limit": "binding+instance",
+  "checked_at": "2026-12-20T15:14:17.347Z"
+}

@@ -177,6 +177,7 @@ Read-only review of `agentic-web` `d67755e..origin/main` (60 commits on 2026-11-
 
 | ID | Given / When / Then | Verification |
 | --- | --- | --- |
+| AC-4.12 | **Before any production deploy** (owner, 2026-12-20): a verify-only key list. The arbiter verifies with every key pinned for its environment, whether or not it has a `retired_at` (which then only adds the time limit). Today it is told only about keys with a `retired_at`, so switching the secret first leaves a gap in which old receipts fail and the cron raises a false rewind. Afterwards no order of the rotation steps has a gap. | Red test first: switch to B while A has no `retired_at`; A's receipt and checkpoint verify, no rewind |
 | AC-4.8 | Production resources created per the runbook (P1.11). Migrations applied manually after a bookmark. | Saved commands and outputs, no secret values |
 | AC-4.9 | Production `DEFAULT_ARBITER_URL`, `ARBITER_KEYS`, manifest and `connect-src` agree; the tripwires are green | `npm test` |
 | AC-4.10 | Smoke test: `/health` 200; catalogue; one negotiation and accept with a test vendor; receipt verified against the **pinned** key (no "dev key" badge); a checkpoint published | Saved |
