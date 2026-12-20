@@ -4,15 +4,62 @@
 // Idempotent: run again after any failure. A seller is found by its seller_key, and its API key is made here
 // and saved to the keys file (SEED_KEYS_OUT, default .seed-keys.json, never in git) before the request, so a
 // lost answer loses nothing. Only differences are written; stock that was sold is not put back.
+// Floors: the ones in demo-catalog.json are public fixtures, used only for a local arbiter and for staging. Any
+// other arbiter, production included, gets random floors made here, in FLOOR_RANGE of the list price. They
+// are sent to the arbiter and kept nowhere else: not printed, not in the keys file. A floor already set stays.
 // --expect-unchanged exits 1 if anything had to be written.
 import { chmodSync, existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { createHash, randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { maxFloor } from "../src/mechanism.js";
 
 export const CATALOG = JSON.parse(readFileSync(new URL("./demo-catalog.json", import.meta.url), "utf8"));
 const N = (naira) => naira * 100; // kobo
 
-export async function seed({ base, admin, siteBase, keysFile, fetchImpl = fetch, catalog = CATALOG, log = console.log }) {
+export const FLOOR_RANGE = [0.8, 0.92]; // of the list price
+
+/** Committed floors only for a loopback arbiter or the staging one; anything else, or unknown, gets random floors. */
+export function usesFixtureFloors(base) {
+  let u;
+  try { u = new URL(base); } catch { return false; }
+  if (["localhost", "127.0.0.1", "[::1]"].includes(u.hostname)) return true;
+  const staging = JSON.parse(readFileSync(new URL("../../sites/oja/environments.json", import.meta.url), "utf8")).staging.arbiter_url;
+  return Boolean(staging) && u.origin === new URL(staging).origin;
+}
+
+/** A uniform whole number in [lo, hi], from crypto.getRandomValues (rejection sampling, so no bias). */
+function uniform(lo, hi) {
+  const span = hi - lo + 1;
+  if (!(Number.isSafeInteger(span) && span >= 1 && span <= 2 ** 32)) throw new Error("bad range");
+  const limit = 2 ** 32 - (2 ** 32 % span);
+  const buf = new Uint32Array(1);
+  for (;;) {
+    globalThis.crypto.getRandomValues(buf);
+    if (buf[0] < limit) return lo + (buf[0] % span);
+  }
+}
+
+/**
+ * A random demo floor in whole naira for a list price in kobo: in FLOOR_RANGE of it, and never above
+ * maxFloor (mechanism 3.0.0: no floor in the cut-off step just under the ask). For a small list price whose
+ * maxFloor is under the range, the floor is maxFloor rounded down to whole naira. `pick(lo, hi)` is for tests.
+ */
+export function randomFloor(askCents, pick = uniform) {
+  const top = Math.floor(Math.min(maxFloor(askCents), askCents * FLOOR_RANGE[1]) / 100);
+  if (top < 1) throw new Error("this list price has no valid floor: it is below one price step");
+  const lo = Math.min(Math.ceil((askCents * FLOOR_RANGE[0]) / 100), top);
+  return pick(lo, top) * 100;
+}
+
+/** @param fixtureFloors required: true uses the committed floors, false makes random ones */
+export async function seed({ fixtureFloors, pick, base, admin, siteBase, keysFile, fetchImpl = fetch, catalog = CATALOG, log = console.log }) {
+  if (typeof fixtureFloors !== "boolean") throw new Error("fixtureFloors must be true or false");
+  const floorFor = (l, now) => {
+    if (fixtureFloors) return N(l.floor);
+    // Keep the floor the arbiter holds while it is still valid for this list price (mechanism 3.0.0).
+    if (now && now.floor_cents <= maxFloor(N(l.ask))) return now.floor_cents;
+    return randomFloor(N(l.ask), pick);
+  };
   const keys = existsSync(keysFile) ? JSON.parse(readFileSync(keysFile, "utf8")) : {};
   const save = () => {
     writeFileSync(`${keysFile}.tmp`, JSON.stringify(keys, null, 2), { mode: 0o600 });
@@ -45,8 +92,8 @@ export async function seed({ base, admin, siteBase, keysFile, fetchImpl = fetch,
 
     const have = new Map((await call("GET", "/v1/listings", api_key)).listings.map((l) => [l.sku, l]));
     for (const l of s.listings) {
-      const want = { sku: l.sku, title: l.title, unit: l.unit, currency: "NGN", ask_cents: N(l.ask), floor_cents: N(l.floor), delivery_hours: l.delivery_hours };
       const now = have.get(l.sku);
+      const want = { sku: l.sku, title: l.title, unit: l.unit, currency: "NGN", ask_cents: N(l.ask), floor_cents: floorFor(l, now), delivery_hours: l.delivery_hours };
       if (now && Object.entries(want).every(([k, v]) => now[k] === v)) { out.listings.unchanged++; continue; }
       await call("PUT", "/v1/listings", api_key, { ...want, stock: now ? now.stock : l.stock });
       out.listings[now ? "updated" : "created"]++;
@@ -61,7 +108,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [base = "http://localhost:8787", adminArg, siteBase = "http://localhost:8080"] = args;
   const keysFile = process.env.SEED_KEYS_OUT || fileURLToPath(new URL("../.seed-keys.json", import.meta.url));
   try {
-    const out = await seed({ base, admin: adminArg || process.env.ADMIN_TOKEN || "dev-admin-token", siteBase, keysFile });
+    const fixtureFloors = usesFixtureFloors(base);
+    console.log(`floors: ${fixtureFloors ? "committed fixtures (local or staging)" : "random, kept only by the arbiter"}`);
+    const out = await seed({ fixtureFloors, base, admin: adminArg || process.env.ADMIN_TOKEN || "dev-admin-token", siteBase, keysFile });
     console.log(`seed: ${JSON.stringify(out)}`);
     const wrote = out.sellers.created + out.sellers.updated + out.listings.created + out.listings.updated;
     if (process.argv.includes("--expect-unchanged") && wrote) { console.error("seed: expected no change"); process.exit(1); }
