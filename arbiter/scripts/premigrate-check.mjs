@@ -31,6 +31,9 @@ const SCHEMA_SQL = "SELECT name, sql FROM sqlite_master WHERE (type = 'table' AN
 
 /** @param query async (sql) => rows. Returns the findings, schema first. */
 export async function premigrateFindings(query) {
+  // A new database has no tables but Cloudflare's own: nothing to check before its first migration.
+  const tables = await query("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite\\_%' ESCAPE '\\' AND name NOT LIKE '\\_cf\\_%' ESCAPE '\\'");
+  if (!tables.length) return [];
   const rows = await query(SCHEMA_SQL);
   const findings = SCHEMA.filter(([, ok]) => !ok(rows)).map(([name]) => `schema: ${name} is missing`);
   for (const [sql, describe] of CHECKS) for (const r of await query(sql)) findings.push(describe(r));
@@ -47,7 +50,7 @@ export function wranglerQuery({ database, env, remote, persistTo }) {
   const target = persistTo ? ["--local", "--persist-to", persistTo] : ["--env", env, remote ? "--remote" : "--local"];
   return async (sql) => {
     const r = spawnSync(wrangler, ["d1", "execute", database, ...target, "--json", "--command", sql], { cwd: arbiterDir, encoding: "utf8" });
-    if (r.status !== 0) throw new Error(`wrangler d1 execute failed (${r.status}): ${r.stderr.trim()}`);
+    if (r.status !== 0) throw new Error(`wrangler d1 execute failed (${r.status}): ${(r.stderr.trim() || r.stdout.trim()).slice(0, 500)}`);
     const out = JSON.parse(r.stdout);
     return out.flatMap((x) => x.results ?? []);
   };
