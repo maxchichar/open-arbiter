@@ -66,6 +66,15 @@ test("AC-3.4: production, remote migrations, credentials and deploys are refused
   assert.ok(workflowProblems(GOOD.replace("jobs:", "    environment: production\njobs:")).length);
 });
 
+test("no workflow saves or uploads screenshots, traces or other test output", () => {
+  for (const line of [`      - uses: actions/upload-artifact@${SHA}\n`, "      - run: BROWSER_OUT=shots npm test\n"]) {
+    assert.ok(workflowProblems(GOOD + line).some((x) => /saves or uploads test output/.test(x)), line);
+  }
+  const checks = ["browser_check.py", "real_model_check.py"].map((f) => readFileSync(join(REPO, "sites/oja/tests", f), "utf8"));
+  for (const text of checks) assert.doesNotMatch(text, /tracing\.start|record_har|record_video|route_from_har|aria_snapshot|\.content\(\)/);
+  assert.doesNotMatch(checks[1], /\.screenshot\(/, "the check that sees a real key takes no screenshots");
+});
+
 test("AC-3.7: hardening rules", () => {
   assert.ok(workflowProblems(GOOD.replace("  push:", "  pull_request_target:")).some((x) => /pull_request_target/.test(x)));
   assert.ok(workflowProblems(GOOD.replace("contents: read", "contents: write")).some((x) => /permissions/.test(x)));

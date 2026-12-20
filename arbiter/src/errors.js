@@ -14,6 +14,7 @@ export const ERRORS = Object.freeze({
   out_of_stock: { status: 409, meaning: "The seller no longer has the stock for this offer; nothing changed." },
   identical_terms: { status: 409, meaning: "These exact terms were already negotiated by this caller; changing only the budget is not allowed." },
   token_reused: { status: 409, meaning: "This buyer secret already belongs to a negotiation with other terms or budget." },
+  seller_key_taken: { status: 409, meaning: "Admin only: this seller_key belongs to a seller with another API key, or the API key to another seller; nothing changed." },
   offer_expired: { status: 410, meaning: "The offer's 15 minutes have passed." },
   too_large: { status: 413, meaning: "The request body is over 64 KB." },
   rate_limited: { status: 429, meaning: "The caller reached the daily negotiation cap for this item (20 by default; GET / lists it). Load protection; identical terms are refused separately." },

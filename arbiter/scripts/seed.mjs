@@ -1,56 +1,72 @@
-// Seed demo vendors and sealed listings.
-//   node scripts/seed.mjs http://localhost:8787 <ADMIN_TOKEN> [vendor-origin-base]
+// Seed the demo sellers and their sealed listings (demo-catalog.json: invented sellers, illustrative prices).
+//   node scripts/seed.mjs http://localhost:8787 <ADMIN_TOKEN> [vendor-origin-base] [--expect-unchanged]
 // An empty ADMIN_TOKEN argument ("") takes the token from the ADMIN_TOKEN environment variable, so it is not in the process list.
-// Prices are illustrative demo figures, not market data.
-// Writes vendor API keys to .seed-keys.json (keep it out of git).
-import { writeFileSync } from "node:fs";
+// Idempotent: run again after any failure. A seller is found by its seller_key, and its API key is made here
+// and saved to the keys file (SEED_KEYS_OUT, default .seed-keys.json, never in git) before the request, so a
+// lost answer loses nothing. Only differences are written; stock that was sold is not put back.
+// --expect-unchanged exits 1 if anything had to be written.
+import { chmodSync, existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { createHash, randomBytes } from "node:crypto";
+import { fileURLToPath } from "node:url";
 
-const [base = "http://localhost:8787", adminArg, siteBase = "http://localhost:8080"] = process.argv.slice(2);
-const admin = adminArg || process.env.ADMIN_TOKEN || "dev-admin-token";
+export const CATALOG = JSON.parse(readFileSync(new URL("./demo-catalog.json", import.meta.url), "utf8"));
 const N = (naira) => naira * 100; // kobo
 
-const vendors = [
-  {
-    slug: "iya-basira", name: "Iya Basira Foodstuff", listings: [
-      { sku: "rice-50kg", title: "Local parboiled rice, 50 kg bag", unit: "bag", ask: 92000, floor: 81000, delivery_hours: 24, stock: 40 },
-      { sku: "beans-oloyin-50kg", title: "Oloyin honey beans, 50 kg bag", unit: "bag", ask: 118000, floor: 104000, delivery_hours: 24, stock: 15 },
-      { sku: "garri-ijebu-50kg", title: "Ijebu garri, 50 kg bag", unit: "bag", ask: 54000, floor: 47000, delivery_hours: 24, stock: 25 },
-    ],
-  },
-  {
-    slug: "chika-provisions", name: "Chika Provisions", listings: [
-      { sku: "rice-50kg", title: "Ofada rice, 50 kg bag", unit: "bag", ask: 89000, floor: 84000, delivery_hours: 6, stock: 8 },
-      { sku: "palm-oil-25l", title: "Red palm oil, 25 L keg", unit: "keg", ask: 61000, floor: 55000, delivery_hours: 6, stock: 12 },
-    ],
-  },
-  {
-    slug: "alhaji-musa-grains", name: "Alhaji Musa Grains", listings: [
-      { sku: "rice-50kg", title: "Kano long-grain rice, 50 kg bag", unit: "bag", ask: 95000, floor: 78000, delivery_hours: 72, stock: 120 },
-      { sku: "beans-oloyin-50kg", title: "Oloyin beans, 50 kg bag", unit: "bag", ask: 112000, floor: 101000, delivery_hours: 72, stock: 60 },
-      { sku: "garri-ijebu-50kg", title: "White garri, 50 kg bag", unit: "bag", ask: 50000, floor: 45500, delivery_hours: 48, stock: 80 },
-    ],
-  },
-];
+export async function seed({ base, admin, siteBase, keysFile, fetchImpl = fetch, catalog = CATALOG, log = console.log }) {
+  const keys = existsSync(keysFile) ? JSON.parse(readFileSync(keysFile, "utf8")) : {};
+  const save = () => {
+    writeFileSync(`${keysFile}.tmp`, JSON.stringify(keys, null, 2), { mode: 0o600 });
+    chmodSync(`${keysFile}.tmp`, 0o600);
+    renameSync(`${keysFile}.tmp`, keysFile);
+  };
+  const call = async (method, path, token, body) => {
+    const r = await fetchImpl(`${base}${path}`, { method, headers: { "content-type": "application/json", authorization: `Bearer ${token}` }, ...(body ? { body: JSON.stringify(body) } : {}) });
+    const data = await r.json();
+    if (!r.ok) throw Object.assign(new Error(`${method} ${path}: ${r.status} ${data.error}: ${data.message}`), { code: data.error });
+    return data;
+  };
+  const out = { sellers: { created: 0, updated: 0, unchanged: 0 }, listings: { created: 0, updated: 0, unchanged: 0 } };
 
-const keys = {};
-for (const v of vendors) {
-  const r = await fetch(`${base}/v1/vendors`, {
-    method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${admin}` },
-    body: JSON.stringify({ name: v.name, origin: `${siteBase}/${v.slug}/` }),
-  });
-  const reg = await r.json();
-  if (!r.ok) throw new Error(`register ${v.name}: ${JSON.stringify(reg)}`);
-  keys[v.slug] = reg;
-  for (const l of v.listings) {
-    const put = await fetch(`${base}/v1/listings`, {
-      method: "PUT", headers: { "content-type": "application/json", authorization: `Bearer ${reg.api_key}` },
-      body: JSON.stringify({ sku: l.sku, title: l.title, unit: l.unit, currency: "NGN", ask_cents: N(l.ask), floor_cents: N(l.floor), delivery_hours: l.delivery_hours, stock: l.stock }),
-    });
-    if (!put.ok) throw new Error(`listing ${l.sku}: ${await put.text()}`);
+  for (const s of catalog) {
+    const isNew = !keys[s.seller_key];
+    if (isNew) { keys[s.seller_key] = { api_key: `vk_${randomBytes(24).toString("base64url")}` }; save(); }
+    const { api_key } = keys[s.seller_key];
+    let reg;
+    try {
+      reg = await call("POST", "/v1/vendors", admin, { name: s.name, origin: siteBase, seller_key: s.seller_key, api_key_hash: createHash("sha256").update(api_key).digest("hex") });
+    } catch (e) {
+      // Refused: the seller exists with a key that is not in this file. Keep no useless key; restore the file.
+      if (isNew && e.code === "seller_key_taken") { delete keys[s.seller_key]; save(); }
+      throw e;
+    }
+    if (keys[s.seller_key].vendor_id !== reg.vendor_id) { keys[s.seller_key].vendor_id = reg.vendor_id; save(); }
+    const did = reg.created ? "created" : reg.changed ? "updated" : "unchanged";
+    out.sellers[did]++;
+
+    const have = new Map((await call("GET", "/v1/listings", api_key)).listings.map((l) => [l.sku, l]));
+    for (const l of s.listings) {
+      const want = { sku: l.sku, title: l.title, unit: l.unit, currency: "NGN", ask_cents: N(l.ask), floor_cents: N(l.floor), delivery_hours: l.delivery_hours };
+      const now = have.get(l.sku);
+      if (now && Object.entries(want).every(([k, v]) => now[k] === v)) { out.listings.unchanged++; continue; }
+      await call("PUT", "/v1/listings", api_key, { ...want, stock: now ? now.stock : l.stock });
+      out.listings[now ? "updated" : "created"]++;
+    }
+    log(`${s.name}: ${reg.vendor_id} ${did} (${s.listings.length} sealed listings)`);
   }
-  console.log(`${v.name}: ${reg.vendor_id} (${v.listings.length} sealed listings)`);
+  return out;
 }
-// SEED_KEYS_OUT lets the test harness keep its throwaway keys out of the repo.
-const out = process.env.SEED_KEYS_OUT || new URL("../.seed-keys.json", import.meta.url);
-writeFileSync(out, JSON.stringify(keys, null, 2));
-console.log(`Vendor keys written to ${process.env.SEED_KEYS_OUT || ".seed-keys.json"}`);
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2).filter((a) => a !== "--expect-unchanged");
+  const [base = "http://localhost:8787", adminArg, siteBase = "http://localhost:8080"] = args;
+  const keysFile = process.env.SEED_KEYS_OUT || fileURLToPath(new URL("../.seed-keys.json", import.meta.url));
+  try {
+    const out = await seed({ base, admin: adminArg || process.env.ADMIN_TOKEN || "dev-admin-token", siteBase, keysFile });
+    console.log(`seed: ${JSON.stringify(out)}`);
+    const wrote = out.sellers.created + out.sellers.updated + out.listings.created + out.listings.updated;
+    if (process.argv.includes("--expect-unchanged") && wrote) { console.error("seed: expected no change"); process.exit(1); }
+  } catch (e) {
+    console.error(`seed: ${e.message}. What was written so far stays; fix the cause and run it again.`);
+    process.exit(1);
+  }
+}

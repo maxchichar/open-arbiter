@@ -76,7 +76,8 @@ const run = (name, script, extra = [], env = {}) => {
 
 const results = {};
 if (want.length) {
-  results.seed = run("seed", "seed.mjs", [ADMIN, "http://127.0.0.1:8080"], { SEED_KEYS_OUT: join(state, "seed-keys.json") });
+  results.seed = run("seed", "seed.mjs", [ADMIN, "http://127.0.0.1:8080"], { SEED_KEYS_OUT: join(state, "seed-keys.json") })
+    && run("seed again: nothing changes", "seed.mjs", [ADMIN, "http://127.0.0.1:8080", "--expect-unchanged"], { SEED_KEYS_OUT: join(state, "seed-keys.json") });
 }
 if (want.includes("e2e")) results.e2e = results.seed && run("e2e", "e2e.mjs", [ADMIN]);
 if (want.includes("concurrency")) results.concurrency = results.seed && run("concurrency", "concurrency.mjs", [ADMIN]);
@@ -98,9 +99,9 @@ async function browser() {
       for (let i = 0; i < 60 && !ok; i++) { try { await fetch(url); ok = true; } catch { await new Promise((r) => setTimeout(r, 250)); } }
       if (!ok) { console.error(`browser: ${url} did not start`); return false; }
     }
-    const out = process.env.BROWSER_OUT || mkdtempSync(join(tmpdir(), "oja-shots-"));
-    const r = spawnSync("python3", [join(repo, "sites/oja/tests/browser_check.py"), out], { stdio: "inherit", env: process.env });
-    console.log(`browser: screenshots in ${out}`);
+    const out = process.env.BROWSER_OUT; // screenshots only when asked for; CI asks for none
+    const r = spawnSync("python3", [join(repo, "sites/oja/tests/browser_check.py"), ...(out ? [out] : [])], { stdio: "inherit", env: process.env });
+    if (out) console.log(`browser: screenshots in ${out}`);
     return r.status === 0;
   } finally {
     for (const k of kids) { try { process.kill(-k.pid, "SIGTERM"); } catch { /* gone */ } }

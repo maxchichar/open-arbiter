@@ -25,6 +25,7 @@ const FORBIDDEN = [
   [/wrangler-action/, "uses cloudflare/wrangler-action (P1.4)"],
   [/\bwrangler\s+(deploy|versions|secret|publish)\b|deploy:arbiter/, "deploys or changes a Worker (P1.4)"],
   [/CLOUDFLARE_(API_TOKEN|ACCOUNT_ID)/, "sets a Cloudflare credential (P1.4/A4)"],
+  [/upload-artifact|BROWSER_OUT|GITHUB_STEP_SUMMARY|actions\/cache\/save/, "saves or uploads test output (no screenshots, traces or page dumps leave the runner)"],
   [/:\s*write\b/, "grants a write permission"],
 ];
 

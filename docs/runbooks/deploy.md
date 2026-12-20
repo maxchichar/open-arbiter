@@ -50,7 +50,7 @@ Template and tests: `arbiter/test/fixtures/rebuild-mandates.sql`, `arbiter/test/
 A compromised key is different: its holder can backdate `issued_at`. Remove the key instead of retiring it, and expect its old receipts to stop verifying.
 
 ### R6. Stop at the first failure
-Run each step on its own and read its exit status, or put the steps in a file that starts with `set -euo pipefail` and run it with `bash`. Never decide a step passed from output piped through `grep` or `tail`. A Cloudflare API timeout changes nothing in a deploy that did not print a version id: check `wrangler deployments list`, then rerun.
+Run each step on its own and read its exit status, or put the steps in a file that starts with `set -euo pipefail` and run it with `bash`. Never decide a step passed from output piped through `grep` or `tail`. **A timeout does not mean nothing happened.** Before repeating a step that changes state, check what is there: `d1 migrations list` for a migration, `secret list` for a secret, `kv namespace list` or `d1 list` for a create. Repeat only if it did not happen. Code deploys may be repeated as they are; `wrangler deployments list` shows the live version.
 
 ## After a deploy
 
