@@ -1,10 +1,12 @@
 // Seed demo vendors and sealed listings.
 //   node scripts/seed.mjs http://localhost:8787 <ADMIN_TOKEN> [vendor-origin-base]
+// An empty ADMIN_TOKEN argument ("") takes the token from the ADMIN_TOKEN environment variable, so it is not in the process list.
 // Prices are illustrative demo figures, not market data.
 // Writes vendor API keys to .seed-keys.json (keep it out of git).
 import { writeFileSync } from "node:fs";
 
-const [base = "http://localhost:8787", admin = "dev-admin-token", siteBase = "http://localhost:8080"] = process.argv.slice(2);
+const [base = "http://localhost:8787", adminArg, siteBase = "http://localhost:8080"] = process.argv.slice(2);
+const admin = adminArg || process.env.ADMIN_TOKEN || "dev-admin-token";
 const N = (naira) => naira * 100; // kobo
 
 const vendors = [

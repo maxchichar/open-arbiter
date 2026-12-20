@@ -22,7 +22,7 @@ const PAGE_RULES = ["/", "/index.html", "/vendor", "/vendor.html", "/bridge/*"];
 const LOOPBACK = /^(localhost|127\.0\.0\.1|\[::1\])$/;
 
 /** Top-level entries of sites/oja/ that are not part of the published site. Dotfiles are left out too. */
-export const BUILD_EXCLUDES = ["tests", "environments.json", "wrangler.toml", ".assetsignore", ".wrangler", ".dev.vars"];
+export const BUILD_EXCLUDES = ["tests", "environments.json", "wrangler.toml", ".wrangler", ".dev.vars"];
 
 const fail = (msg) => { throw new Error(msg); };
 
@@ -163,6 +163,7 @@ export async function buildOja(name, { environments, outDir } = {}) {
     writeFileSync(headersPath, headers);
 
     writeFileSync(join(tmp, MARKER), `${name}\n`);
+    writeFileSync(join(tmp, ".assetsignore"), `${MARKER}\n`); // wrangler itself leaves out _headers and .assetsignore
     checkBuiltSite(tmp, env);
     rmSync(out, { recursive: true, force: true });
     renameSync(tmp, out);

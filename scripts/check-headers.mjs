@@ -1,0 +1,58 @@
+// Compare what a deployed Oja serves with the _headers it was built with (P1.4a AC-4.2):
+//   node scripts/check-headers.mjs https://oja-staging.<subdomain>.workers.dev dist/oja-staging/_headers
+// Redirects are not followed by fetch: the 307 itself is checked, then its target. Files that must not
+// be published have to be 404. Exits 1 on any problem, 2 on a usage error.
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { parseHeaders } from "./build-oja.mjs";
+
+export const PATHS = ["/", "/index.html", "/vendor", "/vendor.html", "/agent-manifest.json", "/oja_market.network.json",
+  "/links.json", "/agent-mcp.json", "/bridge/action-bridge.html", "/runtime/sandbox-worker.js"];
+export const ABSENT = ["/_headers", "/.oja-build", "/.assetsignore", "/environments.json", "/wrangler.toml", "/tests/browser_check.py"];
+
+/** The headers _headers sets on a path: every matching rule, with a trailing * as a wildcard. */
+export function expectedHeaders(text, path) {
+  const out = {};
+  for (const [rule, headers] of Object.entries(parseHeaders(text))) {
+    if (rule.endsWith("*") ? path.startsWith(rule.slice(0, -1)) : path === rule) Object.assign(out, headers);
+  }
+  return out;
+}
+
+export async function checkHeaders(base, text, { paths = PATHS, absent = ABSENT } = {}) {
+  const problems = [], lines = [];
+  const get = (path) => fetch(new URL(path, base), { redirect: "manual", signal: AbortSignal.timeout(15_000) });
+  const queue = [...paths], seen = new Set();
+  while (queue.length) {
+    const path = queue.shift();
+    if (seen.has(path)) continue;
+    seen.add(path);
+    const res = await get(path);
+    const location = res.headers.get("location");
+    const redirect = res.status === 307 && location;
+    if (redirect) queue.push(new URL(location, base).pathname);
+    else if (res.status !== 200) problems.push(`${path}: answered ${res.status}`);
+    const want = expectedHeaders(text, path);
+    for (const [name, value] of Object.entries(want)) {
+      const got = res.headers.get(name);
+      if (got !== value) problems.push(`${path} (${res.status}): ${name} is ${JSON.stringify(got)}, expected ${JSON.stringify(value)}`);
+    }
+    lines.push(`${res.status} ${path}${redirect ? ` -> ${location}` : ""}: ${Object.keys(want).join(", ") || "no rule"}`);
+  }
+  for (const path of absent) {
+    const { status } = await get(path);
+    if (status !== 404) problems.push(`${path}: served (${status}), must be 404`);
+    lines.push(`${status} ${path}: must be absent`);
+  }
+  return { problems, lines };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const [base, file] = process.argv.slice(2);
+  if (!base || !file) { process.stderr.write("usage: check-headers.mjs <site url> <built _headers file>\n"); process.exit(2); }
+  const { problems, lines } = await checkHeaders(base, readFileSync(file, "utf8"));
+  process.stdout.write(`${lines.join("\n")}\n`);
+  for (const p of problems) process.stderr.write(`PROBLEM ${p}\n`);
+  process.stdout.write(problems.length ? `check-headers: ${problems.length} problem(s)\n` : "check-headers: every rule is served\n");
+  process.exit(problems.length ? 1 : 0);
+}

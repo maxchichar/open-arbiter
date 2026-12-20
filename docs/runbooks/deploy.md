@@ -35,6 +35,9 @@ Template and tests: `arbiter/test/fixtures/rebuild-mandates.sql`, `arbiter/test/
 4. Migrate, then deploy (never the reverse).
 5. Production: owner approval at this step, manual, never from CI.
 
+### R4. Check the Cloudflare account first (P1.4, 2026-12-20)
+`npx wrangler whoami` must show the Open Arbiter account, and `npx wrangler secret list --env <env>` in `arbiter/` must list the three secrets. Set `CLOUDFLARE_ACCOUNT_ID` to that account for every command. `npm run deploy:oja -- <env>` refuses without it.
+
 ## After a deploy
 
 1. `curl -s https://<arbiter origin>/health` must answer **200** with `"ok": true`. Check that `version.git` is the commit you deployed, that `version.worker` is the new version id (`wrangler deployments list --env <env>`), that `key.kid` is the `kid` pinned in that environment's Oja (`sites/oja/environments.json`), and that `migrations.applied` is the latest file in `arbiter/migrations/`. A **503** names what is wrong in `error`:

@@ -147,6 +147,8 @@ Read-only review of `agentic-web` `d67755e..origin/main` (60 commits on 2026-11-
 
 ### P1.4: deploys, ADR 0004
 
+**State (2026-12-20):** P1.4a is built and rehearsed locally; nothing is deployed. The commands for A2, and what blocks them, are in [`p1.4-plan.md`](p1.4-plan.md).
+
 **P1.4a: Oja on Workers static assets** (owner decision 1)
 
 | ID | Given / When / Then | Verification |
@@ -218,6 +220,7 @@ Read-only review of `agentic-web` `d67755e..origin/main` (60 commits on 2026-11-
 | AC-8.3 | Measured: CPU per endpoint; rows read and written per negotiation and accept; queries per accept under contention (≤ 50 Free); cron CPU (P1.12) | Evidence table; any value above 50% of a limit is a finding for the owner |
 | AC-8.4 | The admin incremental verification is ok after all runs | Saved |
 | AC-8.5 | **What Workers Logs stores** (owner, 2026-11-27). On staging, invocation logs are off (P1.5). Make one request carrying a planted test token (`Authorization: Bearer bt_PLANTED…`) and a test IP-style header (`x-forwarded-for: 198.51.100.x`). Then read that request's records in Workers Logs (dashboard or query) and record every field stored. **If any record holds the header or the IP:** invocation logs stay off permanently, and the runbook says why. **If not:** record the evidence and leave turning them back on to the owner. | Saved records (planted values only); runbook line |
+| AC-8.6 | **Receipt-display flake** (owner, 2026-12-20): find why a confirmed Accept once showed no receipt, offer change or error for 10 s ([log](evidence/p1.12-browser-flake.txt)). Reproduce under CPU and memory load, recording the accept request, its answer and the dialog's close event. Tell apart a slow arbiter, a request that never left the page, and a lost render. Do not raise the timeout instead. | Cause with a reproduction, and a fix or a recorded reason |
 
 ### P1.9: rollback drill (staging)
 

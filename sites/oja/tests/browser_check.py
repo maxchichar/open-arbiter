@@ -11,12 +11,18 @@ runtime style hash from the policy: a negative control that must fail. TT_PROBE=
 string to innerHTML after the market loads: a Trusted Types negative control that must fail with a
 require-trusted-types-for violation. Step 9 runs Connect with
 Otari against a mocked otari.ai (Playwright routes; every other external host is refused).
+
+Deployed mode (P1.4 AC-4.3): OJA_URL=https://<site> OJA_DIST=dist/oja-<env> python3 browser_check.py <dir>
+drives that site with the headers it really serves: nothing is injected, and every page response must
+carry exactly the CSP in the build's _headers. The scripted LLM is reached through a provider the CSP
+already allows (api.otari.ai), answered locally by a Playwright route.
 """
 import base64
 import hashlib
 import html
 import json
 import os
+import random
 import re
 import sys
 from pathlib import Path
@@ -24,15 +30,21 @@ from urllib.parse import parse_qs, urlparse
 from playwright.sync_api import sync_playwright, expect
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp"
-ORIGIN = "http://127.0.0.1:8080"
+LIVE = os.environ.get("OJA_URL", "").rstrip("/")
+ORIGIN = LIVE or "http://127.0.0.1:8080"
 SITE = f"{ORIGIN}/"
+SITE_DIR = Path(os.environ["OJA_DIST"]) if LIVE else Path(__file__).parent.parent
+ARBITER = re.search(r'^export const DEFAULT_ARBITER_URL = "([^"]*)";$', (SITE_DIR / "js/config.js").read_text(), re.M).group(1)
+PINNED = not re.search(r"^export const ARBITER_KEYS = \[\];$", (SITE_DIR / "js/config.js").read_text(), re.M)
+# Identical terms are refused per caller, so repeated runs against one deployment vary the deadline.
+GARRI_HOURS, RICE_HOURS = (random.randint(49, 167), random.randint(25, 71)) if LIVE else (72, 48)
 TEST_ONLY_CONNECT = ["http://127.0.0.1:8799"]  # the scripted LLM, standing in for the AI provider
 
 
 def page_policies():
     """Path -> CSP from the site's _headers file."""
     rules, current = {}, None
-    for line in (Path(__file__).parent.parent / "_headers").read_text().splitlines():
+    for line in (SITE_DIR / "_headers").read_text().splitlines():
         if not line.strip() or line.strip().startswith("#"):
             continue
         if not line[0].isspace():
@@ -48,8 +60,8 @@ POLICIES = page_policies()
 
 def policy_for(path):
     csp = POLICIES.get(path)
-    if csp is None:
-        return None
+    if csp is None or LIVE:
+        return csp
     csp = re.sub(r"connect-src ([^;]*)", lambda m: "connect-src " + m.group(1) + " " + " ".join(TEST_ONLY_CONNECT), csp)
     if os.environ.get("CSP_DROP_STYLE_HASH") == "1":
         csp = re.sub(r" 'sha256-[^']+'", "", csp)
@@ -69,11 +81,37 @@ def with_csp(route):
     route.fulfill(response=response, headers={**response.headers, "content-security-policy": csp})
 
 
+def prepare(context):
+    """Local: add the CSP to each page. Deployed: only check the CSP each page really came with."""
+    if not LIVE:
+        # The page is fulfilled by this script (to add the CSP header), so Chrome no longer knows it came
+        # from a loopback address and its Local Network Access check blocks calls to the local arbiter
+        # and LLM. Grant the permission a visitor would be asked for; it does not change the CSP.
+        context.grant_permissions(["local-network-access"], origin=ORIGIN)
+        context.route(f"{ORIGIN}/**", with_csp)
+        return
+
+    def check(response):
+        if response.request.resource_type != "document" or not response.url.startswith(ORIGIN + "/"):
+            return
+        path = urlparse(response.url).path
+        if response.headers.get("content-security-policy") != policy_for(path):
+            errors.append(f"{response.status} {response.url}: served CSP differs from _headers")
+        CSP_SERVED.append(response.url)
+    context.on("response", check)
+    context.route("https://api.otari.ai/**", scripted_llm)
+
+
+def scripted_llm(route):
+    answer = route.fetch(url="http://127.0.0.1:8799" + urlparse(route.request.url).path)
+    route.fulfill(response=answer)
+
+
 assert POLICIES.get("/"), "no page CSP in _headers"
-print("page CSP (from _headers, + test-only connect-src", TEST_ONLY_CONNECT, "):", policy_for("/"))
+print("page CSP (from _headers" + (", as served" if LIVE else f", + test-only connect-src {TEST_ONLY_CONNECT}") + "):", policy_for("/"))
 PROFILE = {
     "version": 1, "selectedId": "t", "updatedAt": "",
-    "profiles": [{"id": "t", "name": "Test LLM", "key": "test-key", "model": "fake-1", "router": "http://127.0.0.1:8799", "runner": False, "updatedAt": ""}],
+    "profiles": [{"id": "t", "name": "Test LLM", "key": "test-key", "model": "fake-1", "router": "https://api.otari.ai/v1" if LIVE else "http://127.0.0.1:8799", "runner": False, "updatedAt": ""}],
 }
 
 errors = []
@@ -104,11 +142,7 @@ violations = []
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-proxy-server"])
     context = browser.new_context(viewport={"width": 1280, "height": 900})
-    # The page is fulfilled by this script (to add the CSP header), so Chrome no longer knows it came
-    # from a loopback address and its Local Network Access check blocks calls to the local arbiter
-    # and LLM. Grant the permission a visitor would be asked for; it does not change the CSP.
-    context.grant_permissions(["local-network-access"], origin=ORIGIN)
-    context.route(f"{ORIGIN}/**", with_csp)
+    prepare(context)
     page = context.new_page()
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("console", lambda m: csp_console.append(m.text) if "Content Security Policy" in m.text else None)
@@ -134,7 +168,7 @@ with sync_playwright() as p:
     # 2. Haggle by hand, then accept through the page's own dialog.
     page.select_option("#h-sku", "garri-ijebu-50kg")
     page.fill("#h-qty", "2")
-    page.fill("#h-hours", "72")
+    page.fill("#h-hours", str(GARRI_HOURS))
     page.fill("#h-max", "100000")
     page.click("#haggle-form button[type=submit]")
     expect(page.locator(".deal").first).to_be_visible(timeout=10000)
@@ -145,8 +179,10 @@ with sync_playwright() as p:
     page.screenshot(path=f"{OUT}/2-confirm.png")
     page.click("#confirm button[value=confirm]")
     expect(page.locator(".receipt").first).to_contain_text("Signature verified", timeout=10000)
+    badge = page.locator(".receipt .badge").first.inner_text()
+    assert not PINNED or badge.lower() == "signature verified", badge  # no "dev key, not pinned"
     receipt_id = page.locator(".receipt .small").first.inner_text().split()[1]
-    print("manual receipt:", receipt_id, "| badge:", page.locator(".receipt .badge").first.inner_text())
+    print("manual receipt:", receipt_id, "| badge:", badge)
 
     # 3. Verify the receipt by id with the in-browser check.
     page.fill("#v-id", receipt_id)
@@ -157,7 +193,7 @@ with sync_playwright() as p:
 
     # 4. The assistant: read market, negotiate (visitor confirms), show offers.
     page.locator("#assistant").scroll_into_view_if_needed()
-    page.fill("#ns-input", "I need 2 bags of rice within 48 hours and won't pay more than 170,000 naira in total.")
+    page.fill("#ns-input", f"I need 2 bags of rice within {RICE_HOURS} hours and won't pay more than 170,000 naira in total.")
     page.click("#ns-send")
     dialog = page.locator("dialog.assistant-review[open]")
     expect(dialog).to_be_visible(timeout=20000)
@@ -190,7 +226,7 @@ with sync_playwright() as p:
 
     # 7. The seller console, whose script moved out of the HTML for the CSP.
     page.goto(f"{ORIGIN}/vendor.html")
-    expect(page.locator("#host")).to_have_text("localhost:8787", timeout=10000)
+    expect(page.locator("#host")).to_have_text(urlparse(ARBITER).netloc, timeout=10000)
     # P1.6: the seller console checks the arbiter's /health first.
     expect(page.locator("#arbiter-health")).to_contain_text("Arbiter healthy", timeout=10000)
     print("vendor page health line:", page.locator("#arbiter-health").inner_text())
@@ -201,8 +237,7 @@ with sync_playwright() as p:
     # providers, before and after the browser blocks the call. Separate context; its one expected
     # violation is checked here and not counted with the others.
     blocked_ctx = browser.new_context(viewport={"width": 1280, "height": 900})
-    blocked_ctx.grant_permissions(["local-network-access"], origin=ORIGIN)
-    blocked_ctx.route(f"{ORIGIN}/**", with_csp)
+    prepare(blocked_ctx)
     bpage = blocked_ctx.new_page()
     bpage.on("pageerror", lambda e: errors.append(f"blocked-provider page: {e}"))
     bpage.add_init_script(CSP_LISTENER)
@@ -233,7 +268,6 @@ with sync_playwright() as p:
     # page, which connect-src must allow. Every other external host is refused, so nothing reaches
     # the real network.
     otari_ctx = browser.new_context(viewport={"width": 1280, "height": 900})
-    otari_ctx.grant_permissions(["local-network-access"], origin=ORIGIN)
     otari = {"authorize": None, "token": None, "refused": []}
 
     def refuse(route):
@@ -264,9 +298,12 @@ with sync_playwright() as p:
                       body=json.dumps({"data": [{"id": "alibaba/qwen3.8-flash"}]}))
 
     otari_ctx.route("https://**", refuse)
+    if LIVE:
+        for own in (ORIGIN, ARBITER):
+            otari_ctx.route(f"{own}/**", lambda route: route.continue_())
+    prepare(otari_ctx)
     otari_ctx.route("https://otari.ai/**", otari_site)
     otari_ctx.route("https://api.otari.ai/**", otari_api)
-    otari_ctx.route(f"{ORIGIN}/**", with_csp)
     opage = otari_ctx.new_page()
     opage.on("pageerror", lambda e: errors.append(f"otari page: {e}"))
     opage.on("console", lambda m: csp_console.append(f"otari: {m.text}") if "Content Security Policy" in m.text else None)

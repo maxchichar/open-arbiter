@@ -1,0 +1,20 @@
+# Oja on Cloudflare Workers static assets (P1.4a): one assets-only Worker per environment. There is no
+# `main`, so every response is an asset and the _headers file applies to it. The assets are
+# the output of `npm run build:oja -- <env>`; deploy with `npm run deploy:oja -- <staging|production>`,
+# which builds first. The top level has no assets, so a bare `wrangler deploy` publishes nothing.
+name = "oja"
+compatibility_date = "2026-11-01"
+workers_dev = false
+preview_urls = false
+
+[env.staging]
+workers_dev = true
+
+[env.staging.assets]
+directory = "../../dist/oja-staging"
+
+[env.production]
+workers_dev = true
+
+[env.production.assets]
+directory = "../../dist/oja-production"

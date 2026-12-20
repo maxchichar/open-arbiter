@@ -1,0 +1,51 @@
+cron with A: {"event":"audit_cron","level":"info","env":"staging","outcome":"checkpoint","last_seq":1,"event_count":1,"checked":1}
+cron with B: {"event":"audit_cron","level":"error","env":"staging","outcome":"rewound","alert":"AUDIT_REWOUND","reason":"anchor_signature_invalid","anchor_last_seq":null}
+{
+  ts: '2026-12-20T14:44:54.259Z',
+  level: 'info',
+  request_id: '692fdf33ece438fd6dbd7c8ca95127a3',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/audit/checkpoint',
+  status: 200,
+  code: null,
+  duration_ms: 5
+}
+public checkpoint status after rotation: rewound
+{
+  ts: '2026-12-20T14:44:54.264Z',
+  level: 'info',
+  request_id: '60893db53b07f30ed28f6f49176099c8',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/receipts/verify',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+server verify of an A receipt with B active: {"valid":false,"reason":"signature does not match this arbiter's key"}
+{
+  ts: '2026-12-20T14:44:54.265Z',
+  level: 'info',
+  request_id: '6d7935663ceeba01efdb1d595b49db1e',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/.well-known/jwks.json',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+jwks keys served: 1
+✔ rotate A -> B with a checkpoint published by A (65.234344ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 159.803329
+exit: 0

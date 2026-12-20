@@ -1,0 +1,158 @@
+# P1.12 local gate, run 2, browser step, 2026-11-30 (failed at about 15:31 UTC). The original file
+# (/tmp/p112-final-2-browser) is gone. These are the parts the Codex session printed from it, recovered
+# 2026-12-20; the middle of the page snapshot was never printed and is missing.
+
+## Start of the log, then memory and load when the failure was looked at
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-fCVCqV
+
+=== seed ===
+Iya Basira Foodstuff: ven_zlsgvLwqvhSW_Lrn (3 sealed listings)
+Chika Provisions: ven_9el0DNxneHQ7Acvu (2 sealed listings)
+Alhaji Musa Grains: ven_B5aq51kTXf8k1UKW (3 sealed listings)
+Vendor keys written to /tmp/open-arbiter-harness-fCVCqV/seed-keys.json
+
+=== browser ===
+fake LLM on http://127.0.0.1:8799
+Open http://127.0.0.1:8080/
+page CSP (from _headers, + test-only connect-src ['http://127.0.0.1:8799'] ): default-src 'none'; script-src 'self'; style-src-elem 'self' 'sha256-cInCcVTzIwlAW/42yPHZKk4sbZHVNv7RM9LUQR14NT8='; style-src-attr 'unsafe-inline'; img-src 'self'; connect-src 'self' http://localhost:8787 https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://otari.ai https://api.openai.com https://api.anthropic.com http://127.0.0.1:8799; worker-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types agentify-website
+catalogue: 4 items; assistant: Assistant connected to this page.
+manual offers: Alhaji Musa Grains · ₦94,400 save ₦5,600 list ₦100,000 · delivers within 2 d · open until 4:45:54 PM Accept | Iya Basira Foodstuff · ₦96,000 save ₦12,000 list ₦108,000 · delivers within 1 d · open until 4:45:54 PM Accept
+Traceback (most recent call last):
+  File "/home/maxchichar/open-arbiter/sites/oja/tests/browser_check.py", line 147, in <module>
+               total        used        free      shared  buff/cache   available
+Mem:           14780       12716         716        2628        4307        2064
+Swap:           4095        4095           0
+ 16:31:45 up  9:10,  1 user,  load average: 16.32, 17.23, 13.01
+180M	/tmp/p112-browser
+
+## Error and traceback (grep hits first, then lines 17-78)
+15:Traceback (most recent call last):
+16:  File "/home/maxchichar/open-arbiter/sites/oja/tests/browser_check.py", line 147, in <module>
+19:  File "/tmp/p112-browser/lib/python3.14/site-packages/playwright/sync_api/_generated.py", line 14994, in to_contain_text
+29:  File "/tmp/p112-browser/lib/python3.14/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+32:  File "/tmp/p112-browser/lib/python3.14/site-packages/playwright/_impl/assertions.py", line 306, in to_contain_text
+36:  File "/tmp/p112-browser/lib/python3.14/site-packages/playwright/_impl/assertions.py", line 122, in _expect_impl
+39:        AssertionError(
+46:  File "/tmp/p112-browser/lib/python3.14/site-packages/playwright/_impl/_assertions.py", line 50, in _record_soft_or_raise
+48:AssertionError: Locator expected to contain text 'Signature verified'
+49:Actual value: None
+50:Error: element(s) not found 
+53:  - waiting for locator(".receipt").first
+    expect(page.locator(".receipt").first).to_contain_text("Signature verified", timeout=10000)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/p112-browser/lib/python3.14/site-packages/playwright/sync_api/_generated.py", line 14994, in to_contain_text
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.to_contain_text(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        )
+        ^
+    )
+    ^
+  File "/tmp/p112-browser/lib/python3.14/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/tmp/p112-browser/lib/python3.14/site-packages/playwright/_impl/assertions.py", line 306, in to_contain_text
+    await self._expect_impl(
+    ...<9 lines>...
+    )
+  File "/tmp/p112-browser/lib/python3.14/site-packages/playwright/_impl/assertions.py", line 122, in _expect_impl
+    _record_soft_or_raise(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        AssertionError(
+        ^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        self._is_soft,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/p112-browser/lib/python3.14/site-packages/playwright/_impl/_assertions.py", line 50, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to contain text 'Signature verified'
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_contain_text" locator(".receipt").first with timeout 10000ms
+  - waiting for locator(".receipt").first
+
+Aria snapshot:
+- banner:
+  - link "Oja":
+    - /url: ./
+  - navigation "Sections":
+    - link "Market":
+      - /url: "#catalog"
+    - link "Haggle":
+      - /url: "#haggle"
+    - link "Ask Oja":
+      - /url: "#assistant"
+    - link "Trust":
+      - /url: "#trust"
+- main:
+  - heading "Haggle without the stress. Get the fair price." [level=1]
+  - paragraph: You seal the most you will pay. Each seller has sealed the least they will take. An open arbiter, plain code rather than an AI, offers the midpoint of where you overlap, on a price step of 1.25–2.5% of the list price, or says no deal. Neither number is ever shown; an agreed price only tells each side which step the other's limit is in.
+  - list:
+    - listitem:
+      - strong: Seal your maximum
+      - text: Pick an item, a quantity and how fast you need it.
+    - listitem:
+      - strong: The arbiter matches
+      - text: Every seller is checked at once. You see ranked offers and your saving.
+    - listitem:
+
+## Page snapshot, lines 158-211 (the page when the 10 s ran out)
+            - cell "Chika Provisions":
+              - link "Chika Provisions":
+                - /url: http://127.0.0.1:8080
+            - cell "₦89,000 / bag"
+            - cell "6 h"
+          - row "Iya Basira Foodstuff ₦92,000 / bag 1 d":
+            - cell "Iya Basira Foodstuff":
+              - link "Iya Basira Foodstuff":
+                - /url: http://127.0.0.1:8080
+            - cell "₦92,000 / bag"
+            - cell "1 d"
+          - row "Alhaji Musa Grains ₦95,000 / bag 3 d":
+            - cell "Alhaji Musa Grains":
+              - link "Alhaji Musa Grains":
+                - /url: http://127.0.0.1:8080
+            - cell "₦95,000 / bag"
+            - cell "3 d"
+      - button "Haggle for this"
+  - region "Haggle by hand":
+    - heading "Haggle by hand" [level=2]
+    - text: Item
+    - combobox "Item":
+      - option "Oloyin beans (beans-oloyin-50kg)"
+      - option "White garri (garri-ijebu-50kg)" [selected]
+      - option "Red palm oil (palm-oil-25l)"
+      - option "Ofada rice (rice-50kg)"
+    - text: Quantity
+    - spinbutton "Quantity": "2"
+    - text: Deliver within (hours)
+    - spinbutton "Deliver within (hours)": "72"
+    - text: Most you will pay in total (₦)
+    - spinbutton "Most you will pay in total (₦)": "100000"
+    - paragraph: "Sealed: sellers never see it. These exact terms can be negotiated once."
+    - button "Seal and negotiate"
+    - status: 2 offer(s) ready below.
+    - heading "Your negotiations" [level=2]
+    - article:
+      - strong: 2 × garri-ijebu-50kg
+      - text: Offers ready
+      - list:
+        - listitem:
+          - strong: Alhaji Musa Grains
+          - text: · ₦94,400 save ₦5,600 list ₦100,000 · delivers within 2 d · open until 4:45:54 PM
+          - button "Accept"
+        - listitem:
+          - strong: Iya Basira Foodstuff
+          - text: · ₦96,000 save ₦12,000 list ₦108,000 · delivers within 1 d · open until 4:45:54 PM
+          - button "Accept"
+    - heading "Receipts" [level=2]
+  - region "Ask Oja":
+    - heading "Ask Oja" [level=2]
+    - paragraph: Tell Oja what you need, such as "two bags of rice by tomorrow, no more than ₦170,000". It reads the market, seals your bid with the arbiter after you approve, and accepts an offer only when you confirm.
+    - paragraph: Your messages and this page's data go to the AI provider you choose in the settings below, on your own key, so the AI provider sees any maximum you type in the chat. Sellers never see it. You confirm every bid and every purchase.
+    - status: Assistant connected to this page.
