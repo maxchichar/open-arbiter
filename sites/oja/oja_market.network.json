@@ -43,7 +43,28 @@
         }
       },
       "instructions": "\nYou are the buyer's assistant on {site_name}, a market for Lagos foodstuff such as rice, beans, garri and palm oil, where prices are settled by a sealed-bid arbiter. You work for the buyer, never for a seller.\n{grounding_rules}\n{negotiation_rules}\nHow to work:\n- For questions about items, sellers, list prices or delivery, call website_get_market_state first.\n- To buy, gather the terms, call website_negotiate, show the offers, and call website_accept_offer for the offer the visitor picks.\n- For \"is this receipt real\", call website_verify_receipt with the receipt id.\n{cruse_rules}\n",
-      "tools": []
+      "tools": [
+        "website_get_market_state",
+        "website_negotiate",
+        "website_accept_offer",
+        "website_verify_receipt"
+      ]
+    },
+    {
+      "name": "website_get_market_state",
+      "toolbox": "website_get_market_state"
+    },
+    {
+      "name": "website_negotiate",
+      "toolbox": "website_negotiate"
+    },
+    {
+      "name": "website_accept_offer",
+      "toolbox": "website_accept_offer"
+    },
+    {
+      "name": "website_verify_receipt",
+      "toolbox": "website_verify_receipt"
     }
   ]
 }

@@ -6,7 +6,7 @@ An entry in the Open Agentic Web Challenge (Devpost, deadline **11 Jan 2027, 16:
 - `arbiter/`: **Open Arbiter**, shared infrastructure. A Cloudflare Worker + D1 that runs deterministic sealed-bid negotiation (Nash midpoint), anti-probing limits, ECDSA P-256 signed receipts and a hash-chained audit log. REST + MCP (`/mcp`).
 - `sites/oja/`: **Oja**, the first agentic website using it. A static site whose agent network runs in the visitor's browser on their own LLM key.
 
-Target spec: Worldwide Agentic Web MVP spec, Profile 0.3 (18 Nov 2026), in `cognizant-ai-labs/agentic-web`, pinned at commit `90d561d6185d3b5625f9d8055da4d259074af745` (2026-11-26; the spec text is unchanged since `c178171`). `sites/oja/runtime/` is the `90d561d` copy (P1.3b); `sites/oja/tests/runtime-lock.json` (written by `scripts/runtime-lock.mjs`) holds each file's hash and `tests/runtime-pin.test.mjs` checks it and the CI pin. Before any change touching the runtime, the manifest or the network format, check upstream for spec or runtime changes since the pin.
+Target spec: Worldwide Agentic Web MVP spec, Profile 0.3 (18 Nov 2026), in `cognizant-ai-labs/agentic-web`, pinned at commit `588a6b150af31d513a3a8df1be2349d51eabeb58` (2026-12-19; the spec text is unchanged since `c178171`). `sites/oja/runtime/` is the `588a6b1` copy (P1.3c); `sites/oja/tests/runtime-lock.json` (written by `scripts/runtime-lock.mjs`) holds each file's hash and `tests/runtime-pin.test.mjs` checks it and the CI pin. Before any change touching the runtime, the manifest or the network format, check upstream for spec or runtime changes since the pin.
 
 ## Workflow
 

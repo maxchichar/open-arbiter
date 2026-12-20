@@ -96,7 +96,8 @@ How to work:
 - For "is this receipt real", call website_verify_receipt with the receipt id.
 {cruse_rules}
 """,
-            "tools": []
+            # The website actions this agent calls (agent-manifest.json actions.agentTools); it gets no others.
+            "tools": ["website_get_market_state", "website_negotiate", "website_accept_offer", "website_verify_receipt"]
         }
     ]
 }
