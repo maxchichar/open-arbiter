@@ -105,7 +105,7 @@ Each AC is a test or a recorded check, and it fails first where possible. Red an
 | AC-1.4 | `keygen.mjs` writes a private JWK to stdout or to a path outside the repo only. `pubkey.mjs` prints the public JWK with `kid`. | Script test |
 | AC-1.5 | Per-environment Oja config: staging pins only staging keys, production only production keys. Fail if a `kid` appears in both. The existing tripwire (URL, keys, manifest, `connect-src` agree) runs per environment. | Config test |
 | AC-1.6 | `wrangler deploy --dry-run --env staging` and `--env production` succeed. Local dev and `test:worker` are unchanged. | Saved; `test:worker` |
-| AC-1.7 | Key rotation on staging (after P1.4b): add key B, deploy, sign with B; a receipt from A still verifies in the page. Feeds the runbook (P1.11). | Saved |
+| AC-1.7 | Key rotation on staging (after P1.4b), by runbook R5: add key B, deploy, sign with B; a receipt from A still verifies in the page, and no false rewind (`arbiter/test/rotation.test.mjs`). Feeds the runbook (P1.11). | Saved |
 
 ### P1.2: migrations (includes R6), ADR 0005
 

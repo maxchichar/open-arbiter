@@ -1,0 +1,11 @@
+{
+  "result": {
+    "subdomain": "openarbiter"
+  },
+  "success": true,
+  "errors": [],
+  "messages": []
+}
+
+HTTP 200
+exit: 0

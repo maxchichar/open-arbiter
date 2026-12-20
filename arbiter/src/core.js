@@ -1,7 +1,7 @@
 // Open Arbiter service logic over a D1-compatible database.
 // `db` needs prepare(sql).bind(...).first() / .all() / .run(), as Cloudflare D1 provides.
 import { MECHANISM, LIMITS, checkListing, checkMandate, termsKey, resolve, canonicalJson, unitStep } from "./mechanism.js";
-import { newId, newToken, sha256Hex, generateSigningKey, publicFromPrivate, keyId, RECEIPT_TYPE, signPayload, verifyPayload } from "./crypto.js";
+import { newId, newToken, sha256Hex, generateSigningKey, publicFromPrivate, keyId, RECEIPT_TYPE, signPayload, verifyPayload, retiredAtMs, issuedAtMs } from "./crypto.js";
 
 import { ArbiterError } from "./errors.js";
 
@@ -70,6 +70,8 @@ export class Arbiter {
    * @param db D1Database (or the Node adapter in test/sqlite-d1.mjs)
    * @param opts.clock () => seconds since epoch
    * @param opts.signingJwk private ECDSA P-256 JWK
+   * @param opts.retiredKeys public JWKs {kid, kty, crv, x, y, retired_at} that still verify records
+   *   issued before their retired_at, and never sign at or after it
    * @param opts.allowGeneratedKey local development only: with no signingJwk, generate a key and
    *   keep it in the db. Otherwise a missing key fails closed ("misconfigured").
    * @param opts.random () => [0, 1), jitter for audit-chain retries; tests pass a seeded PRNG
@@ -77,13 +79,14 @@ export class Arbiter {
    *   schema was already checked. The Worker passes one module-level set, so the check runs once per
    *   database binding per instance instead of once per write. Defaults to a per-Arbiter set.
    */
-  constructor(db, { clock = () => Math.floor(Date.now() / 1000), signingJwk, allowGeneratedKey = false, random = Math.random, schemaVerified = new WeakSet(), mandateCap = MANDATE_CAP_DEFAULT } = {}) {
+  constructor(db, { clock = () => Math.floor(Date.now() / 1000), signingJwk, retiredKeys = [], allowGeneratedKey = false, random = Math.random, schemaVerified = new WeakSet(), mandateCap = MANDATE_CAP_DEFAULT } = {}) {
     this.db = db;
     this.mandateCap = mandateCap;
     this.schemaVerified = schemaVerified;
     this.clock = clock;
     this.random = random;
     this._signingJwk = signingJwk || null;
+    this._retired = retiredKeys;
     this._allowGeneratedKey = allowGeneratedKey === true;
     this._key = null;
   }
@@ -117,9 +120,34 @@ export class Arbiter {
     return this._key;
   }
 
+  /** The current key, for signing. Refuses once the key's own retired_at has passed (a missed or undone rotation). */
+  async signingKey(atMs = this.clock() * 1000) {
+    const key = await this.key();
+    const retired = this._retired.find((k) => k.kid === key.kid);
+    if (retired && !(atMs < retiredAtMs(retired.retired_at))) {
+      throw new ArbiterError("misconfigured", "Signing key not configured.", { reason: "signing_key_retired" });
+    }
+    return key;
+  }
+
+  /**
+   * Is `payload` a record of `type` signed by the key named `kid`? That is the current key, or a retired
+   * one if the record says it was issued before the key's retired_at.
+   */
+  async verifyRecord(payload, signature, kid, type) {
+    const { publicJwk } = await this.key();
+    const retired = this._retired.find((k) => k.kid === kid);
+    if (retired && !(issuedAtMs(payload) < retiredAtMs(retired.retired_at))) return false;
+    const jwk = kid === publicJwk.kid ? publicJwk : retired;
+    if (!jwk) return false;
+    try { return await verifyPayload(jwk, payload, signature, type); } catch { return false; }
+  }
+
+  /** The current key first, then the retired ones, each with its retired_at. */
   async jwks() {
     const { publicJwk } = await this.key();
-    return { keys: [publicJwk] };
+    const retired = this._retired.filter((k) => k.kid !== publicJwk.kid).map((k) => ({ ...k, alg: "ES256", use: "sig" }));
+    return { keys: [publicJwk, ...retired] };
   }
 
   /**
@@ -466,7 +494,7 @@ export class Arbiter {
    * error. CHECK stock_nonneg (overselling) rolls the batch back and is reported as out_of_stock.
    */
   async acceptOffer(offerId, token) {
-    await this.key(); // fail closed on a missing signing key before anything is written
+    await this.signingKey(); // fail closed on a missing or retired signing key before anything is written
     const o = await this.q("SELECT * FROM offers WHERE id = ?", offerId).first();
     if (!o) throw new ArbiterError("not_found", "Unknown offer.");
     const m = await this.mandateFor(o.mandate_id, token);
@@ -478,7 +506,7 @@ export class Arbiter {
 
     const vendor = await this.q("SELECT id, name, origin FROM vendors WHERE id = ?", o.vendor_id).first();
     const listing = await this.q("SELECT title, unit, currency FROM listings WHERE vendor_id = ? AND sku = ?", o.vendor_id, o.sku).first();
-    const { privateJwk, kid } = await this.key();
+    const { privateJwk, kid } = await this.signingKey();
     const receiptId = newId("rct");
     const receipt = (auditHash) => ({
       type: RECEIPT_TYPE,
@@ -551,12 +579,15 @@ export class Arbiter {
     return { receipt: JSON.parse(r.payload), signature: r.signature, key_id: r.key_id };
   }
 
-  /** Verify a receipt against this arbiter's public key. Anyone can do the same offline with the JWKS. */
-  async verifyReceipt({ receipt, signature }) {
+  /**
+   * Verify a receipt against this arbiter's current and retired public keys. `key_id` (optional) names
+   * the only key to try. Anyone can do the same offline with the JWKS and each key's retired_at.
+   */
+  async verifyReceipt({ receipt, signature, key_id }) {
     if (!receipt || typeof signature !== "string") return { valid: false, reason: "receipt and signature are required" };
-    const { publicJwk } = await this.key();
+    const kids = key_id === undefined ? (await this.jwks()).keys.map((k) => k.kid) : [key_id];
     let valid = false;
-    try { valid = await verifyPayload(publicJwk, receipt, signature, RECEIPT_TYPE); } catch { valid = false; }
+    for (const kid of kids) valid ||= await this.verifyRecord(receipt, signature, kid, RECEIPT_TYPE);
     if (!valid) return { valid: false, reason: "signature does not match this arbiter's key" };
     const stored = await this.q("SELECT 1 FROM receipts WHERE id = ?", receipt.receipt_id).first();
     return { valid: true, recorded: Boolean(stored), receipt_id: receipt.receipt_id };

@@ -6,6 +6,7 @@
 // placeholders. --confirm-production is a guard against slips, not an approval: production deploys
 // still need the owner's approval at that step (plan approval A3) and follow docs/runbooks/deploy.md.
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { unstable_readConfig } from "wrangler";
@@ -40,9 +41,10 @@ export function gitState(cwd = ARBITER_DIR) {
 /**
  * The wrangler arguments for argv, or throws with the reason. Pure apart from `ids`. With `git`,
  * the commit goes into the Worker as GIT_SHA (/health, log lines) and as the version tag; a dirty
- * tree is marked "-dirty" rather than hidden (P1.6).
+ * tree is marked "-dirty" rather than hidden (P1.6). `keysOf(env)` gives the environment's pinned keys: the
+ * ones with a retired_at go to the Worker as ARBITER_RETIRED_KEYS.
  */
-export function deployArgs(argv, ids, git) {
+export function deployArgs(argv, ids, git, keysOf = () => []) {
   const [env, ...flags] = argv;
   if (!ENVS.has(env)) throw new Error(`name an environment: staging|production (got ${JSON.stringify(env ?? null)})\n${USAGE}`);
   const known = new Set(["--dry-run", "--confirm-production"]);
@@ -63,13 +65,24 @@ export function deployArgs(argv, ids, git) {
     const mark = git.dirty ? "-dirty" : "";
     out.push("--var", `GIT_SHA:${git.sha}${mark}`, "--tag", `${git.sha.slice(0, 12)}${mark}`);
   }
+  const retired = keysOf(env).filter((k) => "retired_at" in k);
+  if (retired.length) out.push("--var", `ARBITER_RETIRED_KEYS:${JSON.stringify(retired)}`);
   return out;
+}
+
+/** One list of keys for both sides: what Oja pins is what the arbiter retires. Validated as in the Oja build. */
+async function pinnedKeys() {
+  const { validateEnvironments, verifyKids } = await import("../../scripts/build-oja.mjs");
+  const envs = JSON.parse(readFileSync(join(ARBITER_DIR, "..", "sites", "oja", "environments.json"), "utf8"));
+  validateEnvironments(envs);
+  await verifyKids(envs);
+  return (env) => envs[env].keys;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   let args;
   try {
-    args = deployArgs(process.argv.slice(2), tomlPlaceholders(), () => gitState());
+    args = deployArgs(process.argv.slice(2), tomlPlaceholders(), () => gitState(), await pinnedKeys());
   } catch (e) {
     process.stderr.write(`deploy:arbiter: ${e.message}\n`);
     process.exit(2);

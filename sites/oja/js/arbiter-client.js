@@ -209,6 +209,11 @@ export class ArbiterClient {
     } else {
       return { ok: true, valid: false, key_source: "none", reason: "No arbiter key is pinned in this site, so signatures cannot be verified." };
     }
+    if (jwk.retired_at !== undefined) {
+      // A retired key counts only for records issued before it was retired.
+      const issued = expectedType === "open-arbiter/receipt" ? (Number.isSafeInteger(payload.issued_at) ? payload.issued_at * 1000 : NaN) : Date.parse(payload.at);
+      if (!(issued < Date.parse(jwk.retired_at))) return { ok: true, valid: false, key_source: source, reason: "This record is signed with a key that was already retired when it was issued." };
+    }
     const key = await crypto.subtle.importKey("jwk", { kty: jwk.kty, crv: jwk.crv, x: jwk.x, y: jwk.y, key_ops: ["verify"] },
       { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
     let valid = false;

@@ -12,7 +12,7 @@ import { readFileSync, writeFileSync, cpSync, existsSync, rmSync, mkdtempSync, r
 import { dirname, join, resolve, relative, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
-import { keyId } from "../arbiter/src/crypto.js";
+import { keyId, retiredAtMs } from "../arbiter/src/crypto.js";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = join(REPO, "sites", "oja");
@@ -44,13 +44,16 @@ export function validateEnvironments(envs) {
     }
     if (!Array.isArray(env.keys)) fail(`${name}: keys must be a list`);
     for (const k of env.keys) {
-      if (!isDeepStrictEqual(Object.keys(k ?? {}).sort(), ["crv", "kid", "kty", "x", "y"])) fail(`${name}: a key must have exactly kid, kty, crv, x, y (public fields only)`);
+      const { retired_at, ...fields } = k ?? {};
+      if (!isDeepStrictEqual(Object.keys(fields).sort(), ["crv", "kid", "kty", "x", "y"])) fail(`${name}: a key must have exactly kid, kty, crv, x, y (public fields only), and retired_at once retired`);
+      if ("retired_at" in k && !(retiredAtMs(retired_at) > 0)) fail(`${name}: retired_at must look like 2026-12-20T18:00:00Z`);
       if (k.kty !== "EC" || k.crv !== "P-256") fail(`${name}: a key must be EC P-256`);
       for (const f of ["kid", "x", "y"]) if (typeof k[f] !== "string" || !k[f]) fail(`${name}: key field ${f} must be a string`);
       if (owner.get(k.kid) === name) fail(`${name}: duplicate key kid ${k.kid}`);
       if (owner.has(k.kid)) fail(`key kid ${k.kid} is pinned in both staging and production`);
       owner.set(k.kid, name);
     }
+    if (env.keys.length && env.keys.every((k) => "retired_at" in k)) fail(`${name}: needs a key that is not retired`);
   }
 }
 

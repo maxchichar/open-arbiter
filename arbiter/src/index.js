@@ -5,7 +5,7 @@ import { MECHANISM } from "./mechanism.js";
 import { sha256Hex } from "./crypto.js";
 import { requestIdFor, routeOf, errorFingerprint, logLine } from "./log.js";
 import { adminVerify, publicCheckpoint, runAuditCron, acknowledgeRewind } from "./audit.js";
-import { invalidateHealth, health, signingJwkOf } from "./health.js";
+import { invalidateHealth, health, retiredKeysOf, signingJwkOf } from "./health.js";
 import { enforceIpLimit, ipHash, ipLimit, mandateCap, MCP_BATCH_MAX } from "./quota.js";
 const WRITE_TOOLS = new Set(["negotiate", "accept_offer"]);
 import { CATALOG_PAGE_MAX } from "./core.js";
@@ -48,6 +48,7 @@ const schemaVerified = new WeakSet();
 function arbiterFor(env) {
   return new Arbiter(env.DB, {
     signingJwk: signingJwkOf(env) ?? undefined,
+    retiredKeys: retiredKeysOf(env),
     allowGeneratedKey: env.DEV === "1", // only local development may generate a key
     schemaVerified,
     mandateCap: mandateCap(env),

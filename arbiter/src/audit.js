@@ -8,7 +8,7 @@
 // D1 behind the KV anchor, and the next cron run sees it.
 import { ArbiterError } from "./errors.js";
 import { canonicalJson } from "./mechanism.js";
-import { CHECKPOINT_TYPE, sha256Hex, signPayload, verifyPayload } from "./crypto.js";
+import { CHECKPOINT_TYPE, sha256Hex, signPayload } from "./crypto.js";
 
 export const VERIFY_LIMIT_DEFAULT = 1000;
 export const VERIFY_LIMIT_MAX = 5000;
@@ -80,12 +80,11 @@ export async function verifyRange(arb, from, limit) {
 /** The verified starting point after the latest checkpoint: the checkpoint's event must still carry its hash. */
 async function fromCheckpoint(arb, ck) {
   if (!ck) return { from: GENESIS };
-  const key = await arb.key();
   let payload;
   try { payload = JSON.parse(ck.payload); } catch { return { broken_at: ck.last_seq }; }
   if (!isCheckpointPayload(payload) || payload.last_seq !== ck.last_seq || payload.head_hash !== ck.head_hash
-      || payload.event_count !== ck.event_count || ck.key_id !== key.kid || await sha256Hex(canonicalJson(payload)) !== ck.hash
-      || !await verifyPayload(key.publicJwk, payload, ck.signature, CHECKPOINT_TYPE).catch(() => false)) {
+      || payload.event_count !== ck.event_count || await sha256Hex(canonicalJson(payload)) !== ck.hash
+      || !await arb.verifyRecord(payload, ck.signature, ck.key_id, CHECKPOINT_TYPE)) {
     return { broken_at: ck.last_seq };
   }
   const ev = await arb.q("SELECT hash FROM events WHERE seq = ?", ck.last_seq).first();
@@ -133,7 +132,7 @@ export async function runAuditCron(arb, env, now = Date.now()) {
   const kv = env?.AUDIT_ANCHOR;
   if (!kv?.get || !kv?.put) return { outcome: "misconfigured", reason: "audit_anchor_unbound" };
   let key;
-  try { await arb.ensureSchema(); key = await arb.key(); } catch (e) {
+  try { await arb.ensureSchema(); key = await arb.signingKey(now); } catch (e) {
     return { outcome: "misconfigured", reason: e?.reason || "unavailable" };
   }
   const secs = Math.floor(now / 1000);
@@ -150,8 +149,8 @@ export async function runAuditCron(arb, env, now = Date.now()) {
     let anchor = null, reason = null;
     try { anchor = JSON.parse(raw); } catch { reason = "anchor_unreadable"; }
     if (!reason) {
-      const ok = anchor && isCheckpointPayload(anchor.payload) && anchor.key_id === key.kid
-        && await verifyPayload(key.publicJwk, anchor.payload, anchor.signature, CHECKPOINT_TYPE).catch(() => false);
+      const ok = anchor && isCheckpointPayload(anchor.payload)
+        && await arb.verifyRecord(anchor.payload, anchor.signature, anchor.key_id, CHECKPOINT_TYPE);
       if (!ok) reason = "anchor_signature_invalid";
     }
     if (!reason) {

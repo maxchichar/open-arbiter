@@ -38,6 +38,14 @@ Template and tests: `arbiter/test/fixtures/rebuild-mandates.sql`, `arbiter/test/
 ### R4. Check the Cloudflare account first (P1.4, 2026-12-20)
 `npx wrangler whoami` must show the Open Arbiter account, and `npx wrangler secret list --env <env>` in `arbiter/` must list the three secrets. Set `CLOUDFLARE_ACCOUNT_ID` to that account for every command. `npm run deploy:oja -- <env>` refuses without it.
 
+### R5. Rotate the signing key (A → B)
+1. Make B outside the repo (`keygen.mjs --out …`; production: back it up first, R1). In `sites/oja/environments.json`, add B's public half and give A a `retired_at` about 30 minutes ahead. Commit.
+2. Deploy Oja, then the arbiter. Both now know A and B, and A still signs.
+3. **Before `retired_at`:** `npx wrangler secret put ARBITER_SIGNING_JWK --env <env> < <key B>`. If you miss it, the arbiter refuses to sign (503 `key_retired`) until B is set.
+4. `/health` shows B's `kid`. A receipt from before the switch and a new one both verify in the page. After the next 02:00 UTC run the checkpoint is signed by B and `/health` is still 200.
+
+A compromised key is different: its holder can backdate `issued_at`. Remove the key instead of retiring it, and expect its old receipts to stop verifying.
+
 ## After a deploy
 
 1. `curl -s https://<arbiter origin>/health` must answer **200** with `"ok": true`. Check that `version.git` is the commit you deployed, that `version.worker` is the new version id (`wrangler deployments list --env <env>`), that `key.kid` is the `kid` pinned in that environment's Oja (`sites/oja/environments.json`), and that `migrations.applied` is the latest file in `arbiter/migrations/`. A **503** names what is wrong in `error`:
@@ -46,6 +54,7 @@ Template and tests: `arbiter/test/fixtures/rebuild-mandates.sql`, `arbiter/test/
    - `migrations_pending`: a migration this Worker needs is not applied, so writes are refused. Migrate (R3), then recheck. Never roll the Worker back instead (ADR 0005).
    - `key_missing`: `ARBITER_SIGNING_JWK` is not set: `wrangler secret put ARBITER_SIGNING_JWK --env <env>`.
    - `key_invalid`: the secret is not a private P-256 JWK. Put the right one (R1 backup).
+   - `key_retired`: the signing key's `retired_at` has passed. Finish the rotation (R5 step 3).
    - `key_dev_in_deployed_env`: `DEV=1` is set in a deployed environment. Remove it at once (`wrangler secret delete DEV --env <env>`) and redeploy.
 2. Oja's seller console (`/vendor`) shows the same check in its status line: "Arbiter healthy · signing key <kid> · database at <migration>".
 3. Then the environment's smoke test (P1.4b).

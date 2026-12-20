@@ -49,7 +49,7 @@ export const TOOLS = [
     description: "Check that a receipt was signed by this arbiter and has not been altered.",
     inputSchema: {
       type: "object", additionalProperties: false, required: ["receipt", "signature"],
-      properties: { receipt: { type: "object" }, signature: { type: "string" } },
+      properties: { receipt: { type: "object" }, signature: { type: "string" }, key_id: { type: "string" } },
     },
   },
 ];

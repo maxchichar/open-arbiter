@@ -51,6 +51,18 @@ export async function keyId(publicJwk) {
 export const RECEIPT_TYPE = "open-arbiter/receipt";
 export const CHECKPOINT_TYPE = "open-arbiter/checkpoint";
 
+/** A retired key's retired_at ("2026-12-20T18:00:00Z", exactly) in ms, or NaN. */
+export function retiredAtMs(text) {
+  return typeof text === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(text) ? Date.parse(text) : NaN;
+}
+
+/** When a signed record says it was issued, in ms: a receipt's issued_at (seconds), a checkpoint's at (ISO). Else NaN. */
+export function issuedAtMs(payload) {
+  if (payload?.type === RECEIPT_TYPE) return Number.isSafeInteger(payload.issued_at) ? payload.issued_at * 1000 : NaN;
+  if (payload?.type === CHECKPOINT_TYPE) return typeof payload.at === "string" ? Date.parse(payload.at) : NaN;
+  return NaN;
+}
+
 function hasSignedType(payload) {
   return payload && typeof payload === "object" && !Array.isArray(payload)
     && Object.prototype.propertyIsEnumerable.call(payload, "type")

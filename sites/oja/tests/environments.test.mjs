@@ -61,6 +61,18 @@ test("validation: private fields, extra fields or a duplicate kid are refused", 
   }
 });
 
+test("validation: retired_at is an exact UTC time, and an environment keeps one key that is not retired", async () => {
+  const envs = await fixture();
+  envs.production.keys[0].retired_at = "2026-12-20T18:00:00Z";
+  validateEnvironments(envs);
+  for (const bad of ["yesterday", "2026-12-20", "2026-13-40T00:00:00Z", 1800000000, null]) {
+    envs.production.keys[0].retired_at = bad;
+    assert.throws(() => validateEnvironments(envs), /retired_at/, String(bad));
+  }
+  envs.production.keys.forEach((k) => { k.retired_at = "2026-12-20T18:00:00Z"; });
+  assert.throws(() => validateEnvironments(envs), /not retired/);
+});
+
 test("validation: each kid must be its key's thumbprint", async () => {
   const envs = await fixture();
   await verifyKids(envs);
