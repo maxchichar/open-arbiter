@@ -7,7 +7,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 import worker from "../src/index.js";
-import { seed, CATALOG } from "../scripts/seed.mjs";
+import { seed, usesFixtureFloors, CATALOG, FLOOR_RANGE } from "../scripts/seed.mjs";
+import { maxFloor } from "../src/mechanism.js";
 import { memoryD1 } from "./sqlite-d1.mjs";
 import { captureLogs } from "./log-capture.mjs";
 
@@ -23,7 +24,7 @@ function setup(t) {
     return res;
   };
   const keysFile = join(dir, "keys.json");
-  const run = (over = {}) => seed({ base: "https://arb.test", admin: "adm", siteBase: "https://oja.test", keysFile, fetchImpl, log: () => {}, ...over });
+  const run = (over = {}) => seed({ base: "https://arb.test", fixtureFloors: true, admin: "adm", siteBase: "https://oja.test", keysFile, fetchImpl, log: () => {}, ...over });
   const dump = () => Object.fromEntries(["vendors", "seller_keys", "listings", "events"].map((x) => [x, DB.raw.prepare(`SELECT * FROM ${x}`).all()]));
   const register = async (body) => { const r = await fetchImpl("https://arb.test/v1/vendors", { method: "POST", headers: { authorization: "Bearer adm" }, body: JSON.stringify(body) }); return { status: r.status, data: await r.json() }; };
   return { DB, run, dump, keysFile, fetchImpl, register };
@@ -104,4 +105,58 @@ test("the demo catalogue has invented sellers and no reviews, ratings or testimo
     assert.deepEqual(Object.keys(s), ["seller_key", "name", "listings"]);
     for (const l of s.listings) assert.deepEqual(Object.keys(l), ["sku", "title", "unit", "ask", "floor", "delivery_hours", "stock"]);
   }
+});
+
+const PRODUCTION = "https://open-arbiter-production.openarbiter.workers.dev";
+const committed = new Map(CATALOG.flatMap((s) => s.listings.map((l) => [`${s.name}/${l.sku}`, l.floor * 100])));
+
+test("committed floors go only to a local or the staging arbiter; any other address gets random ones", () => {
+  for (const base of ["http://localhost:8787", "http://127.0.0.1:8787", "http://[::1]:8787", "https://open-arbiter-staging.openarbiter.workers.dev"]) assert.equal(usesFixtureFloors(base), true, base);
+  for (const base of [PRODUCTION, "https://arbiter.example", "https://localhost.example", "https://open-arbiter-staging.openarbiter.workers.dev.evil.example", "nonsense"]) assert.equal(usesFixtureFloors(base), false, base);
+});
+
+test("production floors: random, in range, kept on a second run, and never printed or saved", async (t) => {
+  const s = setup(t);
+  const lines = [];
+  const run = (over) => s.run({ fixtureFloors: usesFixtureFloors(PRODUCTION), log: (x) => lines.push(x), ...over });
+  lines.push(JSON.stringify(await run()));
+  const rows = () => s.DB.raw.prepare("SELECT v.name || '/' || l.sku AS id, l.ask_cents, l.floor_cents FROM listings l JOIN vendors v ON v.id = l.vendor_id ORDER BY id").all().map((r) => ({ ...r }));
+  const first = rows();
+  assert.equal(first.length, items);
+  assert.ok(first.some((r) => r.floor_cents !== committed.get(r.id)));
+  for (const r of first) {
+    assert.ok(r.floor_cents >= r.ask_cents * FLOOR_RANGE[0] && r.floor_cents <= r.ask_cents * FLOOR_RANGE[1] && r.floor_cents <= maxFloor(r.ask_cents), r.id);
+  }
+  const before = s.dump();
+  lines.push(JSON.stringify(await run()));
+  assert.deepEqual(s.dump(), before, "a second run makes no new floors");
+  // Another change keeps the floor.
+  const catalog = structuredClone(CATALOG); catalog[0].listings[0].title = "New title";
+  await run({ catalog });
+  assert.deepEqual(rows(), first);
+  // A refused write names no floor either.
+  const refuse = async (url, init) => (init.method === "PUT" ? new Response(JSON.stringify({ error: "invalid", message: "no" }), { status: 400 }) : s.fetchImpl(url, init));
+  const other = setup(t);
+  await assert.rejects(run({ fetchImpl: async (u, i) => (i.method === "PUT" ? refuse(u, i) : other.fetchImpl(u, i)), keysFile: other.keysFile }), (e) => { lines.push(String(e.stack)); return true; });
+  const text = `${lines.join("\n")}\n${readFileSync(s.keysFile, "utf8")}${JSON.stringify(s.dump().events)}`;
+  for (const r of first) assert.ok(!text.includes(String(r.floor_cents)) && !text.includes(`"${r.floor_cents / 100}"`), "a floor was printed, saved or put in an event");
+});
+
+test("two production seeds do not share floors; a price cut below the old floor makes a new one", async (t) => {
+  const a = setup(t), b = setup(t);
+  await a.run({ fixtureFloors: false }); await b.run({ fixtureFloors: false });
+  const floors = (s) => s.dump().listings.map((l) => l.floor_cents);
+  assert.notDeepEqual(floors(a), floors(b));
+  const catalog = structuredClone(CATALOG); catalog[0].listings[0].ask = 46000;
+  await a.run({ fixtureFloors: false, catalog });
+  const row = a.dump().listings.find((l) => l.ask_cents === 4600000);
+  assert.ok(row.floor_cents <= 4600000 * FLOOR_RANGE[1]);
+});
+
+test("the sample request still gets two offers when every random floor is at the top of the range", async (t) => {
+  const s = setup(t);
+  await s.run({ fixtureFloors: false, randomInt: (lo, hi) => hi - 1 });
+  const post = async (path, token, body) => (await s.fetchImpl(`https://arb.test${path}`, { method: "POST", headers: token ? { authorization: `Bearer ${token}` } : {}, body: JSON.stringify(body ?? {}) })).json();
+  const m = await post("/v1/mandates", null, { sku: "rice-50kg", quantity: 2, max_total_cents: 17000000, deliver_within_hours: 48 });
+  assert.equal((await post(`/v1/mandates/${m.mandate_id}/resolve`, m.buyer_token)).offers.length, 2);
 });

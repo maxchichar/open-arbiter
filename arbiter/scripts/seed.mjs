@@ -4,15 +4,38 @@
 // Idempotent: run again after any failure. A seller is found by its seller_key, and its API key is made here
 // and saved to the keys file (SEED_KEYS_OUT, default .seed-keys.json, never in git) before the request, so a
 // lost answer loses nothing. Only differences are written; stock that was sold is not put back.
+// Floors: the ones in demo-catalog.json are public fixtures, used only for a local arbiter and for staging. Any
+// other arbiter, production included, gets random floors made here, in FLOOR_RANGE of the list price. They
+// are sent to the arbiter and kept nowhere else: not printed, not in the keys file. A floor already set stays.
 // --expect-unchanged exits 1 if anything had to be written.
 import { chmodSync, existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
-import { createHash, randomBytes } from "node:crypto";
+import { createHash, randomBytes, randomInt as cryptoRandomInt } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { maxFloor } from "../src/mechanism.js";
 
 export const CATALOG = JSON.parse(readFileSync(new URL("./demo-catalog.json", import.meta.url), "utf8"));
 const N = (naira) => naira * 100; // kobo
 
-export async function seed({ base, admin, siteBase, keysFile, fetchImpl = fetch, catalog = CATALOG, log = console.log }) {
+export const FLOOR_RANGE = [0.8, 0.92]; // of the list price
+
+/** Committed floors only for a loopback arbiter or the staging one; anything else, or unknown, gets random floors. */
+export function usesFixtureFloors(base) {
+  let u;
+  try { u = new URL(base); } catch { return false; }
+  if (["localhost", "127.0.0.1", "[::1]"].includes(u.hostname)) return true;
+  const staging = JSON.parse(readFileSync(new URL("../../sites/oja/environments.json", import.meta.url), "utf8")).staging.arbiter_url;
+  return Boolean(staging) && u.origin === new URL(staging).origin;
+}
+
+/** @param fixtureFloors required: true uses the committed floors, false makes random ones */
+export async function seed({ fixtureFloors, randomInt = cryptoRandomInt, base, admin, siteBase, keysFile, fetchImpl = fetch, catalog = CATALOG, log = console.log }) {
+  if (typeof fixtureFloors !== "boolean") throw new Error("fixtureFloors must be true or false");
+  const floorFor = (l, now) => {
+    if (fixtureFloors) return N(l.floor);
+    const top = Math.min(maxFloor(N(l.ask)), N(l.ask * FLOOR_RANGE[1]));
+    if (now && now.floor_cents <= top) return now.floor_cents; // keep the floor the arbiter holds
+    return N(randomInt(Math.ceil(l.ask * FLOOR_RANGE[0]), Math.floor(top / 100) + 1));
+  };
   const keys = existsSync(keysFile) ? JSON.parse(readFileSync(keysFile, "utf8")) : {};
   const save = () => {
     writeFileSync(`${keysFile}.tmp`, JSON.stringify(keys, null, 2), { mode: 0o600 });
@@ -45,8 +68,8 @@ export async function seed({ base, admin, siteBase, keysFile, fetchImpl = fetch,
 
     const have = new Map((await call("GET", "/v1/listings", api_key)).listings.map((l) => [l.sku, l]));
     for (const l of s.listings) {
-      const want = { sku: l.sku, title: l.title, unit: l.unit, currency: "NGN", ask_cents: N(l.ask), floor_cents: N(l.floor), delivery_hours: l.delivery_hours };
       const now = have.get(l.sku);
+      const want = { sku: l.sku, title: l.title, unit: l.unit, currency: "NGN", ask_cents: N(l.ask), floor_cents: floorFor(l, now), delivery_hours: l.delivery_hours };
       if (now && Object.entries(want).every(([k, v]) => now[k] === v)) { out.listings.unchanged++; continue; }
       await call("PUT", "/v1/listings", api_key, { ...want, stock: now ? now.stock : l.stock });
       out.listings[now ? "updated" : "created"]++;
@@ -61,7 +84,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [base = "http://localhost:8787", adminArg, siteBase = "http://localhost:8080"] = args;
   const keysFile = process.env.SEED_KEYS_OUT || fileURLToPath(new URL("../.seed-keys.json", import.meta.url));
   try {
-    const out = await seed({ base, admin: adminArg || process.env.ADMIN_TOKEN || "dev-admin-token", siteBase, keysFile });
+    const fixtureFloors = usesFixtureFloors(base);
+    console.log(`floors: ${fixtureFloors ? "committed fixtures (local or staging)" : "random, kept only by the arbiter"}`);
+    const out = await seed({ fixtureFloors, base, admin: adminArg || process.env.ADMIN_TOKEN || "dev-admin-token", siteBase, keysFile });
     console.log(`seed: ${JSON.stringify(out)}`);
     const wrote = out.sellers.created + out.sellers.updated + out.listings.created + out.listings.updated;
     if (process.argv.includes("--expect-unchanged") && wrote) { console.error("seed: expected no change"); process.exit(1); }
