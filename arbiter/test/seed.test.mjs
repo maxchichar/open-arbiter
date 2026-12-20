@@ -155,7 +155,7 @@ test("two production seeds do not share floors; a price cut below the old floor 
 
 test("the sample request still gets two offers when every random floor is at the top of the range", async (t) => {
   const s = setup(t);
-  await s.run({ fixtureFloors: false, randomInt: (lo, hi) => hi - 1 });
+  await s.run({ fixtureFloors: false, pick: (lo, hi) => hi });
   const post = async (path, token, body) => (await s.fetchImpl(`https://arb.test${path}`, { method: "POST", headers: token ? { authorization: `Bearer ${token}` } : {}, body: JSON.stringify(body ?? {}) })).json();
   const m = await post("/v1/mandates", null, { sku: "rice-50kg", quantity: 2, max_total_cents: 17000000, deliver_within_hours: 48 });
   assert.equal((await post(`/v1/mandates/${m.mandate_id}/resolve`, m.buyer_token)).offers.length, 2);

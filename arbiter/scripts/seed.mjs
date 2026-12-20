@@ -9,7 +9,7 @@
 // are sent to the arbiter and kept nowhere else: not printed, not in the keys file. A floor already set stays.
 // --expect-unchanged exits 1 if anything had to be written.
 import { chmodSync, existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
-import { createHash, randomBytes, randomInt as cryptoRandomInt } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { maxFloor } from "../src/mechanism.js";
 
@@ -27,14 +27,38 @@ export function usesFixtureFloors(base) {
   return Boolean(staging) && u.origin === new URL(staging).origin;
 }
 
+/** A uniform whole number in [lo, hi], from crypto.getRandomValues (rejection sampling, so no bias). */
+function uniform(lo, hi) {
+  const span = hi - lo + 1;
+  if (!(Number.isSafeInteger(span) && span >= 1 && span <= 2 ** 32)) throw new Error("bad range");
+  const limit = 2 ** 32 - (2 ** 32 % span);
+  const buf = new Uint32Array(1);
+  for (;;) {
+    globalThis.crypto.getRandomValues(buf);
+    if (buf[0] < limit) return lo + (buf[0] % span);
+  }
+}
+
+/**
+ * A random demo floor in whole naira for a list price in kobo: in FLOOR_RANGE of it, and never above
+ * maxFloor (mechanism 3.0.0: no floor in the cut-off step just under the ask). For a small list price whose
+ * maxFloor is under the range, the floor is maxFloor rounded down to whole naira. `pick(lo, hi)` is for tests.
+ */
+export function randomFloor(askCents, pick = uniform) {
+  const top = Math.floor(Math.min(maxFloor(askCents), askCents * FLOOR_RANGE[1]) / 100);
+  if (top < 1) throw new Error("this list price has no valid floor: it is below one price step");
+  const lo = Math.min(Math.ceil((askCents * FLOOR_RANGE[0]) / 100), top);
+  return pick(lo, top) * 100;
+}
+
 /** @param fixtureFloors required: true uses the committed floors, false makes random ones */
-export async function seed({ fixtureFloors, randomInt = cryptoRandomInt, base, admin, siteBase, keysFile, fetchImpl = fetch, catalog = CATALOG, log = console.log }) {
+export async function seed({ fixtureFloors, pick, base, admin, siteBase, keysFile, fetchImpl = fetch, catalog = CATALOG, log = console.log }) {
   if (typeof fixtureFloors !== "boolean") throw new Error("fixtureFloors must be true or false");
   const floorFor = (l, now) => {
     if (fixtureFloors) return N(l.floor);
-    const top = Math.min(maxFloor(N(l.ask)), N(l.ask * FLOOR_RANGE[1]));
-    if (now && now.floor_cents <= top) return now.floor_cents; // keep the floor the arbiter holds
-    return N(randomInt(Math.ceil(l.ask * FLOOR_RANGE[0]), Math.floor(top / 100) + 1));
+    // Keep the floor the arbiter holds while it is still valid for this list price (mechanism 3.0.0).
+    if (now && now.floor_cents <= maxFloor(N(l.ask))) return now.floor_cents;
+    return randomFloor(N(l.ask), pick);
   };
   const keys = existsSync(keysFile) ? JSON.parse(readFileSync(keysFile, "utf8")) : {};
   const save = () => {
