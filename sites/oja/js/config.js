@@ -10,7 +10,7 @@ export const DEFAULT_ARBITER_URL = "http://localhost:8787";
 /**
  * Public keys (JWK with kid) the browser accepts receipt signatures from. A receipt is checked only
  * against the pinned key whose kid equals its key_id, never against keys the arbiter serves. Keep
- * retired keys here after a rotation, so older receipts still verify. Empty is allowed only while
+ * retired keys here after a rotation, each with its retired_at: they verify only records issued before it. Empty is allowed only while
  * the arbiter is on this machine (local development), where the arbiter's JWKS is used instead.
  */
 export const ARBITER_KEYS = [];

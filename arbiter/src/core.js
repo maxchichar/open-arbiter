@@ -1,15 +1,11 @@
 // Open Arbiter service logic over a D1-compatible database.
 // `db` needs prepare(sql).bind(...).first() / .all() / .run(), as Cloudflare D1 provides.
 import { MECHANISM, LIMITS, checkListing, checkMandate, termsKey, resolve, canonicalJson, unitStep } from "./mechanism.js";
-import { newId, newToken, sha256Hex, generateSigningKey, publicFromPrivate, keyId, signPayload, verifyPayload } from "./crypto.js";
+import { newId, newToken, sha256Hex, generateSigningKey, publicFromPrivate, keyId, RECEIPT_TYPE, signPayload, verifyPayload, retiredAtMs, issuedAtMs } from "./crypto.js";
 
-export class ArbiterError extends Error {
-  constructor(code, message, status = 400) {
-    super(message);
-    this.code = code;
-    this.status = status;
-  }
-}
+import { ArbiterError } from "./errors.js";
+
+export { ArbiterError };
 
 const DAY = 86_400;
 // Chain-head contention: 12 attempts; the jittered wait before retry k is up to 4 ms × 2^k, capped at
@@ -28,13 +24,40 @@ const isTermsConflict = (e) => sqliteMessage(e).includes("UNIQUE constraint fail
 const isStockCheck = (e) => sqliteMessage(e).includes("CHECK constraint failed: stock_nonneg");
 const isTokenConflict = (e) => sqliteMessage(e).includes("UNIQUE constraint failed: mandates.token_hash");
 
-/** The schema objects the write guarantees depend on (checked by ensureSchema). */
-const REQUIRED_SCHEMA = [
-  ["listings CHECK stock_nonneg (accept cannot oversell)", (rows) => /CONSTRAINT stock_nonneg CHECK/.test(rows.find((r) => r.name === "listings")?.sql ?? "")],
-  ["UNIQUE events.prev_hash (linear audit chain)", (rows) => rows.some((r) => r.name === "events_prev_unique")],
-  ["UNIQUE mandates.token_hash (idempotent mandate create)", (rows) => rows.some((r) => r.name === "mandates_token_unique")],
-];
-const SCHEMA_ROWS = "SELECT name, sql FROM sqlite_master WHERE (type = 'table' AND name = 'listings') OR (type = 'index' AND name IN ('events_prev_unique', 'mandates_token_unique'))";
+/**
+ * The migrations (arbiter/migrations/) this Worker needs recorded in d1_migrations before it writes.
+ * The write guarantees rest on what they create: 0000_baseline CHECK stock_nonneg (accept cannot
+ * oversell), UNIQUE events.prev_hash (linear chain), UNIQUE mandates.token_hash (idempotent create);
+ * 0001_settle_attempt the R6 settle marker. Always every migration in this tree (a test checks it).
+ */
+export const REQUIRED_MIGRATIONS = ["0000_baseline.sql", "0001_settle_attempt.sql", "0002_read_indexes.sql", "0003_checkpoints.sql"];
+/**
+ * Negotiations per item per caller (salted IP hash) per rolling 24 h, unless the environment sets
+ * MANDATES_PER_ITEM_PER_DAY. Load protection only: the price leakage bound comes from the nested
+ * grid and holds for any number of deals (ADR 0001; mechanism.test.mjs "cap: 20 deals"). It was 3
+ * until 2026-11-27, when carrier-grade NAT (many shoppers behind one address) made 3 a lockout.
+ */
+export const MANDATE_CAP_DEFAULT = 20;
+/** The most listings one catalog call returns (P1.7 AC-7.2). Pages continue with `after`. */
+export const CATALOG_PAGE_MAX = 100;
+const CURSOR_MAX = 512;
+
+/** The opaque catalog cursor: the last row's (sku, list price, vendor), base64url JSON. */
+function encodeCursor(r) {
+  return btoa(JSON.stringify([r.sku, r.ask_cents, r.vendor_id])).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function decodeCursor(c) {
+  let v;
+  try {
+    if (typeof c !== "string" || c.length > CURSOR_MAX || !/^[A-Za-z0-9_-]+$/.test(c)) throw 0;
+    v = JSON.parse(atob(c.replace(/-/g, "+").replace(/_/g, "/")));
+  } catch { v = null; }
+  if (!Array.isArray(v) || v.length !== 3 || typeof v[0] !== "string" || !Number.isSafeInteger(v[1]) || typeof v[2] !== "string") {
+    throw new ArbiterError("invalid", "after is not a cursor from a previous catalog page.");
+  }
+  return { sku: v[0], ask_cents: v[1], vendor_id: v[2] };
+}
+const isNoMigrationsTable = (e) => /no such table: d1_migrations/.test(sqliteMessage(e));
 const HEX64 = /^[0-9a-f]{64}$/;
 /** The price step an offer was made on, from the list total it stored (ask × quantity). */
 const steps = (o) => {
@@ -47,6 +70,8 @@ export class Arbiter {
    * @param db D1Database (or the Node adapter in test/sqlite-d1.mjs)
    * @param opts.clock () => seconds since epoch
    * @param opts.signingJwk private ECDSA P-256 JWK
+   * @param opts.retiredKeys public JWKs {kid, kty, crv, x, y, retired_at} that still verify records
+   *   issued before their retired_at, and never sign at or after it
    * @param opts.allowGeneratedKey local development only: with no signingJwk, generate a key and
    *   keep it in the db. Otherwise a missing key fails closed ("misconfigured").
    * @param opts.random () => [0, 1), jitter for audit-chain retries; tests pass a seeded PRNG
@@ -54,12 +79,14 @@ export class Arbiter {
    *   schema was already checked. The Worker passes one module-level set, so the check runs once per
    *   database binding per instance instead of once per write. Defaults to a per-Arbiter set.
    */
-  constructor(db, { clock = () => Math.floor(Date.now() / 1000), signingJwk, allowGeneratedKey = false, random = Math.random, schemaVerified = new WeakSet() } = {}) {
+  constructor(db, { clock = () => Math.floor(Date.now() / 1000), signingJwk, retiredKeys = [], allowGeneratedKey = false, random = Math.random, schemaVerified = new WeakSet(), mandateCap = MANDATE_CAP_DEFAULT } = {}) {
     this.db = db;
+    this.mandateCap = mandateCap;
     this.schemaVerified = schemaVerified;
     this.clock = clock;
     this.random = random;
     this._signingJwk = signingJwk || null;
+    this._retired = retiredKeys;
     this._allowGeneratedKey = allowGeneratedKey === true;
     this._key = null;
   }
@@ -73,8 +100,7 @@ export class Arbiter {
     if (this._key) return this._key;
     let priv = this._signingJwk;
     if (!priv && !this._allowGeneratedKey) {
-      console.error("Open Arbiter: ARBITER_SIGNING_JWK is not set and DEV is not \"1\"; refusing to sign.");
-      throw new ArbiterError("misconfigured", "Signing key not configured.", 500);
+      throw new ArbiterError("misconfigured", "Signing key not configured.", { reason: "signing_key_missing" });
     }
     if (!priv) {
       const row = await this.q("SELECT private_jwk FROM signing_keys ORDER BY created_at LIMIT 1").first();
@@ -94,9 +120,34 @@ export class Arbiter {
     return this._key;
   }
 
+  /** The current key, for signing. Refuses once the key's own retired_at has passed (a missed or undone rotation). */
+  async signingKey(atMs = this.clock() * 1000) {
+    const key = await this.key();
+    const retired = this._retired.find((k) => k.kid === key.kid);
+    if (retired && !(atMs < retiredAtMs(retired.retired_at))) {
+      throw new ArbiterError("misconfigured", "Signing key not configured.", { reason: "signing_key_retired" });
+    }
+    return key;
+  }
+
+  /**
+   * Is `payload` a record of `type` signed by the key named `kid`? That is the current key, or a retired
+   * one if the record says it was issued before the key's retired_at.
+   */
+  async verifyRecord(payload, signature, kid, type) {
+    const { publicJwk } = await this.key();
+    const retired = this._retired.find((k) => k.kid === kid);
+    if (retired && !(issuedAtMs(payload) < retiredAtMs(retired.retired_at))) return false;
+    const jwk = kid === publicJwk.kid ? publicJwk : retired;
+    if (!jwk) return false;
+    try { return await verifyPayload(jwk, payload, signature, type); } catch { return false; }
+  }
+
+  /** The current key first, then the retired ones, each with its retired_at. */
   async jwks() {
     const { publicJwk } = await this.key();
-    return { keys: [publicJwk] };
+    const retired = this._retired.filter((k) => k.kid !== publicJwk.kid).map((k) => ({ ...k, alg: "ES256", use: "sig" }));
+    return { keys: [publicJwk, ...retired] };
   }
 
   /**
@@ -149,22 +200,29 @@ export class Arbiter {
         if (attempt < CHAIN_ATTEMPTS - 1) await sleep(this.random() * Math.min(CHAIN_BACKOFF_MS * 2 ** attempt, CHAIN_BACKOFF_CAP_MS));
       }
     }
-    throw new ArbiterError("busy", "The arbiter's audit log is busy. Try again in a moment.", 503);
+    throw new ArbiterError("busy", "The arbiter's audit log is busy. Try again in a moment.");
   }
 
   /**
-   * The chain, accept and idempotent-create guarantees are enforced by schema constraints, so a
-   * database created before them would silently fork the chain, oversell or duplicate mandates.
-   * Refuse to write until it is migrated or reset. Checked once per database per Worker instance
-   * (see opts.schemaVerified): a migration is a deploy, which starts new instances.
+   * The chain, accept and idempotent-create guarantees are enforced by schema constraints that the
+   * migrations create, so a database below this Worker's migration level would silently fork the
+   * chain, oversell or duplicate mandates. Refuse to write until every REQUIRED_MIGRATIONS name is
+   * recorded in d1_migrations (newer ones are fine: they are applied before the Worker that needs
+   * them, ADR 0005). Checked once per database per Worker instance (see opts.schemaVerified); an
+   * outdated database is checked again on every write until it is migrated.
    */
   async ensureSchema() {
     if (this.schemaVerified.has(this.db)) return;
-    const rows = (await this.q(SCHEMA_ROWS).all()).results;
-    const missing = REQUIRED_SCHEMA.filter(([, ok]) => !ok(rows)).map(([name]) => name);
+    let applied;
+    try {
+      applied = new Set((await this.q("SELECT name FROM d1_migrations").all()).results.map((r) => r.name));
+    } catch (e) {
+      if (!isNoMigrationsTable(e)) throw e;
+      applied = new Set();
+    }
+    const missing = REQUIRED_MIGRATIONS.filter((name) => !applied.has(name));
     if (missing.length) {
-      console.error(`Open Arbiter: database schema is out of date (missing: ${missing.join("; ")}); refusing to write.`);
-      throw new ArbiterError("misconfigured", "The arbiter's database schema is out of date. It must be migrated or reset before it can accept writes.", 500);
+      throw new ArbiterError("misconfigured", "The arbiter's database schema is out of date. It must be migrated or reset before it can accept writes.", { reason: "migrations_missing" });
     }
     this.schemaVerified.add(this.db);
   }
@@ -172,7 +230,7 @@ export class Arbiter {
   async mandateFor(mandateId, token) {
     const m = await this.q("SELECT * FROM mandates WHERE id = ?", mandateId).first();
     if (!m || typeof token !== "string" || m.token_hash !== (await sha256Hex(token))) {
-      throw new ArbiterError("not_found", "Unknown mandate or wrong buyer token.", 404);
+      throw new ArbiterError("not_found", "Unknown mandate or wrong buyer token.");
     }
     return m;
   }
@@ -191,15 +249,15 @@ export class Arbiter {
     const keyHash = await sha256Hex(apiKey);
     await this.commit({
       events: [{ mandateId: null, kind: "VENDOR_REGISTERED", payload: { vendor_id: id, name: name.trim(), origin: origin || null } }],
-      statements: () => [this.q("INSERT INTO vendors VALUES (?,?,?,?,?)", id, name.trim(), origin || null, keyHash, this.clock())],
+      statements: () => [this.q("INSERT INTO vendors (id, name, origin, key_hash, created_at) VALUES (?,?,?,?,?)", id, name.trim(), origin || null, keyHash, this.clock())],
     });
     return { vendor_id: id, api_key: apiKey };
   }
 
   async vendorByKey(apiKey) {
-    if (typeof apiKey !== "string" || !apiKey.startsWith("vk_")) throw new ArbiterError("unauthorized", "Missing or malformed vendor key.", 401);
+    if (typeof apiKey !== "string" || !apiKey.startsWith("vk_")) throw new ArbiterError("unauthorized", "Missing or malformed vendor key.");
     const v = await this.q("SELECT id, name, origin FROM vendors WHERE key_hash = ?", await sha256Hex(apiKey)).first();
-    if (!v) throw new ArbiterError("unauthorized", "Unknown vendor key.", 401);
+    if (!v) throw new ArbiterError("unauthorized", "Unknown vendor key.");
     return v;
   }
 
@@ -221,7 +279,7 @@ export class Arbiter {
     await this.commit({
       events: [{ mandateId: null, kind: "LISTING_SEALED", payload: { vendor_id: vendor.id, sku: l.sku } }],
       statements: () => [this.q(
-        `INSERT INTO listings VALUES (?,?,?,?,?,?,?,?,?,?)
+        `INSERT INTO listings (vendor_id, sku, title, unit, currency, ask_cents, floor_cents, delivery_hours, stock, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?)
          ON CONFLICT (vendor_id, sku) DO UPDATE SET title=excluded.title, unit=excluded.unit, currency=excluded.currency,
            ask_cents=excluded.ask_cents, floor_cents=excluded.floor_cents, delivery_hours=excluded.delivery_hours,
            stock=excluded.stock, updated_at=excluded.updated_at`,
@@ -237,14 +295,43 @@ export class Arbiter {
   }
 
   /** Public catalogue: list prices and delivery only. */
-  async catalog({ sku, vendor_id } = {}) {
+  /** The first catalog page as an array (tests and callers that need no paging). */
+  async catalog(opts = {}) {
+    return (await this.catalogPage(opts)).items;
+  }
+
+  /**
+   * One page of the public catalog, ordered by sku, list price, vendor, with `next` when more rows
+   * follow. Keyset paging on indexes (listings_by_sku, or the vendor_id-first primary key), so a call
+   * reads at most `limit` + 1 listings whatever the table's size.
+   */
+  async catalogPage({ sku, vendor_id, limit = CATALOG_PAGE_MAX, after } = {}) {
+    if (!Number.isSafeInteger(limit) || limit < 1 || limit > CATALOG_PAGE_MAX) throw new ArbiterError("invalid", `limit must be an integer between 1 and ${CATALOG_PAGE_MAX}.`);
+    const cur = after === undefined || after === null ? null : decodeCursor(after);
+    const where = [], args = [];
+    let order;
+    if (vendor_id !== undefined) {
+      // The primary key (vendor_id, sku): one vendor's listings in sku order (sku is unique per vendor).
+      where.push("l.vendor_id = ?"); args.push(vendor_id);
+      if (sku !== undefined) { where.push("l.sku = ?"); args.push(sku); }
+      if (cur) { where.push("l.sku > ?"); args.push(cur.sku); }
+      order = "l.sku";
+    } else if (sku !== undefined) {
+      where.push("l.sku = ?"); args.push(sku);
+      if (cur) { where.push("(l.ask_cents, l.vendor_id) > (?, ?)"); args.push(cur.ask_cents, cur.vendor_id); }
+      order = "l.ask_cents, l.vendor_id";
+    } else {
+      if (cur) { where.push("(l.sku, l.ask_cents, l.vendor_id) > (?, ?, ?)"); args.push(cur.sku, cur.ask_cents, cur.vendor_id); }
+      order = "l.sku, l.ask_cents, l.vendor_id";
+    }
     const rows = (await this.q(
       `SELECT l.vendor_id, v.name AS vendor_name, v.origin AS vendor_origin, l.sku, l.title, l.unit, l.currency,
               l.ask_cents, l.delivery_hours, l.stock > 0 AS in_stock
        FROM listings l JOIN vendors v ON v.id = l.vendor_id
-       WHERE (?1 IS NULL OR l.sku = ?1) AND (?2 IS NULL OR l.vendor_id = ?2)
-       ORDER BY l.sku, l.ask_cents, l.vendor_id`, sku ?? null, vendor_id ?? null).all()).results;
-    return rows.map((r) => ({ ...r, in_stock: Boolean(r.in_stock) }));
+       ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
+       ORDER BY ${order} LIMIT ?`, ...args, limit + 1).all()).results;
+    const page = rows.slice(0, limit).map((r) => ({ ...r, in_stock: Boolean(r.in_stock) }));
+    return { items: page, next: rows.length > limit ? encodeCursor(page.at(-1)) : null };
   }
 
   // ---------- buyers ----------
@@ -272,7 +359,7 @@ export class Arbiter {
       problems.push("buyer_token_hash must be the SHA-256 of your buyer secret, as 64 lowercase hex characters");
     }
     if (problems.length) throw new ArbiterError("invalid", problems.join("; "));
-    if (typeof buyerKey !== "string" || !buyerKey) throw new ArbiterError("invalid", "buyerKey required.", 500);
+    if (typeof buyerKey !== "string" || !buyerKey) throw new Error("createMandate: buyerKey required"); // a caller bug: internal
     const tk = termsKey(m);
 
     // A retry of a create whose answer was lost: same secret, same terms and budget.
@@ -281,7 +368,7 @@ export class Arbiter {
       const row = await this.q("SELECT id, state, terms_key, max_total_cents FROM mandates WHERE token_hash = ?", clientHash).first();
       if (!row) return null;
       if (row.terms_key !== tk || row.max_total_cents !== m.max_total_cents) {
-        throw new ArbiterError("token_reused", "This buyer secret already belongs to a negotiation with other terms. Use a new secret for new terms.", 409);
+        throw new ArbiterError("token_reused", "This buyer secret already belongs to a negotiation with other terms. Use a new secret for new terms.");
       }
       return { mandate_id: row.id, state: row.state, replayed: true };
     };
@@ -305,7 +392,7 @@ export class Arbiter {
            WHERE (SELECT COUNT(*) FROM mandates WHERE buyer_key = ? AND sku = ? AND created_at > ?) < ?`,
           id, tokenHash, buyerKey, tk, m.sku, m.quantity, m.max_total_cents, m.deliver_within_hours,
           m.vendor_ids ? JSON.stringify(m.vendor_ids) : null, callerOrigin, now,
-          buyerKey, m.sku, now - DAY, LIMITS.mandatesPerBuyerPerSkuPerDay)],
+          buyerKey, m.sku, now - DAY, this.mandateCap)],
         guard: { sql: "EXISTS (SELECT 1 FROM mandates WHERE id = ?)", args: [id] },
       });
     } catch (e) {
@@ -314,15 +401,15 @@ export class Arbiter {
         if (concurrent) return concurrent;
       }
       if (isTermsConflict(e)) {
-        throw new ArbiterError("identical_terms", "These exact terms were already negotiated. Change the quantity, deadline or vendors to negotiate again; changing only the budget is not allowed.", 409);
+        throw new ArbiterError("identical_terms", "These exact terms were already negotiated. Change the quantity, deadline or vendors to negotiate again; changing only the budget is not allowed.");
       }
-      if (isTokenConflict(e)) throw new ArbiterError("token_reused", "This buyer secret is already in use. Use a new secret.", 409);
+      if (isTokenConflict(e)) throw new ArbiterError("token_reused", "This buyer secret is already in use. Use a new secret.");
       throw e;
     }
     if (created.results[0].meta.changes !== 1) {
       const concurrent = await replay();
       if (concurrent) return concurrent;
-      throw new ArbiterError("rate_limited", `At most ${LIMITS.mandatesPerBuyerPerSkuPerDay} negotiations per item per day. This stops repeated bids from mapping a seller's floor.`, 429);
+      throw new ArbiterError("rate_limited", `At most ${this.mandateCap} negotiations per item per day from one address. This limits load; prices reveal at most one price step however many deals are made.`);
     }
     return { mandate_id: id, ...(token ? { buyer_token: token } : {}), state: "OPEN", replayed: false };
   }
@@ -407,22 +494,22 @@ export class Arbiter {
    * error. CHECK stock_nonneg (overselling) rolls the batch back and is reported as out_of_stock.
    */
   async acceptOffer(offerId, token) {
-    await this.key(); // fail closed on a missing signing key before anything is written
+    await this.signingKey(); // fail closed on a missing or retired signing key before anything is written
     const o = await this.q("SELECT * FROM offers WHERE id = ?", offerId).first();
-    if (!o) throw new ArbiterError("not_found", "Unknown offer.", 404);
+    if (!o) throw new ArbiterError("not_found", "Unknown offer.");
     const m = await this.mandateFor(o.mandate_id, token);
     // Early, friendly answers. The batch below re-checks all of these itself.
-    if (m.state === "SETTLED") throw new ArbiterError("already_settled", "This mandate already has an accepted offer.", 409);
-    if (o.state !== "OPEN") throw new ArbiterError("offer_closed", "This offer is no longer open.", 409);
+    if (m.state === "SETTLED") throw new ArbiterError("already_settled", "This mandate already has an accepted offer.");
+    if (o.state !== "OPEN") throw new ArbiterError("offer_closed", "This offer is no longer open.");
     const now = this.clock();
-    if (o.expires_at <= now) throw new ArbiterError("offer_expired", "This offer expired; offers last 15 minutes.", 410);
+    if (o.expires_at <= now) throw new ArbiterError("offer_expired", "This offer expired; offers last 15 minutes.");
 
     const vendor = await this.q("SELECT id, name, origin FROM vendors WHERE id = ?", o.vendor_id).first();
     const listing = await this.q("SELECT title, unit, currency FROM listings WHERE vendor_id = ? AND sku = ?", o.vendor_id, o.sku).first();
-    const { privateJwk, kid } = await this.key();
+    const { privateJwk, kid } = await this.signingKey();
     const receiptId = newId("rct");
     const receipt = (auditHash) => ({
-      type: "open-arbiter/receipt",
+      type: RECEIPT_TYPE,
       version: 1,
       receipt_id: receiptId,
       mandate_id: m.id,
@@ -440,7 +527,9 @@ export class Arbiter {
       audit_hash: auditHash,
       settlement: "simulated",
     });
-    const settledByUs = "EXISTS (SELECT 1 FROM mandates WHERE id = ? AND state = 'SETTLED') AND NOT EXISTS (SELECT 1 FROM receipts WHERE mandate_id = ?)";
+    // R6: only the attempt that settled the mandate (statement 1 writes its receipt id) may go on, so
+    // a mandate left SETTLED without a receipt by an older accept can never take stock or a receipt.
+    const settledByUs = "EXISTS (SELECT 1 FROM mandates WHERE id = ? AND state = 'SETTLED' AND settle_attempt = ?) AND NOT EXISTS (SELECT 1 FROM receipts WHERE mandate_id = ?)";
 
     let payload, signature, done;
     try {
@@ -453,16 +542,16 @@ export class Arbiter {
           payload = receipt(acceptedHash);
           signature = await signPayload(privateJwk, payload); // signed before anything is written
           return [
-            this.q(`UPDATE mandates SET state = 'SETTLED' WHERE id = ? AND state = 'RESOLVED'
+            this.q(`UPDATE mandates SET state = 'SETTLED', settle_attempt = ? WHERE id = ? AND state = 'RESOLVED'
                     AND EXISTS (SELECT 1 FROM offers WHERE id = ? AND mandate_id = ? AND state = 'OPEN' AND expires_at > ?)`,
-              m.id, o.id, m.id, now),
+              receiptId, m.id, o.id, m.id, now),
             this.q(`UPDATE listings SET stock = stock - ? WHERE vendor_id = ? AND sku = ? AND ${settledByUs}`,
-              o.quantity, o.vendor_id, o.sku, m.id, m.id),
+              o.quantity, o.vendor_id, o.sku, m.id, receiptId, m.id),
             this.q(`UPDATE offers SET state = CASE WHEN id = ? THEN 'ACCEPTED' ELSE 'VOID' END WHERE mandate_id = ? AND ${settledByUs}`,
-              o.id, m.id, m.id, m.id),
+              o.id, m.id, m.id, receiptId, m.id),
             this.q(`INSERT INTO receipts (id, mandate_id, payload, signature, key_id, created_at)
                     SELECT ?,?,?,?,?,? WHERE ${settledByUs} AND EXISTS (SELECT 1 FROM offers WHERE id = ? AND state = 'ACCEPTED')`,
-              receiptId, m.id, canonicalJson(payload), signature, kid, now, m.id, m.id, o.id),
+              receiptId, m.id, canonicalJson(payload), signature, kid, now, m.id, receiptId, m.id, o.id),
           ];
         },
         guard: { sql: "EXISTS (SELECT 1 FROM receipts WHERE id = ?)", args: [receiptId] },
@@ -471,31 +560,34 @@ export class Arbiter {
       if (isStockCheck(e)) {
         // Nothing of the accept was committed. Close only this offer; the mandate stays RESOLVED.
         await this.q("UPDATE offers SET state = 'VOID' WHERE id = ? AND state = 'OPEN'", o.id).run();
-        throw new ArbiterError("out_of_stock", "The seller no longer has enough stock; choose another offer.", 409);
+        throw new ArbiterError("out_of_stock", "The seller no longer has enough stock; choose another offer.");
       }
       throw e;
     }
     if (done.results[3].meta.changes !== 1) {
       // Nothing was written. Say why, from the state that won.
       const cur = await this.q("SELECT state FROM mandates WHERE id = ?", m.id).first();
-      if (cur.state === "SETTLED") throw new ArbiterError("already_settled", "This mandate already has an accepted offer.", 409);
-      throw new ArbiterError("offer_closed", "This offer can no longer be accepted; nothing changed.", 409);
+      if (cur.state === "SETTLED") throw new ArbiterError("already_settled", "This mandate already has an accepted offer.");
+      throw new ArbiterError("offer_closed", "This offer can no longer be accepted; nothing changed.");
     }
     return { receipt: payload, signature, key_id: kid };
   }
 
   async getReceipt(receiptId) {
     const r = await this.q("SELECT payload, signature, key_id FROM receipts WHERE id = ?", receiptId).first();
-    if (!r) throw new ArbiterError("not_found", "Unknown receipt.", 404);
+    if (!r) throw new ArbiterError("not_found", "Unknown receipt.");
     return { receipt: JSON.parse(r.payload), signature: r.signature, key_id: r.key_id };
   }
 
-  /** Verify a receipt against this arbiter's public key. Anyone can do the same offline with the JWKS. */
-  async verifyReceipt({ receipt, signature }) {
+  /**
+   * Verify a receipt against this arbiter's current and retired public keys. `key_id` (optional) names
+   * the only key to try. Anyone can do the same offline with the JWKS and each key's retired_at.
+   */
+  async verifyReceipt({ receipt, signature, key_id }) {
     if (!receipt || typeof signature !== "string") return { valid: false, reason: "receipt and signature are required" };
-    const { publicJwk } = await this.key();
+    const kids = key_id === undefined ? (await this.jwks()).keys.map((k) => k.kid) : [key_id];
     let valid = false;
-    try { valid = await verifyPayload(publicJwk, receipt, signature); } catch { valid = false; }
+    for (const kid of kids) valid ||= await this.verifyRecord(receipt, signature, kid, RECEIPT_TYPE);
     if (!valid) return { valid: false, reason: "signature does not match this arbiter's key" };
     const stored = await this.q("SELECT 1 FROM receipts WHERE id = ?", receipt.receipt_id).first();
     return { valid: true, recorded: Boolean(stored), receipt_id: receipt.receipt_id };

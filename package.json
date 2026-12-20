@@ -4,11 +4,17 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
     "test": "node --no-warnings --test arbiter/test/*.test.mjs sites/oja/tests/*.test.mjs",
     "dev:arbiter": "cd arbiter && wrangler dev --local",
     "seed": "node arbiter/scripts/seed.mjs",
     "e2e": "node arbiter/scripts/e2e.mjs",
-    "test:worker": "node arbiter/scripts/worker-harness.mjs"
+    "test:worker": "node arbiter/scripts/worker-harness.mjs",
+    "deploy:arbiter": "node arbiter/scripts/deploy.mjs",
+    "deploy:oja": "node scripts/deploy-oja.mjs",
+    "build:oja": "node scripts/build-oja.mjs",
+    "test:m2": "node --test arbiter/test/m2/*.test.mjs",
+    "test:migrations-d1": "node arbiter/scripts/migrations-d1-check.mjs"
   },
   "keywords": [],
   "author": "",

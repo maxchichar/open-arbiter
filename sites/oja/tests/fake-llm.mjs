@@ -27,7 +27,7 @@ function decide(messages) {
   }
   if (/rice/i.test(lastUser)) {
     if (!called("website_get_market_state")) return call("website_get_market_state", {});
-    if (!called("website_negotiate")) return call("website_negotiate", { sku: "rice-50kg", quantity: 2, max_total: 170000, deliver_within_hours: 48 });
+    if (!called("website_negotiate")) return call("website_negotiate", { sku: "rice-50kg", quantity: 2, max_total: 170000, deliver_within_hours: Number(lastUser.match(/within (\d+) hours/)?.[1] ?? 48) });
     const offers = [...last.content.matchAll(/"seller":\s*"([^"]+)"[^}]*?"total":\s*(\d+)[^}]*?"saving":\s*(\d+)/g)];
     if (!offers.length) return { text: `No agreement this time. ${last.content.slice(0, 120)}` };
     return { text: `| Seller | Total | Saving |\n|---|---|---|\n${offers.map((o) => `| ${o[1]} | ₦${Number(o[2]).toLocaleString()} | ₦${Number(o[3]).toLocaleString()} |`).join("\n")}\n\nWhich one would you like?` };

@@ -1,0 +1,18 @@
+
+> open-arbiter@1.0.0 test:m2
+> node --test arbiter/test/m2/*.test.mjs
+
+✔ HEAD's migrations: v0.0's own tests pass against the migrated database (2249.497587ms)
+✔ negative: a migration that drops a column v0.0 reads is caught (1899.803449ms)
+✔ negative: an 'additive' column on a table v0.0 inserts positionally is caught (1758.190905ms)
+✔ default: every release tag is checked (1300.055637ms)
+✔ an unknown ref is a usage error, not a pass (82.539093ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7419.020762
+exit: 0
