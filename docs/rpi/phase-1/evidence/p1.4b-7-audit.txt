@@ -1,0 +1,5 @@
+full chain from genesis: ok true events 35
+incremental verify: ok true done true
+public audit status: ok | checkpoint: none yet (no cron run so far)
+health: 200 ok true kid 07b28474641bdfb3 worker 1278f268-d858-4aab-b65f-2d9b24525e9b
+exit: 0

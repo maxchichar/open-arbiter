@@ -95,7 +95,7 @@ Each AC is a test or a recorded check, and it fails first where possible. Red an
 
 ### P1.1: environments, per-environment signing keys and secrets
 
-**State (2026-11-27):** done except AC-1.7 (key rotation, needs P1.4b/A2). Staging D1, KV and secrets created under A1; `wrangler secret list` shows the three names ([`evidence/p1.1-summary.md`](evidence/p1.1-summary.md), [`evidence/p1.1-staging-resources.md`](evidence/p1.1-staging-resources.md)). The stub Worker is unreachable (no workers.dev subdomain; owner chooses one at A2). Design as built: the top-level `wrangler.toml` is local only; `secrets.required` per environment; `preview_urls = false`; Oja environments come from `sites/oja/environments.json` through `npm run build:oja -- <env>` (output `dist/oja-<env>/`, which P1.4a deploys).
+**State (2026-12-20):** done; AC-1.7 ran on staging ([evidence](evidence/p1.4b-summary.md)). Staging D1, KV and secrets created under A1; `wrangler secret list` shows the three names ([`evidence/p1.1-summary.md`](evidence/p1.1-summary.md), [`evidence/p1.1-staging-resources.md`](evidence/p1.1-staging-resources.md)). The stub Worker is unreachable (no workers.dev subdomain; owner chooses one at A2). Design as built: the top-level `wrangler.toml` is local only; `secrets.required` per environment; `preview_urls = false`; Oja environments come from `sites/oja/environments.json` through `npm run build:oja -- <env>` (output `dist/oja-<env>/`, which P1.4a deploys).
 
 | ID | Given / When / Then | Verification |
 | --- | --- | --- |
@@ -147,7 +147,7 @@ Read-only review of `agentic-web` `d67755e..origin/main` (60 commits on 2026-11-
 
 ### P1.4: deploys, ADR 0004
 
-**State (2026-12-20):** P1.4a is built and rehearsed locally; nothing is deployed. The commands for A2, and what blocks them, are in [`p1.4-plan.md`](p1.4-plan.md).
+**State (2026-12-20):** P1.4a, P1.4b and AC-1.7 are done on staging ([evidence](evidence/p1.4b-summary.md)). Open: P1.4d (CI deploys) and P1.4c (production, with AC-4.12 first).
 
 **P1.4a: Oja on Workers static assets** (owner decision 1)
 
