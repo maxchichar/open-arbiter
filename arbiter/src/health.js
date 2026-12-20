@@ -36,17 +36,17 @@ export function signingJwkOf(env) {
 }
 
 /**
- * ARBITER_RETIRED_KEYS: a JSON list of public keys with retired_at, put there by deploy.mjs from
+ * ARBITER_VERIFY_KEYS: a JSON list of the environment's pinned public keys (retired_at optional), put there by deploy.mjs from
  * sites/oja/environments.json. Malformed is misconfigured: skipping a key would fail its records and raise a rewind.
  */
-export function retiredKeysOf(env) {
-  const raw = env?.ARBITER_RETIRED_KEYS;
+export function verifyKeysOf(env) {
+  const raw = env?.ARBITER_VERIFY_KEYS;
   if (raw === undefined || raw === null || raw === "") return [];
   let keys;
   try { keys = JSON.parse(raw); } catch { keys = null; }
-  const ok = Array.isArray(keys) && keys.every((k) => k && Object.keys(k).sort().join() === "crv,kid,kty,retired_at,x,y"
-    && k.kty === "EC" && k.crv === "P-256" && [k.kid, k.x, k.y].every((v) => typeof v === "string" && v) && retiredAtMs(k.retired_at) > 0);
-  if (!ok) throw new ArbiterError("misconfigured", "Signing key not configured.", { reason: "retired_keys_invalid" });
+  const ok = Array.isArray(keys) && keys.every((k) => k && Object.keys(k).filter((f) => f !== "retired_at").sort().join() === "crv,kid,kty,x,y"
+    && k.kty === "EC" && k.crv === "P-256" && [k.kid, k.x, k.y].every((v) => typeof v === "string" && v) && (!("retired_at" in k) || retiredAtMs(k.retired_at) > 0));
+  if (!ok) throw new ArbiterError("misconfigured", "Signing key not configured.", { reason: "verify_keys_invalid" });
   return keys;
 }
 
@@ -57,7 +57,7 @@ const FAILURES = {
   schema_outdated: (o) => new ArbiterError("schema_outdated", "The database has never been migrated.", o),
   migrations_pending: (o) => new ArbiterError("migrations_pending", "A migration this arbiter needs has not been applied.", o),
   key_missing: (o) => new ArbiterError("key_missing", "No signing key is configured.", o),
-  key_invalid: (o) => new ArbiterError("key_invalid", "The signing key secret is not a private P-256 JWK, or the retired key list is malformed.", o),
+  key_invalid: (o) => new ArbiterError("key_invalid", "The signing key secret is not a private P-256 JWK, or the verify key list is malformed.", o),
   key_retired: (o) => new ArbiterError("key_retired", "The signing key is past its own retired_at.", o),
   key_dev_in_deployed_env: (o) => new ArbiterError("key_dev_in_deployed_env", "DEV=1 is set in a deployed environment.", o),
 };
@@ -130,9 +130,9 @@ async function runChecks(db, env, now) {
     out.key.source = "dev";
     fail("key_dev_in_deployed_env");
   } else {
-    let jwk = null, retired = [];
+    let jwk = null, listed = [];
     try {
-      retired = retiredKeysOf(env);
+      listed = verifyKeysOf(env);
       jwk = signingJwkOf(env);
     } catch {
       out.key.source = "secret";
@@ -140,8 +140,8 @@ async function runChecks(db, env, now) {
     }
     if (jwk) {
       out.key = { loaded: true, kid: await keyId(publicFromPrivate(jwk)), source: "secret" };
-      const own = retired.find((k) => k.kid === out.key.kid);
-      if (own && now >= retiredAtMs(own.retired_at)) fail("key_retired");
+      const own = listed.find((k) => k.kid === out.key.kid);
+      if (own && "retired_at" in own && now >= retiredAtMs(own.retired_at)) fail("key_retired");
     } else if (out.key.source === null && env?.DEV === "1") {
       out.key.source = "dev"; // local only: generated on first signature
       if (devKid) out.key = { loaded: true, kid: devKid, source: "dev" };

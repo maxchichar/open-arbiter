@@ -30,7 +30,7 @@ async function rotated() {
   const retired = [{ ...A.pub, retired_at: iso(RETIRED) }];
   return { A, B, DB, store, env, retired, at: (t) => { now = t; },
     before: new Arbiter(DB, { signingJwk: A.jwk, clock }),
-    after: new Arbiter(DB, { signingJwk: B.jwk, clock, retiredKeys: retired }) };
+    after: new Arbiter(DB, { signingJwk: B.jwk, clock, verifyKeys: [...retired, B.pub] }) };
 }
 let n = 0;
 async function deal(arb) {
@@ -105,11 +105,11 @@ test("an anchor signed by a retired key at or after retired_at, or by an unknown
 
 test("a signing key past its own retired_at signs nothing: accept and cron refuse, and nothing is written", async () => {
   const r = await rotated();
-  const stale = new Arbiter(r.DB, { signingJwk: r.A.jwk, clock: () => RETIRED, retiredKeys: r.retired });
+  const stale = new Arbiter(r.DB, { signingJwk: r.A.jwk, clock: () => RETIRED, verifyKeys: r.retired });
   await assert.rejects(() => deal(stale), (e) => e.code === "misconfigured" && e.reason === "signing_key_retired");
   assert.equal(r.DB.raw.prepare("SELECT COUNT(*) AS n FROM receipts").get().n, 0);
   assert.deepEqual(await runAuditCron(stale, r.env, RETIRED * 1000), { outcome: "misconfigured", reason: "signing_key_retired" });
-  const early = new Arbiter(r.DB, { signingJwk: r.A.jwk, clock: () => RETIRED - 1, retiredKeys: r.retired });
+  const early = new Arbiter(r.DB, { signingJwk: r.A.jwk, clock: () => RETIRED - 1, verifyKeys: r.retired });
   assert.equal((await deal(early)).key_id, r.A.pub.kid, "until then it still signs, so the list can ship before the switch");
 });
 
@@ -117,7 +117,7 @@ test("over HTTP: the JWKS lists both keys, /health names a retired signing key, 
   const A = await pair(), B = await pair();
   const past = { ...A.pub, retired_at: "2026-01-01T00:00:00Z" };
   const call = async (path, over) => {
-    const env = { DB: memoryD1(), ADMIN_TOKEN: "adm", BUYER_SALT: "s", ENVIRONMENT: "staging", IP_LIMIT_PER_60S: "1000", ARBITER_SIGNING_JWK: JSON.stringify(B.jwk), ARBITER_RETIRED_KEYS: JSON.stringify([past]), ...over };
+    const env = { DB: memoryD1(), ADMIN_TOKEN: "adm", BUYER_SALT: "s", ENVIRONMENT: "staging", IP_LIMIT_PER_60S: "1000", ARBITER_SIGNING_JWK: JSON.stringify(B.jwk), ARBITER_VERIFY_KEYS: JSON.stringify([past]), ...over };
     let res;
     await captureLogs(async () => { res = await worker.fetch(new Request(`https://arb.test${path}`, { headers: { "cf-connecting-ip": "198.51.100.9" } }), env); });
     return { status: res.status, data: await res.json() };
@@ -127,8 +127,35 @@ test("over HTTP: the JWKS lists both keys, /health names a retired signing key, 
   assert.equal((await call("/health")).status, 200);
   const stale = await call("/health", { ARBITER_SIGNING_JWK: JSON.stringify(A.jwk) });
   assert.deepEqual([stale.status, stale.data.error], [503, "key_retired"]);
-  for (const bad of ["{", "{}", JSON.stringify([A.pub]), JSON.stringify([{ ...past, retired_at: "yesterday" }]), JSON.stringify([{ ...past, d: "x" }])]) {
-    assert.equal((await call("/.well-known/jwks.json", { ARBITER_RETIRED_KEYS: bad })).data.error, "misconfigured", bad.slice(0, 20));
-    assert.equal((await call("/health", { ARBITER_RETIRED_KEYS: bad })).data.error, "key_invalid");
+  for (const bad of ["{", "{}", JSON.stringify([{ ...past, retired_at: "yesterday" }]), JSON.stringify([{ ...past, retired_at: null }]), JSON.stringify([{ ...past, d: "x" }])]) {
+    assert.equal((await call("/.well-known/jwks.json", { ARBITER_VERIFY_KEYS: bad })).data.error, "misconfigured", bad.slice(0, 20));
+    assert.equal((await call("/health", { ARBITER_VERIFY_KEYS: bad })).data.error, "key_invalid");
   }
+});
+
+test("AC-4.12: switching to B before A has a retired_at leaves no gap; setting it later only adds the time limit", async () => {
+  const r = await rotated();
+  const old = await deal(r.before);
+  assert.equal((await cron(r, r.before, T0 + 10)).outcome, "checkpoint");
+  const gap = new Arbiter(r.DB, { signingJwk: r.B.jwk, clock: () => T0 + 20, verifyKeys: [r.A.pub, r.B.pub] });
+  assert.equal((await gap.verifyReceipt(old)).valid, true);
+  assert.equal((await cron(r, gap, T0 + 20)).outcome, "unchanged", "no false rewind");
+  assert.equal((await deal(gap)).key_id, r.B.pub.kid);
+  assert.equal((await cron(r, gap, T0 + 30)).outcome, "checkpoint");
+  assert.deepEqual((await gap.jwks()).keys.map((k) => k.kid), [r.B.pub.kid, r.A.pub.kid]);
+  // Then A gets its retired_at: the old receipt still verifies, a later one by A does not.
+  assert.equal((await r.after.verifyReceipt(old)).valid, true);
+  const late = { ...old.receipt, issued_at: RETIRED };
+  const forged = { receipt: late, signature: await signPayload(r.A.jwk, late), key_id: r.A.pub.kid };
+  assert.equal((await r.after.verifyReceipt(forged)).valid, false);
+});
+
+test("AC-4.12: B can be listed before it signs, and a key in no list verifies nothing", async () => {
+  const r = await rotated();
+  const ready = new Arbiter(r.DB, { signingJwk: r.A.jwk, clock: () => T0, verifyKeys: [r.A.pub, r.B.pub] });
+  assert.equal((await deal(ready)).key_id, r.A.pub.kid);
+  const { receipt } = await deal(ready);
+  const sign = async (k) => ({ receipt, signature: await signPayload(k.jwk, receipt), key_id: k.pub.kid });
+  assert.equal((await ready.verifyReceipt(await sign(r.B))).valid, true);
+  assert.equal((await ready.verifyReceipt(await sign(await pair()))).valid, false);
 });

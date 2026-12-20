@@ -27,7 +27,7 @@ export const ERRORS = Object.freeze({
   schema_outdated: { status: 503, meaning: "/health: the database has no migrations table; it was never migrated." },
   migrations_pending: { status: 503, meaning: "/health: a migration this Worker needs is not applied; it refuses writes until it is." },
   key_missing: { status: 503, meaning: "/health: no ARBITER_SIGNING_JWK secret, so the arbiter cannot sign receipts." },
-  key_invalid: { status: 503, meaning: "/health: ARBITER_SIGNING_JWK is not a private P-256 JWK, or ARBITER_RETIRED_KEYS is malformed." },
+  key_invalid: { status: 503, meaning: "/health: ARBITER_SIGNING_JWK is not a private P-256 JWK, or ARBITER_VERIFY_KEYS is malformed." },
   key_retired: { status: 503, meaning: "/health: the signing key is listed as retired and its retired_at has passed, so the arbiter refuses to sign." },
   key_dev_in_deployed_env: { status: 503, meaning: "/health: DEV=1 is set in staging or production; it must never be deployed." },
 });

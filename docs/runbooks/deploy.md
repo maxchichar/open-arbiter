@@ -39,12 +39,13 @@ Template and tests: `arbiter/test/fixtures/rebuild-mandates.sql`, `arbiter/test/
 `npx wrangler whoami` must show the Open Arbiter account, and `npx wrangler secret list --env <env>` in `arbiter/` must list the three secrets. Set `CLOUDFLARE_ACCOUNT_ID` to that account for every command. `npm run deploy:oja -- <env>` refuses without it.
 
 ### R5. Rotate the signing key (A → B)
-1. Make B outside the repo (`keygen.mjs --out …`; production: back it up first, R1). In `sites/oja/environments.json`, add B's public half and give A a `retired_at` about 30 minutes ahead. Commit.
-2. Deploy Oja, then the arbiter. Both now know A and B, and A still signs.
-3. **Before `retired_at`:** `npx wrangler secret put ARBITER_SIGNING_JWK --env <env> < <key B>`. If you miss it, the arbiter refuses to sign (503 `key_retired`) until B is set.
+1. Make B outside the repo (`keygen.mjs --out …`; production: back it up first, R1). Add B's public half to `sites/oja/environments.json`, without a `retired_at` on A. PR, CI, merge.
+2. Deploy Oja, then the arbiter. Both accept A and B; A still signs.
+3. `npx wrangler secret put ARBITER_SIGNING_JWK --env <env> < <key B>`. There is no deadline.
 4. `/health` shows B's `kid`. A receipt from before the switch and a new one both verify in the page. After the next 02:00 UTC run the checkpoint is signed by B and `/health` is still 200.
+5. In a second PR, give A a `retired_at` later than the switch. Deploy Oja and the arbiter. A's older records still verify; anything it signs from then on does not.
 
-**Why this order:** the arbiter is told only about keys that have a `retired_at`. Switching to B before A has one leaves a gap in which A's receipts fail at `/v1/receipts/verify` and a cron run raises a false rewind. AC-4.12 (before production) removes the gap with a verify-only key list; update this step then. Allow time for the PR and CI, and abort before step 2 if under 30 minutes remain.
+**Never skip step 2:** a key in neither side's list verifies nothing, so signing with B before both sides list it makes its receipts fail. If A signs past its own `retired_at` (a secret put back by mistake), the arbiter refuses (503 `key_retired`).
 
 A compromised key is different: its holder can backdate `issued_at`. Remove the key instead of retiring it, and expect its old receipts to stop verifying.
 
@@ -58,7 +59,7 @@ Run each step on its own and read its exit status, or put the steps in a file th
    - `schema_outdated`: the database was never migrated. Run the migrations (R3 above), then recheck.
    - `migrations_pending`: a migration this Worker needs is not applied, so writes are refused. Migrate (R3), then recheck. Never roll the Worker back instead (ADR 0005).
    - `key_missing`: `ARBITER_SIGNING_JWK` is not set: `wrangler secret put ARBITER_SIGNING_JWK --env <env>`.
-   - `key_invalid`: the secret is not a private P-256 JWK. Put the right one (R1 backup).
+   - `key_invalid`: the secret is not a private P-256 JWK (put the right one, R1 backup), or `ARBITER_VERIFY_KEYS` is malformed (redeploy with `deploy:arbiter`).
    - `key_retired`: the signing key's `retired_at` has passed. Finish the rotation (R5 step 3).
    - `key_dev_in_deployed_env`: `DEV=1` is set in a deployed environment. Remove it at once (`wrangler secret delete DEV --env <env>`) and redeploy.
 2. Oja's seller console (`/vendor`) shows the same check in its status line: "Arbiter healthy · signing key <kid> · database at <migration>".

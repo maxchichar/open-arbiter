@@ -1,0 +1,272 @@
+TAP version 13
+# Subtest: no environment, an unknown one or the empty top level is refused
+ok 1 - no environment, an unknown one or the empty top level is refused
+  ---
+  duration_ms: 2.259871
+  type: 'test'
+  ...
+# Subtest: staging deploys with --env staging
+ok 2 - staging deploys with --env staging
+  ---
+  duration_ms: 0.875885
+  type: 'test'
+  ...
+# Subtest: production needs --confirm-production (owner approval A3 is still required; this only stops slips)
+ok 3 - production needs --confirm-production (owner approval A3 is still required; this only stops slips)
+  ---
+  duration_ms: 0.249121
+  type: 'test'
+  ...
+# Subtest: unknown flags are refused rather than passed to wrangler
+ok 4 - unknown flags are refused rather than passed to wrangler
+  ---
+  duration_ms: 0.251755
+  type: 'test'
+  ...
+# Subtest: an environment whose ids are still placeholders is refused, except for a dry run
+ok 5 - an environment whose ids are still placeholders is refused, except for a dry run
+  ---
+  duration_ms: 0.283676
+  type: 'test'
+  ...
+# Subtest: the CLI exits 2 without an environment, before starting wrangler
+ok 6 - the CLI exits 2 without an environment, before starting wrangler
+  ---
+  duration_ms: 1128.009577
+  type: 'test'
+  ...
+# Subtest: the checked-in wrangler.toml still has placeholder ids (resources are created at approval A1/A3)
+ok 7 - the checked-in wrangler.toml still has placeholder ids (resources are created at approval A1/A3)
+  ---
+  duration_ms: 14.24312
+  type: 'test'
+  ...
+# Subtest: a deploy passes the git commit as GIT_SHA and as the version tag
+ok 8 - a deploy passes the git commit as GIT_SHA and as the version tag
+  ---
+  duration_ms: 0.452445
+  type: 'test'
+  ...
+# Subtest: every key pinned for the environment goes to the Worker as ARBITER_VERIFY_KEYS
+not ok 9 - every key pinned for the environment goes to the Worker as ARBITER_VERIFY_KEYS
+  ---
+  duration_ms: 2.154903
+  type: 'test'
+  location: '/home/maxchichar/open-arbiter/arbiter/test/deploy-script.test.mjs:62:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        '--var',
+    +   'ARBITER_RETIRED_KEYS:[{"kid":"old","kty":"EC","crv":"P-256","x":"x","y":"y","retired_at":"2026-12-20T18:00:00Z"}]'
+    -   'ARBITER_VERIFY_KEYS:[{"kid":"old","kty":"EC","crv":"P-256","x":"x","y":"y","retired_at":"2026-12-20T18:00:00Z"},{"kid":"k","kty":"EC","crv":"P-256","x":"x","y":"y"}]'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '--var'
+    1: 'ARBITER_VERIFY_KEYS:[{"kid":"old","kty":"EC","crv":"P-256","x":"x","y":"y","retired_at":"2026-12-20T18:00:00Z"},{"kid":"k","kty":"EC","crv":"P-256","x":"x","y":"y"}]'
+  actual:
+    0: '--var'
+    1: 'ARBITER_RETIRED_KEYS:[{"kid":"old","kty":"EC","crv":"P-256","x":"x","y":"y","retired_at":"2026-12-20T18:00:00Z"}]'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/deploy-script.test.mjs:67:10)
+    Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+    Test.run (node:internal/test_runner/test:1446:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+    Test.postRun (node:internal/test_runner/test:1588:19)
+    Test.run (node:internal/test_runner/test:1511:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+  ...
+# Subtest: an old receipt verifies after rotation, at the arbiter and in the browser; new ones use the new key
+not ok 10 - an old receipt verifies after rotation, at the arbiter and in the browser; new ones use the new key
+  ---
+  duration_ms: 29.037652
+  type: 'test'
+  location: '/home/maxchichar/open-arbiter/arbiter/test/rotation.test.mjs:46:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/rotation.test.mjs:51:10)
+    async Test.run (node:internal/test_runner/test:1453:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3)
+  ...
+# Subtest: a receipt signed by a retired key at or after retired_at, or with no issue time, is refused
+not ok 11 - a receipt signed by a retired key at or after retired_at, or with no issue time, is refused
+  ---
+  duration_ms: 9.764465
+  type: 'test'
+  location: '/home/maxchichar/open-arbiter/arbiter/test/rotation.test.mjs:60:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    arbiter, issued_at 1800000999
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/rotation.test.mjs:67:12)
+    async Test.run (node:internal/test_runner/test:1453:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+  ...
+# Subtest: the key named by kid decides: a genuine signature under another kid is refused
+ok 12 - the key named by kid decides: a genuine signature under another kid is refused
+  ---
+  duration_ms: 8.739919
+  type: 'test'
+  ...
+# Subtest: no false rewind after rotation: the cron accepts the old checkpoint and publishes the next with the new key
+not ok 13 - no false rewind after rotation: the cron accepts the old checkpoint and publishes the next with the new key
+  ---
+  duration_ms: 9.826121
+  type: 'test'
+  location: '/home/maxchichar/open-arbiter/arbiter/test/rotation.test.mjs:80:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'rewound'
+    - 'unchanged'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'unchanged'
+  actual: 'rewound'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/rotation.test.mjs:84:10)
+    async Test.run (node:internal/test_runner/test:1453:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+  ...
+# Subtest: an anchor signed by a retired key at or after retired_at, or by an unknown key, is still a rewind alarm
+ok 14 - an anchor signed by a retired key at or after retired_at, or by an unknown key, is still a rewind alarm
+  ---
+  duration_ms: 21.764164
+  type: 'test'
+  ...
+# Subtest: a signing key past its own retired_at signs nothing: accept and cron refuse, and nothing is written
+not ok 15 - a signing key past its own retired_at signs nothing: accept and cron refuse, and nothing is written
+  ---
+  duration_ms: 6.61375
+  type: 'test'
+  location: '/home/maxchichar/open-arbiter/arbiter/test/rotation.test.mjs:106:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/rotation.test.mjs:109:3)
+    async Test.run (node:internal/test_runner/test:1453:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+  ...
+# Subtest: over HTTP: the JWKS lists both keys, /health names a retired signing key, and a malformed list fails closed
+not ok 16 - over HTTP: the JWKS lists both keys, /health names a retired signing key, and a malformed list fails closed
+  ---
+  duration_ms: 41.376763
+  type: 'test'
+  location: '/home/maxchichar/open-arbiter/arbiter/test/rotation.test.mjs:116:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        [
+          '9ca89d0553662473',
+          undefined
+        ],
+    -   [
+    -     '1959dce709d1ed22',
+    -     '2026-01-01T00:00:00Z'
+    -   ]
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      0: '9ca89d0553662473'
+    1:
+      0: '1959dce709d1ed22'
+      1: '2026-01-01T00:00:00Z'
+  actual:
+    0:
+      0: '9ca89d0553662473'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/rotation.test.mjs:126:10)
+    async Test.run (node:internal/test_runner/test:1453:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+  ...
+# Subtest: AC-4.12: switching to B before A has a retired_at leaves no gap; setting it later only adds the time limit
+not ok 17 - AC-4.12: switching to B before A has a retired_at leaves no gap; setting it later only adds the time limit
+  ---
+  duration_ms: 9.626164
+  type: 'test'
+  location: '/home/maxchichar/open-arbiter/arbiter/test/rotation.test.mjs:136:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/rotation.test.mjs:141:10)
+    async Test.run (node:internal/test_runner/test:1453:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+  ...
+# Subtest: AC-4.12: B can be listed before it signs, and a key in no list verifies nothing
+not ok 18 - AC-4.12: B can be listed before it signs, and a key in no list verifies nothing
+  ---
+  duration_ms: 10.370971
+  type: 'test'
+  location: '/home/maxchichar/open-arbiter/arbiter/test/rotation.test.mjs:153:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/rotation.test.mjs:159:10)
+    async Test.run (node:internal/test_runner/test:1453:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 10
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2324.708897
+exit: 1

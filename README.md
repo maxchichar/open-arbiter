@@ -116,7 +116,7 @@ Every error is JSON `{"error": "<code>", "message": "...", "request_id": "..."}`
 | `schema_outdated` | 503 | /health: the database has no migrations table; it was never migrated. |
 | `migrations_pending` | 503 | /health: a migration this Worker needs is not applied; it refuses writes until it is. |
 | `key_missing` | 503 | /health: no ARBITER_SIGNING_JWK secret, so the arbiter cannot sign receipts. |
-| `key_invalid` | 503 | /health: ARBITER_SIGNING_JWK is not a private P-256 JWK, or ARBITER_RETIRED_KEYS is malformed. |
+| `key_invalid` | 503 | /health: ARBITER_SIGNING_JWK is not a private P-256 JWK, or ARBITER_VERIFY_KEYS is malformed. |
 | `key_retired` | 503 | /health: the signing key is listed as retired and its retired_at has passed, so the arbiter refuses to sign. |
 | `key_dev_in_deployed_env` | 503 | /health: DEV=1 is set in staging or production; it must never be deployed. |
 
