@@ -70,8 +70,8 @@ export class Arbiter {
    * @param db D1Database (or the Node adapter in test/sqlite-d1.mjs)
    * @param opts.clock () => seconds since epoch
    * @param opts.signingJwk private ECDSA P-256 JWK
-   * @param opts.retiredKeys public JWKs {kid, kty, crv, x, y, retired_at} that still verify records
-   *   issued before their retired_at, and never sign at or after it
+   * @param opts.verifyKeys public JWKs {kid, kty, crv, x, y, retired_at?} that verify records besides the
+   *   signing key. One with a retired_at verifies only records issued before it, and never signs at or after it
    * @param opts.allowGeneratedKey local development only: with no signingJwk, generate a key and
    *   keep it in the db. Otherwise a missing key fails closed ("misconfigured").
    * @param opts.random () => [0, 1), jitter for audit-chain retries; tests pass a seeded PRNG
@@ -79,14 +79,14 @@ export class Arbiter {
    *   schema was already checked. The Worker passes one module-level set, so the check runs once per
    *   database binding per instance instead of once per write. Defaults to a per-Arbiter set.
    */
-  constructor(db, { clock = () => Math.floor(Date.now() / 1000), signingJwk, retiredKeys = [], allowGeneratedKey = false, random = Math.random, schemaVerified = new WeakSet(), mandateCap = MANDATE_CAP_DEFAULT } = {}) {
+  constructor(db, { clock = () => Math.floor(Date.now() / 1000), signingJwk, verifyKeys = [], allowGeneratedKey = false, random = Math.random, schemaVerified = new WeakSet(), mandateCap = MANDATE_CAP_DEFAULT } = {}) {
     this.db = db;
     this.mandateCap = mandateCap;
     this.schemaVerified = schemaVerified;
     this.clock = clock;
     this.random = random;
     this._signingJwk = signingJwk || null;
-    this._retired = retiredKeys;
+    this._verifyKeys = verifyKeys;
     this._allowGeneratedKey = allowGeneratedKey === true;
     this._key = null;
   }
@@ -123,31 +123,31 @@ export class Arbiter {
   /** The current key, for signing. Refuses once the key's own retired_at has passed (a missed or undone rotation). */
   async signingKey(atMs = this.clock() * 1000) {
     const key = await this.key();
-    const retired = this._retired.find((k) => k.kid === key.kid);
-    if (retired && !(atMs < retiredAtMs(retired.retired_at))) {
+    const listed = this._verifyKeys.find((k) => k.kid === key.kid);
+    if (listed && "retired_at" in listed && !(atMs < retiredAtMs(listed.retired_at))) {
       throw new ArbiterError("misconfigured", "Signing key not configured.", { reason: "signing_key_retired" });
     }
     return key;
   }
 
   /**
-   * Is `payload` a record of `type` signed by the key named `kid`? That is the current key, or a retired
-   * one if the record says it was issued before the key's retired_at.
+   * Is `payload` a record of `type` signed by the key named `kid`? That is the current key or a listed
+   * one; if the key has a retired_at, only for a record that says it was issued before it.
    */
   async verifyRecord(payload, signature, kid, type) {
     const { publicJwk } = await this.key();
-    const retired = this._retired.find((k) => k.kid === kid);
-    if (retired && !(issuedAtMs(payload) < retiredAtMs(retired.retired_at))) return false;
-    const jwk = kid === publicJwk.kid ? publicJwk : retired;
+    const listed = this._verifyKeys.find((k) => k.kid === kid);
+    if (listed && "retired_at" in listed && !(issuedAtMs(payload) < retiredAtMs(listed.retired_at))) return false;
+    const jwk = kid === publicJwk.kid ? publicJwk : listed;
     if (!jwk) return false;
     try { return await verifyPayload(jwk, payload, signature, type); } catch { return false; }
   }
 
-  /** The current key first, then the retired ones, each with its retired_at. */
+  /** The current key first, then the other listed ones, with their retired_at if they have one. */
   async jwks() {
     const { publicJwk } = await this.key();
-    const retired = this._retired.filter((k) => k.kid !== publicJwk.kid).map((k) => ({ ...k, alg: "ES256", use: "sig" }));
-    return { keys: [publicJwk, ...retired] };
+    const others = this._verifyKeys.filter((k) => k.kid !== publicJwk.kid).map((k) => ({ ...k, alg: "ES256", use: "sig" }));
+    return { keys: [publicJwk, ...others] };
   }
 
   /**

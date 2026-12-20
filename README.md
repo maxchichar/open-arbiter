@@ -69,7 +69,7 @@ There are two environments, `staging` and `production`, each its own Worker (`op
 cd arbiter
 npx wrangler d1 create open-arbiter-staging                      # paste the id into [[env.staging.d1_databases]]
 npx wrangler kv namespace create AUDIT_ANCHOR --env staging      # paste the id into [[env.staging.kv_namespaces]]
-npx wrangler d1 migrations apply open-arbiter-staging --env staging --remote   # after a Time Travel bookmark and premigrate-check (ADR 0005)
+(cd .. && npm run migrate:arbiter -- staging)                    # bookmark, premigrate check, then apply (runbook R3)
 npx wrangler secret put ADMIN_TOKEN --env staging
 npx wrangler secret put BUYER_SALT --env staging
 node scripts/keygen.mjs --out ~/keys/open-arbiter-staging.jwk    # outside the repo; one key per environment
@@ -116,7 +116,7 @@ Every error is JSON `{"error": "<code>", "message": "...", "request_id": "..."}`
 | `schema_outdated` | 503 | /health: the database has no migrations table; it was never migrated. |
 | `migrations_pending` | 503 | /health: a migration this Worker needs is not applied; it refuses writes until it is. |
 | `key_missing` | 503 | /health: no ARBITER_SIGNING_JWK secret, so the arbiter cannot sign receipts. |
-| `key_invalid` | 503 | /health: ARBITER_SIGNING_JWK is not a private P-256 JWK, or ARBITER_RETIRED_KEYS is malformed. |
+| `key_invalid` | 503 | /health: ARBITER_SIGNING_JWK is not a private P-256 JWK, or ARBITER_VERIFY_KEYS is malformed. |
 | `key_retired` | 503 | /health: the signing key is listed as retired and its retired_at has passed, so the arbiter refuses to sign. |
 | `key_dev_in_deployed_env` | 503 | /health: DEV=1 is set in staging or production; it must never be deployed. |
 

@@ -41,8 +41,8 @@ export function gitState(cwd = ARBITER_DIR) {
 /**
  * The wrangler arguments for argv, or throws with the reason. Pure apart from `ids`. With `git`,
  * the commit goes into the Worker as GIT_SHA (/health, log lines) and as the version tag; a dirty
- * tree is marked "-dirty" rather than hidden (P1.6). `keysOf(env)` gives the environment's pinned keys: the
- * ones with a retired_at go to the Worker as ARBITER_RETIRED_KEYS.
+ * tree is marked "-dirty" rather than hidden (P1.6). `keysOf(env)` gives the environment's pinned keys: all
+ * of them go to the Worker as ARBITER_VERIFY_KEYS, so either side of a rotation can come first (AC-4.12).
  */
 export function deployArgs(argv, ids, git, keysOf = () => []) {
   const [env, ...flags] = argv;
@@ -65,12 +65,12 @@ export function deployArgs(argv, ids, git, keysOf = () => []) {
     const mark = git.dirty ? "-dirty" : "";
     out.push("--var", `GIT_SHA:${git.sha}${mark}`, "--tag", `${git.sha.slice(0, 12)}${mark}`);
   }
-  const retired = keysOf(env).filter((k) => "retired_at" in k);
-  if (retired.length) out.push("--var", `ARBITER_RETIRED_KEYS:${JSON.stringify(retired)}`);
+  const keys = keysOf(env);
+  if (keys.length) out.push("--var", `ARBITER_VERIFY_KEYS:${JSON.stringify(keys)}`);
   return out;
 }
 
-/** One list of keys for both sides: what Oja pins is what the arbiter retires. Validated as in the Oja build. */
+/** One list of keys for both sides: what Oja pins is what the arbiter verifies with. Validated as in the Oja build. */
 async function pinnedKeys() {
   const { validateEnvironments, verifyKids } = await import("../../scripts/build-oja.mjs");
   const envs = JSON.parse(readFileSync(join(ARBITER_DIR, "..", "sites", "oja", "environments.json"), "utf8"));

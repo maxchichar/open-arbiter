@@ -59,11 +59,11 @@ test("a deploy passes the git commit as GIT_SHA and as the version tag", () => {
   assert.throws(() => deployArgs(["staging"], ids(REAL), { sha: "not-a-sha", dirty: false }), /git commit/);
 });
 
-test("the environment's retired keys go to the Worker as ARBITER_RETIRED_KEYS", () => {
+test("every key pinned for the environment goes to the Worker as ARBITER_VERIFY_KEYS", () => {
   const key = { kid: "k", kty: "EC", crv: "P-256", x: "x", y: "y" };
   const old = { ...key, kid: "old", retired_at: "2026-12-20T18:00:00Z" };
-  const keys = { staging: [old, key], production: [key] };
+  const keys = { staging: [old, key], production: [] };
   const args = (env) => deployArgs([env, "--dry-run"], ids(REAL), null, (e) => keys[e]);
-  assert.deepEqual(args("staging").slice(-2), ["--var", `ARBITER_RETIRED_KEYS:${JSON.stringify([old])}`]);
+  assert.deepEqual(args("staging").slice(-2), ["--var", `ARBITER_VERIFY_KEYS:${JSON.stringify([old, key])}`]);
   assert.ok(!args("production").includes("--var"));
 });

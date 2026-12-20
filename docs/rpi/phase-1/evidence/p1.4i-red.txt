@@ -1,0 +1,26 @@
+✖ a database with no tables has no findings; Cloudflare's own _cf_ tables do not count (2.107252ms)
+✔ any other table means the database is not new, so a missing schema is still a finding (3.315716ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 93.532787
+
+✖ failing tests:
+
+test at arbiter/test/premigrate-empty.test.mjs:7:1
+✖ a database with no tables has no findings; Cloudflare's own _cf_ tables do not count (2.107252ms)
+  Error: no such table: mandates
+      at file:///home/maxchichar/open-arbiter/arbiter/scripts/premigrate-check.mjs:41:54
+      at premigrateFindings (file:///home/maxchichar/open-arbiter/arbiter/scripts/premigrate-check.mjs:36:63)
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/premigrate-empty.test.mjs:9:20)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }
+exit: 1
