@@ -1,0 +1,5 @@
+Add your key in the browser window (AI model settings). Waiting up to 10 minutes; do not send a message yourself.
+In use: api.otari.ai · fake-1
+provider rate limit (HTTP 429): waiting 2 s, then sending the message once more
+FAILED at: negotiate: the provider answered 429 (rate limit) again after one wait; try again in a few minutes
+exit: 1

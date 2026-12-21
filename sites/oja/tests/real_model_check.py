@@ -10,6 +10,9 @@ names, times, the model line and the receipt id, never page text or a traceback,
 messages include the page's form fields. The key is gone when the window closes. Staging only: it accepts an offer.
 OJA_FAKE=1 rehearses it headless, with tests/fake-llm.mjs on :8799 in place of the provider.
 OJA_FAKE=fail forces a failure with a made-up key in the form; the output must not contain the key.
+OJA_FAKE=429 makes the provider answer 429, with a made-up org id in the body, until the script has waited and
+sent the message again; the output must not contain the org id. OJA_FAKE=429twice keeps answering 429: the script must
+stop after its one retry.
 """
 import json
 import os
@@ -28,11 +31,22 @@ SITE = sys.argv[1].rstrip("/")
 assert "production" not in SITE, "staging only"
 FAKE = os.environ.get("OJA_FAKE", "")  # a mode, not a key
 FAKE_KEY = "made-up-key-0123456789abcdef-WXYZ"
-LIMIT = 90  # seconds the runtime gives one message's agents; time on a dialog does not count
+LIMIT = 90  # seconds the runtime allows a model call; reported per call, apart from the waits for a dialog
+DIALOG_WAIT = 300  # how long to wait for a dialog: provider rate-limit waits count here, so it is not a limit
+RETRY_WAIT = 2 if FAKE else 60  # after a 429 ends a message without a dialog, wait this long and send it once more
 CHAT = "#ns-msgs .ns-msg.bot"
 
 
 STEP = ["start"]
+FAKE_ORG = "org_FAKEORG0123456789"  # OJA_FAKE=429: a made-up org id in the 429 body; the output must not contain it
+THROTTLE = [FAKE in ("429", "429twice")]  # the fake provider answers 429: until the script has waited once (429), or always (429twice)
+
+
+def fake_provider(route):
+    if THROTTLE[0] and route.request.url.endswith("/chat/completions"):
+        body = {"error": {"message": f"Rate limit reached for model in organization {FAKE_ORG} on tokens per minute (TPM): Limit 8000", "type": "tokens"}}
+        return route.fulfill(status=429, headers={"content-type": "application/json", "retry-after": "0"}, body=json.dumps(body))
+    return route.fulfill(response=route.fetch(url="http://127.0.0.1:8799" + urlparse(route.request.url).path))
 
 
 class Failed(Exception):
@@ -43,16 +57,55 @@ def step(name):
     STEP[0] = name
 
 
+CALLS = {"open": {}, "seconds": [], "429": 0}  # model calls to the provider: timings and statuses only
+
+
+def watch_model_calls(page):
+    """Time each model request; never read its URL beyond the path, its headers or its body."""
+    is_call = lambda r: r.method == "POST" and urlparse(r.url).path.endswith("/chat/completions")
+    def started(r):
+        if is_call(r):
+            CALLS["open"][r] = time.monotonic()
+    def ended(r):
+        t = CALLS["open"].pop(r, None)
+        if t is not None:
+            CALLS["seconds"].append(time.monotonic() - t)
+    def answered(resp):
+        if resp.status == 429 and is_call(resp.request):
+            CALLS["429"] += 1
+    page.on("request", started)
+    page.on("requestfinished", ended)
+    page.on("requestfailed", ended)
+    page.on("response", answered)
+
+
 def ask(page, text, button):
-    """Send one message and confirm its dialog. Returns agent seconds before the dialog and after it."""
-    page.fill("#ns-input", text)
-    start = time.monotonic()
-    page.click("#ns-send")
+    """Send one message and confirm its dialog. Returns the wait for the dialog and the time it was confirmed.
+    If the message ends without a dialog after a provider 429, wait and send it once more. That is safe:
+    nothing irreversible happens before the visitor confirms a dialog."""
     dialog = page.locator("dialog.assistant-review[open]")
-    while not dialog.count():
-        if time.monotonic() - start > LIMIT + 15:
-            raise Failed(f"no dialog within {LIMIT + 15} s; read the assistant's last reply in the window")
-        page.wait_for_timeout(100)
+    box = page.locator("#ns-input")
+    start = time.monotonic()
+    for attempt in (1, 2):
+        throttled, replies = CALLS["429"], page.locator(CHAT).count()
+        page.fill("#ns-input", text)
+        page.click("#ns-send")
+        sent = time.monotonic()
+        while not dialog.count():
+            if CALLS["429"] > throttled and page.locator(CHAT).count() > replies and box.is_enabled() and not CALLS["open"]:
+                page.wait_for_timeout(1000)  # let a retry inside the runtime start, if it makes one
+                if not dialog.count() and box.is_enabled() and not CALLS["open"]:
+                    break  # the message ended on a 429, without a dialog
+            if time.monotonic() - sent > DIALOG_WAIT:
+                raise Failed(f"no dialog within {DIALOG_WAIT} s; read the assistant's last reply in the window")
+            page.wait_for_timeout(100)
+        if dialog.count():
+            break
+        if attempt == 2:
+            raise Failed("the provider answered 429 (rate limit) again after one wait; try again in a few minutes")
+        print(f"provider rate limit (HTTP 429): waiting {RETRY_WAIT} s, then sending the message once more", flush=True)
+        THROTTLE[0] = FAKE == "429twice"
+        page.wait_for_timeout(RETRY_WAIT * 1000)
     thinking = time.monotonic() - start
     dialog.locator("button", has_text=button).click()
     return thinking, time.monotonic()
@@ -80,8 +133,8 @@ def flow(page):
     print(f"bid dialog after {t1:.1f} s", flush=True)
     expect(page.locator(".offers li button").first).to_be_visible(timeout=45000)
     before = page.locator(".offers li").count()
-    expect(page.locator("#ns-input")).to_be_enabled(timeout=(LIMIT + 15) * 1000)
-    expect(page.locator(CHAT).last).to_contain_text("₦", timeout=(LIMIT + 15) * 1000)
+    expect(page.locator("#ns-input")).to_be_enabled(timeout=DIALOG_WAIT * 1000)
+    expect(page.locator(CHAT).last).to_contain_text("₦", timeout=DIALOG_WAIT * 1000)
     page.wait_for_function("() => { const t = [...document.querySelectorAll('#ns-msgs .ns-msg.bot')].at(-1).innerText; const same = window.__last === t; window.__last = t; return same; }", polling=2500, timeout=60000)
     print(f"offers: {before}; model's answer {time.monotonic() - confirmed:.1f} s after the confirmation", flush=True)
 
@@ -92,7 +145,12 @@ def flow(page):
     badge = page.locator(".receipt .badge").first
     expect(badge).to_have_text(re.compile("^signature verified$", re.I), timeout=45000)
     print(f"receipt {re.search(r"rct_[\w-]{16}", page.locator('.receipt').first.inner_text()).group()} verified in the browser {time.monotonic() - accepted:.1f} s after Accept")
-    print(f"TIME TO RECEIPT {time.monotonic() - total:.1f} s from the first message; longest wait for a dialog {max(t1, t2):.1f} s (limit {LIMIT} s)")
+    print(f"TIME TO RECEIPT {time.monotonic() - total:.1f} s from the first message")
+    longest = max(CALLS["seconds"], default=0.0)
+    print(f"longest single model call {longest:.1f} s (limit {LIMIT} s{', REACHED' if longest >= LIMIT else ''}); {len(CALLS['seconds'])} model calls, {CALLS['429']} answered 429")
+    print(f"longest wait for a dialog {max(t1, t2):.1f} s (includes rate-limit waits; information, not a limit)")
+    if FAKE == "429" and (not CALLS["429"] or THROTTLE[0]):
+        raise Failed("rehearsal: the fake provider's 429 was not seen and waited out")
 
 
 with sync_playwright() as p:
@@ -101,8 +159,9 @@ with sync_playwright() as p:
     if FAKE:
         profile = {"version": 1, "selectedId": "t", "updatedAt": "", "profiles": [{"id": "t", "name": "Test", "key": FAKE_KEY, "model": "fake-1", "router": "https://api.otari.ai/v1", "runner": False, "updatedAt": ""}]}
         context.add_init_script(f"localStorage.setItem('nsweb-byok-profiles-v1', {json.dumps(json.dumps(profile))});")
-        context.route("https://api.otari.ai/**", lambda r: r.fulfill(response=r.fetch(url="http://127.0.0.1:8799" + urlparse(r.request.url).path)))
+        context.route("https://api.otari.ai/**", fake_provider)
     page = context.new_page()
+    watch_model_calls(page)
     ok = False
     try:
         flow(page)
