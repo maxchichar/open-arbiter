@@ -1,0 +1,36 @@
+✔ the draw comes from crypto.getRandomValues; Math.random is never called (4.061793ms)
+✔ mechanism 3.0.0: every floor over 200,000 draws at many list prices is valid and in range (813.353286ms)
+✔ a list price below one step has no valid floor: refused, never a floor in the cut-off step (0.7228ms)
+✔ cutoff: floors are deterministic at or below ₦499 and step-predictable at or below ₦760; no demo item is near (24.462594ms)
+✔ running the seed twice changes nothing: same rows, same keys, no new audit events (94.436732ms)
+✔ an answer lost after the seller was written: the next run finds the same seller (19.039168ms)
+✔ a changed item is updated in place; sold stock is not put back (26.487986ms)
+✔ a seller made before seller_key existed is adopted by its API key and renamed, not duplicated (16.370536ms)
+{
+  ts: '2026-12-21T10:13:59.763Z',
+  level: 'info',
+  request_id: 'baaf8bc211e5797ec6f28fdcd0234769',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 200,
+  code: null,
+  duration_ms: 4
+}
+✔ the database allows one seller per seller_key: another API key is refused, concurrent creates make one row (14.144888ms)
+✔ a lost keys file stops the seed before it changes anything (19.157791ms)
+✔ the demo catalogue has invented sellers and no reviews, ratings or testimonials (0.375928ms)
+✔ committed floors go only to a local or the staging arbiter; any other address gets random ones (0.952442ms)
+✔ production floors: random, in range, kept on a second run, and never printed or saved (27.91475ms)
+✔ two production seeds do not share floors; a price cut below the old floor makes a new one (33.422414ms)
+✔ the sample request still gets two offers when every random floor is at the top of the range (18.890027ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 942.420124
+exit: 0

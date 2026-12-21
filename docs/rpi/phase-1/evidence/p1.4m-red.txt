@@ -1,0 +1,22 @@
+✔ the draw comes from crypto.getRandomValues; Math.random is never called (4.434755ms)
+✔ mechanism 3.0.0: every floor over 200,000 draws at many list prices is valid and in range (834.254417ms)
+✔ a list price below one step has no valid floor: refused, never a floor in the cut-off step (0.723331ms)
+✖ cutoff: floors are deterministic at or below ₦499 and step-predictable at or below ₦760; no demo item is near (0.646306ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 948.036935
+
+✖ failing tests:
+
+test at arbiter/test/seed-floors.test.mjs:48:1
+✖ cutoff: floors are deterministic at or below ₦499 and step-predictable at or below ₦760; no demo item is near (0.646306ms)
+  TypeError [Error]: floorSpread is not a function
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seed-floors.test.mjs:50:16)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+exit: 1

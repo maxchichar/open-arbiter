@@ -55,7 +55,7 @@ cd ..
 node <agentic-web>/skills/agentify-website/scripts/serve_site.mjs sites/oja --port 8080
 ```
 
-The demo sellers are invented. The lowest prices in `arbiter/scripts/demo-catalog.json` are public fixtures for local runs, CI and staging only, so nothing sealed there is secret. For any other arbiter, production included, the seed makes random ones between 80% and 92% of the list price and keeps them nowhere but in the arbiter's database.
+The demo sellers are invented. The lowest prices in `arbiter/scripts/demo-catalog.json` are public fixtures for local runs, CI and staging only, so nothing sealed there is secret. For any other arbiter, production included, the seed makes random ones between 80% and 92% of the list price and keeps them nowhere but in the arbiter's database. Randomness needs room: at a list price of ₦499 or less that range (capped at the highest allowed floor) holds a single whole-naira value, so the floor is deterministic and anyone can work it out from this code; at ₦760 or less every possible floor falls in one price step, so deal outcomes are predictable. Every demo item is priced far above both (the cheapest is ₦50,000), and `arbiter/test/seed-floors.test.mjs` checks it.
 
 Open `http://127.0.0.1:8080/?arbiter=http://127.0.0.1:8787` (the `?arbiter=` override works only on a page served from this machine), add an Otari or OpenRouter key under **AI model settings** (or use **Connect with Otari**, which signs you in at otari.ai and saves a key you approve, with nothing to paste), and try "I need 2 bags of rice within 48 hours and won't pay more than 170,000 naira in total." Sellers sign in at `/vendor.html` with a key from `arbiter/.seed-keys.json`.
 
