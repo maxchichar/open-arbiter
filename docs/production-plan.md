@@ -327,7 +327,7 @@ Schema guard (from slice 4): `commit()` refuses writes when the CHECK or the `pr
 | P5.4 | Run upstream's linking harness on our three sites, on three host names | L | Node cases green; Chrome check exit code 0 |
 | P5.5 | §6 proofs A: consent before contact, decline sends nothing, key never at peer, peer cannot change router, private context absent | L | One named test per check, linked in the evidence file |
 | P5.6 | §6 proofs B: invalid network, composition cycle, over budget, denied origin all fail visibly | M | Each shows a visible error and makes no unintended request |
-| P5.7 | Publisher-funded router proxy (D9) on a Worker, per upstream's "Paying for visitors' model calls": hard spending cap, per-visitor limit, network models only, proxy-set max_tokens, plain-text 429 | M | Works with no visitor key; cap reached returns a clear message |
+| P5.7 | Publisher-funded router proxy (D9) on a Worker, per upstream's "Paying for visitors' model calls": hard spending cap, per-visitor limit, network models only, proxy-set max_tokens, plain-text 429. The provider tier allows enough tokens per minute for one full deal (bid and accept; the 21 Dec Groq run hit its per-minute limit). On a provider 429 the proxy waits and retries once, and the visitor sees a "waiting" message. Provider error text (org ids, limits) never reaches the visitor | M | Works with no visitor key; cap reached returns a clear message; a test makes the provider answer 429 (with an org id in the body) and shows one retry, the waiting message, and no provider text in the visitor's reply |
 | P5.8 | Run the §6 suite against the deployed HTTPS origins | M | Report from production URLs, not only localhost |
 
 **Verify (gate)**
