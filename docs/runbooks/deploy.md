@@ -52,6 +52,25 @@ A compromised key is different: its holder can backdate `issued_at`. Remove the 
 ### R6. Stop at the first failure
 Run each step on its own and read its exit status, or put the steps in a file that starts with `set -euo pipefail` and run it with `bash`. Never decide a step passed from output piped through `grep` or `tail`. **A timeout does not mean nothing happened.** Before repeating a step that changes state, check what is there: `d1 migrations list` for a migration, `secret list` for a secret, `kv namespace list` or `d1 list` for a create. Repeat only if it did not happen. Code deploys may be repeated as they are; `wrangler deployments list` shows the live version.
 
+### R7. Restore D1 to a bookmark (drilled on staging, 2026-12-21)
+A restore puts the whole database back to a bookmark. Everything written after it is lost: deals, receipts already given to buyers (their signatures still verify, but `GET /v1/receipts/<id>` returns 404), sellers and listings. Workers KV is not restored.
+
+**Rewind detection.** The KV anchor (`checkpoint:latest`) holds the last checkpoint the cron signed. A restore leaves it alone, so:
+- If the bookmark is newer than the last 02:00 UTC checkpoint, the anchor's event is still in D1. The restore raises no alarm, and the lost events leave no trace in the chain. Record the restore in the incident notes yourself.
+- If the bookmark is older than that checkpoint, the next cron run finds the anchor's event missing or changed (`anchor_event_missing`, `anchor_hash_mismatch` or `checkpoints_behind_anchor`; new events reuse the lost `seq` numbers). `/v1/audit/checkpoint` then says `rewound` until an admin calls `POST /v1/audit/acknowledge-rewind`, which writes the incident into the chain and points the anchor back at D1's checkpoint. That alarm is intended: a restore past a published checkpoint must be on record.
+- Don't restore between 01:55 and 02:10 UTC. A cron run mid-restore can anchor an event that then disappears.
+
+**Schema.** The Worker checks the migration level once per instance. If the bookmark is older than a migration, first deploy the Worker built for that level (M2 makes it safe on the newer schema), then restore, then deploy again, so no instance keeps the old check.
+
+Steps (staging names; production needs owner approval for step 3):
+1. Read and record the bookmark: `npx wrangler d1 time-travel info <db> --env <env> --json`, then append `<time> <env> <bookmark> <reason>` to `~/.config/open-arbiter/<env>/bookmarks.log`. `migrate:arbiter` records one before every migration.
+2. Before restoring, read what will be lost: `SELECT COUNT(*)` from `events`, `mandates` and `receipts`, and `MAX(seq)` from `events`, with `d1 execute --remote`.
+3. `npx wrangler d1 time-travel restore <db> --env <env> --bookmark=<id> --json`. Record its `previous_bookmark` in the log: restoring to that undoes the restore.
+4. Check: the counts and the head match the bookmark, `GET /v1/audit/verify?full=1` (admin) says `ok: true` and `done: true`, `/health` is 200, and `/v1/audit/checkpoint` says `ok` (or `rewound`, as above).
+5. **Retry rule (R6):** if step 3 times out, rerun step 2 before doing anything else. If the counts match the bookmark, the restore happened.
+
+Drill, staging, 2026-12-21: bookmark `00000015-00000000-00005148-a4e4a2cd3bd4e5d3e21dfe43f4de63eb` at 79 events. Added a marker row in `audit_state` and one chain event (a mandate), giving 80 events and the marker. After the restore: 79 events, no marker, no mandate, full verify ok (79 events), `/health` 200, checkpoint `ok`. Evidence: `docs/rpi/phase-1/evidence/p1.4n-summary.md`.
+
 ## After a deploy
 
 1. `curl -s https://<arbiter origin>/health` must answer **200** with `"ok": true`. Check that `version.git` is the commit you deployed, that `version.worker` is the new version id (`wrangler deployments list --env <env>`), that `key.kid` is the `kid` pinned in that environment's Oja (`sites/oja/environments.json`), and that `migrations.applied` is the latest file in `arbiter/migrations/`. A **503** names what is wrong in `error`:
