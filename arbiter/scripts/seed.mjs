@@ -11,7 +11,7 @@
 import { chmodSync, existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { createHash, randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { maxFloor } from "../src/mechanism.js";
+import { maxFloor, unitStep } from "../src/mechanism.js";
 
 export const CATALOG = JSON.parse(readFileSync(new URL("./demo-catalog.json", import.meta.url), "utf8"));
 const N = (naira) => naira * 100; // kobo
@@ -44,11 +44,26 @@ function uniform(lo, hi) {
  * maxFloor (mechanism 3.0.0: no floor in the cut-off step just under the ask). For a small list price whose
  * maxFloor is under the range, the floor is maxFloor rounded down to whole naira. `pick(lo, hi)` is for tests.
  */
-export function randomFloor(askCents, pick = uniform) {
+function floorBounds(askCents) {
   const top = Math.floor(Math.min(maxFloor(askCents), askCents * FLOOR_RANGE[1]) / 100);
   if (top < 1) throw new Error("this list price has no valid floor: it is below one price step");
-  const lo = Math.min(Math.ceil((askCents * FLOOR_RANGE[0]) / 100), top);
+  return { lo: Math.min(Math.ceil((askCents * FLOOR_RANGE[0]) / 100), top), top };
+}
+
+export function randomFloor(askCents, pick = uniform) {
+  const { lo, top } = floorBounds(askCents);
   return pick(lo, top) * 100;
+}
+
+/**
+ * How unpredictable a random floor is at this list price: the number of whole-naira values it can take
+ * and the number of price steps they span. One value (₦499 and below) means the floor is deterministic;
+ * one step (₦760 and below) means the deal outcome is, since prices depend on a floor only by its step.
+ */
+export function floorSpread(askCents) {
+  const { lo, top } = floorBounds(askCents);
+  const u = unitStep(askCents);
+  return { values: top - lo + 1, steps: Math.floor((top * 100) / u) - Math.floor((lo * 100) / u) + 1 };
 }
 
 /** @param fixtureFloors required: true uses the committed floors, false makes random ones */

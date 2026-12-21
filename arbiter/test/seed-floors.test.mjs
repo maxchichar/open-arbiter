@@ -41,3 +41,23 @@ test("mechanism 3.0.0: every floor over 200,000 draws at many list prices is val
 test("a list price below one step has no valid floor: refused, never a floor in the cut-off step", () => {
   assert.throws(() => randomFloor(9_900), /no valid floor/);
 });
+
+// Predictable floors (owner, 2026-12-21): at or below ₦499 the range holds one whole-naira value, and at or
+// below ₦760 every value lies in one price step, so the deal outcome is predictable from public code. Every
+// demo item must be well above both; the README states the cutoff.
+test("cutoff: floors are deterministic at or below ₦499 and step-predictable at or below ₦760; no demo item is near", async () => {
+  const { floorSpread, CATALOG } = await import("../scripts/seed.mjs");
+  assert.equal(floorSpread(49_900).values, 1);
+  assert.ok(floorSpread(50_000).values > 1);
+  assert.equal(floorSpread(76_000).steps, 1);
+  assert.equal(floorSpread(76_100).steps, 2);
+  for (let ask = 50_000; ask <= 10_000_000; ask += 100) assert.ok(floorSpread(ask).values > 1, `ask ${ask}`);
+  for (let ask = 76_100; ask <= 10_000_000; ask += 100) assert.ok(floorSpread(ask).steps > 1, `ask ${ask}`);
+  for (const s of CATALOG) for (const l of s.listings) {
+    const sp = floorSpread(l.ask * 100);
+    assert.ok(sp.values > 1 && sp.steps > 1, `${s.seller_key} ${l.sku}`);
+  }
+  const readme = readFileSync(new URL("../../README.md", import.meta.url), "utf8");
+  assert.match(readme, /₦499/);
+  assert.match(readme, /₦760/);
+});
