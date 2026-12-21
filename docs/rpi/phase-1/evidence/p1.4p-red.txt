@@ -1,0 +1,4 @@
+Add your key in the browser window (AI model settings). Waiting up to 10 minutes; do not send a message yourself.
+In use: api.otari.ai · fake-1
+FAILED at: negotiate: no dialog within 105 s; read the assistant's last reply in the window
+exit: 1
