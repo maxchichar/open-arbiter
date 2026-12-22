@@ -4,9 +4,10 @@ Status: started 2026-11-27 with rules already decided. P1.11 adds the full step-
 
 ## Rules recorded so far
 
-### R1. Key and token backup (owner, 2026-11-27; plan AC-11.6)
-- The **production** signing key (`ARBITER_SIGNING_JWK`) and the **production** admin token go into the owner's password manager when they are created, **before** `wrangler secret put … --env production`. They must never exist only on one laptop.
-- Check before setting the secret: the entry is in the password manager and readable. Who: the owner.
+### R1. Key and token backup (owner, 2026-11-27; method changed 2026-12-22; plan AC-11.6)
+- **Production** material is backed up when it is made: the signing key (`ARBITER_SIGNING_JWK`), the admin token and the buyer salt **before** `wrangler secret put … --env production`, and the seller keys (`seed-keys.json`) right after the seed. It must never exist only on one laptop.
+- Method (the owner has no password manager): `~/backup-keys.sh` writes a gpg-encrypted archive of `~/.config/open-arbiter/production/`. It then decrypts the archive into `/dev/shm`, `cmp`s every file against the original, and prints `same` for each and `BACKUP OK`. The archive is copied to a USB drive and to cloud storage. The passphrase is on paper only. The archive also holds the Cloudflare 2FA recovery codes; Cloudflare 2FA (authenticator app) is on.
+- Check before going on: every file `same` and `BACKUP OK`, and both copies made. Who: the owner. Claude waits for the owner's "same".
 - Generate with `node arbiter/scripts/keygen.mjs --out <path outside the repo>` (it refuses a path in the repo or a terminal). Never paste a value into a terminal, an evidence file or a commit message.
 - Staging material may live in `~/.config/open-arbiter/staging/` (directory 0700, files 0600).
 
