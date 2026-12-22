@@ -20,7 +20,15 @@
     ]
   },
   "production": {
-    "arbiter_url": null,
-    "keys": []
+    "arbiter_url": "https://open-arbiter-production.openarbiter.workers.dev",
+    "keys": [
+      {
+        "kid": "b737437804620e87",
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "KEs3pgqNBnjboEHeaqmN91HnxkB2BJwVXSx2Nr4dbVE",
+        "y": "s3QLl9wDUYw0nQSFi5pc_3CMHntlOReyvkW0obSIi-I"
+      }
+    ]
   }
 }

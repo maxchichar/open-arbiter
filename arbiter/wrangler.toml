@@ -139,13 +139,13 @@ invocation_logs = false
 [[env.production.d1_databases]]
 binding = "DB"
 database_name = "open-arbiter-production"
-# Replace with the id printed by `npx wrangler d1 create open-arbiter-production` (approval A3).
-database_id = "00000000-0000-0000-0000-00000000000b"
+# Created 2026-12-22 with --location weur (approval A3, production list step 5).
+database_id = "ce3cef45-3966-4dcc-9731-dc7dc51e4f65"
 
 [[env.production.kv_namespaces]]
 binding = "AUDIT_ANCHOR"
-# Replace with the id printed by `npx wrangler kv namespace create AUDIT_ANCHOR --env production` (approval A3).
-id = "0000000000000000000000000000000b"
+# Namespace "open-arbiter-production-audit-anchor", created 2026-12-22 (approval A3, step 6).
+id = "86f2907d914f41b1b8e9e2f47587d0a1"
 
 [env.production.triggers]
 crons = ["0 2 * * *"]
