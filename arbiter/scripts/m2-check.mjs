@@ -4,6 +4,9 @@
 // a database migrated to HEAD (plus any --extra-migration):
 //   node arbiter/scripts/m2-check.mjs                       every v* release tag not at HEAD
 //   node arbiter/scripts/m2-check.mjs --ref v0.0 [--extra-migration <file.sql>]...
+// Each release runs in a detached git worktree of its tag, so its tests find the files they read
+// outside arbiter/ (README, scripts/, sites/, .githooks, docs/) and the history they run git on;
+// the worktree is always removed afterwards; a failing release keeps its test output next to it.
 // A schema.sql-era release (v0.0) gets, as its schema.sql, the schema of an empty database migrated
 // to HEAD (migrate.mjs schemaScriptOf). A release with migrations/ gets HEAD's migrations in place
 // of its own, and its "[tree]" tests (which check its own files, not compatibility) are skipped.
@@ -45,8 +48,8 @@ const extra = extraFiles.map((f, i) => ({ name: `${String(next + i).padStart(4, 
 const { NODE_TEST_CONTEXT, ...env } = process.env; // a nested run must report its own exit code
 let failed = false;
 for (const ref of refs) {
-  const tmp = mkdtempSync(join(tmpdir(), `m2-${ref}-`));
-  execFileSync("sh", ["-c", 'git -C "$1" archive "$2" arbiter package.json | tar -x -C "$3"', "sh", REPO, ref, tmp]);
+  const tmp = join(mkdtempSync(join(tmpdir(), `m2-${ref}-`)), "tree");
+  git("worktree", "add", "--detach", "--quiet", tmp, `${ref}^{commit}`);
   symlinkSync(join(REPO, "node_modules"), join(tmp, "node_modules"));
   const oldMigrations = join(tmp, "arbiter", "migrations");
   const testArgs = ["--test", "--test-reporter=spec"];
@@ -68,15 +71,17 @@ for (const ref of refs) {
   const tests = readdirSync(join(tmp, "arbiter", "test")).filter((f) => f.endsWith(".test.mjs")).map((f) => join("arbiter", "test", f));
   const r = spawnSync(process.execPath, ["--no-warnings", ...testArgs, ...tests], { cwd: tmp, env, encoding: "utf8", maxBuffer: 64 << 20 });
   const log = `${r.stdout}${r.stderr}`;
-  writeFileSync(join(tmp, "m2-test-output.txt"), log);
+  const out = join(tmp, "..", "m2-test-output.txt");
+  writeFileSync(out, log);
+  git("worktree", "remove", "--force", tmp);
   const summary = log.split("\n").filter((l) => /^ℹ (tests|pass|fail) /.test(l)).join(", ");
   const ok = r.status === 0;
   failed ||= !ok;
   process.stdout.write(`${ref}: ${ok ? "PASS" : "FAIL"} (${summary}; migrations: ${[...migrationNames(), ...extra.map((x) => x.name)].join(", ")})\n`);
-  if (ok) rmSync(tmp, { recursive: true, force: true });
+  if (ok) rmSync(join(tmp, ".."), { recursive: true, force: true });
   else {
     const failing = log.split("\n").filter((l) => /^✖ /.test(l) && !/failing tests/.test(l));
-    process.stdout.write(`${[...new Set(failing)].slice(0, 15).map((l) => `  ${l}`).join("\n")}\n  full output: ${join(tmp, "m2-test-output.txt")}\n`);
+    process.stdout.write(`${[...new Set(failing)].slice(0, 15).map((l) => `  ${l}`).join("\n")}\n  full output: ${out}\n`);
   }
 }
 process.exit(failed ? 1 : 0);
