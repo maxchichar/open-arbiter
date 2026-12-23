@@ -1,0 +1,240 @@
+✔ the documented answers keep their meaning (3.356358ms)
+✖ a missing or unknown consent answer declines the partner call (2.577546ms)
+✔ no shipped copy makes a banned claim (11.725129ms)
+✔ every mention of the midpoint also mentions the price step (2.189734ms)
+✔ README and the page state the bounded leak and the AI-provider caveat (0.980181ms)
+✖ README explains Connect with Otari and where its sign-in exchanges the code (P1.0, S1.7) (5.288756ms)
+node:internal/url:910
+      href = bindingUrl.parse(input, base, true);
+                        ^
+
+TypeError: Invalid URL
+    at new URL (node:internal/url:910:25)
+    at file:///home/maxchichar/open-arbiter/sites/oja/tests/csp.test.mjs:91:131
+    at Array.map (<anonymous>)
+    at file:///home/maxchichar/open-arbiter/sites/oja/tests/csp.test.mjs:91:120
+    at #evaluateSync (node:internal/modules/esm/module_job:702:24)
+    at ModuleJobSync.runSync (node:internal/modules/esm/module_job:717:43)
+    at node:internal/modules/esm/loader:383:11
+    at TracingChannel.traceSync (node:diagnostics_channel:557:14)
+    at ModuleLoader.importForEntryPoint (node:internal/modules/esm/loader:372:21)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:184:34) {
+  code: 'ERR_INVALID_URL',
+  input: 'undefined'
+}
+
+Node.js v26.15.1
+✖ sites/oja/tests/csp.test.mjs (170.794828ms)
+✖ the guard's sign-in endpoints are the runtime's (Connect with Otari, Connect with OpenRouter) (2.422865ms)
+✔ model routers plus sign-in endpoints are exactly the CSP's other origins (2.378901ms)
+✔ every runtime provider URL is allowed (0.650308ms)
+✔ a custom provider is blocked on the published site, with its origin named (0.608509ms)
+✔ empty, invalid and same-origin values are not reported; local models are fine on a dev page (0.483453ms)
+✔ the message names the blocked origin and every allowed provider (0.707837ms)
+✔ only connect-src blocks of a model URL count, not the arbiter or this page (0.686045ms)
+✖ a key sign-in is never reported as a blocked AI provider (2.795959ms)
+✔ runtime/ is exactly the locked upstream copy: same files, same bytes (18.988834ms)
+✔ CI and CLAUDE.md pin the same agentic-web commit as the runtime lock (3.45323ms)
+✖ CI compares runtime/ with the clone at the pin and runs upstream's runtime tests there (2.726548ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 12
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 230.794117
+
+✖ failing tests:
+
+test at sites/oja/tests/consent-answer.test.mjs:22:1
+✖ a missing or unknown consent answer declines the partner call (2.577546ms)
+  AssertionError [ERR_ASSERTION]: answer undefined
+  
+  'allow' !== 'decline'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/consent-answer.test.mjs:27:14)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'allow',
+    expected: 'decline',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/copy.test.mjs:71:1
+✖ README explains Connect with Otari and where its sign-in exchanges the code (P1.0, S1.7) (5.288756ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /api\.otari\.ai/. Input:
+  
+  '# Open Arbiter + Oja\n' +
+    '\n' +
+    '**Open Arbiter** is shared infrastructure for the [Open Agentic Web](https://worldwideagenticweb.org): a deterministic, sealed-bid negotiation service that any agentic website can use to strike a fair deal for its visitor and hand back a signed, verifiable receipt.\n' +
+    '\n' +
+    '**Oja** ("market" in Yoruba) is its first agentic website: buyers tell an assistant what foodstuff they need from Lagos market sellers, and the arbiter settles the price.\n' +
+    '\n' +
+    "It implements the pattern in Cognizant AI Lab's [How AI Agents Can Negotiate and Transact on the Open Agentic Web](https://www.cognizant.com/us/en/ai-lab/blog/ai-agent-negotiation-open-agentic-web): agents discover and coordinate, deterministic code decides.\n" +
+    '\n' +
+    '## Why\n' +
+    '\n' +
+    'Letting two LLMs haggle leaks private limits, accepts bad prices and exceeds authority. Here:\n' +
+    '\n' +
+    "- The **seller** seals a lowest price per unit. It lives only in the arbiter's database.\n" +
+    '- The **buyer** seals a highest total. The page sends it to the arbiter and keeps it out of page state and tool results; sellers never see it. If you type it in the chat, the AI provider you chose (on your own key) sees it.\n' +
+    '- The **arbiter** (plain JavaScript, no model) offers the Nash bargaining midpoint of the overlap, capped at list price and placed on a **price step of ₦100 × 2^k per unit, the largest at most 2.5% of the unit list price** (so 1.25–2.5%; steps of different list prices nest), filtered by delivery deadline and stock, ranked by price then delivery. With no overlap on the step grid it says "no agreement".\n' +
+    "- **Bounded leak:** neither limit is ever returned. An agreed price depends on a seller's floor only through which price step it falls in, at every quantity, so any number of deals narrows a floor to no less than one price step (and the buyer's maximum to one step of the total). Property tests in `arbiter/test/mechanism.test.mjs` check this.\n" +
+    "- **Bounded leakage, whatever the number of deals:** an agreed price narrows a seller's floor to one price step and no further, however many deals anyone makes (ADR 0001). The same terms (item, quantity, deadline, sellers) can be negotiated once per buyer, so changing only the budget is refused. A daily cap per item per address (20 by default) limits load; it is not what protects prices.\n" +
+    '- **Accountability:** every step goes into a hash-chained audit log; receipts are signed with ECDSA P-256 and can be verified by anyone with the public JWKS. Oja verifies them in the browser against the arbiter key pinned in the site (`js/config.js`), not against a key the arbiter serves at the time.\n' +
+    '- **Humans stay in charge:** sealing a bid and accepting an offer are `irreversible` site actions, so the runtime asks the visitor before either happens.\n' +
+    '\n' +
+    '## Layout\n' +
+    '\n' +
+    '```\n' +
+    'arbiter/                Cloudflare Worker + D1\n' +
+    '  src/mechanism.js      pure pricing rules (no I/O)\n' +
+    '  src/core.js           mandates, sealed listings, offers, receipts, audit chain\n' +
+    '  src/mcp.js            MCP server (tools: list_catalog, negotiate, accept_offer, get_receipt, verify_receipt)\n' +
+    '  src/index.js          REST API + /mcp + /.well-known/jwks.json, CORS\n' +
+    '  migrations/           numbered D1 migrations (ADR 0005); lock.json pins their hashes\n' +
+    '  scripts/              seed.mjs (demo sellers), e2e.mjs, keygen.mjs\n' +
+    '  test/                 unit tests on node:sqlite\n' +
+    'sites/oja/              the agentic website (static)\n' +
+    '  agent-manifest.json, oja_market.hocon -> oja_market.network.json, links.json\n' +
+    '  site-actions.js       website_get_market_state / negotiate / accept_offer / verify_receipt\n' +
+    '  bridge/               shares catalogue + receipt checks with any other agentic site\n' +
+    '  js/arbiter-client.js  reusable browser SDK: copy it into any site to use the arbiter\n' +
+    '  vendor.html           seller console to seal prices\n' +
+    "  runtime/              browser runtime from the agentic-web repo's agentify skill (Apache 2.0)\n" +
+    '  tests/                Node tests, scripted LLM, headless browser check\n' +
+    '```\n' +
+    '\n' +
+    '## Run locally\n' +
+    '\n' +
+    'Needs Node 22+.\n' +
+    '\n' +
+    '```shell\n' +
+    'npm install\n' +
+    'cd arbiter\n' +
+    "printf 'ADMIN_TOKEN=dev-admin-token\\nBUYER_SALT=dev\\nDEV=1\\n' > .dev.vars   # DEV=1: local only, lets the arbiter generate its signing key\n" +
+    'npx wrangler d1 migrations apply open-arbiter --local\n' +
+    'npx wrangler dev --local --port 8787 &\n' +
+    'node scripts/seed.mjs http://127.0.0.1:8787 dev-admin-token http://127.0.0.1:8080\n' +
+    'node scripts/e2e.mjs http://127.0.0.1:8787\n' +
+    'cd ..\n' +
+    'node <agentic-web>/skills/agentify-website/scripts/serve_site.mjs sites/oja --port 8080\n' +
+    '```\n' +
+    '\n' +
+    "The demo sellers are invented. The lowest prices in `arbiter/scripts/demo-catalog.json` are public fixtures for local runs, CI and staging only, so nothing sealed there is secret. For any other arbiter, production included, the seed makes random ones between 80% and 92% of the list price and keeps them nowhere but in the arbiter's database. Randomness needs room: at a list price of ₦499 or less that range (capped at the highest allowed floor) holds a single whole-naira value, so the floor is deterministic and anyone can work it out from this code; at ₦760 or less every possible floor falls in one price step, so deal outcomes are predictable. Every demo item is priced far above both (the cheapest is ₦50,000), and `arbiter/test/seed-floors.test.mjs` checks it.\n" +
+    '\n' +
+    'Open `http://127.0.0.1:8080/?arbiter=http://127.0.0.1:8787` (the `?arbiter=` override works only on a page served from this machine), add an Otari or OpenRouter key under **AI model settings** (or use **Connect with Otari**, which signs you in at otari.ai and saves a key you approve, with nothing to paste), and try "I need 2 bags of rice within 48 hours and won\'t pay more than 170,000 naira in total." Sellers sign in at `/vendor.html` with a key from `arbiter/.seed-keys.json`.\n' +
+    '\n' +
+    'CI: `.github/workflows/ci.yml` runs all of the checks below on every push and pull request, without any Cloudflare credential (P1.3). `node arbiter/scripts/worker-harness.mjs --port 8787 browser` runs the browser check the way CI does (needs `AGENTIC_WEB=<clone at the pin>` and `pip install --require-hashes -r sites/oja/tests/requirements.txt`).\n' +
+    '\n' +
+    'Tests: `npm test` (unit, property and page tests; no network). `npm run test:worker` runs seed, e2e and concurrency checks against an isolated `wrangler dev`. The browser check (`sites/oja/tests/browser_check.py`) drives the real page with a scripted LLM (`tests/fake-llm.mjs`), so it needs no key. It applies the page CSP from `_headers` and fails on any CSP violation.\n' +
+    '\n' +
+    '## Deploy on Cloudflare\n' +
+    '\n' +
+    'There are two environments, `staging` and `production`, each its own Worker (`open-arbiter-staging`, `open-arbiter-production`) with its own D1 database, KV namespace, secrets and signing key. The top level of `arbiter/wrangler.toml` is for local development only. The full runbook (migrations, rollback, restore, key rotation) is being written in Phase 1. For one environment, here `staging`:\n' +
+    '\n' +
+    '```shell\n' +
+    'cd arbiter\n' +
+    'npx wrangler d1 create open-arbiter-staging                      # paste the id into [[env.staging.d1_databases]]\n' +
+    'npx wrangler kv namespace create AUDIT_ANCHOR --env staging      # paste the id into [[env.staging.kv_namespaces]]\n' +
+    '(cd .. && npm run migrate:arbiter -- staging)                    # bookmark, premigrate check, then apply (runbook R3)\n' +
+    'npx wrangler secret put ADMIN_TOKEN --env staging\n' +
+    'npx wrangler secret put BUYER_SALT --env staging\n' +
+    'node scripts/keygen.mjs --out ~/keys/open-arbiter-staging.jwk    # outside the repo; one key per environment\n' +
+    'npx wrangler secret put ARBITER_SIGNING_JWK --env staging < ~/keys/open-arbiter-staging.jwk\n' +
+    'cd .. && npm run deploy:arbiter -- staging                       # refuses without an environment\n' +
+    '```\n' +
+    '\n' +
+    "`wrangler deploy` fails while a required secret is unset (`secrets.required`). `npm run deploy:arbiter` refuses to run without `staging` or `production` and while that environment's ids are placeholders. Production also needs `--confirm-production`.\n" +
+    '\n' +
+    'Then pin the environment in `sites/oja/environments.json`: its arbiter origin as `arbiter_url`, and the output of `node arbiter/scripts/pubkey.mjs < ~/keys/open-arbiter-staging.jwk` in `keys` (after a rotation the old key stays there with a `retired_at`, and `deploy:arbiter` passes it to the Worker too; runbook R5; a key may never be pinned in both environments). `npm run build:oja -- staging` writes `dist/oja-staging/`: the site with that URL and those keys in `js/config.js`, `"open_arbiter"` in `agent-manifest.json` and every `connect-src` in `_headers`. It refuses an environment without a URL or keys, and checks the three agree. `sites/oja/` itself stays the local-development site. Rebuild the network if you changed the HOCON (`node <agentic-web>/skills/agentify-website/scripts/build_network.mjs oja_market.hocon --manifest agent-manifest.json` from `sites/oja`) before building. Seed a staging arbiter with `node arbiter/scripts/seed.mjs <arbiter-url> <ADMIN_TOKEN> <oja-url>`. `_headers` sets the CORS headers, the coded-tool worker\'s CSP and a strict page CSP: scripts only from the site, no inline script or eval, no framing, and network access only to the site, the arbiter, the AI providers listed in the assistant\'s settings and `https://otari.ai` (where Connect with Otari exchanges its sign-in code for a key). A custom "Provider URL" outside that list is blocked by the CSP.\n' +
+    '\n' +
+    '## Use the arbiter from your own site\n' +
+    '\n' +
+    '- **Browser:** copy `sites/oja/js/arbiter-client.js`; register `negotiate` and `accept_offer` as `irreversible` site actions so the runtime confirms them. The client keeps buyer tokens out of page state and agent context.\n' +
+    '- **MCP:** list `{"url": "https://<arbiter>/mcp", "tools": ["list_catalog", "negotiate"]}` in an agent\'s `tools`. Note that over MCP the `buyer_token` is returned to the caller.\n' +
+    "- **Peer network:** call `https://<oja-site>/oja_market` from your network; Oja's bridge shares `get_market_state` and `verify_receipt` with every origin.\n" +
+    '\n' +
+    '## Error codes\n' +
+    '\n' +
+    'Every error is JSON `{"error": "<code>", "message": "...", "request_id": "..."}` with the status below. Branc'... 6753 more characters
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/copy.test.mjs:74:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '# Open Arbiter + Oja\n\n**Open Arbiter** is shared infrastructure for the [Open Agentic Web](https://worldwideagenticweb.org): a deterministic, sealed-bid negotiation service that any agentic website can use to strike a fair deal for its visitor and hand back a signed, verifiable receipt.\n\n**Oja** ("market" in Yoruba) is its first agentic website: buyers tell an assistant what foodstuff they need from Lagos market sellers, and the arbiter settles the price.\n\nIt implements the pattern in Cognizant AI Lab\'s [How AI Agents Can Negotiate and Transact on the Open Agentic Web](https://www.cognizant.com/us/en/ai-lab/blog/ai-agent-negotiation-open-agentic-web): agents discover and coordinate, deterministic code decides.\n\n## Why\n\nLetting two LLMs haggle leaks private limits, accepts bad prices and exceeds authority. Here:\n\n- The **seller** seals a lowest price per unit. It lives only in the arbiter\'s database.\n- The **buyer** seals a highest total. The page sends it to the arbiter and keeps it out of page state and tool results; sellers never see it. If you type it in the chat, the AI provider you chose (on your own key) sees it.\n- The **arbiter** (plain JavaScript, no model) offers the Nash bargaining midpoint of the overlap, capped at list price and placed on a **price step of ₦100 × 2^k per unit, the largest at most 2.5% of the unit list price** (so 1.25–2.5%; steps of different list prices nest), filtered by delivery deadline and stock, ranked by price then delivery. With no overlap on the step grid it says "no agreement".\n- **Bounded leak:** neither limit is ever returned. An agreed price depends on a seller\'s floor only through which price step it falls in, at every quantity, so any number of deals narrows a floor to no less than one price step (and the buyer\'s maximum to one step of the total). Property tests in `arbiter/test/mechanism.test.mjs` check this.\n- **Bounded leakage, whatever the number of deals:** an agreed price narrows a seller\'s floor to one price step and no further, however many deals anyone makes (ADR 0001). The same terms (item, quantity, deadline, sellers) can be negotiated once per buyer, so changing only the budget is refused. A daily cap per item per address (20 by default) limits load; it is not what protects prices.\n- **Accountability:** every step goes into a hash-chained audit log; receipts are signed with ECDSA P-256 and can be verified by anyone with the public JWKS. Oja verifies them in the browser against the arbiter key pinned in the site (`js/config.js`), not against a key the arbiter serves at the time.\n- **Humans stay in charge:** sealing a bid and accepting an offer are `irreversible` site actions, so the runtime asks the visitor before either happens.\n\n## Layout\n\n```\narbiter/                Cloudflare Worker + D1\n  src/mechanism.js      pure pricing rules (no I/O)\n  src/core.js           mandates, sealed listings, offers, receipts, audit chain\n  src/mcp.js            MCP server (tools: list_catalog, negotiate, accept_offer, get_receipt, verify_receipt)\n  src/index.js          REST API + /mcp + /.well-known/jwks.json, CORS\n  migrations/           numbered D1 migrations (ADR 0005); lock.json pins their hashes\n  scripts/              seed.mjs (demo sellers), e2e.mjs, keygen.mjs\n  test/                 unit tests on node:sqlite\nsites/oja/              the agentic website (static)\n  agent-manifest.json, oja_market.hocon -> oja_market.network.json, links.json\n  site-actions.js       website_get_market_state / negotiate / accept_offer / verify_receipt\n  bridge/               shares catalogue + receipt checks with any other agentic site\n  js/arbiter-client.js  reusable browser SDK: copy it into any site to use the arbiter\n  vendor.html           seller console to seal prices\n  runtime/              browser runtime from the agentic-web repo\'s agentify skill (Apache 2.0)\n  tests/                Node tests, scripted LLM, headless browser check\n```\n\n## Run locally\n\nNeeds Node 22+.\n\n```shell\nnpm install\ncd arbiter\nprintf \'ADMIN_TOKEN=dev-admin-token\\nBUYER_SALT=dev\\nDEV=1\\n\' > .dev.vars   # DEV=1: local only, lets the arbiter generate its signing key\nnpx wrangler d1 migrations apply open-arbiter --local\nnpx wrangler dev --local --port 8787 &\nnode scripts/seed.mjs http://127.0.0.1:8787 dev-admin-token http://127.0.0.1:8080\nnode scripts/e2e.mjs http://127.0.0.1:8787\ncd ..\nnode <agentic-web>/skills/agentify-website/scripts/serve_site.mjs sites/oja --port 8080\n```\n\nThe demo sellers are invented. The lowest prices in `arbiter/scripts/demo-catalog.json` are public fixtures for local runs, CI and staging only, so nothing sealed there is secret. For any other arbiter, production included, the seed makes random ones between 80% and 92% of the list price and keeps them nowhere but in the arbiter\'s database. Randomness needs room: at a list price of ₦499 or less that range (capped at the highest allowed floor) holds a single whole-naira value, so the floor is deterministic and anyone can work it out from this code; at ₦760 or less every possible floor falls in one price step, so deal outcomes are predictable. Every demo item is priced far above both (the cheapest is ₦50,000), and `arbiter/test/seed-floors.test.mjs` checks it.\n\nOpen `http://127.0.0.1:8080/?arbiter=http://127.0.0.1:8787` (the `?arbiter=` override works only on a page served from this machine), add an Otari or OpenRouter key under **AI model settings** (or use **Connect with Otari**, which signs you in at otari.ai and saves a key you approve, with nothing to paste), and try "I need 2 bags of rice within 48 hours and won\'t pay more than 170,000 naira in total." Sellers sign in at `/vendor.html` with a key from `arbiter/.seed-keys.json`.\n\nCI: `.github/workflows/ci.yml` runs all of the checks below on every push and pull request, without any Cloudflare credential (P1.3). `node arbiter/scripts/worker-harness.mjs --port 8787 browser` runs the browser check the way CI does (needs `AGENTIC_WEB=<clone at the pin>` and `pip install --require-hashes -r sites/oja/tests/requirements.txt`).\n\nTests: `npm test` (unit, property and page tests; no network). `npm run test:worker` runs seed, e2e and concurrency checks against an isolated `wrangler dev`. The browser check (`sites/oja/tests/browser_check.py`) drives the real page with a scripted LLM (`tests/fake-llm.mjs`), so it needs no key. It applies the page CSP from `_headers` and fails on any CSP violation.\n\n## Deploy on Cloudflare\n\nThere are two environments, `staging` and `production`, each its own Worker (`open-arbiter-staging`, `open-arbiter-production`) with its own D1 database, KV namespace, secrets and signing key. The top level of `arbiter/wrangler.toml` is for local development only. The full runbook (migrations, rollback, restore, key rotation) is being written in Phase 1. For one environment, here `staging`:\n\n```shell\ncd arbiter\nnpx wrangler d1 create open-arbiter-staging                      # paste the id into [[env.staging.d1_databases]]\nnpx wrangler kv namespace create AUDIT_ANCHOR --env staging      # paste the id into [[env.staging.kv_namespaces]]\n(cd .. && npm run migrate:arbiter -- staging)                    # bookmark, premigrate check, then apply (runbook R3)\nnpx wrangler secret put ADMIN_TOKEN --env staging\nnpx wrangler secret put BUYER_SALT --env staging\nnode scripts/keygen.mjs --out ~/keys/open-arbiter-staging.jwk    # outside the repo; one key per environment\nnpx wrangler secret put ARBITER_SIGNING_JWK --env staging < ~/keys/open-arbiter-staging.jwk\ncd .. && npm run deploy:arbiter -- staging                       # refuses without an environment\n```\n\n`wrangler deploy` fails while a required secret is unset (`secrets.required`). `npm run deploy:arbiter` refuses to run without `staging` or `production` and while that environment\'s ids are placeholders. Production also needs `--confirm-production`.\n\nThen pin the environment in `sites/oja/environments.json`: its arbiter origin as `arbiter_url`, and the output of `node arbiter/scripts/pubkey.mjs < ~/keys/open-arbiter-staging.jwk` in `keys` (after a rotation the old key stays there with a `retired_at`, and `deploy:arbiter` passes it to the Worker too; runbook R5; a key may never be pinned in both environments). `npm run build:oja -- staging` writes `dist/oja-staging/`: the site with that URL and those keys in `js/config.js`, `"open_arbiter"` in `agent-manifest.json` and every `connect-src` in `_headers`. It refuses an environment without a URL or keys, and checks the three agree. `sites/oja/` itself stays the local-development site. Rebuild the network if you changed the HOCON (`node <agentic-web>/skills/agentify-website/scripts/build_network.mjs oja_market.hocon --manifest agent-manifest.json` from `sites/oja`) before building. Seed a staging arbiter with `node arbiter/scripts/seed.mjs <arbiter-url> <ADMIN_TOKEN> <oja-url>`. `_headers` sets the CORS headers, the coded-tool worker\'s CSP and a strict page CSP: scripts only from the site, no inline script or eval, no framing, and network access only to the site, the arbiter, the AI providers listed in the assistant\'s settings and `https://otari.ai` (where Connect with Otari exchanges its sign-in code for a key). A custom "Provider URL" outside that list is blocked by the CSP.\n\n## Use the arbiter from your own site\n\n- **Browser:** copy `sites/oja/js/arbiter-client.js`; register `negotiate` and `accept_offer` as `irreversible` site actions so the runtime confirms them. The client keeps buyer tokens out of page state and agent context.\n- **MCP:** list `{"url": "https://<arbiter>/mcp", "tools": ["list_catalog", "negotiate"]}` in an agent\'s `tools`. Note that over MCP the `buyer_token` is returned to the caller.\n- **Peer network:** call `https://<oja-site>/oja_market` from your network; Oja\'s bridge shares `get_market_state` and `verify_receipt` with every origin.\n\n## Error codes\n\nEvery error is JSON `{"error": "<code>", "message": "...", "request_id": "..."}` with the status below. Branc'... 6753 more characters,
+    expected: /api\.otari\.ai/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/csp.test.mjs:1:1
+✖ sites/oja/tests/csp.test.mjs (170.794828ms)
+  'test failed'
+
+test at sites/oja/tests/provider-guard.test.mjs:17:1
+✖ the guard's sign-in endpoints are the runtime's (Connect with Otari, Connect with OpenRouter) (2.422865ms)
+  TypeError [Error]: Invalid URL
+      at new URL (node:internal/url:910:25)
+      at file:///home/maxchichar/open-arbiter/sites/oja/tests/provider-guard.test.mjs:18:136
+      at Array.map (<anonymous>)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/provider-guard.test.mjs:18:125)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    code: 'ERR_INVALID_URL',
+    input: 'undefined'
+  }
+
+test at sites/oja/tests/provider-guard.test.mjs:70:1
+✖ a key sign-in is never reported as a blocked AI provider (2.795959ms)
+  AssertionError [ERR_ASSERTION]: otari.ai is no longer in connect-src
+  + actual - expected
+  
+  + null
+  - 'https://otari.ai'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/provider-guard.test.mjs:77:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'https://otari.ai',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/runtime-pin.test.mjs:42:1
+✖ CI compares runtime/ with the clone at the pin and runs upstream's runtime tests there (2.726548ms)
+  AssertionError [ERR_ASSERTION]: consent-answer
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/runtime-pin.test.mjs:46:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '# CI (P1.3, docs/rpi/phase-1/p1.3-plan.md). No Cloudflare credential, no secrets, no deploy: those come\n# in P1.4 with approvals A2 and A4. scripts/ci-guards.mjs (run below and by npm test) enforces this.\nname: ci\n\non:\n  push:\n  pull_request:\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: ci-${{ github.ref }}\n  cancel-in-progress: true\n\nenv:\n  CI: "1"\n  WRANGLER_SEND_METRICS: "false"\n  # The agentic-web commit Oja\'s runtime is copied from (CLAUDE.md, sites/oja/tests/runtime-lock.json).\n  AGENTIC_WEB_PIN: 588a6b150af31d513a3a8df1be2349d51eabeb58\n\njobs:\n  unit:\n    runs-on: ubuntu-24.04\n    timeout-minutes: 15\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          fetch-depth: 0\n          persist-credentials: false\n      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0\n        with:\n          node-version: "24"\n          cache: npm\n      - run: npm ci\n      - name: npm test (unit, property, page, copy, CSP, config, workflow guards)\n        run: npm test\n      - name: secret scan, every commit\n        run: node scripts/secret-scan.mjs --history\n      - name: workflow guard (AC-3.4, AC-3.7)\n        run: node scripts/ci-guards.mjs workflows\n      - name: M3 guard (AC-3.5)\n        run: node scripts/ci-guards.mjs m3\n      - name: M2, release tags on HEAD\'s migrations (AC-3.6)\n        run: npm run test:m2\n\n  worker:\n    runs-on: ubuntu-24.04\n    timeout-minutes: 20\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0\n        with:\n          node-version: "24"\n          cache: npm\n      - run: npm ci\n      - name: seed, e2e, concurrency on a local wrangler dev\n        run: npm run test:worker\n      - name: migrations through wrangler\'s local D1\n        run: npm run test:migrations-d1\n\n  network-and-browser:\n    runs-on: ubuntu-24.04\n    timeout-minutes: 25\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          repository: cognizant-ai-labs/agentic-web\n          ref: 588a6b150af31d513a3a8df1be2349d51eabeb58\n          path: .agentic-web\n          persist-credentials: false\n      - name: agentic-web is at the pin\n        run: test "$(git -C .agentic-web rev-parse HEAD)" = "$AGENTIC_WEB_PIN"\n      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0\n        with:\n          node-version: "24"\n          cache: npm\n      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0\n        with:\n          python-version: "3.12"\n      - run: npm ci\n      - name: network and manifest build is up to date\n        working-directory: sites/oja\n        run: node ../../.agentic-web/skills/agentify-website/scripts/build_network.mjs oja_market.hocon --manifest agent-manifest.json --check\n      - name: runtime/ is the skill\'s copy at the pin (invariant 6)\n        run: diff -r .agentic-web/skills/agentify-website/runtime sites/oja/runtime\n      - name: upstream linking tests at the pin\n        working-directory: .agentic-web\n        run: node --test tests/linking/linking.test.mjs\n      # The upstream tests for what P1.3b and P1.3c took from upstream (Node only). The rest of upstream\'s runtime\n      # suite starts a real Chrome, and panel.test.mjs races its profile cleanup on the runner (ENOTEMPTY,\n      # run 46067045280); our own browser check below covers the page.\n      - name: upstream runtime tests at the pin (Trusted Types, forms, key removal, deadline, agent tools, consent, private context)\n        working-directory: .agentic-web\n        run: node --test tests/skills/agentify-website/runtime/trusted-types.test.mjs tests/skills/agentify-website/runtime/enter-key.test.mjs tests/skills/agentify-website/runtime/discovered-actions.test.mjs tests/skills/agentify-website/runtime/provider-http-error.test.mjs tests/skills/agentify-website/runtime/deadline.test.mjs tests/skills/agentify-website/runtime/runner-toolbox.test.mjs tests/skills/agentify-website/runtime/consent-limits.test.mjs tests/skills/agentify-website/runtime/public-fetch.test.mjs tests/skills/agentify-website/runtime/sly-data.test.mjs\n      - name: Playwright and Chromium\n        run: |\n          python -m pip install --require-hashes -r sites/oja/tests/requirements.txt\n          python -m playwright install --with-deps chromium\n      - name: browser check (scripted LLM, page CSP from _headers, 0 violations)\n        env:\n          AGENTIC_WEB: ${{ github.workspace }}/.agentic-web\n        run: node arbiter/scripts/worker-harness.mjs --port 8787 browser\n',
+    expected: /node --test [^\n]*tests\/skills\/agentify-website\/runtime\/consent-answer\.test\.mjs/,
+    operator: 'match',
+    diff: 'simple'
+  }
+exit: 1

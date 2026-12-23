@@ -88,7 +88,7 @@ test("the page CSP turns on Trusted Types, allowing only the runtime's one polic
 });
 
 /** Where the runtime's key sign-ins (Connect with Otari, Connect with OpenRouter) fetch a key. */
-export const RUNTIME_SIGN_IN_ORIGINS = [OtariConnect.TOKEN_URL, OpenRouterConnect.KEYS_URL].map((u) => new URL(u).origin);
+export const RUNTIME_SIGN_IN_ORIGINS = [OtariConnect.TOKEN_URL, OtariConnect.EU_TOKEN_URL, OpenRouterConnect.KEYS_URL].map((u) => new URL(u).origin);
 
 test("connect-src allows exactly Oja, the arbiter, the runtime's LLM providers and its key sign-ins", () => {
   const d = directives(rules()["/"]["content-security-policy"]);

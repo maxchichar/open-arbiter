@@ -68,8 +68,10 @@ test("README and the page state the bounded leak and the AI-provider caveat", ()
   assert.match(readme, /2\.5%/, "README gives the step size");
 });
 
-test("README explains Connect with Otari and why otari.ai is in connect-src (P1.0)", () => {
+test("README explains Connect with Otari and where its sign-in exchanges the code (P1.0, S1.7)", () => {
   const readme = readFileSync(new URL("../../../README.md", import.meta.url), "utf8");
   assert.match(readme, /Connect with Otari/);
-  assert.match(readme, /https:\/\/otari\.ai/);
+  assert.match(readme, /api\.otari\.ai/);
+  assert.match(readme, /eu\.api\.otari\.ai/);
+  assert.doesNotMatch(readme, /https:\/\/otari\.ai\b/, "otari.ai is no longer in connect-src");
 });

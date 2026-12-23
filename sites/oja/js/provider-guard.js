@@ -14,11 +14,11 @@ export const ALLOWED_PROVIDER_NAMES = [...new Set(API_KEY_PROVIDERS.map((p) => p
 export const ALLOWED_PROVIDER_ORIGINS = new Set(API_KEY_PROVIDERS.map((p) => new URL(p.router).origin));
 
 /**
- * Origins the runtime's key sign-ins fetch a key from (Connect with Otari, Connect with OpenRouter).
+ * Origins the runtime's key sign-ins fetch a key from (Connect with Otari, US and EU; Connect with OpenRouter).
  * The page CSP allows them too, but they are not model routers: a blocked call to one is a sign-in
  * problem, never "use another provider".
  */
-export const SIGN_IN_ORIGINS = new Set([OtariConnect.TOKEN_URL, OpenRouterConnect.KEYS_URL].map((u) => new URL(u).origin));
+export const SIGN_IN_ORIGINS = new Set([OtariConnect.TOKEN_URL, OtariConnect.EU_TOKEN_URL, OpenRouterConnect.KEYS_URL].map((u) => new URL(u).origin));
 
 /**
  * The origin of a Provider URL that the page CSP will block, or null when it is allowed, empty or
