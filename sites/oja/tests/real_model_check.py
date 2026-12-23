@@ -58,18 +58,26 @@ def step(name):
 
 
 CALLS = {"open": {}, "seconds": [], "429": 0}  # model calls to the provider: timings and statuses only
+# P5.1 (S1-1): model calls per turn, to measure the dealer's extra call against the one-agent run.
+# Per turn: calls, their seconds, and the characters each request sent (its body's length only).
+TURN = ["setup"]
+TURNS = {}
 
 
 def watch_model_calls(page):
-    """Time each model request; never read its URL beyond the path, its headers or its body."""
+    """Time each model request; never read its URL beyond the path, its headers, or its body beyond its length."""
     is_call = lambda r: r.method == "POST" and urlparse(r.url).path.endswith("/chat/completions")
     def started(r):
         if is_call(r):
-            CALLS["open"][r] = time.monotonic()
+            CALLS["open"][r] = (time.monotonic(), TURN[0])
+            turn = TURNS.setdefault(TURN[0], {"calls": 0, "seconds": 0.0, "chars": 0})
+            turn["calls"] += 1
+            turn["chars"] += len(r.post_data_buffer or b"")
     def ended(r):
-        t = CALLS["open"].pop(r, None)
-        if t is not None:
-            CALLS["seconds"].append(time.monotonic() - t)
+        opened = CALLS["open"].pop(r, None)
+        if opened is not None:
+            CALLS["seconds"].append(time.monotonic() - opened[0])
+            TURNS[opened[1]]["seconds"] += CALLS["seconds"][-1]
     def answered(resp):
         if resp.status == 429 and is_call(resp.request):
             CALLS["429"] += 1
@@ -127,6 +135,7 @@ def flow(page):
     page.wait_for_timeout(2000)
 
     step("negotiate")
+    TURN[0] = "bid"
     total = time.monotonic()
     hours = random.randint(25, 71)
     t1, confirmed = ask(page, f"I need 2 bags of rice within {hours} hours and won't pay more than 170,000 naira in total.", "Seal and negotiate")
@@ -139,13 +148,21 @@ def flow(page):
     print(f"offers: {before}; model's answer {time.monotonic() - confirmed:.1f} s after the confirmation", flush=True)
 
     step("accept the offer")
+    TURN[0] = "accept"
     t2, accepted = ask(page, "Accept the cheapest offer.", "Accept and settle")
     print(f"accept dialog after {t2:.1f} s", flush=True)
     step("verify the receipt")
     badge = page.locator(".receipt .badge").first
-    expect(badge).to_have_text(re.compile("^signature verified$", re.I), timeout=45000)
+    # A loopback page pins no key (invariant 12), so a scripted rehearsal there shows the dev-key badge.
+    loopback = urlparse(SITE).hostname in ("127.0.0.1", "localhost") and FAKE
+    expect(badge).to_have_text(re.compile(r"^signature verified \(dev key, not pinned\)$" if loopback else "^signature verified$", re.I), timeout=45000)
     print(f"receipt {re.search(r"rct_[\w-]{16}", page.locator('.receipt').first.inner_text()).group()} verified in the browser {time.monotonic() - accepted:.1f} s after Accept")
     print(f"TIME TO RECEIPT {time.monotonic() - total:.1f} s from the first message")
+    step("wait for the accept turn to end")
+    expect(page.locator("#ns-input")).to_be_enabled(timeout=DIALOG_WAIT * 1000)
+    for name in ("bid", "accept"):
+        t = TURNS.get(name, {"calls": 0, "seconds": 0.0, "chars": 0})
+        print(f"{name} turn: {t['calls']} model calls, {t['seconds']:.1f} s in model calls, {t['chars']} characters sent (about {t['chars'] // 4} tokens in)")
     longest = max(CALLS["seconds"], default=0.0)
     print(f"longest single model call {longest:.1f} s (limit {LIMIT} s{', REACHED' if longest >= LIMIT else ''}); {len(CALLS['seconds'])} model calls, {CALLS['429']} answered 429")
     print(f"longest wait for a dialog {max(t1, t2):.1f} s (includes rate-limit waits; information, not a limit)")

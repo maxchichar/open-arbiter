@@ -1,0 +1,477 @@
+✖ the network has two agents, and only oja_dealer is given negotiate and accept_offer (3.590747ms)
+✖ the front agent's instructions name no website_* tool, and each agent stays under 5,000 instruction characters (0.691285ms)
+{
+  ts: '2026-12-23T10:17:02.245Z',
+  level: 'info',
+  request_id: '5ff8fd1a810763d80e8306d6795fd71e',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 11
+}
+{
+  ts: '2026-12-23T10:17:02.249Z',
+  level: 'info',
+  request_id: '9c54711e8f72942bab350e68a8aae110',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-23T10:17:02.252Z',
+  level: 'info',
+  request_id: '041f9a03786168d7592b2255eb6f2b0e',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+✔ one model call by oja_steward sends at most 16000 characters of system prompt and tool definitions (84.331981ms)
+ℹ oja_steward: 6650 characters of system prompt, 3950 of tool definitions
+{
+  ts: '2026-12-23T10:17:02.265Z',
+  level: 'info',
+  request_id: '2982abe1b0205f9b1c330c365030789c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-23T10:17:02.267Z',
+  level: 'info',
+  request_id: '63e9593fa9a782b511e8b52210c24997',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-23T10:17:02.268Z',
+  level: 'info',
+  request_id: '29938d069a4b19cb5cc47e28b5853a33',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+✖ one model call by oja_dealer sends at most 16000 characters of system prompt and tool definitions (9.738449ms)
+{
+  ts: '2026-12-23T10:17:02.275Z',
+  level: 'info',
+  request_id: 'edebdcc0e01e7abe10a33211b1505eb5',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-23T10:17:02.277Z',
+  level: 'info',
+  request_id: 'd4cb7f8a7a136bedf6caca56c0593ab7',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-23T10:17:02.278Z',
+  level: 'info',
+  request_id: 'a4fe1c0db80ad15bb985deef857a1905',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-23T10:17:02.284Z',
+  level: 'info',
+  request_id: '3790a8fa7f1086963807bd707e39dfdc',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-23T10:17:02.313Z',
+  level: 'info',
+  request_id: 'd2848bb64b317b5cad49fb527572a6b6',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-23T10:17:02.316Z',
+  level: 'info',
+  request_id: 'a658e1ab5912d07382c72f8d7179e058',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 3
+}
+✖ a bid goes through the dealer: the front agent is not offered negotiate, the visitor confirms the dealer's call (48.203871ms)
+{
+  ts: '2026-12-23T10:17:02.323Z',
+  level: 'info',
+  request_id: '8b841814cd365e163f47c02f934b313a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-23T10:17:02.325Z',
+  level: 'info',
+  request_id: 'd3fb579445709cfd433a5857bc1b3261',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-23T10:17:02.326Z',
+  level: 'info',
+  request_id: '84f7f5962e05cd7835b6fb070a15d025',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-23T10:17:02.328Z',
+  level: 'info',
+  request_id: '2c6d4422aa821829c7e8e5f318232bba',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-23T10:17:02.331Z',
+  level: 'info',
+  request_id: 'fc6d7e95afec94f01a1bcfc1297cf152',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-23T10:17:02.333Z',
+  level: 'info',
+  request_id: 'cee873c9b7ad1b07d33903d63753adc7',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-23T10:17:02.340Z',
+  level: 'info',
+  request_id: 'c9d95d6e063bc2b75566b81ad68c1dcc',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/offers/:id/accept',
+  status: 200,
+  code: null,
+  duration_ms: 5
+}
+{
+  ts: '2026-12-23T10:17:02.343Z',
+  level: 'info',
+  request_id: 'addf411d68019b74448ac6b876dcc00a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/mandates/:id',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✖ an accept goes through the dealer and returns a receipt verified in the browser (25.900339ms)
+✖ the dealer changes nothing when a term is missing or the visitor declines (0.653373ms)
+{
+  ts: '2026-12-23T10:17:02.353Z',
+  level: 'info',
+  request_id: '55daacaee78b93e81d446124645c2607',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-23T10:17:02.354Z',
+  level: 'info',
+  request_id: '2013717af2e9c856427c3f83490e9927',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-23T10:17:02.355Z',
+  level: 'info',
+  request_id: '90482d44850843a89686c47ecbc88b55',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-23T10:17:02.359Z',
+  level: 'info',
+  request_id: '781e6913083d26391cec12b9de106cba',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-23T10:17:02.360Z',
+  level: 'info',
+  request_id: 'b1fa168ffd825f859c8e7b5785364826',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✖ if the front agent calls negotiate itself, the runtime refuses and nothing is sent (16.153705ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 1
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 326.27701
+
+✖ failing tests:
+
+test at sites/oja/tests/network-split.test.mjs:90:1
+✖ the network has two agents, and only oja_dealer is given negotiate and accept_offer (3.590747ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   'oja_dealer',
+      'oja_steward'
+    ]
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/network-split.test.mjs:91:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'oja_steward' ],
+    expected: [ 'oja_dealer', 'oja_steward' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/network-split.test.mjs:100:1
+✖ the front agent's instructions name no website_* tool, and each agent stays under 5,000 instruction characters (0.691285ms)
+  AssertionError [ERR_ASSERTION]: upstream: the front agent's lines name no website_* tools; each tool's rules live in its description
+  + actual - expected
+  
+  + [
+  +   'website_get_market_state',
+  +   'website_negotiate',
+  +   'website_negotiate',
+  +   'website_accept_offer',
+  +   'website_get_market_state',
+  +   'website_negotiate',
+  +   'website_accept_offer',
+  +   'website_verify_receipt'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/network-split.test.mjs:102:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'website_get_market_state', 'website_negotiate', 'website_negotiate', 'website_accept_offer', 'website_get_market_state', 'website_negotiate', 'website_accept_offer', 'website_verify_receipt' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/network-split.test.mjs:110:3
+✖ one model call by oja_dealer sends at most 16000 characters of system prompt and tool definitions (9.738449ms)
+  Error: agent 'oja_dealer' not found
+      at runAgentManual (file:///home/maxchichar/open-arbiter/sites/oja/runtime/runner.js:760:20)
+      at runAgent (file:///home/maxchichar/open-arbiter/sites/oja/runtime/runner.js:744:13)
+      at file:///home/maxchichar/open-arbiter/sites/oja/tests/network-split.test.mjs:114:13
+      at withMarket (file:///home/maxchichar/open-arbiter/sites/oja/tests/network-split.test.mjs:87:22)
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/network-split.test.mjs:111:5)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+
+test at sites/oja/tests/network-split.test.mjs:123:1
+✖ a bid goes through the dealer: the front agent is not offered negotiate, the visitor confirms the dealer's call (48.203871ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /offers/. Input:
+  
+  'Offers: Tundolari Foodstuff.'
+  
+      at file:///home/maxchichar/open-arbiter/sites/oja/tests/network-split.test.mjs:135:12
+      at async withMarket (file:///home/maxchichar/open-arbiter/sites/oja/tests/network-split.test.mjs:87:16)
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/network-split.test.mjs:124:3)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Offers: Tundolari Foodstuff.',
+    expected: /offers/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/network-split.test.mjs:147:1
+✖ an accept goes through the dealer and returns a receipt verified in the browser (25.900339ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   undefined,
+  +   undefined,
+  +   undefined,
+  +   undefined
+  -   'oja_steward',
+  -   'oja_dealer',
+  -   'oja_dealer',
+  -   'oja_dealer',
+  -   'oja_steward'
+    ]
+  
+      at file:///home/maxchichar/open-arbiter/sites/oja/tests/network-split.test.mjs:161:12
+      at async withMarket (file:///home/maxchichar/open-arbiter/sites/oja/tests/network-split.test.mjs:87:16)
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/network-split.test.mjs:148:3)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ undefined, undefined, undefined, undefined ],
+    expected: [ 'oja_steward', 'oja_dealer', 'oja_dealer', 'oja_dealer', 'oja_steward' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/network-split.test.mjs:171:1
+✖ the dealer changes nothing when a term is missing or the visitor declines (0.653373ms)
+  TypeError [Error]: Cannot read properties of null (reading 'instructions')
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/network-split.test.mjs:172:44)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+
+test at sites/oja/tests/network-split.test.mjs:197:1
+✖ if the front agent calls negotiate itself, the runtime refuses and nothing is sent (16.153705ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     action: 'negotiate',
+  +     arguments: {
+  +       deliver_within_hours: 48,
+  +       max_total: 170000,
+  +       quantity: 2,
+  +       sku: 'rice-50kg'
+  +     }
+  +   }
+  + ]
+  - []
+  
+      at file:///home/maxchichar/open-arbiter/sites/oja/tests/network-split.test.mjs:205:12
+      at async withMarket (file:///home/maxchichar/open-arbiter/sites/oja/tests/network-split.test.mjs:87:16)
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/network-split.test.mjs:198:3)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { action: 'negotiate', arguments: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit: 1
