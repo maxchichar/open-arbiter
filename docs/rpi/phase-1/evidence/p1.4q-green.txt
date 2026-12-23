@@ -1,0 +1,15 @@
+✔ timeGets makes n plain GETs of /v1/catalog and records status, times, size and item count (51.799924ms)
+✔ timeGets records a non-200 or a network error per request and keeps going (17.102705ms)
+✔ summarize gives min, median and max over the successful requests only (0.555951ms)
+✔ parseArgs takes an environment from environments.json and a count of 1 to 10, nothing else (1.710522ms)
+✔ the CLI exits 1 unless every GET returned 200, and says how many did (133.950164ms)
+✔ the workflow is manual or runs only on a PR that changes it, holds no credential and passes the guards (2.553234ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 348.505518
+exit: 0
