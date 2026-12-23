@@ -1,0 +1,104 @@
+✖ conformance.yml exists and passes the workflow guards (2.382389ms)
+✖ it runs by hand or on a PR that touches sites/oja or the workflow, never on push or a schedule (0.341475ms)
+✖ it checks exactly the published staging and production Oja (0.263819ms)
+✖ the checker is upstream's, from agentic-web at the runtime's pin, with the page check on (0.315877ms)
+✖ no key, credential or install: the real model request is skipped, nothing but the log leaves the runner (0.322479ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113.802506
+
+✖ failing tests:
+
+test at sites/oja/tests/conformance-workflow.test.mjs:14:1
+✖ conformance.yml exists and passes the workflow guards (2.382389ms)
+  AssertionError [ERR_ASSERTION]: missing .github/workflows/conformance.yml
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/conformance-workflow.test.mjs:15:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/conformance-workflow.test.mjs:19:1
+✖ it runs by hand or on a PR that touches sites/oja or the workflow, never on push or a schedule (0.341475ms)
+  Error: ENOENT: no such file or directory, open '/home/maxchichar/open-arbiter/.github/workflows/conformance.yml'
+      at readFileSync (node:fs:627:20)
+      at text (file:///home/maxchichar/open-arbiter/sites/oja/tests/conformance-workflow.test.mjs:12:20)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/conformance-workflow.test.mjs:20:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/maxchichar/open-arbiter/.github/workflows/conformance.yml'
+  }
+
+test at sites/oja/tests/conformance-workflow.test.mjs:29:1
+✖ it checks exactly the published staging and production Oja (0.263819ms)
+  Error: ENOENT: no such file or directory, open '/home/maxchichar/open-arbiter/.github/workflows/conformance.yml'
+      at readFileSync (node:fs:627:20)
+      at text (file:///home/maxchichar/open-arbiter/sites/oja/tests/conformance-workflow.test.mjs:12:20)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/conformance-workflow.test.mjs:30:21)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/maxchichar/open-arbiter/.github/workflows/conformance.yml'
+  }
+
+test at sites/oja/tests/conformance-workflow.test.mjs:38:1
+✖ the checker is upstream's, from agentic-web at the runtime's pin, with the page check on (0.315877ms)
+  Error: ENOENT: no such file or directory, open '/home/maxchichar/open-arbiter/.github/workflows/conformance.yml'
+      at readFileSync (node:fs:627:20)
+      at text (file:///home/maxchichar/open-arbiter/sites/oja/tests/conformance-workflow.test.mjs:12:20)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/conformance-workflow.test.mjs:39:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/maxchichar/open-arbiter/.github/workflows/conformance.yml'
+  }
+
+test at sites/oja/tests/conformance-workflow.test.mjs:49:1
+✖ no key, credential or install: the real model request is skipped, nothing but the log leaves the runner (0.322479ms)
+  Error: ENOENT: no such file or directory, open '/home/maxchichar/open-arbiter/.github/workflows/conformance.yml'
+      at readFileSync (node:fs:627:20)
+      at text (file:///home/maxchichar/open-arbiter/sites/oja/tests/conformance-workflow.test.mjs:12:20)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/conformance-workflow.test.mjs:50:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/maxchichar/open-arbiter/.github/workflows/conformance.yml'
+  }
+exit: 1
