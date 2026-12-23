@@ -1,0 +1,13 @@
+Add your key in the browser window (AI model settings). Waiting up to 10 minutes; do not send a message yourself.
+In use: api.otari.ai · fake-1
+bid dialog after 0.2 s
+offers: 2; model's answer 2.6 s after the confirmation
+accept dialog after 0.3 s
+receipt rct_g6q9wczslE9jaF7- verified in the browser 0.1 s after Accept
+TIME TO RECEIPT 3.3 s from the first message
+bid turn: 5 model calls, 0.1 s in model calls, 51613 characters sent (about 12903 tokens in)
+accept turn: 6 model calls, 0.1 s in model calls, 70892 characters sent (about 17723 tokens in)
+longest single model call 0.0 s (limit 90 s); 11 model calls, 0 answered 429
+longest wait for a dialog 0.3 s (includes rate-limit waits; information, not a limit)
+REHEARSAL OK (scripted model)
+exit: 0

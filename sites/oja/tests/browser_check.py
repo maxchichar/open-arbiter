@@ -25,6 +25,7 @@ import os
 import random
 import re
 import sys
+import urllib.request
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 from playwright.sync_api import sync_playwright, expect
@@ -229,6 +230,14 @@ with sync_playwright() as p:
     print("agent:", page.locator("#ns-msgs .ns-msg.bot").last.inner_text())
     shot(page, "5-agent-settled")
     assert page.locator(".receipt").count() == 2
+    if not LIVE:
+        # P5.1: the front agent delegated, and only the dealer negotiated and accepted.
+        calls = json.loads(urllib.request.urlopen("http://127.0.0.1:8799/_calls").read())
+        made = [(c["agent"], c["decision"]) for c in calls]
+        assert made.count(("oja_steward", "oja_dealer")) == 2, made
+        assert ("oja_dealer", "website_negotiate") in made and ("oja_dealer", "website_accept_offer") in made, made
+        assert not any(d in ("website_negotiate", "website_accept_offer") and a != "oja_dealer" for a, d in made), made
+        print("agent calls:", made)
     assert style_hashes_allowed(page), "a live <style> element is not allowed by the policy's hashes"
     violations += collect_csp(page, "index (after the full flow)")
 

@@ -1,0 +1,332 @@
+✔ the network has two agents, and only oja_dealer is given negotiate and accept_offer (2.479572ms)
+✔ the front agent's instructions name no website_* tool, and each agent stays under 5,000 instruction characters (0.579664ms)
+{
+  ts: '2026-12-23T10:35:23.516Z',
+  level: 'info',
+  request_id: '16a6164cc9a8627de170c9a483d04632',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 11
+}
+{
+  ts: '2026-12-23T10:35:23.520Z',
+  level: 'info',
+  request_id: '4af14ebd3ac6ca5e7ce8c33a7bdffdd9',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-23T10:35:23.522Z',
+  level: 'info',
+  request_id: '38cd01c6ebeb4c01770c40ff2b59e88f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ one model call by oja_steward sends at most 16000 characters of system prompt and tool definitions (87.796858ms)
+ℹ oja_steward: 6654 characters of system prompt, 2291 of tool definitions
+{
+  ts: '2026-12-23T10:35:23.538Z',
+  level: 'info',
+  request_id: '8182c458507c3b2906d3137a5f5135d0',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-23T10:35:23.540Z',
+  level: 'info',
+  request_id: '1a5868178f07cf12179de8ae97cdd9ff',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-23T10:35:23.542Z',
+  level: 'info',
+  request_id: '15f97d73f3c04bdaf959b4f4084f41b0',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ one model call by oja_dealer sends at most 16000 characters of system prompt and tool definitions (11.947979ms)
+ℹ oja_dealer: 4445 characters of system prompt, 3519 of tool definitions
+{
+  ts: '2026-12-23T10:35:23.550Z',
+  level: 'info',
+  request_id: '3a3336a735ef05141289f077cbfc422c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-23T10:35:23.552Z',
+  level: 'info',
+  request_id: 'd6e9a44cb79ae2902516d94410bf5b8b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-23T10:35:23.553Z',
+  level: 'info',
+  request_id: 'ae73b9d82d7b10d5aa1e1dec81348c3d',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-23T10:35:23.559Z',
+  level: 'info',
+  request_id: '76ea37b1d3d8fcc9be00afad9d854495',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-23T10:35:23.587Z',
+  level: 'info',
+  request_id: 'bdf693928874e9c57131815953c831b1',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-23T10:35:23.591Z',
+  level: 'info',
+  request_id: '24a515cb7917a9c939a974bcf33fc043',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 4
+}
+✔ a bid goes through the dealer: the front agent is not offered negotiate, the visitor confirms the dealer's call (49.073445ms)
+{
+  ts: '2026-12-23T10:35:23.599Z',
+  level: 'info',
+  request_id: 'eb3f056007b7bccc70d6bdf0ffb887ed',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-23T10:35:23.600Z',
+  level: 'info',
+  request_id: '86d6075c58747e63c271c50ede148e1d',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-23T10:35:23.601Z',
+  level: 'info',
+  request_id: '8eb2a6312c092b4cf184a0afe07cca65',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-23T10:35:23.604Z',
+  level: 'info',
+  request_id: '8a1f91632630c34aaccd0546497ca87f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-23T10:35:23.606Z',
+  level: 'info',
+  request_id: '1202a17490c5d0c619b32aac7cd56ccd',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-23T10:35:23.609Z',
+  level: 'info',
+  request_id: 'a7dbf27a03d8b36dca4ca62c431f0e9a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-23T10:35:23.617Z',
+  level: 'info',
+  request_id: '900b1e564d3b805d59f1d39a532a9305',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/offers/:id/accept',
+  status: 200,
+  code: null,
+  duration_ms: 6
+}
+{
+  ts: '2026-12-23T10:35:23.620Z',
+  level: 'info',
+  request_id: 'e266caad1996d81dfce2aa6c9fe81864',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/mandates/:id',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ an accept goes through the dealer and returns a receipt verified in the browser (28.182531ms)
+{
+  ts: '2026-12-23T10:35:23.628Z',
+  level: 'info',
+  request_id: '0f34a9e556ee13c1c1957c87bb293419',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-23T10:35:23.630Z',
+  level: 'info',
+  request_id: '98a259da3df70e05264b2ed374825383',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-23T10:35:23.631Z',
+  level: 'info',
+  request_id: '1771fb7fb328918ebb78f69088513b1c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ the dealer changes nothing when a term is missing or the visitor declines (12.731489ms)
+{
+  ts: '2026-12-23T10:35:23.639Z',
+  level: 'info',
+  request_id: '7977df2ed78356f780f6e9bc3c39aec5',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-23T10:35:23.641Z',
+  level: 'info',
+  request_id: '55cb3c8bf5eff0b98ec6f5de42df4e64',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-23T10:35:23.642Z',
+  level: 'info',
+  request_id: 'da985537868ac69d488ba9e0688223a4',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ if the front agent calls negotiate itself, the runtime refuses and nothing is sent (8.980606ms)
+✔ the agents together list exactly the manifest's agentTools, and each is built as a toolbox agent (2.730215ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 336.983466
+exit: 0
