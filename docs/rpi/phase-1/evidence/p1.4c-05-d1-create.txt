@@ -1,0 +1,12 @@
+
+ ⛅️ wrangler 4.166.0
+────────────────────
+✅ Successfully created DB 'open-arbiter-production' in region WEUR
+Created your new D1 database.
+
+To access your new D1 Database in your Worker, add the following snippet to your configuration file:
+[[d1_databases]]
+binding = "open_arbiter_production"
+database_name = "open-arbiter-production"
+database_id = "ce3cef45-3966-4dcc-9731-dc7dc51e4f65"
+

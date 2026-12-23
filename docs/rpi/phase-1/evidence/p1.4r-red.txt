@@ -1,0 +1,70 @@
+✖ default: every release tag is checked (1109.493139ms)
+✖ a release whose tests read files outside arbiter/ and use git runs as a checkout of its tag (4893.060177ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6096.816534
+
+✖ failing tests:
+
+test at arbiter/test/m2/m2-check.test.mjs:32:1
+✖ default: every release tag is checked (1109.493139ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /v0\.1: PASS/. Input:
+  
+  'v0.0: PASS (ℹ tests 81, ℹ pass 81, ℹ fail 0; migrations: 0000_baseline.sql, 0001_settle_attempt.sql, 0002_read_indexes.sql, 0003_checkpoints.sql, 0004_seller_keys.sql)\n'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/m2/m2-check.test.mjs:36:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'v0.0: PASS (ℹ tests 81, ℹ pass 81, ℹ fail 0; migrations: 0000_baseline.sql, 0001_settle_attempt.sql, 0002_read_indexes.sql, 0003_checkpoints.sql, 0004_seller_keys.sql)\n',
+    expected: /v0\.1: PASS/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at arbiter/test/m2/m2-check.test.mjs:42:1
+✖ a release whose tests read files outside arbiter/ and use git runs as a checkout of its tag (4893.060177ms)
+  AssertionError [ERR_ASSERTION]: v0.1: FAIL (ℹ tests 247, ℹ pass 220, ℹ fail 27; migrations: 0000_baseline.sql, 0001_settle_attempt.sql, 0002_read_indexes.sql, 0003_checkpoints.sql, 0004_seller_keys.sql)
+    ✖ arbiter/test/ci-guards.test.mjs (112.108014ms)
+    ✖ the CLI exits 2 without an environment, before starting wrangler (1582.482663ms)
+    ✖ the README lists every error code with its status (0.864543ms)
+    ✖ arbiter/test/limits-copy.test.mjs (116.159829ms)
+    ✖ a clean tree whose npm test passes on HEAD is pushed (47.075252ms)
+    ✖ a commit whose npm test fails is not pushed (56.98182ms)
+    ✖ OPEN_ARBITER_ALLOW_RED_PUSH=1 pushes a red commit and says the hook was bypassed (56.803643ms)
+    ✖ any other value of the opt-out does not bypass (40.297587ms)
+    ✖ a dirty working tree is refused, even with the opt-out (44.823198ms)
+    ✖ a secret file in history is refused, even with the opt-out (45.87755ms)
+    ✖ pushing a ref that is not HEAD is refused (npm test runs on HEAD only) (58.121213ms)
+    ✖ deleting a remote branch needs no test run (43.948746ms)
+    ✖ the pre-push hook is versioned and executable (0.576689ms)
+    ✖ arbiter/test/rotation.test.mjs (151.642449ms)
+    ✖ a failing command: non-zero exit, output saved with its exit code (148.929524ms)
+    full output: /tmp/m2-v0.1-YaSjYy/m2-test-output.txt
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/m2/m2-check.test.mjs:44:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit: 1

@@ -1,0 +1,104 @@
+bookmark: 00000001-00000000-00005149-c0232beb2f8bbc62c5eb39e943a3cfcf
+premigrate-check: no findings
+
+ ⛅️ wrangler 4.166.0
+────────────────────
+Resource location: remote 
+
+Migrations to be applied:
+┌─────────────────────────┐
+│ name                    │
+├─────────────────────────┤
+│ 0000_baseline.sql       │
+├─────────────────────────┤
+│ 0001_settle_attempt.sql │
+├─────────────────────────┤
+│ 0002_read_indexes.sql   │
+├─────────────────────────┤
+│ 0003_checkpoints.sql    │
+├─────────────────────────┤
+│ 0004_seller_keys.sql    │
+└─────────────────────────┘
+? About to apply 5 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on remote database open-arbiter-production (ce3cef45-3966-4dcc-9731-dc7dc51e4f65):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 15 commands in 0.99ms
+┌─────────────────────────┬────────┐
+│ name                    │ status │
+├─────────────────────────┼────────┤
+│ 0000_baseline.sql       │ ✅     │
+├─────────────────────────┼────────┤
+│ 0001_settle_attempt.sql │ 🕒️    │
+├─────────────────────────┼────────┤
+│ 0002_read_indexes.sql   │ 🕒️    │
+├─────────────────────────┼────────┤
+│ 0003_checkpoints.sql    │ 🕒️    │
+├─────────────────────────┼────────┤
+│ 0004_seller_keys.sql    │ 🕒️    │
+└─────────────────────────┴────────┘
+🌀 Executing on remote database open-arbiter-production (ce3cef45-3966-4dcc-9731-dc7dc51e4f65):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 2 commands in 0.35ms
+┌─────────────────────────┬────────┐
+│ name                    │ status │
+├─────────────────────────┼────────┤
+│ 0000_baseline.sql       │ ✅     │
+├─────────────────────────┼────────┤
+│ 0001_settle_attempt.sql │ ✅     │
+├─────────────────────────┼────────┤
+│ 0002_read_indexes.sql   │ 🕒️    │
+├─────────────────────────┼────────┤
+│ 0003_checkpoints.sql    │ 🕒️    │
+├─────────────────────────┼────────┤
+│ 0004_seller_keys.sql    │ 🕒️    │
+└─────────────────────────┴────────┘
+🌀 Executing on remote database open-arbiter-production (ce3cef45-3966-4dcc-9731-dc7dc51e4f65):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 3 commands in 0.39ms
+┌─────────────────────────┬────────┐
+│ name                    │ status │
+├─────────────────────────┼────────┤
+│ 0000_baseline.sql       │ ✅     │
+├─────────────────────────┼────────┤
+│ 0001_settle_attempt.sql │ ✅     │
+├─────────────────────────┼────────┤
+│ 0002_read_indexes.sql   │ ✅     │
+├─────────────────────────┼────────┤
+│ 0003_checkpoints.sql    │ 🕒️    │
+├─────────────────────────┼────────┤
+│ 0004_seller_keys.sql    │ 🕒️    │
+└─────────────────────────┴────────┘
+🌀 Executing on remote database open-arbiter-production (ce3cef45-3966-4dcc-9731-dc7dc51e4f65):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 7 commands in 0.62ms
+┌─────────────────────────┬────────┐
+│ name                    │ status │
+├─────────────────────────┼────────┤
+│ 0000_baseline.sql       │ ✅     │
+├─────────────────────────┼────────┤
+│ 0001_settle_attempt.sql │ ✅     │
+├─────────────────────────┼────────┤
+│ 0002_read_indexes.sql   │ ✅     │
+├─────────────────────────┼────────┤
+│ 0003_checkpoints.sql    │ ✅     │
+├─────────────────────────┼────────┤
+│ 0004_seller_keys.sql    │ 🕒️    │
+└─────────────────────────┴────────┘
+🌀 Executing on remote database open-arbiter-production (ce3cef45-3966-4dcc-9731-dc7dc51e4f65):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 2 commands in 0.33ms
+┌─────────────────────────┬────────┐
+│ name                    │ status │
+├─────────────────────────┼────────┤
+│ 0000_baseline.sql       │ ✅     │
+├─────────────────────────┼────────┤
+│ 0001_settle_attempt.sql │ ✅     │
+├─────────────────────────┼────────┤
+│ 0002_read_indexes.sql   │ ✅     │
+├─────────────────────────┼────────┤
+│ 0003_checkpoints.sql    │ ✅     │
+├─────────────────────────┼────────┤
+│ 0004_seller_keys.sql    │ ✅     │
+└─────────────────────────┴────────┘

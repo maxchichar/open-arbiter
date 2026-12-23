@@ -1,0 +1,21 @@
+
+ ⛅️ wrangler 4.166.0 (update available 4.177.0)
+───────────────────────────────────────────────
+Total Upload: 86.90 KiB / gzip: 24.92 KiB
+Your Worker has access to the following bindings:
+Binding                                                               Resource                     
+env.AUDIT_ANCHOR (86f2907d914f41b1b8e9e2f47587d0a1)                   KV Namespace                 
+env.DB (open-arbiter-production)                                      D1 Database                  
+env.IP_RATE_LIMIT (100 requests/60s)                                  Rate Limit                   
+env.CF_VERSION_METADATA                                               Worker Version Metadata      
+env.ENVIRONMENT ("production")                                        Environment Variable         
+env.IP_LIMIT_PER_60S ("100")                                          Environment Variable         
+env.MANDATES_PER_ITEM_PER_DAY ("20")                                  Environment Variable         
+env.GIT_SHA ("(hidden)")                                              Environment Variable         
+env.ARBITER_VERIFY_KEYS ("(hidden)")                                  Environment Variable         
+
+Uploaded open-arbiter-production (7.88 sec)
+Deployed open-arbiter-production triggers (3.17 sec)
+  https://open-arbiter-production.openarbiter.workers.dev
+  schedule: 0 2 * * *
+Current Version ID: eb4b561f-48f9-4936-8cfd-f5c5967790ac
