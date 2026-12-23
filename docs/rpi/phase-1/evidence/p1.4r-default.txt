@@ -1,0 +1,3 @@
+v0.0: PASS (ℹ tests 81, ℹ pass 81, ℹ fail 0; migrations: 0000_baseline.sql, 0001_settle_attempt.sql, 0002_read_indexes.sql, 0003_checkpoints.sql, 0004_seller_keys.sql)
+v0.1: PASS (ℹ tests 271, ℹ pass 271, ℹ fail 0; migrations: 0000_baseline.sql, 0001_settle_attempt.sql, 0002_read_indexes.sql, 0003_checkpoints.sql, 0004_seller_keys.sql)
+exit: 0

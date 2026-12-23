@@ -33,6 +33,16 @@ test("default: every release tag is checked", () => {
   const r = m2();
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.match(r.stdout, /v0\.0: PASS/);
+  assert.doesNotMatch(r.stdout, /: FAIL/);
+});
+
+// v0.1's arbiter tests also read files outside arbiter/ (README, scripts/, sites/, .githooks, docs/) and
+// run git in the repository (M3 CLI, the tracked-file secret scan, the shallow-clone check). The release
+// must run as a checkout of its tag, history included, so only the migrations differ.
+test("a release whose tests read files outside arbiter/ and use git runs as a checkout of its tag", () => {
+  const r = m2("--ref", "v0.1");
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /v0\.1: PASS/);
 });
 
 test("an unknown ref is a usage error, not a pass", () => {
