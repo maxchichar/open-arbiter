@@ -1,0 +1,52 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-Q2q2R3
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_ZpxqvmHwYKwS31xj created (3 sealed listings)
+Okapemi Provisions: ven_1hlM3JqCPuxbQIGk created (2 sealed listings)
+Zuvaleko Grains: ven_9zWHgow6tXOaBuwO created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":8,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_ZpxqvmHwYKwS31xj unchanged (3 sealed listings)
+Okapemi Provisions: ven_1hlM3JqCPuxbQIGk unchanged (2 sealed listings)
+Zuvaleko Grains: ven_9zWHgow6tXOaBuwO unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":8}}
+
+=== browser ===
+fake LLM on http://127.0.0.1:8799
+Open http://127.0.0.1:8080/
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"oja_dealer"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"website_get_market_state"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"website_negotiate"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"text"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"text"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"website_get_market_state"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"oja_dealer"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"website_get_market_state"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"website_accept_offer"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"text"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"text"}
+page CSP (from _headers, + test-only connect-src ['http://127.0.0.1:8799']): default-src 'none'; script-src 'self'; style-src-elem 'self' 'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo='; style-src-attr 'unsafe-inline'; img-src 'self'; connect-src 'self' http://localhost:8787 https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://otari.ai https://api.openai.com https://api.anthropic.com http://127.0.0.1:8799; worker-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types agentify-website
+catalogue: 4 items; assistant: Assistant connected to this page.
+manual offers: Zuvaleko Grains · ₦94,400 save ₦5,600 list ₦100,000 · delivers within 2 d · open until 12:02:04 PM Accept | Tundolari Foodstuff · ₦96,000 save ₦12,000 list ₦108,000 · delivers within 1 d · open until 12:02:04 PM Accept
+manual receipt: rct__1UC2vimvXqef2ls | badge: Signature verified (dev key, not pinned)
+agent offers: SELLER	TOTAL	SAVING Tundolari Foodstuff	₦166,400	₦17,600 Okapemi Provisions	₦169,600	₦8,400  Which one would you like?
+agent: Done. Receipt rct_Scw5DZg9G0O0ucaS; the arbiter's signature was checked in your browser.
+agent calls: [('oja_steward', 'oja_dealer'), ('oja_dealer', 'website_get_market_state'), ('oja_dealer', 'website_negotiate'), ('oja_dealer', 'text'), ('oja_steward', 'text'), ('oja_steward', 'website_get_market_state'), ('oja_steward', 'oja_dealer'), ('oja_dealer', 'website_get_market_state'), ('oja_dealer', 'website_accept_offer'), ('oja_dealer', 'text'), ('oja_steward', 'text')]
+<style> elements: 1; all allowed by hash: True
+CSP violations on index (after the full flow): 0
+CSP violations on index (phone): 0
+vendor page health line: Arbiter healthy · signing key 9c7e0cd90b730860 · database at 0004_seller_keys.sql
+demo banner: visible on the market (desktop, phone) and seller pages, also after scrolling
+CSP violations on vendor: 0
+bridge from the local storefront (cross-site): {'shared': ['get_market_state'], 'items': 8, 'valid': None} | bridge CSP has Trusted Types: False
+Traceback (most recent call last):
+  File "/home/maxchichar/open-arbiter/sites/oja/tests/browser_check.py", line 303, in <module>
+    assert got["shared"] == ["get_market_state", "verify_receipt"] and got["items"] > 0 and got["valid"] is True, got
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'shared': ['get_market_state'], 'items': 8, 'valid': None}
+
+harness results: {"seed":true,"browser":false}
+exit: 1

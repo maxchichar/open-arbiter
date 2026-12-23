@@ -61,6 +61,8 @@ POLICIES = page_policies()
 
 def policy_for(path):
     csp = POLICIES.get(path)
+    if csp is None and path.startswith("/bridge/"):
+        csp = POLICIES.get("/bridge/*")
     if csp is None or LIVE:
         return csp
     csp = re.sub(r"connect-src ([^;]*)", lambda m: "connect-src " + m.group(1) + " " + " ".join(TEST_ONLY_CONNECT), csp)
@@ -259,6 +261,52 @@ with sync_playwright() as p:
     shot(page, "7-vendor")
     print("demo banner: visible on the market (desktop, phone) and seller pages, also after scrolling")
     violations += collect_csp(page, "vendor")
+
+    # 7b. Sprint 1 slice 2: another site frames Oja's bridge under the bridge's real CSP (Trusted Types on).
+    # http://localhost:8081 is the local storefront's origin, a different site from 127.0.0.1:8080; it
+    # mirrors Oja's runtime files so its page can load the runtime's bridge client. Only it gets
+    # verify_receipt; any other site (localhost:8082) gets only the catalogue.
+    if not LIVE:
+        def bridge_probe(caller):
+            def mirror(route):
+                path = urlparse(route.request.url).path
+                if path == "/probe.html":
+                    return route.fulfill(status=200, content_type="text/html", body="<!doctype html><title>probe</title>", headers={
+                        "content-security-policy": f"default-src 'none'; script-src 'self'; connect-src 'self'; frame-src {ORIGIN}; require-trusted-types-for 'script'; trusted-types agentify-website"})
+                route.fulfill(response=route.fetch(url=ORIGIN + path))
+            ctx = browser.new_context()
+            prepare(ctx)
+            ctx.grant_permissions(["local-network-access"], origin=caller)
+            ctx.route(f"{caller}/**", mirror)
+            ppage = ctx.new_page()
+            ppage.on("pageerror", lambda e: errors.append(f"probe {caller}: {e}"))
+            ppage.add_init_script(CSP_LISTENER)
+            served = []
+            ppage.on("response", lambda r: served.append(r.headers.get("content-security-policy", "")) if "/bridge/action-bridge" in r.url else None)
+            ppage.goto(f"{caller}/probe.html")
+            got = ppage.evaluate("""async ([target, receipt]) => {
+                const { ActionBridgeClient } = await import("/runtime/action-transport.js");
+                const c = new ActionBridgeClient(target, "Oja");
+                await c.connect();
+                const shared = (await c.request("catalog")).map((a) => a.name).sort();
+                const market = await c.request("execute", { name: "get_market_state", args: {}, requestId: "probe-1" });
+                let verify = null;
+                if (shared.includes("verify_receipt")) verify = await c.request("execute", { name: "verify_receipt", args: { receipt_id: receipt }, requestId: "probe-2" });
+                return { shared, items: (market.catalog || []).length, valid: verify && verify.valid };
+            }""", [f"{ORIGIN}/bridge/action-bridge.html", receipt_id])
+            # The bridge frame is still attached: read violations in the probe page and in every frame.
+            found = [f"bridge probe {caller} ({urlparse(f.url).path}): {v}" for f in ppage.frames for v in f.evaluate("window.__csp || []")]
+            ctx.close()
+            return got, served, found
+        got, served, found = bridge_probe("http://localhost:8081")
+        print("bridge from the local storefront (cross-site):", {k: got[k] for k in ("shared", "items", "valid")}, "| bridge CSP has Trusted Types:", all("require-trusted-types-for 'script'" in c for c in served) and bool(served))
+        assert got["shared"] == ["get_market_state", "verify_receipt"] and got["items"] > 0 and got["valid"] is True, got
+        assert served and all("require-trusted-types-for 'script'" in c and "trusted-types agentify-website" in c for c in served), served
+        violations += found
+        other, _, found = bridge_probe("http://localhost:8082")
+        print("bridge from another site:", other["shared"])
+        assert other["shared"] == ["get_market_state"], other
+        violations += found
 
     # 8. A custom Provider URL the page CSP blocks: the settings panel says so and names the allowed
     # providers, before and after the browser blocks the call. Separate context; its one expected

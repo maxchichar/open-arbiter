@@ -5,7 +5,8 @@
 // environment's arbiter URL and pinned public keys live in sites/oja/environments.json. The build
 // copies the site, then sets that URL and those keys in js/config.js, agent-manifest.json
 // "open_arbiter" and every _headers connect-src (replacing the local arbiter origin), and finally
-// runs the same tripwire on the output. It refuses an environment without a URL or keys, a URL
+// runs the same tripwire on the output. It also sets js/config.js BRIDGE_CALLERS, the storefronts
+// that may call verify_receipt through the bridge, from the environment's bridge_callers. It refuses an environment without a URL or keys, a URL
 // that is not public https, private key fields, a kid that is not its key's thumbprint, and a kid
 // that appears in both environments (staging keys never verify production receipts, invariant 12).
 import { readFileSync, writeFileSync, cpSync, existsSync, rmSync, mkdtempSync, renameSync, readdirSync, mkdirSync } from "node:fs";
@@ -33,7 +34,8 @@ export function validateEnvironments(envs) {
   const owner = new Map();
   for (const name of ENVS) {
     const env = envs[name];
-    if (!isDeepStrictEqual(Object.keys(env ?? {}).sort(), ["arbiter_url", "keys"])) fail(`${name}: needs exactly arbiter_url and keys`);
+    if (!isDeepStrictEqual(Object.keys(env ?? {}).sort(), ["arbiter_url", "bridge_callers", "keys"])) fail(`${name}: needs exactly arbiter_url, bridge_callers and keys`);
+    validateBridgeCallers(name, env.bridge_callers);
     if (env.arbiter_url !== null) {
       let u;
       try { u = new URL(env.arbiter_url); } catch { fail(`${name}: arbiter_url is not a URL`); }
@@ -54,6 +56,22 @@ export function validateEnvironments(envs) {
       owner.set(k.kid, name);
     }
     if (env.keys.length && env.keys.every((k) => "retired_at" in k)) fail(`${name}: needs a key that is not retired`);
+  }
+}
+
+/**
+ * The storefronts that may call verify_receipt through the bridge (S1-5): exact public https origins,
+ * each listed once, never "*" (agentic-web linking.md, "Share reads").
+ */
+function validateBridgeCallers(name, callers) {
+  if (!Array.isArray(callers)) fail(`${name}: bridge_callers must be a list`);
+  if (new Set(callers).size !== callers.length) fail(`${name}: bridge_callers lists an origin twice`);
+  for (const c of callers) {
+    let u;
+    try { u = new URL(c); } catch { fail(`${name}: bridge_callers entry ${JSON.stringify(c)} is not a URL`); }
+    if (u.protocol !== "https:") fail(`${name}: bridge_callers entry ${c} must be https`);
+    if (LOOPBACK.test(u.hostname)) fail(`${name}: bridge_callers entry ${c} must not be loopback`);
+    if (c !== u.origin) fail(`${name}: bridge_callers entry ${c} must be an exact origin (${u.origin})`);
   }
 }
 
@@ -106,6 +124,8 @@ export function checkBuiltSite(dir, env) {
   if (url !== env.arbiter_url) fail(`config.js: DEFAULT_ARBITER_URL is ${url}, expected ${env.arbiter_url}`);
   if (!keysText || !isDeepStrictEqual(JSON.parse(keysText), env.keys)) fail("config.js: ARBITER_KEYS differs from environments.json");
   if (!env.keys.length) fail("config.js: a public arbiter needs a pinned key");
+  const callersText = config.match(/^export const BRIDGE_CALLERS = (\[[\s\S]*?\]);$/m)?.[1];
+  if (!callersText || !isDeepStrictEqual(JSON.parse(callersText), env.bridge_callers)) fail("config.js: BRIDGE_CALLERS differs from environments.json bridge_callers");
   const manifest = JSON.parse(readFileSync(join(dir, "agent-manifest.json"), "utf8"));
   if (!isDeepStrictEqual(manifest.open_arbiter, { url: env.arbiter_url, keys: env.keys })) fail("agent-manifest.json: open_arbiter differs from config.js");
   const origin = new URL(env.arbiter_url).origin;
@@ -149,6 +169,7 @@ export async function buildOja(name, { environments, outDir } = {}) {
     let config = readFileSync(configPath, "utf8");
     config = replaceOnce(config, /^export const DEFAULT_ARBITER_URL = "[^"]*";$/m, `export const DEFAULT_ARBITER_URL = ${JSON.stringify(env.arbiter_url)};`, "config.js DEFAULT_ARBITER_URL");
     config = replaceOnce(config, /^export const ARBITER_KEYS = \[\];$/m, `export const ARBITER_KEYS = ${JSON.stringify(env.keys, null, 2)};`, "config.js ARBITER_KEYS");
+    config = replaceOnce(config, /^export const BRIDGE_CALLERS = \[[^\]\n]*\];$/m, `export const BRIDGE_CALLERS = ${JSON.stringify(env.bridge_callers)};`, "config.js BRIDGE_CALLERS");
     writeFileSync(configPath, config);
 
     const manifestPath = join(tmp, "agent-manifest.json");

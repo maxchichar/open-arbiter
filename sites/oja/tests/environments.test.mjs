@@ -21,8 +21,8 @@ async function pub() {
 }
 async function fixture() {
   return {
-    staging: { arbiter_url: "https://open-arbiter-staging.example.workers.dev", keys: [await pub()] },
-    production: { arbiter_url: "https://open-arbiter-production.example.workers.dev", keys: [await pub(), await pub()] },
+    staging: { arbiter_url: "https://open-arbiter-staging.example.workers.dev", bridge_callers: [], keys: [await pub()] },
+    production: { arbiter_url: "https://open-arbiter-production.example.workers.dev", bridge_callers: [], keys: [await pub(), await pub()] },
   };
 }
 const tmp = () => mkdtempSync(join(tmpdir(), "oja-build-"));
@@ -81,9 +81,9 @@ test("validation: each kid must be its key's thumbprint", async () => {
 });
 
 test("an environment with no arbiter URL or no keys does not build (fail closed)", async () => {
-  for (const env of [{ arbiter_url: null, keys: [] }, { arbiter_url: "https://a.example", keys: [] }, { arbiter_url: null, keys: [await pub()] }]) {
+  for (const env of [{ arbiter_url: null, bridge_callers: [], keys: [] }, { arbiter_url: "https://a.example", bridge_callers: [], keys: [] }, { arbiter_url: null, bridge_callers: [], keys: [await pub()] }]) {
     const out = join(tmp(), "out");
-    await assert.rejects(() => buildOja("staging", { environments: { staging: env, production: { arbiter_url: null, keys: [] } }, outDir: out }), /not configured/);
+    await assert.rejects(() => buildOja("staging", { environments: { staging: env, production: { arbiter_url: null, bridge_callers: [], keys: [] } }, outDir: out }), /not configured/);
     assert.equal(existsSync(out), false, "nothing written");
   }
 });

@@ -3,15 +3,15 @@
 // file in a hidden frame on Oja's origin. Only reads are shared, the catalogue with every site:
 // negotiating and accepting need the visitor on Oja's own page (or the arbiter's MCP).
 import { ArbiterClient } from "../js/arbiter-client.js";
-import { DEFAULT_ARBITER_URL, ARBITER_KEYS } from "../js/config.js";
+import { DEFAULT_ARBITER_URL, ARBITER_KEYS, BRIDGE_CALLERS } from "../js/config.js";
 
 class BridgeActions {
   /**
    * The sites allowed to call the reads that are not shared with every site, as exact origins
-   * with the port. Never "*" (agentic-web linking.md, "Share reads"). Empty until the seller
-   * storefronts, which add their own origins.
+   * with the port. Never "*" (agentic-web linking.md, "Share reads"). The seller storefronts,
+   * per environment: js/config.js BRIDGE_CALLERS, which the build sets from environments.json.
    */
-  static CALLERS = [];
+  static CALLERS = BRIDGE_CALLERS;
 
   /**
    * Every site on the web, only for a read the owner confirmed returns nothing beyond what the

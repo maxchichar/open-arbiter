@@ -15,6 +15,14 @@ export const DEFAULT_ARBITER_URL = "http://localhost:8787";
  */
 export const ARBITER_KEYS = [];
 
+/**
+ * The exact origins of the seller storefronts that may call verify_receipt through Oja's bridge
+ * (S1-5, owner 2026-12-23; never "*"). Here, the local storefront on another site than this page
+ * (127.0.0.1:8080 and localhost:8081). `npm run build:oja` replaces it with the environment's
+ * bridge_callers from environments.json.
+ */
+export const BRIDGE_CALLERS = ["http://localhost:8081"];
+
 const LOOPBACK = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
 /** True for http(s) URLs on this machine. */
