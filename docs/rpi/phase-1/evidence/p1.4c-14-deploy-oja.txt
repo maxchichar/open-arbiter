@@ -1,0 +1,79 @@
+built /home/maxchichar/open-arbiter/dist/oja-production
+
+ ⛅️ wrangler 4.166.0 (update available 4.177.0)
+───────────────────────────────────────────────
+🌀 Building list of assets...
+✨ Read 70 files from the assets directory /home/maxchichar/open-arbiter/dist/oja-production
+🌀 Starting asset upload...
+🌀 Found 61 new or modified static assets to upload. Proceeding with upload...
++ /links.json
++ /agent-mcp.json
++ /bridge/action-bridge.html
++ /runtime/trusted-types.js
++ /runtime/generated/validation.gen.mjs
++ /runtime/turn-status.js
++ /vendor.html
++ /runtime/web-crypto.js
++ /runtime/provider-error.js
++ /assistant.css
++ /runtime/provider-http-error.js
++ /runtime/langchain-runner.mjs
++ /runtime/execution-stream.js
++ /js/app.js
++ /runtime/byok.js
++ /runtime/cruse.js
++ /runtime/cruse-render.js
++ /runtime/actions.js
++ /runtime/action-transport.js
++ /runtime/engine.js
++ /runtime/generated/agent-runner.bundle.js
++ /bridge/agent-manifest.json
++ /favicon.svg
++ /runtime/enter-key.js
++ /runtime/trace.js
++ /runtime/generated/graph.gen.mjs
++ /runtime/model.js
++ /bridge/bridge-actions.js
++ /runtime/turn-control.js
++ /site-actions.js
++ /runtime/sandbox.js
++ /styles.css
++ /oja_market.network.json
++ /index.html
++ /runtime/hocon.js
++ /runtime/kernel.js
++ /js/market.js
++ /runtime/llm.js
++ /runtime/otari-connect.js
++ /runtime/form-actions.js
++ /runtime/runner.js
++ /runtime/action-bridge.js
++ /.well-known/nsdeploy.json
++ /runtime/generated/sly_data.gen.mjs
++ /js/config.js
++ /agent-manifest.json
++ /js/vendor.js
++ /runtime/in-use-line.js
++ /runtime/remote.js
++ /js/provider-guard.js
++ /runtime/index.js
++ /runtime/sandbox-worker.js
++ /oja_market.hocon
++ /runtime/mcp.js
++ /runtime/discovered-actions.js
++ /runtime/LICENSE.txt
++ /js/arbiter-client.js
++ /site.js
++ /runtime/openrouter-connect.js
++ /runtime/README.md
++ /runtime/ui.js
+Uploaded 20 of 61 assets
+Uploaded 40 of 61 assets
+Uploaded 61 of 61 assets
+✨ Success! Uploaded 61 files (1 already uploaded) (17.56 sec)
+
+Total Upload: 0.31 KiB / gzip: 0.22 KiB
+Uploaded oja-production (22.97 sec)
+Deployed oja-production triggers (1.92 sec)
+  https://oja-production.openarbiter.workers.dev
+Current Version ID: 17433496-6d69-4c4d-b627-e2cfb9202870

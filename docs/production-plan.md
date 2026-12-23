@@ -183,7 +183,7 @@ Schema guard (from slice 4): `commit()` refuses writes when the CHECK or the `pr
 - [ ] Rollback and restore rehearsed and timed
 - [ ] Hosted D1 concurrency results recorded
 - [ ] No secret in the repo, CI logs or Worker logs (scan run)
-- [ ] Tagged `v0.1`; **first submittable version exists**
+- [x] Tagged `v0.1` on `0f1219e`, 23 Dec ([evidence](rpi/phase-1/evidence/p1.4c-summary.md)); **first submittable version exists**
 
 ## Phase 2: Mechanism v1 and state machine
 

@@ -1,0 +1,15 @@
+HTTP/2 404 
+date: Tue, 22 Dec 2026 23:22:36 GMT
+content-type: text/plain; charset=UTF-8
+content-length: 17
+cache-control: private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0
+expires: Thu, 01 Jan 1970 00:00:01 GMT
+referrer-policy: same-origin
+x-frame-options: SAMEORIGIN
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AIED1zGFMdHl9F8FpPhEBBwRfjK%2FbSoI9lQB8l98mGKEmjccahouFBLnaEGYNYWGiqgiNMLcRmXf7Ohc3wdFmxCV8aFbMgI9G3H7YEj%2FFT03pTP8lqWTbTlGIeJWUa%2BVAjPJHt1NOl%2B%2F4WYPYg8g%2Fnqc%2BPhmFo%2FtDEzSFGw02m8tHjQ%3D%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a6e2de96eb146661-AMS
+alt-svc: h3=":443"; ma=86400
+
+error code: 1042

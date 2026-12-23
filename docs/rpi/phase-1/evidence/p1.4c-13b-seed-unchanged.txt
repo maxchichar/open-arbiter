@@ -1,0 +1,6 @@
+floors: random, kept only by the arbiter
+Tundolari Foodstuff: ven_bsO4fSHy1QZUhnk2 unchanged (3 sealed listings)
+Okapemi Provisions: ven_RN7Nh_ZXRkKhJ7p1 unchanged (2 sealed listings)
+Zuvaleko Grains: ven_Xy6qsR7f1fyDaQHS unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":8}}
+exit: 0
