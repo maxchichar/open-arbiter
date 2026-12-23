@@ -108,6 +108,12 @@ test("the bridge keeps a script policy but can be framed (spec: callers load it 
   assert.equal(d["frame-ancestors"], undefined);
 });
 
+test("the bridge requires Trusted Types with only the runtime's policy (Sprint 1 slice 2, invariant 13)", () => {
+  const d = directives(rules()["/bridge/*"]["content-security-policy"]);
+  assert.deepEqual(d["require-trusted-types-for"], ["'script'"]);
+  assert.deepEqual(d["trusted-types"], ["agentify-website"]);
+});
+
 test("the coded-tool worker keeps the skill's own CSP", () => {
   assert.equal(rules()["/runtime/sandbox-worker.js"]["content-security-policy"], "default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'");
 });

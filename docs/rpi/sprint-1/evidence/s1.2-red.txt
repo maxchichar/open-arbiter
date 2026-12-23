@@ -1,0 +1,121 @@
+✖ locally, verify_receipt is shared only with the loopback storefront, from config.js (3.221423ms)
+✖ environments.json gives each environment its bridge_callers (0.615563ms)
+✖ validation: a bridge caller must be an exact public https origin, listed once (18.830644ms)
+✖ the build writes the environment's bridge_callers into config.js, and its tripwire checks them (3.424295ms)
+✔ every HTML page gets the same page CSP from _headers (2.321092ms)
+✔ the page CSP is strict for scripts and locked down elsewhere (3.26772ms)
+✔ the page CSP turns on Trusted Types, allowing only the runtime's one policy (P1.3b) (0.951647ms)
+✔ connect-src allows exactly Oja, the arbiter, the runtime's LLM providers and its key sign-ins (0.919416ms)
+✔ the bridge keeps a script policy but can be framed (spec: callers load it in a hidden frame) (0.320485ms)
+✖ the bridge requires Trusted Types with only the runtime's policy (Sprint 1 slice 2, invariant 13) (2.004344ms)
+✔ the coded-tool worker keeps the skill's own CSP (0.258328ms)
+✔ Oja's own HTML has no inline script, event handler or style attribute (1.261482ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 7
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.773363
+
+✖ failing tests:
+
+test at sites/oja/tests/bridge-callers.test.mjs:30:1
+✖ locally, verify_receipt is shared only with the loopback storefront, from config.js (3.221423ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - [
+  -   'http://localhost:8081'
+  - ]
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/bridge-callers.test.mjs:31:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ 'http://localhost:8081' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/bridge-callers.test.mjs:36:1
+✖ environments.json gives each environment its bridge_callers (0.615563ms)
+  AssertionError [ERR_ASSERTION]: staging
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/bridge-callers.test.mjs:38:56)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/bridge-callers.test.mjs:41:1
+✖ validation: a bridge caller must be an exact public https origin, listed once (18.830644ms)
+  AssertionError [ERR_ASSERTION]: *
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/bridge-callers.test.mjs:46:12)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: Error: staging: needs exactly arbiter_url and keys
+        at fail (file:///home/maxchichar/open-arbiter/scripts/build-oja.mjs:27:31)
+        at validateEnvironments (file:///home/maxchichar/open-arbiter/scripts/build-oja.mjs:36:85)
+        at file:///home/maxchichar/open-arbiter/sites/oja/tests/bridge-callers.test.mjs:46:25
+        at getActual (node:assert:580:5)
+        at strict.throws (node:assert:728:24)
+        at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/bridge-callers.test.mjs:46:12)
+        at async Test.run (node:internal/test_runner/test:1453:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7),
+    expected: /bridge_callers/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/bridge-callers.test.mjs:56:1
+✖ the build writes the environment's bridge_callers into config.js, and its tripwire checks them (3.424295ms)
+  Error: staging: needs exactly arbiter_url and keys
+      at fail (file:///home/maxchichar/open-arbiter/scripts/build-oja.mjs:27:31)
+      at validateEnvironments (file:///home/maxchichar/open-arbiter/scripts/build-oja.mjs:36:85)
+      at buildOja (file:///home/maxchichar/open-arbiter/scripts/build-oja.mjs:127:3)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/bridge-callers.test.mjs:60:11)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+
+test at sites/oja/tests/csp.test.mjs:111:1
+✖ the bridge requires Trusted Types with only the runtime's policy (Sprint 1 slice 2, invariant 13) (2.004344ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - [
+  -   "'script'"
+  - ]
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/csp.test.mjs:113:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ "'script'" ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit: 1

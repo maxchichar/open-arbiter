@@ -1,6 +1,7 @@
 {
   "staging": {
     "arbiter_url": "https://open-arbiter-staging.openarbiter.workers.dev",
+    "bridge_callers": [],
     "keys": [
       {
         "kid": "685a95f24d5c71f5",
@@ -21,6 +22,7 @@
   },
   "production": {
     "arbiter_url": "https://open-arbiter-production.openarbiter.workers.dev",
+    "bridge_callers": [],
     "keys": [
       {
         "kid": "b737437804620e87",

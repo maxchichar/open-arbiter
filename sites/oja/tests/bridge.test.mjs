@@ -8,6 +8,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { registerActions } from "../bridge/bridge-actions.js";
+import { BRIDGE_CALLERS } from "../js/config.js";
 
 /** Reads the owner confirmed for every site (P1.3b decision D-3b.2: verify_receipt keeps exact origins). */
 const EVERY_SITE_READS = ["get_market_state"];
@@ -22,11 +23,12 @@ function shared() {
 const isExactOrigin = (o) => { try { return new URL(o).origin === o; } catch { return false; } };
 
 test("CALLERS lists exact origins only, never \"*\"; EVERY_SITE is [\"*\"]", () => {
-  const callers = SOURCE.match(/static CALLERS = (\[[^\]]*\]);/)?.[1];
+  // Sprint 1 slice 2: CALLERS is js/config.js BRIDGE_CALLERS, set per environment by the build
+  // (tests/bridge-callers.test.mjs checks the build).
+  assert.match(SOURCE, /static CALLERS = BRIDGE_CALLERS;/, "BridgeActions.CALLERS comes from config.js");
   const everySite = SOURCE.match(/static EVERY_SITE = (\[[^\]]*\]);/)?.[1];
-  assert.ok(callers, "BridgeActions.CALLERS not found");
   assert.ok(everySite, "BridgeActions.EVERY_SITE not found");
-  const list = JSON.parse(callers);
+  const list = BRIDGE_CALLERS;
   assert.ok(!list.includes("*"), "CALLERS must not hold \"*\": use EVERY_SITE on a confirmed read");
   for (const o of list) assert.ok(isExactOrigin(o), `CALLERS entry is not an exact origin: ${o}`);
   assert.deepEqual(JSON.parse(everySite), ["*"]);

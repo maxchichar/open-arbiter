@@ -1,0 +1,36 @@
+✔ locally, verify_receipt is shared only with the loopback storefront, from config.js (2.589519ms)
+✔ environments.json gives each environment its bridge_callers (0.843182ms)
+✔ validation: a bridge caller must be an exact public https origin, listed once (35.087418ms)
+✔ the build writes the environment's bridge_callers into config.js, and its tripwire checks them (24.018389ms)
+✔ CALLERS lists exact origins only, never "*"; EVERY_SITE is ["*"] (3.339054ms)
+✔ only the owner-confirmed reads are shared with every site, through EVERY_SITE (0.905459ms)
+✔ every other shared action lists exact origins (verify_receipt included) (0.364658ms)
+✔ a shared write or irreversible action lists exact callers, never "*" (agentic-web e67e306) (0.217621ms)
+✔ every HTML page gets the same page CSP from _headers (2.263894ms)
+✔ the page CSP is strict for scripts and locked down elsewhere (3.672734ms)
+✔ the page CSP turns on Trusted Types, allowing only the runtime's one policy (P1.3b) (1.022841ms)
+✔ connect-src allows exactly Oja, the arbiter, the runtime's LLM providers and its key sign-ins (0.920639ms)
+✔ the bridge keeps a script policy but can be framed (spec: callers load it in a hidden frame) (0.397771ms)
+✔ the bridge requires Trusted Types with only the runtime's policy (Sprint 1 slice 2, invariant 13) (0.417509ms)
+✔ the coded-tool worker keeps the skill's own CSP (0.309134ms)
+✔ Oja's own HTML has no inline script, event handler or style attribute (1.365448ms)
+✔ environments.json names exactly staging and production and passes validation (24.327934ms)
+✔ validation: a kid in both environments is refused (5.24346ms)
+✔ validation: a non-https, loopback or credentialed arbiter URL is refused (11.486287ms)
+✔ validation: private fields, extra fields or a duplicate kid are refused (7.02816ms)
+✔ validation: retired_at is an exact UTC time, and an environment keeps one key that is not retired (3.382857ms)
+✔ validation: each kid must be its key's thumbprint (2.61626ms)
+✔ an environment with no arbiter URL or no keys does not build (fail closed) (3.081679ms)
+✔ staging build: config.js, manifest and every connect-src carry that environment's arbiter and keys only (29.534975ms)
+✔ production build: config.js, manifest and every connect-src carry that environment's arbiter and keys only (19.337531ms)
+✔ the build leaves out tests, build-only files and local secrets (13.639923ms)
+✔ the build's own tripwire catches a tampered output (17.317027ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 289.523998
+exit: 0
