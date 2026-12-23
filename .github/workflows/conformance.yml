@@ -1,0 +1,49 @@
+# Criterion 6 (docs/rpi/sprint-1/research-plan.md): upstream's Stage 1 conformance check, run from a GitHub-hosted
+# runner against the published staging and production Oja. It checks the sites as they are served now, not this
+# PR's code. Public reads only: no credential and no model key (so the check skips its one real model request),
+# nothing installed, and nothing but the job log leaves the runner. The checker blocks the page's POST, PUT, PATCH
+# and DELETE requests during an action marked irreversible, and for the rest of that visit after one
+# (agentic-web conformance/how_it_works.md, "What leaves the machine"). Tests: sites/oja/tests/conformance-workflow.test.mjs.
+name: conformance
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "sites/oja/**"
+      - ".github/workflows/conformance.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conformance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        site:
+          - https://oja-staging.openarbiter.workers.dev/
+          - https://oja-production.openarbiter.workers.dev/
+    steps:
+      # The agentic-web commit Oja's runtime is copied from (sites/oja/tests/runtime-lock.json).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          ref: 588a6b150af31d513a3a8df1be2349d51eabeb58
+          path: .agentic-web
+          persist-credentials: false
+      - name: agentic-web is at the pin
+        run: test "$(git -C .agentic-web rev-parse HEAD)" = "588a6b150af31d513a3a8df1be2349d51eabeb58"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - name: Chrome version
+        run: /usr/bin/google-chrome --version
+      - name: Stage 1 check (files and page; exit 0 only for PASS)
+        run: node .agentic-web/conformance/check_site.mjs "${{ matrix.site }}" --chrome /usr/bin/google-chrome

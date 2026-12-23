@@ -1,0 +1,29 @@
+✔ [tree] every workflow passes the guards, and ci.yml runs every required check (12.986081ms)
+✔ the minimal good workflow passes (0.344411ms)
+✔ AC-3.4: production, remote migrations, credentials and deploys are refused (1.127789ms)
+✔ no workflow saves or uploads screenshots, traces or other test output (1.785141ms)
+✔ AC-3.7: hardening rules (0.777088ms)
+✔ ci.yml requirements: each missing check is named (0.67777ms)
+✔ AC-3.5 M3: a mechanism version change may not ship as split traffic (3.109642ms)
+✔ AC-3.5 M3 CLI: base = HEAD compares with HEAD~1 and passes (90.501938ms)
+✔ test:m2 without tags (a shallow clone) fails loudly instead of checking nothing (3043.214197ms)
+✔ secret scan --history finds a key that was committed and later removed, without printing it (192.773521ms)
+✔ reviewed blobs: only the exact reviewed .env.example blob passes; a different .env.example is refused (1290.177722ms)
+✔ Discord bot tokens and NVIDIA API keys are detected; placeholders are not (0.537665ms)
+✔ conformance.yml exists and passes the workflow guards (5.127291ms)
+✔ it runs by hand or on a PR that touches sites/oja or the workflow, never on push or a schedule (1.458514ms)
+✔ it checks exactly the published staging and production Oja (0.626894ms)
+✔ the checker is upstream's, from agentic-web at the runtime's pin, with the page check on (0.931239ms)
+✔ no key, credential or install: the real model request is skipped, nothing but the log leaves the runner (4.621807ms)
+✔ runtime/ is exactly the locked upstream copy: same files, same bytes (19.246542ms)
+✔ CI and CLAUDE.md pin the same agentic-web commit as the runtime lock (2.486605ms)
+✔ CI compares runtime/ with the clone at the pin and runs upstream's runtime tests there (0.743343ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4763.016809
+exit: 0
