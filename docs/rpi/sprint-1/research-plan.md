@@ -1,6 +1,6 @@
 # Sprint 1 (24 to 28 Dec): two-agent Oja network (P5.1) and a supplier storefront calling Oja (P4.5, minimal P5.2)
 
-**Tier:** critical (the network decides who can run `negotiate` and `accept_offer`; `bridge/` sharing rules; CSP; a new public origin). **Status:** research and plan, for the owner's review, 23 Dec 2026. No code yet.
+**Tier:** critical (the network decides who can run `negotiate` and `accept_offer`; `bridge/` sharing rules; CSP; a new public origin). **Status:** research and plan, 23 Dec 2026. The owner decided S1-1 to S1-7 the same day (§2.3): staging on a Worker, production on Cloudflare Pages, as a separate site. §1.4 checks the cross-site path.
 
 Sources: `agentic-web` at the pin `588a6b1` (`docs/worldwide_agentic_web_mvp_spec.md` §2.1, §3.2, §6; `skills/agentify-website/references/network_design.md` and `linking.md`; `examples/guesthouse_agentified`; `conformance/`), this repo at `0f1219e` (`v0.1`).
 
@@ -55,6 +55,7 @@ Hosting choices for the storefront:
 | **H1. Worker `tundolari-<env>` on `openarbiter.workers.dev` (recommended)** | yes | no (same `openarbiter.workers.dev`) | `_headers`, as Oja | the same `deploy:oja` pattern, `check-headers.mjs`, `browser_check.py` | none |
 | H2. GitHub Pages (`maxchichar.github.io/...`) | yes | yes, another provider | no custom headers: CSP only by `<meta>` (no `frame-ancestors`), CORS fixed at `*` | a Pages workflow needs a write permission that `ci-guards` refuses, or a manual branch push | none |
 | H3. A custom domain on Cloudflare | yes | yes | `_headers` | as H1, plus DNS | a domain |
+| **H4. Cloudflare Pages `<name>.pages.dev` (owner, 23 Dec, production)** | yes | yes (`pages.dev` is on the Public Suffix List) | `_headers`, same syntax | `wrangler pages deploy` (§1.4) | none |
 
 Threats for this slice, and what answers each:
 
@@ -67,6 +68,33 @@ Threats for this slice, and what answers each:
 | `verify_receipt` shared beyond the storefront | Exact origin only, never `"*"` (D-3b.2) |
 | Oja's network tries to call back to the storefront | Oja lists no partners and `peer_policy` is `closed` |
 
+### 1.4 Same site or separate site (S1-3)
+
+The owner chose a Worker for staging and Cloudflare Pages for production, so that the production demo is genuinely cross-site, unless research finds a blocker. I found no blocker in the code. Browsers restrict a cross-site frame in two ways that a same-site frame escapes: they block or partition its cookies, and they partition its storage. Neither the consent card nor the bridge uses either. Step by step:
+
+| Step | Same site (H1, staging) | Separate site (H4, production) | Evidence |
+| --- | --- | --- | --- |
+| The storefront loads Oja's manifest, network and `links.json` | CORS `*`, `credentials: "omit"` | same. Only `Sec-Fetch-Site` differs (`same-site` against `cross-site`), and Oja's assets-only Worker ignores it | `runtime/engine.js` line 44, `sites/oja/_headers` |
+| Consent card, and the choice it remembers | in the storefront's own page; it keeps the choice in the storefront origin's own `localStorage`, which is first-party | same | `runtime/engine.js` lines 310–320 |
+| Bridge handshake | hidden frame (`sandbox="allow-scripts allow-same-origin"`), `postMessage` checked against the exact origin, then a `MessageChannel`; messaging between frames is not partitioned | same | `runtime/action-transport.js` lines 87–129, 195–239 |
+| Bridge decides what it shares | checks `callerOrigins` against the storefront's exact origin | same check; the exact origin is different (`*.workers.dev` in staging, `*.pages.dev` in production), so `CALLERS` comes from each environment's build settings, not from a constant | `linking.md` "A bridge checks `callerOrigins` against the page the visitor is on" |
+| Bridge reads (`get_market_state`, `verify_receipt`) | fetches the arbiter without cookies (the arbiter sets none; reads send no `Authorization`); no `localStorage`, `sessionStorage` or cookie anywhere in `bridge-actions.js` or `arbiter-client.js`; `verify_receipt` uses keys pinned in the code | same. Third-party cookie blocking and storage partitioning (Chrome, Firefox Total Cookie Protection, Safari) change nothing for it | grep of `sites/oja/bridge/` and `js/` |
+| Framing | `/bridge/*` sets no `frame-ancestors`, so any page may frame it | same | `sites/oja/_headers` |
+| Visitor's key | the storefront origin's `localStorage`; Oja's origin cannot read it | same | `runtime/byok.js` |
+
+Showing it, beyond reading the code:
+- `127.0.0.1` and `localhost` are different **sites**: neither has a registrable domain, so each host is its own site. Criterion 9's two-host loopback check therefore already runs **cross-site** in Chromium, in CI and locally.
+- Staging (H1) runs the same check **same-site**, and production (H4) runs it **cross-site**. Criterion 12 runs it on both deployed pairs.
+- Only Chromium is installed for Playwright here. Firefox and WebKit (Safari's engine, with the strictest partitioning) would need `playwright install firefox webkit`, a download. I propose it as an optional extra run of criterion 9 in slice 3; it is your call.
+- Optionally, a second Pages project for staging would test the deployed cross-site path before production. It costs nothing, but it is another resource to approve. Without it, production is the first deployed cross-site run, after the cross-site loopback check.
+
+What Pages changes (Cloudflare docs, checked 23 Dec 2026):
+- `_headers` has the same syntax, with at most 100 rules and 2,000 characters a line. Oja's longest line is 612 characters.
+- `pages.dev` names are global, and a name that is taken gets random characters appended. So the storefront's exact origin is known only after `wrangler pages project create`. It then goes into `environments.json`, before Oja's production build gives that origin `verify_receipt`. Before listing the commands I check that the name is free, with a read-only lookup.
+- Every deployment also gets its own `<hash>.<project>.pages.dev` address, and a branch alias for any non-production branch. These are other origins that serve the same storefront. None of them is in `CALLERS`, so none of them gets `verify_receipt`; `get_market_state` is shared with `"*"` anyway. We deploy only with `--branch main`.
+- A Direct Upload project cannot switch to Git integration later. That is fine: deploys come from this machine, and from CI after P1.4d.
+- Pages strips `.html` with a redirect, as Workers assets do. The runtime follows it, and `check_partner` warns about it, as it does for Oja.
+
 ## 2. Plan
 
 ### 2.1 Acceptance criteria
@@ -76,7 +104,7 @@ P5.1 (option B):
 2. `build_network.mjs --check` is clean, and each agent is under 5,000 instruction characters. A new test applies upstream's `CALL_BUDGET`: each model call sends at most 16,000 characters of system prompt and tool definitions.
 3. `browser_check.py` with the scripted model runs the full buy flow through the dealer (delegate, negotiate dialog, offers, accept dialog, verified receipt) with 0 CSP violations, locally and on staging. `fake-llm.mjs` gains the dealer's script.
 4. The dealer changes nothing when the request lacks a term or names no single offer. It replies with what is missing (a scripted-model test).
-5. `real_model_check.py` passes with a real model (owner), with bid, accept and total times recorded against the one-agent run.
+5. `real_model_check.py` passes with a real model (owner). For each bid and accept turn it records the model calls, time and tokens, set against the one-agent run, so the cost of the extra dealer call is measured and reported (S1-1).
 6. `check_site.mjs` on staging: PASS, "2 agents", no one-agent note.
 
 Storefront and minimal P5.2:
@@ -90,6 +118,7 @@ Storefront and minimal P5.2:
    - 0 CSP violations on both sites, the Oja bridge frame included, with Trusted Types on.
 10. `check_site.mjs` on the staging storefront passes, P5 (asks before a partner) included.
 11. Staging seed: Tundolari's `seller_page` is the storefront. Production follows only through a production list the owner approves.
+12. The deployed pairs repeat criterion 9's card, decline, allow and no-key checks: staging (Worker storefront, same site) and production (Pages storefront, separate site). Each step behaves the same in both, as §1.4 expects; any difference is reported before going further.
 
 ### 2.2 Slices (red test first in each)
 
@@ -98,28 +127,30 @@ Storefront and minimal P5.2:
 | 1 | P5.1 network split | `oja_market.hocon`, the network test, the call-budget test, `fake-llm.mjs`, `browser_check.py` | merge |
 | 2 | Oja bridge hardening | Trusted Types in `/bridge/*`, `CALLERS` gets the storefront origin, the cross-origin bridge browser test | merge (CSP, sharing rules) |
 | 3 | Storefront site, local | `sites/<seller>/`, its tests, the two-host loopback browser check | merge |
-| 4 | Storefront build and deploy | generalize `build-oja`/`deploy-oja` to take a site, or add a sibling script; `environments.json` entries | merge |
+| 4 | Storefront build and deploy | generalize `build-oja`/`deploy-oja` to take a site, or add a sibling script, with a Pages mode (`wrangler pages deploy … --branch main`) for production; `environments.json` entries, with the storefront origin per environment feeding Oja's `CALLERS` | merge |
 | 5 | Staging | create the Worker `<seller>-staging` (a new Cloudflare resource), deploy Oja and the storefront, change the seed's per-seller origin and re-seed staging, run criteria 6, 9 and 10 | **commands listed first, owner go-ahead** |
-| 6 | Production | a production list like P1.4c: Oja redeploy, Worker `<seller>-production`, production re-seed for the seller origin, checks | **owner A-approval** |
+| 6 | Production | a production list like P1.4c: check the Pages name is free, create the Pages project `<seller>` (`pages.dev`), record its origin, Oja production build with that origin in `CALLERS` and redeploy, deploy the storefront, re-seed production for the seller origin, criteria 6, 9, 10 and 12 | **owner A-approval** |
 
-Rollback: slices 1 to 4 revert by PR. On staging and production, `wrangler rollback` restores the Oja version, the storefront Worker can be deleted, and the seed can restore the old origin (another `VENDOR_UPDATED` event; the audit chain keeps both).
+Rollback: slices 1 to 4 revert by PR. On staging and production, `wrangler rollback` restores the Oja version, the storefront Worker or Pages project can be deleted (with separate approval), and the seed can restore the old origin (another `VENDOR_UPDATED` event; the audit chain keeps both).
 
 Size: slice 1 about 4 h, slice 2 about 2 h, slices 3 and 4 about 6 h, slice 5 about 2 h; slice 6 depends on the owner's schedule. The 24 to 28 Dec row also holds P5.7 (the proxy), which this plan leaves out.
 
-### 2.3 Decisions for the owner
+### 2.3 Decisions (owner, 23 Dec 2026)
 
-| ID | Question | Recommendation |
-| --- | --- | --- |
-| S1-1 | P5.1: deal specialist (B) instead of the 27 Nov market specialist (A)? | **B**, for upstream's permissions rule, the shorter front agent and the partner runs |
-| S1-2 | Which seller gets the storefront? | **Tundolari Foodstuff** (3 listings) |
-| S1-3 | Hosting? | **H1** now. H3 later if a separate site matters for judging |
-| S1-4 | Does the storefront read the arbiter itself, or only through Oja? | **Only through Oja** (fewer origins in its CSP; the partner call is the point) |
-| S1-5 | Share `verify_receipt` with the storefront's exact origin? | **Yes** (as D-3b.2 planned) |
-| S1-6 | Point Tundolari's `seller_page` at its storefront (staging now, production by list)? | **Yes** |
-| S1-7 | Buying stays on Oja's page (no shared write window) this sprint? | **Yes**. A shared `negotiate` window, where the visitor would type the maximum in Oja's own window and never through the storefront's agent, is a candidate for P5.3 |
+| ID | Question | Recommendation | Owner's decision |
+| --- | --- | --- | --- |
+| S1-1 | P5.1: deal specialist (B) instead of the 27 Nov market specialist (A)? | **B**, for upstream's permissions rule, the shorter front agent and the partner runs | **Yes.** Measure the extra model call per bid and accept turn on a real model and report it (criterion 5) |
+| S1-2 | Which seller gets the storefront? | **Tundolari Foodstuff** (3 listings) | **Yes** |
+| S1-3 | Hosting? | **H1** now. H3 later if a separate site matters for judging | **H1 for staging. H4 (Cloudflare Pages, a separate site) for production**, unless research shows a blocker; check that the bridge and consent flow behave the same cross-site (§1.4: no blocker found; criteria 9 and 12) |
+| S1-4 | Does the storefront read the arbiter itself, or only through Oja? | **Only through Oja** (fewer origins in its CSP; the partner call is the point) | **Yes**, only through Oja |
+| S1-5 | Share `verify_receipt` with the storefront's exact origin? | **Yes** (as D-3b.2 planned) | **Yes**, exact origin |
+| S1-6 | Point Tundolari's `seller_page` at its storefront (staging now, production by list)? | **Yes** | **Yes** |
+| S1-7 | Buying stays on Oja's page (no shared write window) this sprint? | **Yes**. A shared `negotiate` window, where the visitor would type the maximum in Oja's own window and never through the storefront's agent, is a candidate for P5.3 | **Yes** |
+
+Creating any Worker or Pages project waits for the owner's approval of the exact commands. Nothing runs on production without a new approval.
 
 ## 3. Unknowns
 
 - Real-model behaviour of the split (does the front agent pass every term in one request; does the dealer refuse an ambiguous accept). Only the owner's real-model run shows it (criterion 5).
-- Whether judges weigh "separate site" over "separate origin" (S1-3).
+- Firefox and WebKit behaviour of the cross-site bridge, unless the optional run in §1.4 is approved.
 - The P5.7 proxy's per-minute token budget with one more call per deal turn.
