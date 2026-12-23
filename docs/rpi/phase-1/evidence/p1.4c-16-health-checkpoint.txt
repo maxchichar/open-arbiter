@@ -1,0 +1,4 @@
+health: 200 ok true git 0f1219e629da559a8788b86efdad8b45a5bd073c worker eb4b561f-48f9-4936-8cfd-f5c5967790ac kid b737437804620e87 migration 0004_seller_keys.sql rate_limit binding+instance
+checkpoint: 200 status ok at 2026-12-23T02:00:29.000Z env production last_seq 19 events 19 kid b737437804620e87
+signature verifies against pinned production key: true
+exit: 0

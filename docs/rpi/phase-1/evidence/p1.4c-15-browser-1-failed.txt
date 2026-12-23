@@ -1,0 +1,142 @@
+page CSP (from _headers, as served): default-src 'none'; script-src 'self'; style-src-elem 'self' 'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo='; style-src-attr 'unsafe-inline'; img-src 'self'; connect-src 'self' https://open-arbiter-production.openarbiter.workers.dev https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://otari.ai https://api.openai.com https://api.anthropic.com; worker-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types agentify-website
+Traceback (most recent call last):
+  File "/home/maxchichar/open-arbiter/sites/oja/tests/browser_check.py", line 169, in <module>
+    expect(page.locator(".item-card").first).to_be_visible(timeout=15000)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/062483255043/scratchpad/venv/lib/python3.14/site-packages/playwright/sync_api/_generated.py", line 14844, in to_be_visible
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.to_be_visible(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            timeout=to_milliseconds(timeout), visible=visible
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/tmp/claude-1000/s/062483255043/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/tmp/claude-1000/s/062483255043/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/assertions.py", line 869, in to_be_visible
+    await self._expect_impl(
+    ...<5 lines>...
+    )
+  File "/tmp/claude-1000/s/062483255043/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/assertions.py", line 122, in _expect_impl
+    _record_soft_or_raise(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        AssertionError(
+        ^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        self._is_soft,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-1000/s/062483255043/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_assertions.py", line 50, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_visible" locator(".item-card").first with timeout 15000ms
+  - waiting for locator(".item-card").first
+
+Aria snapshot:
+- banner:
+  - note: "Demo: no real payment"
+  - link "Oja":
+    - /url: ./
+  - navigation "Sections":
+    - link "Market":
+      - /url: "#catalog"
+    - link "Haggle":
+      - /url: "#haggle"
+    - link "Ask Oja":
+      - /url: "#assistant"
+    - link "Trust":
+      - /url: "#trust"
+- main:
+  - heading "Haggle without the stress. Get the fair price." [level=1]
+  - paragraph: You seal the most you will pay. Each seller has sealed the least they will take. An open arbiter, plain code rather than an AI, offers the midpoint of where you overlap, on a price step of 1.25–2.5% of the list price, or says no deal. Neither number is ever shown; an agreed price only tells each side which step the other's limit is in.
+  - list:
+    - listitem:
+      - strong: Seal your maximum
+      - text: Pick an item, a quantity and how fast you need it.
+    - listitem:
+      - strong: The arbiter matches
+      - text: Every seller is checked at once. You see ranked offers and your saving.
+    - listitem:
+      - strong: Accept and keep a signed receipt
+      - text: Your browser checks it against the arbiter key pinned in this site.
+  - region "Today in the market":
+    - heading "Today in the market" [level=2]
+    - paragraph: List prices are public. Sellers' lowest prices are sealed with the arbiter. Demo sellers and prices.
+    - paragraph: Loading the market…
+  - region "Haggle by hand":
+    - heading "Haggle by hand" [level=2]
+    - text: Item
+    - combobox "Item"
+    - text: Quantity
+    - spinbutton "Quantity": "1"
+    - text: Deliver within (hours)
+    - spinbutton "Deliver within (hours)": "48"
+    - text: Most you will pay in total (₦)
+    - spinbutton "Most you will pay in total (₦)"
+    - paragraph: "Sealed: sellers never see it. These exact terms can be negotiated once."
+    - button "Seal and negotiate"
+    - status
+    - heading "Your negotiations" [level=2]
+    - paragraph: No negotiations yet. Sellers never see your sealed maximum.
+    - heading "Receipts" [level=2]
+  - region "Ask Oja":
+    - heading "Ask Oja" [level=2]
+    - paragraph: Tell Oja what you need, such as "two bags of rice by tomorrow, no more than ₦170,000". It reads the market, seals your bid with the arbiter after you approve, and accepts an offer only when you confirm.
+    - paragraph: Your messages and this page's data go to the AI provider you choose in the settings below, on your own key, so the AI provider sees any maximum you type in the chat. Sellers never see it. You confirm every bid and every purchase.
+    - status: Assistant connected to this page.
+    - text: Oja Market Assistant LLM configured — awaiting verification
+    - button "⚙ Developer"
+    - group: 4 website actions connected
+    - text: Ẹ kú àbọ̀! Tell me what you need, how many, how soon and the most you will pay in total. I check today's market, seal your bid with the arbiter once you approve, and only buy when you confirm.
+    - textbox "Type a request…"
+    - button "Send"
+    - button "New chat"
+    - complementary:
+      - heading "Agents working for you" [level=3]
+      - text: 🧭 Oja Market Assistant your concierge
+    - group: ⚙ AI model settings
+  - region "Why you can trust the price":
+    - heading "Why you can trust the price" [level=2]
+    - paragraph: A verified checkpoint proves the arbiter signed the audit log’s count and hash at the stated time. It does not prove that goods were delivered or that later events are intact.
+    - status: Checking the latest checkpoint…
+    - list:
+      - listitem:
+        - text: ✓ The arbiter at
+        - code: open-arbiter-production.openarbiter.workers.dev
+        - text: is open-source deterministic code. Same inputs, same price, every time.
+      - listitem: "✓ Price = midpoint between the seller's sealed floor and the lower of your maximum and the list price, on a price step of ₦100, ₦200, ₦400 … per unit: the largest that is at most 2.5% of the list price."
+      - listitem: ✓ Neither limit is ever returned or logged in public. An agreed price narrows each limit to one price step, however many deals are made; "no deal" says only that there was no overlap. Your AI provider sees what you tell the assistant.
+      - listitem: ✓ Rebidding the same terms with a new maximum is refused, so no one can map a seller's floor.
+      - listitem:
+        - text: ✓ Every step is written to a hash-chained audit log, and receipts are signed with ECDSA P-256 and checked against the key pinned in this site (
+        - link "arbiter's published key":
+          - /url: https://open-arbiter-production.openarbiter.workers.dev/.well-known/jwks.json
+        - text: ).
+      - listitem:
+        - text: ✓ Other agents can use it too, over MCP at
+        - code: https://open-arbiter-production.openarbiter.workers.dev/mcp
+        - text: ", or by calling this site's network."
+    - heading "Check a receipt" [level=2]
+    - text: Receipt id
+    - textbox "Receipt id":
+      - /placeholder: rct_…
+    - button "Verify signature"
+    - status
+- contentinfo:
+  - paragraph:
+    - text: Oja is a demo for the
+    - link "Open Agentic Web":
+      - /url: https://worldwideagenticweb.org
+    - text: "challenge. Sellers, stock and prices are illustrative; settlement is simulated and no money moves. Sellers:"
+    - link "seal your prices":
+      - /url: vendor.html
+    - text: .
+exit: 1
