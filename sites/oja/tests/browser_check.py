@@ -10,7 +10,7 @@ the visitor's AI provider). Any CSP violation fails the check. CSP_DROP_STYLE_HA
 runtime style hash from the policy: a negative control that must fail. TT_PROBE=1 writes a plain
 string to innerHTML after the market loads: a Trusted Types negative control that must fail with a
 require-trusted-types-for violation. Step 9 runs Connect with
-Otari against a mocked otari.ai (Playwright routes; every other external host is refused).
+Otari, US and EU, against mocked api.otari.ai and eu.api.otari.ai (Playwright routes; every other external host is refused).
 
 Deployed mode (P1.4 AC-4.3): OJA_URL=https://<site> OJA_DIST=dist/oja-<env> python3 browser_check.py <dir>
 drives that site with the headers it really serves: nothing is injected, and every page response must
@@ -27,7 +27,7 @@ import re
 import sys
 import urllib.request
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, quote, urlparse
 from playwright.sync_api import sync_playwright, expect
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else None  # no directory, no screenshots (CI gives none)
@@ -154,6 +154,44 @@ def banner(page, where):
     for y in ("document.body.scrollHeight", "0"):
         page.evaluate(f"window.scrollTo(0, {y})")
         expect(b, where).to_be_in_viewport(ratio=1)
+
+
+def otari_handlers(otari, issuer):
+    """Route handlers for a mocked Otari region at issuer (step 9): its sign-in page, key exchange and
+    model API. Any other request is refused and recorded in otari["refused"]."""
+
+    def refuse(route):
+        otari["refused"].append(route.request.url)
+        route.abort()
+
+    def otari_host(route):
+        req = route.request
+        if req.url.startswith(f"{issuer}/api/v1/oauth/apps/authorize"):
+            otari["authorize"] = req.url
+            q = parse_qs(urlparse(req.url).query)
+            back = f"{q['redirect_uri'][0]}?code=test-code&state={q['state'][0]}&iss={quote(issuer, safe='')}"
+            # Not a 302: Playwright does not route the request after a redirect it fulfilled, so the
+            # page would come back without the CSP. A refresh makes the return a new, routed load.
+            return route.fulfill(status=200, content_type="text/html",
+                                 body=f'<meta http-equiv="refresh" content="0;url={html.escape(back)}">')
+        if req.url == f"{issuer}/api/v1/oauth/apps/token":
+            if req.method == "OPTIONS":
+                return route.fulfill(status=204, headers={"access-control-allow-origin": ORIGIN,
+                                                          "access-control-allow-headers": "*",
+                                                          "access-control-allow-methods": "POST"})
+            if req.method == "POST":
+                otari["token"] = parse_qs(req.post_data or "")
+                return route.fulfill(status=200, content_type="application/json",
+                                     headers={"access-control-allow-origin": ORIGIN},
+                                     body=json.dumps({"access_token": "otk_test_oja_key"}))
+        if req.url.startswith(f"{issuer}/api/v1/"):
+            # A model call with the new key: answer like an OpenAI-compatible router, never the real one.
+            return route.fulfill(status=200, content_type="application/json",
+                                 headers={"access-control-allow-origin": "*", "access-control-allow-headers": "*"},
+                                 body=json.dumps({"data": [{"id": "alibaba/qwen3.8-flash"}]}))
+        refuse(route)
+
+    return refuse, otari_host
 
 
 with sync_playwright() as p:
@@ -338,84 +376,63 @@ with sync_playwright() as p:
     print("blocked provider, after sending:", bpage.locator("#assistant-status").inner_text())
     blocked_ctx.close()
 
-    # 9. Connect with Otari (runtime since d67755e), with otari.ai mocked: the authorize step is a top-level
-    # navigation that the mock answers with a redirect back, and the key exchange is a fetch from the
-    # page, which connect-src must allow. Every other external host is refused, so nothing reaches
-    # the real network.
-    otari_ctx = browser.new_context(viewport={"width": 1280, "height": 900})
-    otari = {"authorize": None, "token": None, "refused": []}
+    # 9. Connect with Otari, US and EU (runtime since 4eff5fc: each region signs in on its own API host, which
+    # is also its model router), with that host mocked: the authorize step is a top-level navigation that the
+    # mock answers with a redirect back, and the key exchange is a fetch from the page, which connect-src must
+    # allow. Every other external host is refused, so nothing reaches the real network.
+    for region, host, button, shot_name in (("US", "api.otari.ai", "#ns-connect-otari", "9-otari-connected"),
+                                           ("EU", "eu.api.otari.ai", "#ns-connect-otari-eu", "9b-otari-eu-connected")):
+        issuer = f"https://{host}"
+        otari_ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        otari = {"authorize": None, "token": None, "refused": []}
 
-    def refuse(route):
-        otari["refused"].append(route.request.url)
-        route.abort()
+        # Playwright passes (route, request) to a handler that takes two parameters, so each handler
+        # takes only the route and gets this region's state from otari_handlers().
+        refuse, otari_host = otari_handlers(otari, issuer)
 
-    def otari_site(route):
-        req = route.request
-        if req.url.startswith("https://otari.ai/api/v1/oauth/apps/authorize"):
-            otari["authorize"] = req.url
-            q = parse_qs(urlparse(req.url).query)
-            back = f"{q['redirect_uri'][0]}?code=test-code&state={q['state'][0]}&iss=https%3A%2F%2Fotari.ai"
-            # Not a 302: Playwright does not route the request after a redirect it fulfilled, so the
-            # page would come back without the CSP. A refresh makes the return a new, routed load.
-            return route.fulfill(status=200, content_type="text/html",
-                                 body=f'<meta http-equiv="refresh" content="0;url={html.escape(back)}">')
-        if req.url == "https://otari.ai/api/v1/oauth/apps/token" and req.method == "POST":
-            otari["token"] = parse_qs(req.post_data or "")
-            return route.fulfill(status=200, content_type="application/json",
-                                 headers={"access-control-allow-origin": ORIGIN},
-                                 body=json.dumps({"access_token": "otk_test_oja_key"}))
-        refuse(route)
-
-    def otari_api(route):
-        # A model call with the new key: answer like an OpenAI-compatible router, never the real one.
-        route.fulfill(status=200, content_type="application/json",
-                      headers={"access-control-allow-origin": "*", "access-control-allow-headers": "*"},
-                      body=json.dumps({"data": [{"id": "alibaba/qwen3.8-flash"}]}))
-
-    otari_ctx.route("https://**", refuse)
-    if LIVE:
-        for own in (ORIGIN, ARBITER):
-            otari_ctx.route(f"{own}/**", lambda route: route.continue_())
-    prepare(otari_ctx)
-    otari_ctx.route("https://otari.ai/**", otari_site)
-    otari_ctx.route("https://api.otari.ai/**", otari_api)
-    opage = otari_ctx.new_page()
-    opage.on("pageerror", lambda e: errors.append(f"otari page: {e}"))
-    opage.on("console", lambda m: csp_console.append(f"otari: {m.text}") if "Content Security Policy" in m.text else None)
-    opage.add_init_script(CSP_LISTENER)
-    opage.goto(SITE)
-    connect = opage.locator("#ns-connect-otari")
-    expect(connect).to_be_visible(timeout=15000)
-    connect.click()
-    opage.wait_for_function("""() => (localStorage.getItem('nsweb-byok-profiles-v1') || '').includes('otk_test_oja_key')
-      || [...(window.__csp || [])].length > 0""", timeout=15000)
-    print("otari: CSP violations so far:", opage.evaluate("window.__csp || []"))
-    print("otari: authorize", otari["authorize"])
-    print("otari: token exchange", otari["token"])
-    assert otari["authorize"], "the Connect button did not navigate to otari.ai"
-    q = parse_qs(urlparse(otari["authorize"]).query)
-    assert q["client_id"] == [ORIGIN] and q["redirect_uri"] == [f"{ORIGIN}/"], q
-    assert q["response_type"] == ["code"] and q["code_challenge_method"] == ["S256"] and q["state"][0], q
-    assert "code_verifier" not in q, "the PKCE verifier must never be in a URL"
-    assert otari["token"], "the key exchange never reached otari.ai (blocked by connect-src?)"
-    t = otari["token"]
-    assert t["grant_type"] == ["authorization_code"] and t["code"] == ["test-code"] and t["client_id"] == [ORIGIN], t
-    challenge = base64.urlsafe_b64encode(hashlib.sha256(t["code_verifier"][0].encode()).digest()).decode().rstrip("=")
-    assert challenge == q["code_challenge"][0], "the verifier does not match the challenge"
-    returned = [u for u in CSP_SERVED if "code=test-code" in u]
-    assert returned, "the page otari.ai sent the visitor back to was not served with the page CSP"
-    expect(opage.locator("#ns-in-use")).to_contain_text("Otari", timeout=10000)
-    assert "code=" not in opage.url, opage.url
-    print("otari: returned with CSP:", returned[0])
-    print("otari: in use:", opage.locator("#ns-in-use").text_content(), "| refused:", otari["refused"])
-    assert not otari["refused"], otari["refused"]
-    expect(opage.locator("#ns-msgs")).to_contain_text("Connected to Otari", timeout=5000)
-    expect(opage.locator("#assistant-status")).to_contain_text("connected", timeout=5000)
-    opage.evaluate("document.querySelector('details.ns-settings').open = true")
-    opage.locator("#assistant").scroll_into_view_if_needed()
-    shot(opage, "9-otari-connected")
-    violations += collect_csp(opage, "index (Connect with Otari)")
-    otari_ctx.close()
+        otari_ctx.route("https://**", refuse)
+        if LIVE:
+            for own in (ORIGIN, ARBITER):
+                otari_ctx.route(f"{own}/**", lambda route: route.continue_())
+        prepare(otari_ctx)
+        otari_ctx.route(f"{issuer}/**", otari_host)
+        opage = otari_ctx.new_page()
+        opage.on("pageerror", lambda e, region=region: errors.append(f"otari {region} page: {e}"))
+        opage.on("console", lambda m, region=region: csp_console.append(f"otari {region}: {m.text}") if "Content Security Policy" in m.text else None)
+        opage.add_init_script(CSP_LISTENER)
+        opage.goto(SITE)
+        connect = opage.locator(button)
+        expect(connect).to_be_visible(timeout=15000)
+        connect.click()
+        opage.wait_for_function("""() => (localStorage.getItem('nsweb-byok-profiles-v1') || '').includes('otk_test_oja_key')
+          || [...(window.__csp || [])].length > 0""", timeout=15000)
+        print(f"otari {region}: CSP violations so far:", opage.evaluate("window.__csp || []"))
+        print(f"otari {region}: authorize", otari["authorize"])
+        print(f"otari {region}: token exchange", otari["token"])
+        assert otari["authorize"], f"the {region} Connect button did not navigate to {host}"
+        q = parse_qs(urlparse(otari["authorize"]).query)
+        assert q["client_id"] == [ORIGIN] and q["redirect_uri"] == [f"{ORIGIN}/"], q
+        assert q["response_type"] == ["code"] and q["code_challenge_method"] == ["S256"] and q["state"][0], q
+        assert "code_verifier" not in q, "the PKCE verifier must never be in a URL"
+        assert otari["token"], f"the key exchange never reached {host} (blocked by connect-src?)"
+        t = otari["token"]
+        assert t["grant_type"] == ["authorization_code"] and t["code"] == ["test-code"] and t["client_id"] == [ORIGIN], t
+        challenge = base64.urlsafe_b64encode(hashlib.sha256(t["code_verifier"][0].encode()).digest()).decode().rstrip("=")
+        assert challenge == q["code_challenge"][0], "the verifier does not match the challenge"
+        returned = [u for u in CSP_SERVED if "code=test-code" in u]
+        assert returned, f"the page {host} sent the visitor back to was not served with the page CSP"
+        expect(opage.locator("#ns-in-use")).to_contain_text("Otari", timeout=10000)
+        assert "code=" not in opage.url, opage.url
+        print(f"otari {region}: returned with CSP:", returned[-1])
+        print(f"otari {region}: in use:", opage.locator("#ns-in-use").text_content(), "| refused:", otari["refused"])
+        assert not otari["refused"], otari["refused"]
+        expect(opage.locator("#ns-msgs")).to_contain_text("Connected to Otari", timeout=5000)
+        expect(opage.locator("#assistant-status")).to_contain_text("connected", timeout=5000)
+        opage.evaluate("document.querySelector('details.ns-settings').open = true")
+        opage.locator("#assistant").scroll_into_view_if_needed()
+        shot(opage, shot_name)
+        violations += collect_csp(opage, f"index (Connect with Otari, {region})")
+        otari_ctx.close()
     browser.close()
 
 violations += [f"console: {m}" for m in csp_console]

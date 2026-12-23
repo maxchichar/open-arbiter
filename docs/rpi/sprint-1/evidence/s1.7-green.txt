@@ -1,0 +1,34 @@
+✔ the documented answers keep their meaning (4.926602ms)
+✔ a missing or unknown consent answer declines the partner call (0.66188ms)
+✔ no shipped copy makes a banned claim (14.027456ms)
+✔ every mention of the midpoint also mentions the price step (1.867456ms)
+✔ README and the page state the bounded leak and the AI-provider caveat (1.001341ms)
+✔ README explains Connect with Otari and where its sign-in exchanges the code (P1.0, S1.7) (2.252974ms)
+✔ every HTML page gets the same page CSP from _headers (3.74423ms)
+✔ the page CSP is strict for scripts and locked down elsewhere (5.368347ms)
+✔ the page CSP turns on Trusted Types, allowing only the runtime's one policy (P1.3b) (1.630418ms)
+✔ connect-src allows exactly Oja, the arbiter, the runtime's LLM providers and its key sign-ins (2.016237ms)
+✔ the bridge keeps a script policy but can be framed (spec: callers load it in a hidden frame) (0.807855ms)
+✔ the bridge requires Trusted Types with only the runtime's policy (Sprint 1 slice 2, invariant 13) (0.519481ms)
+✔ the coded-tool worker keeps the skill's own CSP (0.588622ms)
+✔ Oja's own HTML has no inline script, event handler or style attribute (2.303179ms)
+✔ the guard's sign-in endpoints are the runtime's (Connect with Otari, Connect with OpenRouter) (3.56458ms)
+✔ model routers plus sign-in endpoints are exactly the CSP's other origins (1.015187ms)
+✔ every runtime provider URL is allowed (0.774001ms)
+✔ a custom provider is blocked on the published site, with its origin named (0.692337ms)
+✔ empty, invalid and same-origin values are not reported; local models are fine on a dev page (0.677339ms)
+✔ the message names the blocked origin and every allowed provider (0.859543ms)
+✔ only connect-src blocks of a model URL count, not the arbiter or this page (0.658083ms)
+✔ a key sign-in is never reported as a blocked AI provider (0.467142ms)
+✔ runtime/ is exactly the locked upstream copy: same files, same bytes (25.486102ms)
+✔ CI and CLAUDE.md pin the same agentic-web commit as the runtime lock (3.893341ms)
+✔ CI compares runtime/ with the clone at the pin and runs upstream's runtime tests there (1.452783ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 239.624751
+exit: 0

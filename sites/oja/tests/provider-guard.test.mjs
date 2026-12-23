@@ -15,8 +15,9 @@ const PROD = "https://oja.example/";
 const DEV = "http://127.0.0.1:8080/";
 
 test("the guard's sign-in endpoints are the runtime's (Connect with Otari, Connect with OpenRouter)", () => {
-  assert.deepEqual(SIGN_IN_ORIGINS, new Set([OtariConnect.TOKEN_URL, OpenRouterConnect.KEYS_URL].map((u) => new URL(u).origin)));
-  assert.ok(SIGN_IN_ORIGINS.has("https://otari.ai"));
+  assert.deepEqual(SIGN_IN_ORIGINS, new Set([OtariConnect.TOKEN_URL, OtariConnect.EU_TOKEN_URL, OpenRouterConnect.KEYS_URL].map((u) => new URL(u).origin)));
+  // Since the S1.7 re-pin each Otari region signs in on its API host, which is also its model router.
+  assert.deepEqual(SIGN_IN_ORIGINS, new Set(["https://api.otari.ai", "https://eu.api.otari.ai", "https://openrouter.ai"]));
 });
 
 test("model routers plus sign-in endpoints are exactly the CSP's other origins", () => {
@@ -69,7 +70,9 @@ test("only connect-src blocks of a model URL count, not the arbiter or this page
 test("a key sign-in is never reported as a blocked AI provider", () => {
   const ev = (blockedURI) => ({ blockedURI, effectiveDirective: "connect-src" });
   assert.equal(isBlockedProviderCall(ev(OtariConnect.TOKEN_URL), PROD), false, "the Otari key exchange is not a model call");
+  assert.equal(isBlockedProviderCall(ev(OtariConnect.EU_TOKEN_URL), PROD), false, "nor is the EU one");
   assert.equal(isBlockedProviderCall(ev(OpenRouterConnect.KEYS_URL), PROD), false);
-  assert.equal(blockedProviderOrigin(OtariConnect.ISSUER, PROD), null, "otari.ai is allowed by the CSP");
-  assert.ok(!ALLOWED_PROVIDER_ORIGINS.has("https://otari.ai"), "otari.ai is a sign-in endpoint, not a model router");
+  assert.equal(blockedProviderOrigin(OtariConnect.ISSUER, PROD), null, "the US sign-in host is allowed by the CSP");
+  assert.equal(blockedProviderOrigin(OtariConnect.EU_ISSUER, PROD), null, "the EU sign-in host is allowed by the CSP");
+  assert.equal(blockedProviderOrigin("https://otari.ai/api/v1", PROD), "https://otari.ai", "otari.ai is no longer in connect-src");
 });

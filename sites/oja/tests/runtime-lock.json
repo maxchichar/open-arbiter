@@ -1,10 +1,10 @@
 {
   "repository": "cognizant-ai-labs/agentic-web",
-  "commit": "588a6b150af31d513a3a8df1be2349d51eabeb58",
+  "commit": "4eff5fcebd44f65deb901a2056e8b8ba9fbe1385",
   "path": "skills/agentify-website/runtime",
   "files": {
     "LICENSE.txt": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
-    "README.md": "5e5a608012a1d4b95a70a28c40c696e486c2f432d4abcf22a286bd1cb0052753",
+    "README.md": "a8fa2c13e4ff96fa0d4b74ac975c5041a4460f6e73d05ec9901a8f7dbadff734",
     "action-bridge.js": "c6446e47af1ccefa3e4e9a99f0fcd142081ad31202de7289bf38714d3a4d0dbc",
     "action-transport.js": "9a9246a63fa667537bdf2b6271388614393349faf36ae292e59bec08cf5bda65",
     "actions.js": "d4e681fdca4700f8924f395ead757ea581c91eca56683e852bea719286a2422a",
@@ -12,7 +12,7 @@
     "cruse-render.js": "f584709652aa5deccb9063667d79afb46b8e0e7d6bde92e3980d330d14e19d32",
     "cruse.js": "ee53db4db813441f67041870348ecbcfa6e82b1e9c095cc05fd7fbac711a0510",
     "discovered-actions.js": "b6003453bdb00fd51e2920ca505966aec031ea81a5f5c24f7c72845e1c5f0d65",
-    "engine.js": "281fce9504caa032014b63daac44c37bac374e10886e067a019d7eaf721a50b9",
+    "engine.js": "b256431ba57c81e2189a4f405107e8a7f067a1360bd3cc479a2c41955209143a",
     "enter-key.js": "b77bfd17b62748f36a3c2eb0e18546a2c0942a03b76b6504cf546e03466d0098",
     "execution-stream.js": "ffe6bdd5e627535708f2c19ce6eec5bb5a7c0fac0fab9141fba569fc4341ad66",
     "form-actions.js": "220dddb5bc109fd6a53d988cf0d242aea37a07e5a491284207c85eb888c296e6",
@@ -29,18 +29,18 @@
     "mcp.js": "16433fe2e57967f2062d33bb282d6d7e4cba7d4cde416375f7c661b14314e8f9",
     "model.js": "c59cfcf895e3b7957459b0d79741754f02f73c45eabf513bfb17a7c0a8194345",
     "openrouter-connect.js": "17aa008b4e03d320d6d265c8fd5e0cea4553859ccb3297a879a9a3341e5eebb6",
-    "otari-connect.js": "7b9cc54eb9b7f61846f17f1db10c2b524decacd06ecead3de610f0d146e128ba",
+    "otari-connect.js": "a142612513248a9b6f1b9ea67bba88bb4c00b0f63e7217b6af6ed7a226916e70",
     "provider-error.js": "80fb6d491009e5867ea54e13419dbeb2f795ca5df4609e5f8d4340464acf80a1",
     "provider-http-error.js": "3e95504ec3d900f5b12c47245bcafeaf8a5b079cf5f2c204ab3b5baffef1c3ab",
     "remote.js": "92e6d4101f621a009cf9cd84fff51263687785c088e4298767ad06b14aae2718",
-    "runner.js": "eeff9c296948b8dbb3b81abe6d496e750e780ea25e4e7e29d9bb19708359dfa9",
+    "runner.js": "bfd63f34f5cdc15072682f7c9e9036b54e3fbbdb5f63e93097851fd3351abfbe",
     "sandbox-worker.js": "21a94a5ccd3b3605f0fcd4f6e34d19355e1ac341cb585f5e65cb2fcc0ee4d527",
     "sandbox.js": "8c95eb35b871fc44db614d80d5bb7472df9fb0dc8b877b388d6c7c33298d0cea",
     "trace.js": "b2186480f683649795f76ce371241da1c53c24cfcb140f0c57487caf5c7e0f43",
     "trusted-types.js": "a9396b43a7d4e5440cb646844f2f31f59a2802589aafd5abd1c8e5d9289a8b65",
     "turn-control.js": "f291b4733b3b08860b3516f6feffca433b9d7b3939993aa626e9996ebe6eabca",
     "turn-status.js": "378393e6a8939c5f1cd5dc3bc659c4e6835d6fb6aeff5adf09900db9986edbc0",
-    "ui.js": "a766f18afe05e98813d1f7dfd66f3bb94082a1a46a851db6bf24b18218421202",
+    "ui.js": "561f555e0cc3f011423f6d97167a1858c25864b93a58e934405fa0bdb8617aa2",
     "web-crypto.js": "7af171a63243d1dc9257f40c234c4a67760898505f37ffcae18474cec3d64361"
   }
 }
