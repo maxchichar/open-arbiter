@@ -1,0 +1,28 @@
+# P1.4q: time 5 public GETs of the production arbiter's /v1/catalog from a GitHub-hosted runner, to see the
+# latency a visitor outside the owner's network gets. Public reads only: no credential, no install, no upload;
+# the arbiter URL comes from sites/oja/environments.json. Runs by hand (Actions tab or `gh workflow run`) or
+# on a pull request that changes this file or the script. The times are only in the job log.
+name: catalog-timing
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/catalog-timing.yml"
+      - "scripts/time-catalog.mjs"
+
+permissions:
+  contents: read
+
+jobs:
+  time:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - run: node scripts/time-catalog.mjs production 5
