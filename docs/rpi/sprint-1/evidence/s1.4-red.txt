@@ -1,0 +1,59 @@
+node:internal/modules/esm/resolve:989
+    throw error;
+    ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/maxchichar/open-arbiter/scripts/build-tundolari.mjs' imported from /home/maxchichar/open-arbiter/sites/tundolari/tests/build.test.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+    at moduleResolve (node:internal/modules/esm/resolve:846:10)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:758:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:778:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:816:56)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+    at ModuleJobSync.syncLink (node:internal/modules/esm/module_job:328:33)
+    at ModuleJobSync.link (node:internal/modules/esm/module_job:626:17)
+    at new ModuleJobSync (node:internal/modules/esm/module_job:616:26) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///home/maxchichar/open-arbiter/scripts/build-tundolari.mjs'
+}
+
+Node.js v26.15.1
+✖ sites/tundolari/tests/build.test.mjs (67.562269ms)
+✔ every page gets the same CSP, strict for scripts and locked down elsewhere (5.956018ms)
+✔ frame-src is exactly Oja (its bridge frame); connect-src is Oja's page CSP set with Oja in place of the arbiter (22.413366ms)
+✔ the bridge can be framed but runs only this site's scripts, with Trusted Types (0.363326ms)
+✔ the public agent files send CORS *, and the coded-tool worker keeps the skill's CSP (0.277575ms)
+✖ the storefront's HTML has no inline script, event handler or style attribute (1.094627ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 133.022928
+
+✖ failing tests:
+
+test at sites/tundolari/tests/build.test.mjs:1:1
+✖ sites/tundolari/tests/build.test.mjs (67.562269ms)
+  'test failed'
+
+test at sites/tundolari/tests/csp.test.mjs:96:1
+✖ the storefront's HTML has no inline script, event handler or style attribute (1.094627ms)
+  Error: ENOENT: no such file or directory, open '/home/maxchichar/open-arbiter/sites/tundolari/404.html'
+      at readFileSync (node:fs:627:20)
+      at read (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/csp.test.mjs:11:21)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/csp.test.mjs:98:18)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/maxchichar/open-arbiter/sites/tundolari/404.html'
+  }
+exit: 1

@@ -1,0 +1,43 @@
+✔ network is valid, has no demo mode and keeps its grounding and partner rules (7.408811ms)
+✔ agentTools are local-only page actions or shared bridge actions, with no TODO left (3.469833ms)
+✔ a shared write lists exact callers, never "*" (1.087473ms)
+✔ front agent reads page state through a website tool (17.837245ms)
+ℹ Each model call sends 6515 characters of system prompt and 1377 of tool definitions.
+✔ the page has no template text left (1.333077ms)
+✔ the consent card gets focus, and focus then returns to the chat (1.441342ms)
+✔ a visitor typing in the page's form keeps focus when a consent card appears (0.408431ms)
+✔ the chat asks for a key only when the site needs one from the visitor (0.333189ms)
+✔ environments.json: staging is the staging Pages project; production is named but not configured yet (2.297899ms)
+✔ Oja's bridge_callers name exactly the configured storefront, and production's stays empty (S1-5) (0.392782ms)
+✔ validation refuses anything but a project's own production-branch https address, and an Oja page that is not an origin (1.609109ms)
+✔ the staging build puts Oja's staging address everywhere the local one was, and nothing local is left (23.737327ms)
+✔ the production build is refused until production is configured (0.582791ms)
+✔ deploy:tundolari deploys to the project's production branch only, with an explicit account and a production guard (0.968659ms)
+✔ check-headers follows Pages' 308 redirects and knows each site's paths (39.482141ms)
+✔ cross-site.yml passes the workflow guards (4.837085ms)
+✔ it runs only on workflow_dispatch, read-only, in Chrome, Firefox and WebKit (0.980101ms)
+✔ it checks exactly the staging storefront and staging Oja, never production (0.663183ms)
+✔ its conformance job runs upstream's checker at the pinned commit on the staging storefront only (0.749405ms)
+✔ every page gets the same CSP, strict for scripts and locked down elsewhere (9.59547ms)
+✔ frame-src is exactly Oja (its bridge frame); connect-src is Oja's page CSP set with Oja in place of the arbiter (33.245443ms)
+✔ the bridge can be framed but runs only this site's scripts, with Trusted Types (0.367655ms)
+✔ the public agent files send CORS *, and the coded-tool worker keeps the skill's CSP (0.294486ms)
+✔ the storefront's HTML has no inline script, event handler or style attribute (1.118322ms)
+✔ runtime/ is exactly the locked upstream copy Oja uses: same files, same bytes (11.990744ms)
+✔ config: Oja's page and network are the local Oja, on another site than the storefront (2.180838ms)
+✔ the network has one front agent that reads the shop and asks Oja, and nothing else (1.240472ms)
+✔ the manifest allows only Oja as a peer, keeps the policy closed and shares nothing over its bridge (0.692518ms)
+✔ the front agent keeps upstream's partner rules and adds: never a price limit (0.796985ms)
+✔ get_shop_facts returns the page's own facts and Oja's link, and changes nothing (7.195098ms)
+✔ the page links to Oja at the address the read returns (0.629229ms)
+✔ the storefront never reads the arbiter itself (S1-4): no arbiter address or API path in its files (3.321142ms)
+✔ the storefront's own code has no HTML, eval or worker sink (11.311962ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1335.214567
+exit: 0

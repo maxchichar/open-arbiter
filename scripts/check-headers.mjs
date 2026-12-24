@@ -1,7 +1,9 @@
-// Compare what a deployed Oja serves with the _headers it was built with (P1.4a AC-4.2):
+// Compare what a deployed site serves with the _headers it was built with (P1.4a AC-4.2):
 //   node scripts/check-headers.mjs https://oja-staging.<subdomain>.workers.dev dist/oja-staging/_headers
-// Redirects are not followed by fetch: the 307 itself is checked, then its target. Files that must not
-// be published have to be 404. Exits 1 on any problem, 2 on a usage error.
+//   node scripts/check-headers.mjs https://tundolari-foodstuff-staging.pages.dev dist/tundolari-staging/_headers --site tundolari
+// Redirects are not followed by fetch: the redirect itself is checked (307 from Workers assets, 308 from
+// Pages), then its target. Files that must not be published have to be 404. Exits 1 on any problem, 2 on
+// a usage error.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseHeaders } from "./build-oja.mjs";
@@ -9,6 +11,19 @@ import { parseHeaders } from "./build-oja.mjs";
 export const PATHS = ["/", "/index.html", "/vendor", "/vendor.html", "/agent-manifest.json", "/oja_market.network.json",
   "/links.json", "/agent-mcp.json", "/bridge/action-bridge.html", "/runtime/sandbox-worker.js"];
 export const ABSENT = ["/_headers", "/.oja-build", "/.assetsignore", "/environments.json", "/wrangler.toml", "/tests/browser_check.py"];
+
+/** The paths to check for each site (Sprint 1 slice 4: the Tundolari storefront on Pages). */
+export function sitePaths(site) {
+  if (site === "oja") return { paths: PATHS, absent: ABSENT };
+  if (site === "tundolari") {
+    return {
+      paths: ["/", "/index.html", "/agent-manifest.json", "/tundolari_shop.network.json", "/links.json", "/agent-mcp.json",
+        "/.well-known/nsdeploy.json", "/bridge/action-bridge.html", "/runtime/sandbox-worker.js"],
+      absent: ["/_headers", "/environments.json", "/tests/cross_site_check.py", "/tests/storefront.test.mjs", "/no-such-page"],
+    };
+  }
+  throw new Error(`unknown site ${site}: oja|tundolari`);
+}
 
 /** The headers _headers sets on a path: every matching rule, with a trailing * as a wildcard. */
 export function expectedHeaders(text, path) {
@@ -29,7 +44,7 @@ export async function checkHeaders(base, text, { paths = PATHS, absent = ABSENT 
     seen.add(path);
     const res = await get(path);
     const location = res.headers.get("location");
-    const redirect = res.status === 307 && location;
+    const redirect = [301, 302, 307, 308].includes(res.status) && location;
     if (redirect) queue.push(new URL(location, base).pathname);
     else if (res.status !== 200) problems.push(`${path}: answered ${res.status}`);
     const want = expectedHeaders(text, path);
@@ -48,9 +63,9 @@ export async function checkHeaders(base, text, { paths = PATHS, absent = ABSENT 
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [base, file] = process.argv.slice(2);
-  if (!base || !file) { process.stderr.write("usage: check-headers.mjs <site url> <built _headers file>\n"); process.exit(2); }
-  const { problems, lines } = await checkHeaders(base, readFileSync(file, "utf8"));
+  const [base, file, flag, site = "oja"] = process.argv.slice(2);
+  if (!base || !file || (flag !== undefined && flag !== "--site")) { process.stderr.write("usage: check-headers.mjs <site url> <built _headers file> [--site oja|tundolari]\n"); process.exit(2); }
+  const { problems, lines } = await checkHeaders(base, readFileSync(file, "utf8"), sitePaths(site));
   process.stdout.write(`${lines.join("\n")}\n`);
   for (const p of problems) process.stderr.write(`PROBLEM ${p}\n`);
   process.stdout.write(problems.length ? `check-headers: ${problems.length} problem(s)\n` : "check-headers: every rule is served\n");

@@ -1,0 +1,12 @@
+{
+  "staging": {
+    "pages_project": "tundolari-foodstuff-staging",
+    "origin": "https://tundolari-foodstuff-staging.pages.dev",
+    "oja_page": "https://oja-staging.openarbiter.workers.dev/"
+  },
+  "production": {
+    "pages_project": "tundolari-foodstuff",
+    "origin": "https://tundolari-foodstuff.pages.dev",
+    "oja_page": null
+  }
+}
