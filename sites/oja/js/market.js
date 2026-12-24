@@ -167,7 +167,7 @@ export class Market {
     if (!check.ok) return check;
     const terms = { sku: args.sku, quantity: args.quantity, currency: check.currency, maxTotal: args.max_total, deliverWithinHours: args.deliver_within_hours, vendorIds: args.seller_ids };
     const r = await this.client.negotiate(terms);
-    if (!r.ok) return r;
+    if (!r.ok) return Object.hasOwn(REFUSALS, r.code ?? "") ? { ok: false, code: r.code, reason: REFUSALS[r.code] } : r;
     const { maxTotal, ...kept } = terms; // the budget is not kept on the page
     this.negotiations.unshift({ mandate_id: r.outcome.mandate_id, terms: kept, outcome: r.outcome });
     this.emit();
@@ -249,4 +249,14 @@ export class Market {
 }
 
 /** The one market object the page, the actions and site.js share. */
+/**
+ * Oja's own words for the arbiter's up-front refusals, shown on the page and given to the agent. They
+ * say what the buyer can do and nothing about sellers, listings or amounts; for these codes the
+ * arbiter's own message (text from another server) never reaches the page or the agent's context.
+ */
+export const REFUSALS = Object.freeze({
+  identical_terms: "You have already negotiated these exact terms (item, quantity, deadline and sellers). To negotiate again, change the quantity, the deadline or the sellers. A different maximum alone is refused, so repeated bids cannot be used to probe prices.",
+  rate_limited: "Limit reached for this item today: this connection has made as many negotiations for it as the arbiter allows in a day. Try again later, or choose another item.",
+});
+
 export const App = { page: new Market(new ArbiterClient(arbiterUrl(), { pinnedKeys: ARBITER_KEYS })) };

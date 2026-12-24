@@ -54,7 +54,7 @@ test("page checks refuse bad input before anything is sent", async () => {
   assert.equal((await m.acceptOffer({ offer_id: "off_nope" })).ok, false);
 });
 
-test("repeat terms are refused with the arbiter's reason", async () => {
+test("repeat terms are refused with Oja's reason (REFUSALS)", async () => {
   const m = await setup();
   await m.negotiate({ sku: "rice-50kg", quantity: 1, max_total: 50_000, deliver_within_hours: 24 });
   const again = await m.negotiate({ sku: "rice-50kg", quantity: 1, max_total: 90_000, deliver_within_hours: 24 });
