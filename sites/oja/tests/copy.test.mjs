@@ -32,6 +32,10 @@ const BANNED = [
   [/does not trust the arbiter/i, "says browser verification is independent of the arbiter"],
   // Mechanism 3.0.0 (Phase 0 gate, R1): the step is ₦100 × 2^k, at most 2.5% of the list price.
   [/step (is |of )?(=\s*)?2\.5%|\(2\.5% of (the|your)|at least (₦|100 naira)?100 per unit/i, "gives the 2.0.0 step (2.5%, at least ₦100)"],
+  // The cap is the arbiter's setting: shipped text takes it from js/config.js (daily-cap.test.mjs).
+  [/at most \d+ times per item/i, "hard-codes the daily negotiation cap"],
+  // S1-5: only the storefronts in bridge_callers may call verify_receipt through Oja's bridge.
+  [/verify_receipt`?[^.\n]{0,40}\b(every|any|all) (origin|site)/i, "says verify_receipt is shared with every origin"],
 ];
 
 test("no shipped copy makes a banned claim", () => {
@@ -74,4 +78,16 @@ test("README explains Connect with Otari and where its sign-in exchanges the cod
   assert.match(readme, /api\.otari\.ai/);
   assert.match(readme, /eu\.api\.otari\.ai/);
   assert.doesNotMatch(readme, /https:\/\/otari\.ai\b/, "otari.ai is no longer in connect-src");
+});
+
+test("the README says who Oja's bridge shares each read with, as the bridge does (S1-5)", async () => {
+  const { registerActions } = await import("../bridge/bridge-actions.js");
+  const defs = [];
+  registerActions({ register: (d) => defs.push(d) });
+  const callers = (name) => defs.find((d) => d.name === name).callerOrigins;
+  const line = readFileSync(join(ROOT, "README.md"), "utf8").split("\n").find((l) => l.startsWith("- **Peer network:**"));
+  assert.deepEqual(callers("get_market_state"), ["*"]);
+  assert.match(line, /`get_market_state` with every origin/);
+  assert.ok(!callers("verify_receipt").includes("*"));
+  assert.match(line, /`verify_receipt` only with the storefronts listed in/);
 });

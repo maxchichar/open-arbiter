@@ -97,7 +97,7 @@ Then pin the environment in `sites/oja/environments.json`: its arbiter origin as
   - `POST /v1/mandates` takes an optional `currency`, NGN when left out. An sku listed only in other currencies is refused with 422 `currency_unavailable`.
   - REST and MCP amounts are in major units of the item's currency, with `currency_decimals` (2, or 6 for USDC). Fields ending in `_cents` (REST input and outcomes) are minor units of that currency, whatever it is.
   - Receipts are `version: 2`. They add `currency_id` (ISO 4217, or CAIP-19 for USDC) and `currency_decimals`, and their amounts are `total_minor`, `list_total_minor`, `unit_step_minor` and `grid_step_minor`: minor units of that currency (kobo, cents, or micro-units for USDC), so divide by 10^`currency_decimals`. A version 1 receipt has `currency: "NGN"`, names its amounts `total_cents` and so on, and verifies as before. Read the amounts by `version`.
-- **Peer network:** call `https://<oja-site>/oja_market` from your network; Oja's bridge shares `get_market_state` and `verify_receipt` with every origin.
+- **Peer network:** call `https://<oja-site>/oja_market` from your network; Oja's bridge shares `get_market_state` with every origin, and `verify_receipt` only with the storefronts listed in `sites/oja/environments.json` (`bridge_callers`, exact origins).
 
 ## Error codes
 

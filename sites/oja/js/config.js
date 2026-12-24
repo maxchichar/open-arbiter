@@ -23,6 +23,13 @@ export const ARBITER_KEYS = [];
  */
 export const BRIDGE_CALLERS = ["http://localhost:8081"];
 
+/**
+ * How many negotiations per item per day the arbiter allows one connection, for the text the assistant
+ * reads. It is the arbiter's setting: MANDATES_PER_ITEM_PER_DAY in arbiter/wrangler.toml, here the
+ * local one. `npm run build:oja` replaces it with the environment's.
+ */
+export const NEGOTIATIONS_PER_ITEM_PER_DAY = 20;
+
 const LOOPBACK = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
 /** True for http(s) URLs on this machine. */

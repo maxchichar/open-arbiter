@@ -1,7 +1,7 @@
 // Oja market page: state and operations. The page's own buttons and the assistant's
 // website_* tools call the same methods, so both follow one set of rules.
 import { ArbiterClient } from "./arbiter-client.js";
-import { arbiterUrl, ARBITER_KEYS } from "./config.js";
+import { arbiterUrl, ARBITER_KEYS, NEGOTIATIONS_PER_ITEM_PER_DAY } from "./config.js";
 import { formatAmount, toMinor, receiptMoney, isCurrency, CURRENCY_DECIMALS } from "./money.js";
 
 export { formatAmount };
@@ -81,7 +81,7 @@ export class Market {
   getState() {
     return {
       arbiter: this.client.baseUrl,
-      how_prices_work: "Each seller has sealed a lowest price; the buyer seals a highest total. The arbiter (deterministic code, not an AI) offers the midpoint of the overlap, capped at list price and placed on a price step per unit of the item's currency (₦100, ₦200, ₦400 … for NGN; 1, 2, 4 … cents for USD, EUR and USDC; the largest at most 2.5% of the list price), or reports no agreement. Every amount is in its item's currency (see currency); there are no exchange rates, so a negotiation is in one currency. Neither limit is shown; an agreed price narrows each to one price step. Offers last 15 minutes. Each set of terms (item, quantity, deadline, sellers) can be negotiated once, and at most 3 times per item per day.",
+      how_prices_work: `Each seller has sealed a lowest price; the buyer seals a highest total. The arbiter (deterministic code, not an AI) offers the midpoint of the overlap, capped at list price and placed on a price step per unit of the item's currency (₦100, ₦200, ₦400 … for NGN; 1, 2, 4 … cents for USD, EUR and USDC; the largest at most 2.5% of the list price), or reports no agreement. Every amount is in its item's currency (see currency); there are no exchange rates, so a negotiation is in one currency. Neither limit is shown; an agreed price narrows each to one price step. Offers last 15 minutes. Each set of terms (item, quantity, deadline, sellers) can be negotiated once, and one connection can negotiate at most ${NEGOTIATIONS_PER_ITEM_PER_DAY} times per item per day.`,
       catalog_error: this.catalogError,
       catalog: this.catalog.map((r) => ({
         sku: r.sku, item: r.item, unit: r.unit, seller_id: r.vendor_id, seller: r.vendor_name, seller_page: r.vendor_origin,

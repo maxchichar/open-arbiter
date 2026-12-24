@@ -1,0 +1,17 @@
+✔ no shipped copy makes a banned claim (7.583499ms)
+✔ every mention of the midpoint also mentions the price step (1.460233ms)
+✔ README and the page state the bounded leak and the AI-provider caveat (0.333511ms)
+✔ README explains Connect with Otari and where its sign-in exchanges the code (P1.0, S1.7) (0.22768ms)
+✔ the README says who Oja's bridge shares each read with, as the bridge does (S1-5) (14.945849ms)
+✔ locally, the assistant is told the cap the local arbiter enforces, from config.js (8.306507ms)
+✔ each environment's build tells the assistant that environment's cap (29.102996ms)
+✔ another cap in the arbiter's configuration changes the built text, and the tripwire checks it (10.932886ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 788.469997
+exit: 0
