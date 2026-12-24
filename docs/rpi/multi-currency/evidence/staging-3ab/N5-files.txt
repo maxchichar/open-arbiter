@@ -1,0 +1,6 @@
+equal: js/config.js
+equal: js/money.js
+equal: js/market.js
+equal: oja_market.network.json
+equal: runtime/README.md
+exit: 0

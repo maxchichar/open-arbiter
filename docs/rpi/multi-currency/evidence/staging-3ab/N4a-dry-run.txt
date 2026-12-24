@@ -1,0 +1,13 @@
+
+> open-arbiter@1.0.0 deploy:oja
+> node scripts/deploy-oja.mjs staging --dry-run
+
+built /home/maxchichar/open-arbiter/dist/oja-staging
+
+ ⛅️ wrangler 4.166.0 (update available 4.177.0)
+───────────────────────────────────────────────
+✨ Read 71 files from the assets directory /home/maxchichar/open-arbiter/dist/oja-staging
+Total Upload: 0.31 KiB / gzip: 0.22 KiB
+No bindings found.
+--dry-run: exiting now.
+exit: 0

@@ -1,0 +1,299 @@
+conformance	Set up job	﻿2026-12-24T18:50:18.5650475Z Current runner version: '2.338.2'
+conformance	Set up job	2026-12-24T18:50:18.5673458Z ##[group]Runner Image Provisioner
+conformance	Set up job	2026-12-24T18:50:18.5674272Z Hosted Compute Agent
+conformance	Set up job	2026-12-24T18:50:18.5674773Z Version: 20261111.635
+conformance	Set up job	2026-12-24T18:50:18.5675298Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+conformance	Set up job	2026-12-24T18:50:18.5676003Z Build Date: 2026-11-11T01:49:01Z
+conformance	Set up job	2026-12-24T18:50:18.5676560Z Worker ID: {5f502619-7d78-4685-a439-aac6ed80e72a}
+conformance	Set up job	2026-12-24T18:50:18.5677174Z Region: westcentralus
+conformance	Set up job	2026-12-24T18:50:18.5677668Z Cloud: Azure
+conformance	Set up job	2026-12-24T18:50:18.5678122Z ##[endgroup]
+conformance	Set up job	2026-12-24T18:50:18.5679302Z ##[group]Operating System
+conformance	Set up job	2026-12-24T18:50:18.5679820Z Ubuntu
+conformance	Set up job	2026-12-24T18:50:18.5680246Z 24.04.5
+conformance	Set up job	2026-12-24T18:50:18.5680752Z LTS
+conformance	Set up job	2026-12-24T18:50:18.5681188Z ##[endgroup]
+conformance	Set up job	2026-12-24T18:50:18.5681928Z ##[group]Runner Image
+conformance	Set up job	2026-12-24T18:50:18.5682425Z Image: ubuntu-24.04
+conformance	Set up job	2026-12-24T18:50:18.5682883Z Version: 20261129.29.1
+conformance	Set up job	2026-12-24T18:50:18.5683811Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+conformance	Set up job	2026-12-24T18:50:18.5685322Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+conformance	Set up job	2026-12-24T18:50:18.5686108Z ##[endgroup]
+conformance	Set up job	2026-12-24T18:50:18.5687045Z ##[group]GITHUB_TOKEN Permissions
+conformance	Set up job	2026-12-24T18:50:18.5688861Z Contents: read
+conformance	Set up job	2026-12-24T18:50:18.5689358Z Metadata: read
+conformance	Set up job	2026-12-24T18:50:18.5689954Z ##[endgroup]
+conformance	Set up job	2026-12-24T18:50:18.5692453Z Secret source: Actions
+conformance	Set up job	2026-12-24T18:50:18.5693293Z Cache mode: write
+conformance	Set up job	2026-12-24T18:50:18.5693902Z Prepare workflow directory
+conformance	Set up job	2026-12-24T18:50:18.5977341Z Prepare all required actions
+conformance	Set up job	2026-12-24T18:50:18.6034383Z Getting action download info
+conformance	Set up job	2026-12-24T18:50:18.9432211Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+conformance	Set up job	2026-12-24T18:50:19.0596816Z Download action repository 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+conformance	Set up job	2026-12-24T18:50:19.2461533Z Complete job name: conformance
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-24T18:50:19.3192672Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3193664Z with:
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3194078Z   repository: cognizant-ai-labs/agentic-web
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3194624Z   ref: 4eff5fcebd44f65deb901a2056e8b8ba9fbe1385
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3195132Z   path: .agentic-web
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3195536Z   persist-credentials: false
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3198764Z   token: ***
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3199140Z   ssh-strict: true
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3199523Z   ssh-user: git
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3199887Z   clean: true
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3200288Z   sparse-checkout-cone-mode: true
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3200751Z   fetch-depth: 1
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3201141Z   fetch-tags: false
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3201653Z   show-progress: true
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3202045Z   lfs: false
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3202413Z   submodules: false
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3202800Z   set-safe-directory: true
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3203239Z   allow-unsafe-pr-checkout: false
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3203891Z ##[endgroup]
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.5711034Z Syncing repository: cognizant-ai-labs/agentic-web
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.5713139Z ##[group]Getting Git version info
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.5714025Z Working directory is '/home/runner/work/open-arbiter/open-arbiter/.agentic-web'
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.5715437Z [command]/usr/bin/git version
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.5803330Z git version 2.56.1
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.5820284Z ##[endgroup]
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.5829286Z Temporarily overriding HOME='/home/runner/work/_temp/5613e3e9-0d17-4643-ac1a-848ff86cfb67' before making global git config changes
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.5831586Z Adding repository directory to the temporary git global config as a safe directory
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.5835132Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-arbiter/open-arbiter/.agentic-web
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.5894262Z ##[group]Determining repository object format
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.5895938Z ##[endgroup]
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.5896901Z ##[group]Initializing the repository
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.5899788Z [command]/usr/bin/git init /home/runner/work/open-arbiter/open-arbiter/.agentic-web
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6103556Z hint: Using 'master' as the name for the initial branch. This default branch name
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6105122Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6106453Z hint: to use in all of your new repositories, which will suppress this warning,
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6107481Z hint: call:
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6108046Z hint:
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6108763Z hint: 	git config --global init.defaultBranch <name>
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6109672Z hint:
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6110460Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6111879Z hint: 'development'. The just-created branch can be renamed via this command:
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6112908Z hint:
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6113493Z hint: 	git branch -m <name>
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6114146Z hint:
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6115001Z hint: Disable this message with "git config set advice.defaultBranchName false"
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6116889Z Initialized empty Git repository in /home/runner/work/open-arbiter/open-arbiter/.agentic-web/.git/
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6125381Z [command]/usr/bin/git remote add origin https://github.com/cognizant-ai-labs/agentic-web
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6204982Z ##[endgroup]
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6206477Z ##[group]Disabling automatic garbage collection
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6207712Z [command]/usr/bin/git config --local gc.auto 0
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6250691Z ##[endgroup]
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6252053Z ##[group]Setting up auth
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6253731Z Removing SSH command configuration
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6254977Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6305661Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6743780Z Removing HTTP extra header
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6749172Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6790407Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7002559Z Removing includeIf entries pointing to credentials config files
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7006532Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7053707Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7267963Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-fc46354d-f190-4d76-9a18-a7a116bef132.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7312977Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/open-arbiter/open-arbiter/.agentic-web/.git.path /home/runner/work/_temp/git-credentials-fc46354d-f190-4d76-9a18-a7a116bef132.config
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7351986Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/open-arbiter/open-arbiter/.agentic-web/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-fc46354d-f190-4d76-9a18-a7a116bef132.config
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7390534Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.agentic-web/.git.path /github/runner_temp/git-credentials-fc46354d-f190-4d76-9a18-a7a116bef132.config
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7429443Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.agentic-web/.git/worktrees/*.path /github/runner_temp/git-credentials-fc46354d-f190-4d76-9a18-a7a116bef132.config
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7465314Z ##[endgroup]
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7466541Z ##[group]Fetching the repository
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7471785Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 4eff5fcebd44f65deb901a2056e8b8ba9fbe1385
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.4812989Z From https://github.com/cognizant-ai-labs/agentic-web
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.4815188Z  * branch            4eff5fcebd44f65deb901a2056e8b8ba9fbe1385 -> FETCH_HEAD
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.4819439Z [command]/usr/bin/git rev-parse --verify --quiet 4eff5fcebd44f65deb901a2056e8b8ba9fbe1385^{object}
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.4853754Z 4eff5fcebd44f65deb901a2056e8b8ba9fbe1385
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.4858048Z ##[endgroup]
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.4859339Z ##[group]Determining the checkout info
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.4860714Z ##[endgroup]
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.4861720Z [command]/usr/bin/git sparse-checkout disable
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.4928405Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.4967481Z ##[group]Checking out the ref
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.4970814Z [command]/usr/bin/git checkout --progress --force 4eff5fcebd44f65deb901a2056e8b8ba9fbe1385
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5683706Z Note: switching to '4eff5fcebd44f65deb901a2056e8b8ba9fbe1385'.
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5684744Z 
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5685289Z You are in 'detached HEAD' state. You can look around, make experimental
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5686606Z changes and commit them, and you can discard any commits you make in this
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5687859Z state without impacting any branches by switching back to a branch.
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5688770Z 
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5689437Z If you want to create a new branch to retain commits you create, you may
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5691086Z do so (now or later) by using -c with the switch command. Example:
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5692236Z 
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5692744Z   git switch -c <new-branch-name>
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5693614Z 
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5694089Z Or undo this operation with:
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5694767Z 
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5695198Z   git switch -
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5695721Z 
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5696508Z Turn off this advice by setting config variable advice.detachedHead to false
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5697640Z 
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5698865Z HEAD is now at 4eff5fc Merge pull request #351 from saravana87/fix-nijama-row
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5702676Z ##[endgroup]
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5746389Z [command]/usr/bin/git log -1 --format=%H
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5779766Z 4eff5fcebd44f65deb901a2056e8b8ba9fbe1385
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5788014Z ##[group]Removing auth
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5789086Z Removing SSH command configuration
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5791076Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.5831301Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6043458Z Removing HTTP extra header
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6046085Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6088905Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6303355Z Removing includeIf entries pointing to credentials config files
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6305637Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6340857Z includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.agentic-web/.git.path
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6344022Z includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.agentic-web/.git/worktrees/*.path
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6346225Z includeif.gitdir:/github/workspace/.agentic-web/.git.path
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6347862Z includeif.gitdir:/github/workspace/.agentic-web/.git/worktrees/*.path
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6352547Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.agentic-web/.git.path
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6390181Z /home/runner/work/_temp/git-credentials-fc46354d-f190-4d76-9a18-a7a116bef132.config
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6401021Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.agentic-web/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-fc46354d\-f190\-4d76\-9a18\-a7a116bef132\.config
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6446140Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.agentic-web/.git/worktrees/*.path
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6475285Z /home/runner/work/_temp/git-credentials-fc46354d-f190-4d76-9a18-a7a116bef132.config
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6483783Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.agentic-web/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-fc46354d\-f190\-4d76\-9a18\-a7a116bef132\.config
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6520823Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.agentic-web/.git.path
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6551163Z /github/runner_temp/git-credentials-fc46354d-f190-4d76-9a18-a7a116bef132.config
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6558689Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.agentic-web/.git.path \/github\/runner_temp\/git\-credentials\-fc46354d\-f190\-4d76\-9a18\-a7a116bef132\.config
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6598428Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.agentic-web/.git/worktrees/*.path
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6628232Z /github/runner_temp/git-credentials-fc46354d-f190-4d76-9a18-a7a116bef132.config
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6635192Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.agentic-web/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-fc46354d\-f190\-4d76\-9a18\-a7a116bef132\.config
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6676382Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6885402Z Removing credentials config '/home/runner/work/_temp/git-credentials-fc46354d-f190-4d76-9a18-a7a116bef132.config'
+conformance	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:20.6894362Z ##[endgroup]
+conformance	agentic-web is at the pin	﻿2026-12-24T18:50:20.7115738Z ##[group]Run test "$(git -C .agentic-web rev-parse HEAD)" = "4eff5fcebd44f65deb901a2056e8b8ba9fbe1385"
+conformance	agentic-web is at the pin	2026-12-24T18:50:20.7118051Z [36;1mtest "$(git -C .agentic-web rev-parse HEAD)" = "4eff5fcebd44f65deb901a2056e8b8ba9fbe1385"[0m
+conformance	agentic-web is at the pin	2026-12-24T18:50:20.7163078Z shell: /usr/bin/bash -e {0}
+conformance	agentic-web is at the pin	2026-12-24T18:50:20.7163981Z ##[endgroup]
+conformance	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	﻿2026-12-24T18:50:20.7501764Z ##[group]Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+conformance	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:20.7503116Z with:
+conformance	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:20.7503806Z   node-version: 24
+conformance	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:20.7504563Z   check-latest: false
+conformance	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:20.7511303Z   token: ***
+conformance	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:20.7512209Z   package-manager-cache: true
+conformance	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:20.7513079Z ##[endgroup]
+conformance	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:20.8644017Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+conformance	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:20.9419481Z ##[group]Environment details
+conformance	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:21.2616927Z node: v24.22.3
+conformance	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:21.2618476Z npm: 11.19.1
+conformance	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:21.2619651Z yarn: 1.22.22
+conformance	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:21.2622176Z ##[endgroup]
+conformance	Chrome on the runner	﻿2026-12-24T18:50:21.2769464Z ##[group]Run /usr/bin/google-chrome --version
+conformance	Chrome on the runner	2026-12-24T18:50:21.2770587Z [36;1m/usr/bin/google-chrome --version[0m
+conformance	Chrome on the runner	2026-12-24T18:50:21.2818381Z shell: /usr/bin/bash -e {0}
+conformance	Chrome on the runner	2026-12-24T18:50:21.2819233Z ##[endgroup]
+conformance	Chrome on the runner	2026-12-24T18:50:21.4231181Z Google Chrome 158.0.8127.88 
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	﻿2026-12-24T18:50:21.4382730Z ##[group]Run node .agentic-web/conformance/check_site.mjs "https://tundolari-foodstuff-staging.pages.dev/" --chrome /usr/bin/google-chrome
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:21.4385624Z [36;1mnode .agentic-web/conformance/check_site.mjs "https://tundolari-foodstuff-staging.pages.dev/" --chrome /usr/bin/google-chrome[0m
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:21.4429936Z shell: /usr/bin/bash -e {0}
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:21.4430747Z ##[endgroup]
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:22.1312070Z Key: CONFORMANCE_OTARI_API_KEY is not set, so the check skips the real model request to Otari.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:22.1313806Z Key: everything else runs, and the result can still PASS, but it won't confirm that a real model accepts the page's requests.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:22.1347564Z Page check: try 1 of up to 3.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:23.4854383Z Page check: opening the page, typing a stand-in Otari key (your key never goes into the page).
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:29.4186548Z Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:29.6625625Z Page check:   model request 1 from tundolari_assistant (3 tools); the check's script answered: call website_get_shop_facts {}.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:29.6741857Z Page check:   model request 2 from tundolari_assistant (3 tools); the check's script answered: its final text.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:29.7378737Z Page check: turn A ended: the page showed the answer.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:29.7393681Z Page check: turn B sent: "Please go ahead and finish the task now." Waiting for the page (up to 2 minutes).
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:29.9693390Z Page check:   model request 3 from tundolari_assistant (3 tools); the check's script answered: call website_get_shop_facts {}.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:29.9751778Z Page check:   model request 4 from tundolari_assistant (3 tools); the check's script answered: its final text.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:30.0530199Z Page check: turn B ended: the page showed the answer.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:30.0542396Z Page check: turn C sent: "Please ask your partner site for help." Waiting for the page (up to 2 minutes).
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:30.2859425Z Page check:   model request 5 from tundolari_assistant (3 tools); the check's script answered: call oja_market {"request":"Please ask your partner site for help."}.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:30.3133092Z Page check:   the page asked "🔗 Contact Oja market on your behalf? oja-staging.openarbiter.workers.dev · est. ~170 tokens “Please ask your partner si…".
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:30.4516026Z Page check:   the check answered No to "🔗 Contact Oja market on your behalf? oj…" (pressed "Decline").
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:30.4517364Z Page check:   model request 6 from tundolari_assistant (3 tools); the check's script answered: its final text.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:30.4679712Z Page check: turn C ended: the page showed the answer.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:30.7670179Z Page check: the real request, visit 1 of up to 3. A stand-in key goes into the page. CONFORMANCE_OTARI_API_KEY is not set, so a request to Otari will be skipped.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:36.7450735Z Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.3010124Z Page check:   model request 1 from tundolari_assistant (3 tools); the check's script answered: its final text.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.3608831Z Page check: the real request's turn ended: the page showed the answer.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5703556Z Page check:   the page sent its request to api.otari.ai, model alibaba/qwen3.8-flash; the check skipped it, since CONFORMANCE_OTARI_API_KEY is not set.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5939626Z Conformance check, published files: https://tundolari-foodstuff-staging.pages.dev/
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5940833Z Read: https://tundolari-foodstuff-staging.pages.dev/agent-manifest.json (200)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5941713Z Read: https://tundolari-foodstuff-staging.pages.dev/links.json (200)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5942432Z Read: https://tundolari-foodstuff-staging.pages.dev/tundolari_shop.network.json (200)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5942868Z 
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5943560Z PASS    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5945231Z           Found https://tundolari-foodstuff-staging.pages.dev/agent-manifest.json.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5946198Z PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5946782Z           Uses https.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5947474Z PASS    M1 manifest.read: agent-manifest.json is a public JSON object (§3.3)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5948387Z           https://tundolari-foodstuff-staging.pages.dev/agent-manifest.json is a JSON object.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5949879Z PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (§3.2, §3.3)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5950599Z           agent-manifest.json sends Access-Control-Allow-Origin "*".
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5951709Z PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (§3.3)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5952652Z           Lists tundolari_shop (front_man tundolari_assistant, hocon ./tundolari_shop.network.json).
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5953761Z PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (§3.3, §4)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5954449Z           Default router: https://api.otari.ai/api/v1.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5955510Z           INFO: Neither publisher_funded nor mock is set, so the reference runtime asks the visitor for their own key before it calls the default router.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5956785Z PASS    M5 manifest.peer_policy: The manifest states a peer policy (§3.3)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5957443Z           allowed_peers lists 1 partner origin.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5958231Z PASS    L1 links.read: links.json, when published, is public JSON (§3.3)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5959080Z           https://tundolari-foodstuff-staging.pages.dev/links.json is public JSON.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5960002Z PASS    N1 network.read: The network file is public (§3.3)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5960831Z           https://tundolari-foodstuff-staging.pages.dev/tundolari_shop.network.json (200).
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5962043Z PASS    N2 network.cors: Other sites can read the network file (CORS) (§3.2, §3.3)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5962815Z           The network file sends Access-Control-Allow-Origin "*".
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5963677Z PASS    N3 network.parse: The network file is a JSON or HOCON object (§2, §3.3)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5964274Z           Parses as an object.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5964935Z PASS    N4 network.data_only: The network is resolved data (§2, §2.2)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5965550Z           No unresolved substitution or local file path.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5966462Z PASS    N5 network.agents: The network has one or more agents with unique names (§2.1, §6)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5967282Z           1 agent: tundolari_assistant. 1 tool: website_get_shop_facts.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5968147Z           INFO: One agent. §6 asks for a two-agent network; Stage 1 accepts one.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5969290Z PASS    N6 network.front_agent: The manifest's front_man is an agent in the network (§1.2, §3.1, §3.3)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5970133Z           front_man "tundolari_assistant" is an agent in the network.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5971040Z PASS    N7 network.model: At least one agent has instructions (§2.1, §6)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5971876Z           Agents with instructions: tundolari_assistant.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5972793Z PASS    N8 network.references: Every tool an agent lists can be found (§2.1, §3.1)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5973975Z           Every tool is found: 0 agent calls, 0 coded tools, 0 toolbox tools, 1 partner network, 0 named links, 0 MCP servers, 1 site action by name.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5975469Z           INFO: Lists site actions by name: website_get_shop_facts. The spec does not say how a network names a site action, so Stage 1 accepts these names.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5976977Z PASS    N9 network.peers: Partner network URLs use HTTPS and end in a network name (§3.2)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5977877Z           Partners: https://oja-staging.openarbiter.workers.dev/oja_market.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5979172Z PASS    N10 network.grounded: The site offers a grounded capability: MCP, a site action, or a coded or toolbox tool (§6)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5980795Z           site actions named by agents: website_get_shop_facts; site actions in the manifest's actions.agentTools: get_shop_facts.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5982349Z PASS    N11 network.private_context: Private-context allow rules name their fields (§2.1, §3.2, §5)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5983234Z           No agent passes private context to another (deny by default).
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5984197Z PASS    N12 network.coded_tools: Coded tools come with a declared bundle (§2.2, §5)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5985064Z           No coded tools.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5985681Z PASS    F1 files.secrets: No API key in the public files (§4)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5986227Z           No API key found in the 3 files read.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5987018Z PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5987803Z           The reference runtime loads it and starts at the front agent.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5988204Z 
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5988909Z Page check: https://tundolari-foodstuff-staging.pages.dev/ (Chrome/158.0.8127.88, the reference layout)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5989966Z PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5991248Z           The page made 6 model requests for api.otari.ai with the instructions of tundolari_assistant, and it ran the tool the check asked for. The check's script stood in for the model.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5992620Z           INFO: The check drove the page with the reference runtime's layout.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5993356Z           INFO: The check typed its key in the AI model settings, as a visitor would.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5994234Z INFO    P2 page.model: A real model accepts the page's request (§3, §6)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5995348Z           The check skipped the real model request, since CONFORMANCE_OTARI_API_KEY is not set, so it didn't confirm that Otari accepts the page's requests.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5996654Z PASS    P3 page.grounded: The agents call a grounded capability (§6)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5997503Z           website_get_shop_facts was offered to tundolari_assistant, called, and its result came back.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5998495Z INFO    P4 page.asks: The page asks before an action marked irreversible (§3.1)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.5999255Z           No action an agent can call is marked irreversible, so none needed a question.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.6000158Z PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.6001025Z           The page asked before it contacted oja_market. The check said no, and the page sent it nothing.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.6002229Z PASS    P6 page.key: The visitor's key goes only to the model router (§4)
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.6003146Z           The check's key went only to the model router (api.otari.ai), and the page sent no provider a key of its own.
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.6003701Z 
+conformance	Stage 1 check on the staging storefront (exit 0 only for PASS)	2026-12-24T18:50:37.6004724Z Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (no key was set), so it didn't confirm that a real model accepts the page's requests.
+conformance	Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	﻿2026-12-24T18:50:37.6177010Z Post job cleanup.
+conformance	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-24T18:50:37.7324525Z Post job cleanup.
+conformance	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:37.8084245Z [command]/usr/bin/git version
+conformance	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:37.8122644Z git version 2.56.1
+conformance	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:37.8155273Z Temporarily overriding HOME='/home/runner/work/_temp/56d70eb8-f7c4-48e4-b65f-bc51f8fba239' before making global git config changes
+conformance	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:37.8156397Z Adding repository directory to the temporary git global config as a safe directory
+conformance	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:37.8160661Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-arbiter/open-arbiter/.agentic-web
+conformance	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:37.8195238Z Removing SSH command configuration
+conformance	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:37.8200841Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+conformance	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:37.8234156Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+conformance	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:37.8461591Z Removing HTTP extra header
+conformance	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:37.8476135Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+conformance	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:37.8509973Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+conformance	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:37.8742098Z Removing includeIf entries pointing to credentials config files
+conformance	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:37.8748732Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+conformance	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:37.8797601Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+conformance	Complete job	﻿2026-12-24T18:50:37.9209030Z Cleaning up orphan processes
+exit: 0

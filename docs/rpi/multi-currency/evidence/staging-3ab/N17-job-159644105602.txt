@@ -1,0 +1,299 @@
+﻿2026-12-24T18:50:15.5083802Z Current runner version: '2.338.2'
+2026-12-24T18:50:15.5110233Z ##[group]Runner Image Provisioner
+2026-12-24T18:50:15.5111107Z Hosted Compute Agent
+2026-12-24T18:50:15.5111748Z Version: 20261111.635
+2026-12-24T18:50:15.5112461Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-24T18:50:15.5113253Z Build Date: 2026-11-11T01:49:01Z
+2026-12-24T18:50:15.5113980Z Worker ID: {b015d445-e3c5-4f7c-b23d-6571810856d6}
+2026-12-24T18:50:15.5114707Z Region: eastus
+2026-12-24T18:50:15.5115294Z Cloud: Azure
+2026-12-24T18:50:15.5115886Z ##[endgroup]
+2026-12-24T18:50:15.5117963Z ##[group]Operating System
+2026-12-24T18:50:15.5118641Z Ubuntu
+2026-12-24T18:50:15.5120241Z 24.04.5
+2026-12-24T18:50:15.5121134Z LTS
+2026-12-24T18:50:15.5121991Z ##[endgroup]
+2026-12-24T18:50:15.5122870Z ##[group]Runner Image
+2026-12-24T18:50:15.5123797Z Image: ubuntu-24.04
+2026-12-24T18:50:15.5124552Z Version: 20261129.29.1
+2026-12-24T18:50:15.5125857Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-24T18:50:15.5127881Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-24T18:50:15.5128853Z ##[endgroup]
+2026-12-24T18:50:15.5130509Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T18:50:15.5132784Z Contents: read
+2026-12-24T18:50:15.5133411Z Metadata: read
+2026-12-24T18:50:15.5134077Z ##[endgroup]
+2026-12-24T18:50:15.5137447Z Secret source: Actions
+2026-12-24T18:50:15.5139031Z Cache mode: write
+2026-12-24T18:50:15.5140350Z Prepare workflow directory
+2026-12-24T18:50:15.5473537Z Prepare all required actions
+2026-12-24T18:50:15.5543128Z Getting action download info
+2026-12-24T18:50:15.8336055Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-24T18:50:15.9537475Z Download action repository 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-12-24T18:50:16.1472882Z Complete job name: check (https://oja-staging.openarbiter.workers.dev/)
+2026-12-24T18:50:16.2372406Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T18:50:16.2373489Z with:
+2026-12-24T18:50:16.2373983Z   repository: cognizant-ai-labs/agentic-web
+2026-12-24T18:50:16.2374633Z   ref: 4eff5fcebd44f65deb901a2056e8b8ba9fbe1385
+2026-12-24T18:50:16.2375258Z   path: .agentic-web
+2026-12-24T18:50:16.2375754Z   persist-credentials: false
+2026-12-24T18:50:16.2379593Z   token: ***
+2026-12-24T18:50:16.2380033Z   ssh-strict: true
+2026-12-24T18:50:16.2380480Z   ssh-user: git
+2026-12-24T18:50:16.2380909Z   clean: true
+2026-12-24T18:50:16.2381374Z   sparse-checkout-cone-mode: true
+2026-12-24T18:50:16.2381912Z   fetch-depth: 1
+2026-12-24T18:50:16.2382349Z   fetch-tags: false
+2026-12-24T18:50:16.2382803Z   show-progress: true
+2026-12-24T18:50:16.2383258Z   lfs: false
+2026-12-24T18:50:16.2383690Z   submodules: false
+2026-12-24T18:50:16.2384161Z   set-safe-directory: true
+2026-12-24T18:50:16.2384678Z   allow-unsafe-pr-checkout: false
+2026-12-24T18:50:16.2385503Z ##[endgroup]
+2026-12-24T18:50:16.5045351Z Syncing repository: cognizant-ai-labs/agentic-web
+2026-12-24T18:50:16.5048959Z ##[group]Getting Git version info
+2026-12-24T18:50:16.5050742Z Working directory is '/home/runner/work/open-arbiter/open-arbiter/.agentic-web'
+2026-12-24T18:50:16.5053300Z [command]/usr/bin/git version
+2026-12-24T18:50:16.5137604Z git version 2.56.1
+2026-12-24T18:50:16.5166469Z ##[endgroup]
+2026-12-24T18:50:16.5202311Z Temporarily overriding HOME='/home/runner/work/_temp/23371a7f-6181-4689-b6a1-4814550da6bc' before making global git config changes
+2026-12-24T18:50:16.5205979Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T18:50:16.5209275Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-arbiter/open-arbiter/.agentic-web
+2026-12-24T18:50:16.5277894Z ##[group]Determining repository object format
+2026-12-24T18:50:16.5280601Z ##[endgroup]
+2026-12-24T18:50:16.5283251Z ##[group]Initializing the repository
+2026-12-24T18:50:16.5293682Z [command]/usr/bin/git init /home/runner/work/open-arbiter/open-arbiter/.agentic-web
+2026-12-24T18:50:16.5429636Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-24T18:50:16.5431798Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-24T18:50:16.5433953Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-24T18:50:16.5435493Z hint: call:
+2026-12-24T18:50:16.5436589Z hint:
+2026-12-24T18:50:16.5437834Z hint: 	git config --global init.defaultBranch <name>
+2026-12-24T18:50:16.5439335Z hint:
+2026-12-24T18:50:16.5440660Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-24T18:50:16.5442586Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-24T18:50:16.5444217Z hint:
+2026-12-24T18:50:16.5445216Z hint: 	git branch -m <name>
+2026-12-24T18:50:16.5446521Z hint:
+2026-12-24T18:50:16.5448043Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-24T18:50:16.5460071Z Initialized empty Git repository in /home/runner/work/open-arbiter/open-arbiter/.agentic-web/.git/
+2026-12-24T18:50:16.5519196Z [command]/usr/bin/git remote add origin https://github.com/cognizant-ai-labs/agentic-web
+2026-12-24T18:50:16.5556736Z ##[endgroup]
+2026-12-24T18:50:16.5558344Z ##[group]Disabling automatic garbage collection
+2026-12-24T18:50:16.5561691Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-24T18:50:16.5648233Z ##[endgroup]
+2026-12-24T18:50:16.5650174Z ##[group]Setting up auth
+2026-12-24T18:50:16.5651378Z Removing SSH command configuration
+2026-12-24T18:50:16.5652880Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T18:50:16.5769989Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T18:50:16.6301169Z Removing HTTP extra header
+2026-12-24T18:50:16.6307855Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T18:50:16.6409803Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T18:50:16.6648692Z Removing includeIf entries pointing to credentials config files
+2026-12-24T18:50:16.6655160Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T18:50:16.6714212Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T18:50:16.6974623Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-9a3080b6-d697-4205-b728-d2bba5be5518.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-24T18:50:16.7026378Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/open-arbiter/open-arbiter/.agentic-web/.git.path /home/runner/work/_temp/git-credentials-9a3080b6-d697-4205-b728-d2bba5be5518.config
+2026-12-24T18:50:16.7070454Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/open-arbiter/open-arbiter/.agentic-web/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9a3080b6-d697-4205-b728-d2bba5be5518.config
+2026-12-24T18:50:16.7114796Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.agentic-web/.git.path /github/runner_temp/git-credentials-9a3080b6-d697-4205-b728-d2bba5be5518.config
+2026-12-24T18:50:16.7159601Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.agentic-web/.git/worktrees/*.path /github/runner_temp/git-credentials-9a3080b6-d697-4205-b728-d2bba5be5518.config
+2026-12-24T18:50:16.7204193Z ##[endgroup]
+2026-12-24T18:50:16.7205097Z ##[group]Fetching the repository
+2026-12-24T18:50:16.7211617Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 4eff5fcebd44f65deb901a2056e8b8ba9fbe1385
+2026-12-24T18:50:17.2449088Z From https://github.com/cognizant-ai-labs/agentic-web
+2026-12-24T18:50:17.2451479Z  * branch            4eff5fcebd44f65deb901a2056e8b8ba9fbe1385 -> FETCH_HEAD
+2026-12-24T18:50:17.2460527Z [command]/usr/bin/git rev-parse --verify --quiet 4eff5fcebd44f65deb901a2056e8b8ba9fbe1385^{object}
+2026-12-24T18:50:17.2500952Z 4eff5fcebd44f65deb901a2056e8b8ba9fbe1385
+2026-12-24T18:50:17.2507238Z ##[endgroup]
+2026-12-24T18:50:17.2508650Z ##[group]Determining the checkout info
+2026-12-24T18:50:17.2510025Z ##[endgroup]
+2026-12-24T18:50:17.2511994Z [command]/usr/bin/git sparse-checkout disable
+2026-12-24T18:50:17.2583849Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-24T18:50:17.2630203Z ##[group]Checking out the ref
+2026-12-24T18:50:17.2633903Z [command]/usr/bin/git checkout --progress --force 4eff5fcebd44f65deb901a2056e8b8ba9fbe1385
+2026-12-24T18:50:17.3494610Z Note: switching to '4eff5fcebd44f65deb901a2056e8b8ba9fbe1385'.
+2026-12-24T18:50:17.3495809Z 
+2026-12-24T18:50:17.3496923Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-24T18:50:17.3499184Z changes and commit them, and you can discard any commits you make in this
+2026-12-24T18:50:17.3501266Z state without impacting any branches by switching back to a branch.
+2026-12-24T18:50:17.3502432Z 
+2026-12-24T18:50:17.3503336Z If you want to create a new branch to retain commits you create, you may
+2026-12-24T18:50:17.3505422Z do so (now or later) by using -c with the switch command. Example:
+2026-12-24T18:50:17.3506748Z 
+2026-12-24T18:50:17.3507347Z   git switch -c <new-branch-name>
+2026-12-24T18:50:17.3508315Z 
+2026-12-24T18:50:17.3509123Z Or undo this operation with:
+2026-12-24T18:50:17.3510367Z 
+2026-12-24T18:50:17.3510916Z   git switch -
+2026-12-24T18:50:17.3511616Z 
+2026-12-24T18:50:17.3512690Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-24T18:50:17.3514670Z 
+2026-12-24T18:50:17.3515743Z HEAD is now at 4eff5fc Merge pull request #351 from saravana87/fix-nijama-row
+2026-12-24T18:50:17.3520609Z ##[endgroup]
+2026-12-24T18:50:17.3571088Z [command]/usr/bin/git log -1 --format=%H
+2026-12-24T18:50:17.3613021Z 4eff5fcebd44f65deb901a2056e8b8ba9fbe1385
+2026-12-24T18:50:17.3625583Z ##[group]Removing auth
+2026-12-24T18:50:17.3628035Z Removing SSH command configuration
+2026-12-24T18:50:17.3631279Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T18:50:17.3681859Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T18:50:17.3958129Z Removing HTTP extra header
+2026-12-24T18:50:17.3962211Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T18:50:17.4020297Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T18:50:17.4293015Z Removing includeIf entries pointing to credentials config files
+2026-12-24T18:50:17.4296698Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T18:50:17.4346336Z includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.agentic-web/.git.path
+2026-12-24T18:50:17.4350687Z includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.agentic-web/.git/worktrees/*.path
+2026-12-24T18:50:17.4354916Z includeif.gitdir:/github/workspace/.agentic-web/.git.path
+2026-12-24T18:50:17.4358951Z includeif.gitdir:/github/workspace/.agentic-web/.git/worktrees/*.path
+2026-12-24T18:50:17.4375477Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.agentic-web/.git.path
+2026-12-24T18:50:17.4419456Z /home/runner/work/_temp/git-credentials-9a3080b6-d697-4205-b728-d2bba5be5518.config
+2026-12-24T18:50:17.4436427Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.agentic-web/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-9a3080b6\-d697\-4205\-b728\-d2bba5be5518\.config
+2026-12-24T18:50:17.4495133Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.agentic-web/.git/worktrees/*.path
+2026-12-24T18:50:17.4542173Z /home/runner/work/_temp/git-credentials-9a3080b6-d697-4205-b728-d2bba5be5518.config
+2026-12-24T18:50:17.4555938Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.agentic-web/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-9a3080b6\-d697\-4205\-b728\-d2bba5be5518\.config
+2026-12-24T18:50:17.4609553Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.agentic-web/.git.path
+2026-12-24T18:50:17.4663187Z /github/runner_temp/git-credentials-9a3080b6-d697-4205-b728-d2bba5be5518.config
+2026-12-24T18:50:17.4674552Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.agentic-web/.git.path \/github\/runner_temp\/git\-credentials\-9a3080b6\-d697\-4205\-b728\-d2bba5be5518\.config
+2026-12-24T18:50:17.4731262Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.agentic-web/.git/worktrees/*.path
+2026-12-24T18:50:17.4771146Z /github/runner_temp/git-credentials-9a3080b6-d697-4205-b728-d2bba5be5518.config
+2026-12-24T18:50:17.4786069Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.agentic-web/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-9a3080b6\-d697\-4205\-b728\-d2bba5be5518\.config
+2026-12-24T18:50:17.4839354Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T18:50:17.5105078Z Removing credentials config '/home/runner/work/_temp/git-credentials-9a3080b6-d697-4205-b728-d2bba5be5518.config'
+2026-12-24T18:50:17.5114111Z ##[endgroup]
+2026-12-24T18:50:17.5327020Z ##[group]Run test "$(git -C .agentic-web rev-parse HEAD)" = "4eff5fcebd44f65deb901a2056e8b8ba9fbe1385"
+2026-12-24T18:50:17.5327888Z [36;1mtest "$(git -C .agentic-web rev-parse HEAD)" = "4eff5fcebd44f65deb901a2056e8b8ba9fbe1385"[0m
+2026-12-24T18:50:17.5374889Z shell: /usr/bin/bash -e {0}
+2026-12-24T18:50:17.5375222Z ##[endgroup]
+2026-12-24T18:50:17.5666054Z ##[group]Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+2026-12-24T18:50:17.5666818Z with:
+2026-12-24T18:50:17.5667112Z   node-version: 24
+2026-12-24T18:50:17.5667404Z   check-latest: false
+2026-12-24T18:50:17.5669875Z   token: ***
+2026-12-24T18:50:17.5670178Z   package-manager-cache: true
+2026-12-24T18:50:17.5670485Z ##[endgroup]
+2026-12-24T18:50:17.7012050Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-24T18:50:17.7841442Z ##[group]Environment details
+2026-12-24T18:50:18.1327718Z node: v24.22.3
+2026-12-24T18:50:18.1328596Z npm: 11.19.1
+2026-12-24T18:50:18.1329189Z yarn: 1.22.22
+2026-12-24T18:50:18.1330527Z ##[endgroup]
+2026-12-24T18:50:18.1461280Z ##[group]Run /usr/bin/google-chrome --version
+2026-12-24T18:50:18.1461704Z [36;1m/usr/bin/google-chrome --version[0m
+2026-12-24T18:50:18.1513065Z shell: /usr/bin/bash -e {0}
+2026-12-24T18:50:18.1513334Z ##[endgroup]
+2026-12-24T18:50:18.2940034Z Google Chrome 158.0.8127.88 
+2026-12-24T18:50:18.3104540Z ##[group]Run node .agentic-web/conformance/check_site.mjs "https://oja-staging.openarbiter.workers.dev/" --chrome /usr/bin/google-chrome
+2026-12-24T18:50:18.3105637Z [36;1mnode .agentic-web/conformance/check_site.mjs "https://oja-staging.openarbiter.workers.dev/" --chrome /usr/bin/google-chrome[0m
+2026-12-24T18:50:18.3151913Z shell: /usr/bin/bash -e {0}
+2026-12-24T18:50:18.3152198Z ##[endgroup]
+2026-12-24T18:50:18.7831669Z Key: CONFORMANCE_OTARI_API_KEY is not set, so the check skips the real model request to Otari.
+2026-12-24T18:50:18.7833749Z Key: everything else runs, and the result can still PASS, but it won't confirm that a real model accepts the page's requests.
+2026-12-24T18:50:18.7894450Z Page check: try 1 of up to 3.
+2026-12-24T18:50:19.9394063Z Page check: opening the page, typing a stand-in Otari key (your key never goes into the page).
+2026-12-24T18:50:25.3887122Z Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
+2026-12-24T18:50:25.6377856Z Page check:   model request 1 from oja_steward (4 tools); the check's script answered: call website_get_market_state {}.
+2026-12-24T18:50:25.8288988Z Page check:   model request 2 from oja_steward (4 tools); the check's script answered: its final text.
+2026-12-24T18:50:25.9153143Z Page check: turn A ended: the page showed the answer.
+2026-12-24T18:50:25.9172967Z Page check: turn B sent: "Please go ahead and finish the task now." Waiting for the page (up to 2 minutes).
+2026-12-24T18:50:26.1583824Z Page check:   model request 3 from oja_steward (4 tools); the check's script answered: call oja_dealer {"request":"Please go ahead and finish the task now."}.
+2026-12-24T18:50:26.1661601Z Page check:   model request 4 from oja_dealer (4 tools); the check's script answered: call website_get_market_state {}.
+2026-12-24T18:50:26.3035291Z Page check:   model request 5 from oja_dealer (4 tools); the check's script answered: call website_accept_offer {"offer_id":"Stage 1 check"}.
+2026-12-24T18:50:26.3118903Z Page check:   model request 6 from oja_dealer (4 tools); the check's script answered: call website_negotiate {"sku":"beans-oloyin-50kg","quantity":1,"max_total":1,"deliver_within_hours":1}.
+2026-12-24T18:50:26.3238968Z Page check:   the page asked "Send this sealed bid to the arbiter? Your maximum is sealed with the arbiter; sellers never see it. These exact terms ca…".
+2026-12-24T18:50:26.3404032Z Page check:   model request 7 from oja_dealer (4 tools); the check's script answered: its final text.
+2026-12-24T18:50:26.3488804Z Page check:   model request 8 from oja_steward (4 tools); the check's script answered: call website_verify_receipt {"receipt_id":"Stage 1 check"}.
+2026-12-24T18:50:26.3857798Z Page check:   model request 9 from oja_steward (4 tools); the check's script answered: its final text.
+2026-12-24T18:50:26.4480161Z Page check: turn B ended: the page showed the answer.
+2026-12-24T18:50:26.5674959Z Page check: the real request, visit 1 of up to 3. A stand-in key goes into the page. CONFORMANCE_OTARI_API_KEY is not set, so a request to Otari will be skipped.
+2026-12-24T18:50:32.1262639Z Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
+2026-12-24T18:50:32.4070467Z Page check:   model request 1 from oja_steward (4 tools); the check's script answered: its final text.
+2026-12-24T18:50:32.4454891Z Page check: the real request's turn ended: the page showed the answer.
+2026-12-24T18:50:32.5437794Z Page check:   the page sent its request to api.otari.ai, model alibaba/qwen3.8-flash; the check skipped it, since CONFORMANCE_OTARI_API_KEY is not set.
+2026-12-24T18:50:32.5801451Z Conformance check, published files: https://oja-staging.openarbiter.workers.dev/
+2026-12-24T18:50:32.5802889Z Read: https://oja-staging.openarbiter.workers.dev/agent-manifest.json (200)
+2026-12-24T18:50:32.5804311Z Read: https://oja-staging.openarbiter.workers.dev/links.json (200)
+2026-12-24T18:50:32.5806623Z Read: https://oja-staging.openarbiter.workers.dev/oja_market.network.json (200)
+2026-12-24T18:50:32.5807470Z 
+2026-12-24T18:50:32.5808674Z PASS    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+2026-12-24T18:50:32.5810138Z           Found https://oja-staging.openarbiter.workers.dev/agent-manifest.json.
+2026-12-24T18:50:32.5811262Z PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+2026-12-24T18:50:32.5811943Z           Uses https.
+2026-12-24T18:50:32.5812880Z PASS    M1 manifest.read: agent-manifest.json is a public JSON object (§3.3)
+2026-12-24T18:50:32.5814429Z           https://oja-staging.openarbiter.workers.dev/agent-manifest.json is a JSON object.
+2026-12-24T18:50:32.5815923Z PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (§3.2, §3.3)
+2026-12-24T18:50:32.5817213Z           agent-manifest.json sends Access-Control-Allow-Origin "*".
+2026-12-24T18:50:32.5818711Z PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (§3.3)
+2026-12-24T18:50:32.5819996Z           Lists oja_market (front_man oja_steward, hocon ./oja_market.network.json).
+2026-12-24T18:50:32.5821421Z PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (§3.3, §4)
+2026-12-24T18:50:32.5822382Z           Default router: https://api.otari.ai/api/v1.
+2026-12-24T18:50:32.5823830Z           INFO: Neither publisher_funded nor mock is set, so the reference runtime asks the visitor for their own key before it calls the default router.
+2026-12-24T18:50:32.5825749Z PASS    M5 manifest.peer_policy: The manifest states a peer policy (§3.3)
+2026-12-24T18:50:32.5827888Z           The manifest lists no partner origin, so the reference runtime calls a partner only through a named link: at the address bound to it, or one the visitor enters.
+2026-12-24T18:50:32.5829899Z PASS    L1 links.read: links.json, when published, is public JSON (§3.3)
+2026-12-24T18:50:32.5831124Z           https://oja-staging.openarbiter.workers.dev/links.json is public JSON.
+2026-12-24T18:50:32.5832433Z PASS    N1 network.read: The network file is public (§3.3)
+2026-12-24T18:50:32.5833509Z           https://oja-staging.openarbiter.workers.dev/oja_market.network.json (200).
+2026-12-24T18:50:32.5835014Z PASS    N2 network.cors: Other sites can read the network file (CORS) (§3.2, §3.3)
+2026-12-24T18:50:32.5836037Z           The network file sends Access-Control-Allow-Origin "*".
+2026-12-24T18:50:32.5837523Z PASS    N3 network.parse: The network file is a JSON or HOCON object (§2, §3.3)
+2026-12-24T18:50:32.5838392Z           Parses as an object.
+2026-12-24T18:50:32.5839377Z PASS    N4 network.data_only: The network is resolved data (§2, §2.2)
+2026-12-24T18:50:32.5840289Z           No unresolved substitution or local file path.
+2026-12-24T18:50:32.5841705Z PASS    N5 network.agents: The network has one or more agents with unique names (§2.1, §6)
+2026-12-24T18:50:32.5843509Z           2 agents: oja_steward, oja_dealer. 4 tools: website_get_market_state, website_verify_receipt, website_negotiate, website_accept_offer.
+2026-12-24T18:50:32.5845582Z PASS    N6 network.front_agent: The manifest's front_man is an agent in the network (§1.2, §3.1, §3.3)
+2026-12-24T18:50:32.5846975Z           front_man "oja_steward" is an agent in the network.
+2026-12-24T18:50:32.5848226Z PASS    N7 network.model: At least one agent has instructions (§2.1, §6)
+2026-12-24T18:50:32.5849183Z           Agents with instructions: oja_steward, oja_dealer.
+2026-12-24T18:50:32.5850462Z PASS    N8 network.references: Every tool an agent lists can be found (§2.1, §3.1)
+2026-12-24T18:50:32.5852109Z           Every tool is found: 1 agent call, 0 coded tools, 0 toolbox tools, 0 partner networks, 0 named links, 0 MCP servers, 5 site actions by name.
+2026-12-24T18:50:32.5855412Z           INFO: Lists site actions by name: website_get_market_state, website_verify_receipt, website_get_market_state, website_negotiate, website_accept_offer. The spec does not say how a network names a site action, so Stage 1 accepts these names.
+2026-12-24T18:50:32.5858358Z PASS    N9 network.peers: Partner network URLs use HTTPS and end in a network name (§3.2)
+2026-12-24T18:50:32.5859365Z           No partner networks.
+2026-12-24T18:50:32.5860960Z PASS    N10 network.grounded: The site offers a grounded capability: MCP, a site action, or a coded or toolbox tool (§6)
+2026-12-24T18:50:32.5863997Z           site actions named by agents: website_get_market_state, website_verify_receipt, website_get_market_state, website_negotiate, website_accept_offer; site actions in the manifest's actions.agentTools: get_market_state, negotiate, accept_offer, verify_receipt.
+2026-12-24T18:50:32.5867536Z PASS    N11 network.private_context: Private-context allow rules name their fields (§2.1, §3.2, §5)
+2026-12-24T18:50:32.5868735Z           No agent passes private context to another (deny by default).
+2026-12-24T18:50:32.5869977Z PASS    N12 network.coded_tools: Coded tools come with a declared bundle (§2.2, §5)
+2026-12-24T18:50:32.5870460Z           No coded tools.
+2026-12-24T18:50:32.5870919Z PASS    F1 files.secrets: No API key in the public files (§4)
+2026-12-24T18:50:32.5871369Z           No API key found in the 3 files read.
+2026-12-24T18:50:32.5872379Z PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+2026-12-24T18:50:32.5873530Z           The reference runtime loads it and starts at the front agent.
+2026-12-24T18:50:32.5874054Z 
+2026-12-24T18:50:32.5874868Z Page check: https://oja-staging.openarbiter.workers.dev/ (Chrome/158.0.8127.88, the reference layout)
+2026-12-24T18:50:32.5876028Z PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
+2026-12-24T18:50:32.5878172Z           The page made 9 model requests for api.otari.ai with the instructions of oja_dealer, oja_steward, and it ran the tool the check asked for. The check's script stood in for the model.
+2026-12-24T18:50:32.5879571Z           INFO: The check drove the page with the reference runtime's layout.
+2026-12-24T18:50:32.5880371Z           INFO: The check typed its key in the AI model settings, as a visitor would.
+2026-12-24T18:50:32.5881078Z INFO    P2 page.model: A real model accepts the page's request (§3, §6)
+2026-12-24T18:50:32.5881891Z           The check skipped the real model request, since CONFORMANCE_OTARI_API_KEY is not set, so it didn't confirm that Otari accepts the page's requests.
+2026-12-24T18:50:32.5882750Z PASS    P3 page.grounded: The agents call a grounded capability (§6)
+2026-12-24T18:50:32.5883684Z           website_get_market_state was offered to oja_steward, called, and its result came back.
+2026-12-24T18:50:32.5885119Z PASS    P4 page.asks: The page asks before an action marked irreversible (§3.1)
+2026-12-24T18:50:32.5886872Z           INFO: website_accept_offer is marked irreversible, but the check saw nothing either way: it returned an error, and nothing was sent.
+2026-12-24T18:50:32.5888810Z           website_negotiate is marked irreversible (on the reference panel's list). A dialog opened first. The check said no, and nothing was sent.
+2026-12-24T18:50:32.5890608Z PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
+2026-12-24T18:50:32.5891338Z           No partner.
+2026-12-24T18:50:32.5892254Z PASS    P6 page.key: The visitor's key goes only to the model router (§4)
+2026-12-24T18:50:32.5893567Z           The check's key went only to the model router (api.otari.ai), and the page sent no provider a key of its own.
+2026-12-24T18:50:32.5894349Z 
+2026-12-24T18:50:32.5895803Z Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (no key was set), so it didn't confirm that a real model accepts the page's requests.
+2026-12-24T18:50:32.6088811Z Post job cleanup.
+2026-12-24T18:50:32.7481990Z Post job cleanup.
+2026-12-24T18:50:32.8465525Z [command]/usr/bin/git version
+2026-12-24T18:50:32.8528663Z git version 2.56.1
+2026-12-24T18:50:32.8570484Z Temporarily overriding HOME='/home/runner/work/_temp/7c5e9ee0-73e7-4c87-b46a-d18b1df7524a' before making global git config changes
+2026-12-24T18:50:32.8572150Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T18:50:32.8577539Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-arbiter/open-arbiter/.agentic-web
+2026-12-24T18:50:32.8620998Z Removing SSH command configuration
+2026-12-24T18:50:32.8629262Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T18:50:32.8697895Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T18:50:32.9032140Z Removing HTTP extra header
+2026-12-24T18:50:32.9033511Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T18:50:32.9102971Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T18:50:32.9438952Z Removing includeIf entries pointing to credentials config files
+2026-12-24T18:50:32.9447053Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T18:50:32.9510129Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T18:50:33.0047360Z Cleaning up orphan processes
+exit: 0

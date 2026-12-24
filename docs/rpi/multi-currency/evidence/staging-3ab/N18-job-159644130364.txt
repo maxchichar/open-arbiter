@@ -1,0 +1,747 @@
+check (firefox)	Set up job	﻿2026-12-24T18:50:18.4183879Z Current runner version: '2.338.2'
+check (firefox)	Set up job	2026-12-24T18:50:18.4212039Z ##[group]Runner Image Provisioner
+check (firefox)	Set up job	2026-12-24T18:50:18.4212930Z Hosted Compute Agent
+check (firefox)	Set up job	2026-12-24T18:50:18.4213588Z Version: 20261111.635
+check (firefox)	Set up job	2026-12-24T18:50:18.4214194Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+check (firefox)	Set up job	2026-12-24T18:50:18.4215138Z Build Date: 2026-11-11T01:49:01Z
+check (firefox)	Set up job	2026-12-24T18:50:18.4215993Z Worker ID: {0e905acf-5cfd-463c-a840-43042caf278c}
+check (firefox)	Set up job	2026-12-24T18:50:18.4216699Z Region: centralus
+check (firefox)	Set up job	2026-12-24T18:50:18.4217202Z Cloud: Azure
+check (firefox)	Set up job	2026-12-24T18:50:18.4217813Z ##[endgroup]
+check (firefox)	Set up job	2026-12-24T18:50:18.4219301Z ##[group]Operating System
+check (firefox)	Set up job	2026-12-24T18:50:18.4219909Z Ubuntu
+check (firefox)	Set up job	2026-12-24T18:50:18.4220434Z 24.04.5
+check (firefox)	Set up job	2026-12-24T18:50:18.4220937Z LTS
+check (firefox)	Set up job	2026-12-24T18:50:18.4221445Z ##[endgroup]
+check (firefox)	Set up job	2026-12-24T18:50:18.4221961Z ##[group]Runner Image
+check (firefox)	Set up job	2026-12-24T18:50:18.4222522Z Image: ubuntu-24.04
+check (firefox)	Set up job	2026-12-24T18:50:18.4223079Z Version: 20261129.29.1
+check (firefox)	Set up job	2026-12-24T18:50:18.4224061Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+check (firefox)	Set up job	2026-12-24T18:50:18.4226118Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+check (firefox)	Set up job	2026-12-24T18:50:18.4227031Z ##[endgroup]
+check (firefox)	Set up job	2026-12-24T18:50:18.4228107Z ##[group]GITHUB_TOKEN Permissions
+check (firefox)	Set up job	2026-12-24T18:50:18.4230380Z Contents: read
+check (firefox)	Set up job	2026-12-24T18:50:18.4230959Z Metadata: read
+check (firefox)	Set up job	2026-12-24T18:50:18.4231478Z ##[endgroup]
+check (firefox)	Set up job	2026-12-24T18:50:18.4234012Z Secret source: Actions
+check (firefox)	Set up job	2026-12-24T18:50:18.4235123Z Cache mode: write
+check (firefox)	Set up job	2026-12-24T18:50:18.4235985Z Prepare workflow directory
+check (firefox)	Set up job	2026-12-24T18:50:18.4553077Z Prepare all required actions
+check (firefox)	Set up job	2026-12-24T18:50:18.4621871Z Getting action download info
+check (firefox)	Set up job	2026-12-24T18:50:18.8119608Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+check (firefox)	Set up job	2026-12-24T18:50:18.9199453Z Download action repository 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+check (firefox)	Set up job	2026-12-24T18:50:19.0310179Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+check (firefox)	Set up job	2026-12-24T18:50:19.2873228Z Complete job name: check (firefox)
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-24T18:50:19.3648183Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3649182Z with:
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3649798Z   persist-credentials: false
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3650400Z   repository: maxchichar/open-arbiter
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3654368Z   token: ***
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3655093Z   ssh-strict: true
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3655631Z   ssh-user: git
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3656157Z   clean: true
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3656703Z   sparse-checkout-cone-mode: true
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3657297Z   fetch-depth: 1
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3657809Z   fetch-tags: false
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3658301Z   show-progress: true
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3658843Z   lfs: false
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3659316Z   submodules: false
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3659825Z   set-safe-directory: true
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3660423Z   allow-unsafe-pr-checkout: false
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.3661272Z ##[endgroup]
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6252239Z Syncing repository: maxchichar/open-arbiter
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6255501Z ##[group]Getting Git version info
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6256937Z Working directory is '/home/runner/work/open-arbiter/open-arbiter'
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6258685Z [command]/usr/bin/git version
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6306970Z git version 2.56.1
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6326295Z ##[endgroup]
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6337370Z Temporarily overriding HOME='/home/runner/work/_temp/5a747d3a-a903-48d0-bcd4-69ae6a9058fd' before making global git config changes
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6339746Z Adding repository directory to the temporary git global config as a safe directory
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6344501Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-arbiter/open-arbiter
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6390352Z Deleting the contents of '/home/runner/work/open-arbiter/open-arbiter'
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6394426Z ##[group]Determining repository object format
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6396350Z ##[endgroup]
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6397680Z ##[group]Initializing the repository
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6401168Z [command]/usr/bin/git init /home/runner/work/open-arbiter/open-arbiter
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6525988Z hint: Using 'master' as the name for the initial branch. This default branch name
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6527675Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6528753Z hint: to use in all of your new repositories, which will suppress this warning,
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6529713Z hint: call:
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6530277Z hint:
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6530949Z hint: 	git config --global init.defaultBranch <name>
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6531686Z hint:
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6532393Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6533546Z hint: 'development'. The just-created branch can be renamed via this command:
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6535273Z hint:
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6536213Z hint: 	git branch -m <name>
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6537724Z hint:
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6538840Z hint: Disable this message with "git config set advice.defaultBranchName false"
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6540525Z Initialized empty Git repository in /home/runner/work/open-arbiter/open-arbiter/.git/
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6552374Z [command]/usr/bin/git remote add origin https://github.com/maxchichar/open-arbiter
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6612588Z ##[endgroup]
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6614171Z ##[group]Disabling automatic garbage collection
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6615702Z [command]/usr/bin/git config --local gc.auto 0
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6658276Z ##[endgroup]
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6659651Z ##[group]Setting up auth
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6660451Z Removing SSH command configuration
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6664583Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.6722191Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7135498Z Removing HTTP extra header
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7145579Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7180069Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7382290Z Removing includeIf entries pointing to credentials config files
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7387304Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7422065Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7610104Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-076bec5a-d6ae-4649-a3d4-222d568a5f70.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7645634Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/open-arbiter/open-arbiter/.git.path /home/runner/work/_temp/git-credentials-076bec5a-d6ae-4649-a3d4-222d568a5f70.config
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7677401Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/open-arbiter/open-arbiter/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-076bec5a-d6ae-4649-a3d4-222d568a5f70.config
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7709667Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-076bec5a-d6ae-4649-a3d4-222d568a5f70.config
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7743066Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-076bec5a-d6ae-4649-a3d4-222d568a5f70.config
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7773859Z ##[endgroup]
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7775425Z ##[group]Fetching the repository
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:19.7779992Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +243b99c74136db1e6a5501c9b58d04cd8e2dfa54:refs/remotes/origin/main
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.3607551Z From https://github.com/maxchichar/open-arbiter
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.3609461Z  * [new ref]         243b99c74136db1e6a5501c9b58d04cd8e2dfa54 -> origin/main
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.3617775Z [command]/usr/bin/git branch --list --remote origin/main
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.3654248Z   origin/main
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.3662221Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.3691883Z 243b99c74136db1e6a5501c9b58d04cd8e2dfa54
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.3696405Z ##[endgroup]
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.3698063Z ##[group]Determining the checkout info
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.3699916Z ##[endgroup]
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.3701470Z [command]/usr/bin/git sparse-checkout disable
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.3765739Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.3802059Z ##[group]Checking out the ref
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.3806619Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6196835Z Switched to a new branch 'main'
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6202498Z branch 'main' set up to track 'origin/main'.
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6221981Z ##[endgroup]
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6266724Z [command]/usr/bin/git log -1 --format=%H
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6293623Z 243b99c74136db1e6a5501c9b58d04cd8e2dfa54
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6302739Z ##[group]Removing auth
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6303762Z Removing SSH command configuration
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6306506Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6339249Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6533066Z Removing HTTP extra header
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6538144Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6570311Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6755553Z Removing includeIf entries pointing to credentials config files
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6758700Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6787393Z includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.git.path
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6790489Z includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.git/worktrees/*.path
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6792880Z includeif.gitdir:/github/workspace/.git.path
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6795289Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6799464Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.git.path
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6817759Z /home/runner/work/_temp/git-credentials-076bec5a-d6ae-4649-a3d4-222d568a5f70.config
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6827829Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-076bec5a\-d6ae\-4649\-a3d4\-222d568a5f70\.config
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6870709Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.git/worktrees/*.path
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6892579Z /home/runner/work/_temp/git-credentials-076bec5a-d6ae-4649-a3d4-222d568a5f70.config
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6902307Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-076bec5a\-d6ae\-4649\-a3d4\-222d568a5f70\.config
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6946809Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6971360Z /github/runner_temp/git-credentials-076bec5a-d6ae-4649-a3d4-222d568a5f70.config
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.6982373Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-076bec5a\-d6ae\-4649\-a3d4\-222d568a5f70\.config
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.7018503Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.7040691Z /github/runner_temp/git-credentials-076bec5a-d6ae-4649-a3d4-222d568a5f70.config
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.7049460Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-076bec5a\-d6ae\-4649\-a3d4\-222d568a5f70\.config
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.7086707Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.7273450Z Removing credentials config '/home/runner/work/_temp/git-credentials-076bec5a-d6ae-4649-a3d4-222d568a5f70.config'
+check (firefox)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:27.7283480Z ##[endgroup]
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	﻿2026-12-24T18:50:27.7611768Z ##[group]Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:27.7613187Z with:
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:27.7613968Z   node-version: 24
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:27.7614787Z   cache: npm
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:27.7616102Z   check-latest: false
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:27.7624608Z   token: ***
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:27.7625823Z   package-manager-cache: true
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:27.7626832Z ##[endgroup]
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:27.8893859Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:27.9656379Z ##[group]Environment details
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:28.2916128Z node: v24.22.3
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:28.2916967Z npm: 11.19.1
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:28.2917472Z yarn: 1.22.22
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:28.2933246Z ##[endgroup]
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:28.2934343Z [command]/opt/hostedtoolcache/node/24.22.3/x64/bin/npm config get cache
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:28.4049464Z /home/runner/.npm
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:28.5693107Z Cache hit for: node-cache-Linux-x64-npm-cc862720ee62ce6592773fcac44b8dd221cb2fcad071a2886d6bcdc99addae9b
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:29.4485245Z Received 82454847 of 82454847 (100.0%), 109.2 MBs/sec
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:29.4486536Z Cache Size: ~79 MB (82454847 B)
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:29.4611649Z [command]/usr/bin/tar -xf /home/runner/work/_temp/1fee4099-4681-4043-922c-f6d39845ec49/cache.tzst -P -C /home/runner/work/open-arbiter/open-arbiter --use-compress-program unzstd
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:29.5691390Z Cache restored successfully
+check (firefox)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:29.5728650Z Cache restored from key: node-cache-Linux-x64-npm-cc862720ee62ce6592773fcac44b8dd221cb2fcad071a2886d6bcdc99addae9b
+check (firefox)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	﻿2026-12-24T18:50:29.5941750Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+check (firefox)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:29.5942273Z with:
+check (firefox)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:29.5942587Z   python-version: 3.12
+check (firefox)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:29.5942977Z   check-latest: false
+check (firefox)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:29.5945544Z   token: ***
+check (firefox)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:29.5946020Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+check (firefox)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:29.5946489Z   update-environment: true
+check (firefox)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:29.5946825Z   allow-prereleases: false
+check (firefox)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:29.5947208Z   freethreaded: false
+check (firefox)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:29.5947541Z ##[endgroup]
+check (firefox)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:29.7089638Z ##[group]Installed versions
+check (firefox)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:29.7176699Z Successfully set up CPython (3.12.16)
+check (firefox)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:29.7177945Z ##[endgroup]
+check (firefox)	Run npm ci	﻿2026-12-24T18:50:29.7288686Z ##[group]Run npm ci
+check (firefox)	Run npm ci	2026-12-24T18:50:29.7289197Z [36;1mnpm ci[0m
+check (firefox)	Run npm ci	2026-12-24T18:50:29.7336540Z shell: /usr/bin/bash -e {0}
+check (firefox)	Run npm ci	2026-12-24T18:50:29.7337104Z env:
+check (firefox)	Run npm ci	2026-12-24T18:50:29.7337491Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+check (firefox)	Run npm ci	2026-12-24T18:50:29.7338074Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+check (firefox)	Run npm ci	2026-12-24T18:50:29.7338583Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (firefox)	Run npm ci	2026-12-24T18:50:29.7339041Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (firefox)	Run npm ci	2026-12-24T18:50:29.7339576Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (firefox)	Run npm ci	2026-12-24T18:50:29.7340046Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+check (firefox)	Run npm ci	2026-12-24T18:50:29.7340720Z ##[endgroup]
+check (firefox)	Run npm ci	2026-12-24T18:50:31.7379055Z npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+check (firefox)	Run npm ci	2026-12-24T18:50:38.8239979Z 
+check (firefox)	Run npm ci	2026-12-24T18:50:38.8241302Z > open-arbiter@1.0.0 prepare
+check (firefox)	Run npm ci	2026-12-24T18:50:38.8242266Z > git config core.hooksPath .githooks || true
+check (firefox)	Run npm ci	2026-12-24T18:50:38.8242916Z 
+check (firefox)	Run npm ci	2026-12-24T18:50:38.8711562Z 
+check (firefox)	Run npm ci	2026-12-24T18:50:38.8712698Z added 79 packages, and audited 80 packages in 9s
+check (firefox)	Run npm ci	2026-12-24T18:50:38.8713314Z 
+check (firefox)	Run npm ci	2026-12-24T18:50:38.8713968Z 17 packages are looking for funding
+check (firefox)	Run npm ci	2026-12-24T18:50:38.8714597Z   run `npm fund` for details
+check (firefox)	Run npm ci	2026-12-24T18:50:38.9385869Z 
+check (firefox)	Run npm ci	2026-12-24T18:50:38.9403493Z 3 high severity vulnerabilities
+check (firefox)	Run npm ci	2026-12-24T18:50:38.9404264Z 
+check (firefox)	Run npm ci	2026-12-24T18:50:38.9404619Z To address all issues, run:
+check (firefox)	Run npm ci	2026-12-24T18:50:38.9405967Z npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+check (firefox)	Run npm ci	2026-12-24T18:50:38.9407075Z npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+check (firefox)	Run npm ci	2026-12-24T18:50:38.9408169Z npm warn install-scripts   workerd@1.20261119.1 (postinstall: node install.js)
+check (firefox)	Run npm ci	2026-12-24T18:50:38.9409003Z npm warn install-scripts
+check (firefox)	Run npm ci	2026-12-24T18:50:38.9410037Z npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+check (firefox)	Run npm ci	2026-12-24T18:50:38.9411277Z   npm audit fix
+check (firefox)	Run npm ci	2026-12-24T18:50:38.9411623Z 
+check (firefox)	Run npm ci	2026-12-24T18:50:38.9412013Z Run `npm audit` for details.
+check (firefox)	Playwright and the browser	﻿2026-12-24T18:50:38.9928030Z ##[group]Run python -m pip install --require-hashes -r sites/oja/tests/requirements.txt
+check (firefox)	Playwright and the browser	2026-12-24T18:50:38.9928817Z [36;1mpython -m pip install --require-hashes -r sites/oja/tests/requirements.txt[0m
+check (firefox)	Playwright and the browser	2026-12-24T18:50:38.9929398Z [36;1mpython -m playwright install --with-deps firefox[0m
+check (firefox)	Playwright and the browser	2026-12-24T18:50:38.9960832Z shell: /usr/bin/bash -e {0}
+check (firefox)	Playwright and the browser	2026-12-24T18:50:38.9961371Z env:
+check (firefox)	Playwright and the browser	2026-12-24T18:50:38.9961749Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+check (firefox)	Playwright and the browser	2026-12-24T18:50:38.9962258Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+check (firefox)	Playwright and the browser	2026-12-24T18:50:38.9962823Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (firefox)	Playwright and the browser	2026-12-24T18:50:38.9963344Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (firefox)	Playwright and the browser	2026-12-24T18:50:38.9963818Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (firefox)	Playwright and the browser	2026-12-24T18:50:38.9964277Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+check (firefox)	Playwright and the browser	2026-12-24T18:50:38.9964665Z ##[endgroup]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:41.7140442Z Collecting playwright==1.65.2 (from -r sites/oja/tests/requirements.txt (line 3))
+check (firefox)	Playwright and the browser	2026-12-24T18:50:41.8018207Z   Downloading playwright-1.65.2-py3-none-manylinux1_x86_64.whl (53.5 MB)
+check (firefox)	Playwright and the browser	2026-12-24T18:50:42.8536371Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 53.5/53.5 MB 52.8 MB/s  0:00:01
+check (firefox)	Playwright and the browser	2026-12-24T18:50:43.0511525Z Collecting greenlet==3.5.6 (from -r sites/oja/tests/requirements.txt (line 5))
+check (firefox)	Playwright and the browser	2026-12-24T18:50:43.0643709Z   Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (621 kB)
+check (firefox)	Playwright and the browser	2026-12-24T18:50:43.0706259Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 621.4/621.4 kB 88.5 MB/s  0:00:00
+check (firefox)	Playwright and the browser	2026-12-24T18:50:43.2324593Z Installing collected packages: greenlet, playwright
+check (firefox)	Playwright and the browser	2026-12-24T18:50:44.3322244Z 
+check (firefox)	Playwright and the browser	2026-12-24T18:50:44.3332633Z Successfully installed greenlet-3.5.6 playwright-1.65.2
+check (firefox)	Playwright and the browser	2026-12-24T18:50:44.3342577Z 
+check (firefox)	Playwright and the browser	2026-12-24T18:50:44.3343184Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+check (firefox)	Playwright and the browser	2026-12-24T18:50:44.3344067Z [notice] To update, run: pip install --upgrade pip
+check (firefox)	Playwright and the browser	2026-12-24T18:50:44.6985976Z Installing dependencies...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:44.7072569Z Switching to root user to install dependencies...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:44.7667118Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:44.8101443Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+check (firefox)	Playwright and the browser	2026-12-24T18:50:44.8151121Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:44.8174348Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:44.8205214Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:44.8217850Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:44.9247695Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [1023 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:44.9506712Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [945 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:44.9652673Z Get:9 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:44.9666801Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1597 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:44.9742928Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [336 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:44.9816535Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1760 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:44.9866123Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [365 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:44.9926093Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2151 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:45.0016616Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [488 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:45.0045946Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:45.0053924Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [15.2 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:45.0219563Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [64.9 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:45.0229264Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [34.8 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:45.1054276Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1318 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:45.1113142Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [261 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:45.1129394Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1292 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:45.1186506Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [275 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:45.1205713Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1983 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:45.1289113Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [453 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:45.1326703Z Get:26 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:45.1328243Z Get:27 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:50.1424394Z Fetched 14.9 MB in 2s (9559 kB/s)
+check (firefox)	Playwright and the browser	2026-12-24T18:50:51.7133067Z Reading package lists...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:51.7455385Z Reading package lists...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.0901140Z Building dependency tree...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.0908642Z Reading state information...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2707241Z libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2708680Z libatk1.0-0t64 set to manually installed.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2709749Z libcairo-gobject2 is already the newest version (1.18.0-3build1).
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2710695Z libcairo-gobject2 set to manually installed.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2711513Z libcairo2 is already the newest version (1.18.0-3build1).
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2712449Z libcairo2 set to manually installed.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2713572Z libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2714461Z libfontconfig1 set to manually installed.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2715707Z libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2716783Z libfreetype6 set to manually installed.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2717840Z libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2718862Z libglib2.0-0t64 set to manually installed.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2719881Z libgtk-3-0t64 is already the newest version (3.24.41-4ubuntu1.3).
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2721468Z libgtk-3-0t64 set to manually installed.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2722549Z libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2723503Z libx11-6 set to manually installed.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2724389Z libx11-xcb1 is already the newest version (2:1.8.7-1ubuntu0.1).
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2725445Z libx11-xcb1 set to manually installed.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2726028Z libxcb-shm0 is already the newest version (1.15-1ubuntu2).
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2726618Z libxcb-shm0 set to manually installed.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2727221Z libxcb1 is already the newest version (1.15-1ubuntu2).
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2727678Z libxcb1 set to manually installed.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2728169Z libxcomposite1 is already the newest version (1:0.4.5-1build3).
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2728661Z libxcomposite1 set to manually installed.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2729188Z libxcursor1 is already the newest version (1:1.2.1-1build1).
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2730046Z libxcursor1 set to manually installed.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2730649Z libxdamage1 is already the newest version (1:1.1.6-1build1).
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2731091Z libxdamage1 set to manually installed.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2731531Z libxext6 is already the newest version (2:1.3.4-1build2).
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2732046Z libxext6 set to manually installed.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2732625Z libxfixes3 is already the newest version (1:6.0.0-2build1).
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2733145Z libxfixes3 set to manually installed.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2733863Z libxrandr2 is already the newest version (2:1.5.2-2build1).
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2734334Z libxrandr2 set to manually installed.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2735002Z libxrender1 is already the newest version (1:0.9.10-1.1ubuntu0.1).
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2735631Z libxrender1 set to manually installed.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2736286Z xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2737070Z fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2737991Z fonts-liberation is already the newest version (1:2.1.5-3).
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2738566Z fonts-liberation set to manually installed.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2739020Z The following additional packages will be installed:
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2739626Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2740246Z   dbus-user-session libasound2-data libavutil58 libcodec2-1.2 libdav1d7
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2741027Z   libgdk-pixbuf2.0-common libgsm1 libhwy1t64 libjxl0.7 libmp3lame0 libopus0
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2741995Z   libpangoft2-1.0-0 librav1e0 librsvg2-2 libshine3 libsoxr0 libspeex1
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2742904Z   libsvtav1enc1d1 libswresample4 libtheora0 libtwolame0 libva-drm2 libva-x11-2
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2744008Z   libva2 libvdpau1 libvorbisenc2 libvpl2 libvpx9 libx264-164 libx265-199
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2745333Z   libxvidcore4 libzvbi-common libzvbi0t64 ocl-icd-libopencl1 xfonts-encodings
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2746142Z   xfonts-utils
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2746609Z Suggested packages:
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2747346Z   alsa-utils libasound2-plugins libcuda1 libnvcuvid1 libnvidia-encode1
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2748058Z   opus-tools librsvg2-bin speex opencl-icd
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2748605Z Recommended packages:
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2749352Z   fonts-ipafont-mincho fonts-tlwg-loma alsa-ucm-conf alsa-topology-conf
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2750171Z   libgdk-pixbuf2.0-bin librsvg2-common va-driver-all | va-driver
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.2750910Z   vdpau-driver-all | vdpau-driver
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.3036222Z The following NEW packages will be installed:
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.3037311Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.3038351Z   fonts-wqy-zenhei libavcodec60 libavutil58 libcodec2-1.2 libdav1d7 libgsm1
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.3041789Z   libhwy1t64 libjxl0.7 libmp3lame0 libopus0 librav1e0 librsvg2-2 libshine3
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.3042936Z   libsoxr0 libspeex1 libsvtav1enc1d1 libswresample4 libtheora0 libtwolame0
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.3044206Z   libva-drm2 libva-x11-2 libva2 libvdpau1 libvorbisenc2 libvpl2 libvpx9
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.3046055Z   libx264-164 libx265-199 libxvidcore4 libzvbi-common libzvbi0t64
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.3047103Z   ocl-icd-libopencl1 xfonts-cyrillic xfonts-encodings xfonts-scalable
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.3047921Z   xfonts-utils
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.3051272Z The following packages will be upgraded:
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.3052606Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.3053657Z   dbus-user-session libasound2-data libasound2t64 libdbus-1-3
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.3054606Z   libgdk-pixbuf-2.0-0 libgdk-pixbuf2.0-common libpango-1.0-0
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.3060512Z   libpangocairo-1.0-0 libpangoft2-1.0-0 libxi6
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.3242732Z 15 upgraded, 40 newly installed, 0 to remove and 238 not upgraded.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.3243501Z Need to get 50.3 MB of archives.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.3244259Z After this operation, 168 MB of additional disk space will be used.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.3245245Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.3435737Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.4293585Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-system-bus-common all 1.14.10-4ubuntu4.2 [82.4 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.4319988Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-session-bus-common all 1.14.10-4ubuntu4.2 [81.2 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.4345555Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-user-session amd64 1.14.10-4ubuntu4.2 [9968 B]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.4355273Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-daemon amd64 1.14.10-4ubuntu4.2 [118 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.4397516Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-bin amd64 1.14.10-4ubuntu4.2 [39.3 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.4412122Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus amd64 1.14.10-4ubuntu4.2 [24.3 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.4427443Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libdbus-1-3 amd64 1.14.10-4ubuntu4.2 [211 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.4498264Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.5899659Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.5926673Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.7073388Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.7872426Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2t64 amd64 1.2.11-1ubuntu0.6 [397 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.7923295Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.7936350Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 libva2 amd64 2.20.0-2ubuntu0.2 [66.4 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.7948724Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 libva-drm2 amd64 2.20.0-2ubuntu0.2 [7124 B]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.7957816Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 libva-x11-2 amd64 2.20.0-2ubuntu0.2 [12.0 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.7968039Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 libvdpau1 amd64 1.5-2build1 [27.8 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.8415417Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libvpl2 amd64 2023.3.0-1build1 [99.8 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.8435307Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 ocl-icd-libopencl1 amd64 2.3.2-1build1 [38.5 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.8447761Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libavutil58 amd64 7:6.1.1-3ubuntu5 [401 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.8484397Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libcodec2-1.2 amd64 1.2.0-2build1 [8998 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.9333509Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libdav1d7 amd64 1.4.1-1build1 [604 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.9382702Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libgsm1 amd64 1.0.22-1build1 [27.8 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.9394066Z Get:26 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libhwy1t64 amd64 1.0.7-8.1build1 [584 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.9459571Z Get:27 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 libjxl0.7 amd64 0.7.0-10.2ubuntu6.1 [1001 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.9686042Z Get:28 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 libmp3lame0 amd64 3.100-6build1 [142 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.9703100Z Get:29 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 libopus0 amd64 1.4-1build1 [208 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.9731467Z Get:30 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 librav1e0 amd64 0.7.1-2 [1022 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.9837958Z Get:31 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libgdk-pixbuf2.0-common all 2.42.10+dfsg-3ubuntu3.4 [8414 B]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.9849391Z Get:32 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libgdk-pixbuf-2.0-0 amd64 2.42.10+dfsg-3ubuntu3.4 [148 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.9883293Z Get:33 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpangocairo-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [28.8 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.9920906Z Get:34 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpangoft2-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [42.6 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.9951738Z Get:35 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpango-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [232 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:52.9982526Z Get:36 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 librsvg2-2 amd64 2.58.0+dfsg-1ubuntu0.1 [2141 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.0211534Z Get:37 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libshine3 amd64 3.1.1-2build1 [23.2 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.0220043Z Get:38 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libspeex1 amd64 1.2.1-2ubuntu2.24.04.2 [59.8 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.0694661Z Get:39 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libsvtav1enc1d1 amd64 1.7.0+dfsg-2build1 [2425 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.0845848Z Get:40 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libsoxr0 amd64 0.1.3-4build3 [80.0 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.0860233Z Get:41 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libswresample4 amd64 7:6.1.1-3ubuntu5 [63.8 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.0876832Z Get:42 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 libtheora0 amd64 1.1.1+dfsg.1-16.1build3 [211 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.0907249Z Get:43 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 libtwolame0 amd64 0.4.0-2build3 [52.3 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.0920183Z Get:44 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 libvorbisenc2 amd64 1.3.7-1build3 [80.8 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.0937874Z Get:45 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libvpx9 amd64 1.14.0-1ubuntu2.3 [1143 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.1083567Z Get:46 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libx264-164 amd64 2:0.164.3108+git31e19f9-1 [604 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.1151529Z Get:47 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libx265-199 amd64 3.5-2build1 [1226 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.1282119Z Get:48 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libxvidcore4 amd64 2:1.3.7-1build1 [219 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.1306796Z Get:49 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libzvbi-common all 0.2.42-2 [42.4 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.1318085Z Get:50 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libzvbi0t64 amd64 0.2.42-2 [261 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.1354994Z Get:51 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libavcodec60 amd64 7:6.1.1-3ubuntu5 [5851 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.2089768Z Get:52 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libxi6 amd64 2:1.8.1-1ubuntu0.2 [34.0 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.2100185Z Get:53 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.2181654Z Get:54 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-utils amd64 1:7.7+6build3 [94.4 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.2204716Z Get:55 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 xfonts-cyrillic all 1:1.0.5+nmu1 [384 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.2277990Z Get:56 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-scalable all 1:1.0.3-1.3 [304 kB]
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.5306163Z Fetched 50.3 MB in 1s (54.8 MB/s)
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.5556997Z Selecting previously unselected package fonts-ipafont-gothic.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.5760883Z (Reading database ... 
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.5761615Z (Reading database ... 5%
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.5762225Z (Reading database ... 10%
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.5762771Z (Reading database ... 15%
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.5763491Z (Reading database ... 20%
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.5764004Z (Reading database ... 25%
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.5764677Z (Reading database ... 30%
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.5765534Z (Reading database ... 35%
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.5766417Z (Reading database ... 40%
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.5766897Z (Reading database ... 45%
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.5767400Z (Reading database ... 50%
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.5808057Z (Reading database ... 55%
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.7287680Z (Reading database ... 60%
+check (firefox)	Playwright and the browser	2026-12-24T18:50:53.8682334Z (Reading database ... 65%
+check (firefox)	Playwright and the browser	2026-12-24T18:50:54.0270169Z (Reading database ... 70%
+check (firefox)	Playwright and the browser	2026-12-24T18:50:54.2304580Z (Reading database ... 75%
+check (firefox)	Playwright and the browser	2026-12-24T18:50:54.3683864Z (Reading database ... 80%
+check (firefox)	Playwright and the browser	2026-12-24T18:50:54.5302384Z (Reading database ... 85%
+check (firefox)	Playwright and the browser	2026-12-24T18:50:54.6667649Z (Reading database ... 90%
+check (firefox)	Playwright and the browser	2026-12-24T18:50:54.7691187Z (Reading database ... 95%
+check (firefox)	Playwright and the browser	2026-12-24T18:50:54.7691649Z (Reading database ... 100%
+check (firefox)	Playwright and the browser	2026-12-24T18:50:54.7692171Z (Reading database ... 217194 files and directories currently installed.)
+check (firefox)	Playwright and the browser	2026-12-24T18:50:54.7736985Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:54.7880533Z Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.0914347Z Preparing to unpack .../01-dbus-system-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.0947140Z Unpacking dbus-system-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.1342489Z Preparing to unpack .../02-dbus-session-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.1378974Z Unpacking dbus-session-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.1731658Z Preparing to unpack .../03-dbus-user-session_1.14.10-4ubuntu4.2_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.1761983Z Unpacking dbus-user-session (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.2123412Z Preparing to unpack .../04-dbus-daemon_1.14.10-4ubuntu4.2_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.2151931Z Unpacking dbus-daemon (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.2630653Z Preparing to unpack .../05-dbus-bin_1.14.10-4ubuntu4.2_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.2667658Z Unpacking dbus-bin (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.3089899Z Preparing to unpack .../06-dbus_1.14.10-4ubuntu4.2_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.3172724Z Unpacking dbus (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.3603370Z Preparing to unpack .../07-libdbus-1-3_1.14.10-4ubuntu4.2_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.3654992Z Unpacking libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.3888808Z Selecting previously unselected package fonts-freefont-ttf.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.4020824Z Preparing to unpack .../08-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.4034459Z Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.5077006Z Selecting previously unselected package fonts-tlwg-loma-otf.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.5207184Z Preparing to unpack .../09-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.5229124Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.5432721Z Selecting previously unselected package fonts-unifont.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.5564373Z Preparing to unpack .../10-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.5577430Z Unpacking fonts-unifont (1:15.1.01-1build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.7616286Z Selecting previously unselected package fonts-wqy-zenhei.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.7750985Z Preparing to unpack .../11-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:55.7845223Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.3863684Z Preparing to unpack .../12-libasound2t64_1.2.11-1ubuntu0.6_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.3903756Z Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.4323076Z Preparing to unpack .../13-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.4354646Z Unpacking libasound2-data (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.4747857Z Selecting previously unselected package libva2:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.4878486Z Preparing to unpack .../14-libva2_2.20.0-2ubuntu0.2_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.4891866Z Unpacking libva2:amd64 (2.20.0-2ubuntu0.2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.5101646Z Selecting previously unselected package libva-drm2:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.5231727Z Preparing to unpack .../15-libva-drm2_2.20.0-2ubuntu0.2_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.5245379Z Unpacking libva-drm2:amd64 (2.20.0-2ubuntu0.2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.5449957Z Selecting previously unselected package libva-x11-2:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.5581826Z Preparing to unpack .../16-libva-x11-2_2.20.0-2ubuntu0.2_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.5595833Z Unpacking libva-x11-2:amd64 (2.20.0-2ubuntu0.2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.5802562Z Selecting previously unselected package libvdpau1:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.5930969Z Preparing to unpack .../17-libvdpau1_1.5-2build1_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.5944179Z Unpacking libvdpau1:amd64 (1.5-2build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.6155880Z Selecting previously unselected package libvpl2.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.6285962Z Preparing to unpack .../18-libvpl2_2023.3.0-1build1_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.6297598Z Unpacking libvpl2 (2023.3.0-1build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.6506512Z Selecting previously unselected package ocl-icd-libopencl1:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.6632655Z Preparing to unpack .../19-ocl-icd-libopencl1_2.3.2-1build1_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.6644620Z Unpacking ocl-icd-libopencl1:amd64 (2.3.2-1build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.6862083Z Selecting previously unselected package libavutil58:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.6983966Z Preparing to unpack .../20-libavutil58_7%3a6.1.1-3ubuntu5_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.6995184Z Unpacking libavutil58:amd64 (7:6.1.1-3ubuntu5) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.7233153Z Selecting previously unselected package libcodec2-1.2:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.7355213Z Preparing to unpack .../21-libcodec2-1.2_1.2.0-2build1_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.7371093Z Unpacking libcodec2-1.2:amd64 (1.2.0-2build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.8876176Z Selecting previously unselected package libdav1d7:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.9009950Z Preparing to unpack .../22-libdav1d7_1.4.1-1build1_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.9023768Z Unpacking libdav1d7:amd64 (1.4.1-1build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.9301359Z Selecting previously unselected package libgsm1:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.9433898Z Preparing to unpack .../23-libgsm1_1.0.22-1build1_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.9448280Z Unpacking libgsm1:amd64 (1.0.22-1build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.9664058Z Selecting previously unselected package libhwy1t64:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.9795471Z Preparing to unpack .../24-libhwy1t64_1.0.7-8.1build1_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:56.9807792Z Unpacking libhwy1t64:amd64 (1.0.7-8.1build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.0236082Z Selecting previously unselected package libjxl0.7:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.0368467Z Preparing to unpack .../25-libjxl0.7_0.7.0-10.2ubuntu6.1_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.0382300Z Unpacking libjxl0.7:amd64 (0.7.0-10.2ubuntu6.1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.0793175Z Selecting previously unselected package libmp3lame0:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.0924461Z Preparing to unpack .../26-libmp3lame0_3.100-6build1_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.0936972Z Unpacking libmp3lame0:amd64 (3.100-6build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.1153176Z Selecting previously unselected package libopus0:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.1291246Z Preparing to unpack .../27-libopus0_1.4-1build1_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.1306164Z Unpacking libopus0:amd64 (1.4-1build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.1537999Z Selecting previously unselected package librav1e0:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.1673750Z Preparing to unpack .../28-librav1e0_0.7.1-2_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.1688861Z Unpacking librav1e0:amd64 (0.7.1-2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.2252422Z Preparing to unpack .../29-libgdk-pixbuf2.0-common_2.42.10+dfsg-3ubuntu3.4_all.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.2295396Z Unpacking libgdk-pixbuf2.0-common (2.42.10+dfsg-3ubuntu3.4) over (2.42.10+dfsg-3ubuntu3.3) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.2657594Z Preparing to unpack .../30-libgdk-pixbuf-2.0-0_2.42.10+dfsg-3ubuntu3.4_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.2697047Z Unpacking libgdk-pixbuf-2.0-0:amd64 (2.42.10+dfsg-3ubuntu3.4) over (2.42.10+dfsg-3ubuntu3.3) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.3176534Z Preparing to unpack .../31-libpangocairo-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.3211363Z Unpacking libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.3573799Z Preparing to unpack .../32-libpangoft2-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.3607796Z Unpacking libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.3959441Z Preparing to unpack .../33-libpango-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.3995940Z Unpacking libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.4249209Z Selecting previously unselected package librsvg2-2:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.4375357Z Preparing to unpack .../34-librsvg2-2_2.58.0+dfsg-1ubuntu0.1_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.4386140Z Unpacking librsvg2-2:amd64 (2.58.0+dfsg-1ubuntu0.1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.5136382Z Selecting previously unselected package libshine3:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.5262467Z Preparing to unpack .../35-libshine3_3.1.1-2build1_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.5277874Z Unpacking libshine3:amd64 (3.1.1-2build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.7072733Z Selecting previously unselected package libspeex1:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.7209295Z Preparing to unpack .../36-libspeex1_1.2.1-2ubuntu2.24.04.2_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:57.7655461Z Unpacking libspeex1:amd64 (1.2.1-2ubuntu2.24.04.2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.0388222Z Selecting previously unselected package libsvtav1enc1d1:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.0519577Z Preparing to unpack .../37-libsvtav1enc1d1_1.7.0+dfsg-2build1_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.0537392Z Unpacking libsvtav1enc1d1:amd64 (1.7.0+dfsg-2build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.1235191Z Selecting previously unselected package libsoxr0:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.1365869Z Preparing to unpack .../38-libsoxr0_0.1.3-4build3_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.1378818Z Unpacking libsoxr0:amd64 (0.1.3-4build3) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.1586148Z Selecting previously unselected package libswresample4:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.1718413Z Preparing to unpack .../39-libswresample4_7%3a6.1.1-3ubuntu5_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.1729861Z Unpacking libswresample4:amd64 (7:6.1.1-3ubuntu5) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.1934558Z Selecting previously unselected package libtheora0:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.2085317Z Preparing to unpack .../40-libtheora0_1.1.1+dfsg.1-16.1build3_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.2099227Z Unpacking libtheora0:amd64 (1.1.1+dfsg.1-16.1build3) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.2320909Z Selecting previously unselected package libtwolame0:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.2445552Z Preparing to unpack .../41-libtwolame0_0.4.0-2build3_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.2456304Z Unpacking libtwolame0:amd64 (0.4.0-2build3) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.2652512Z Selecting previously unselected package libvorbisenc2:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.2778879Z Preparing to unpack .../42-libvorbisenc2_1.3.7-1build3_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.2789605Z Unpacking libvorbisenc2:amd64 (1.3.7-1build3) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.3002561Z Selecting previously unselected package libvpx9:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.3126091Z Preparing to unpack .../43-libvpx9_1.14.0-1ubuntu2.3_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.3137804Z Unpacking libvpx9:amd64 (1.14.0-1ubuntu2.3) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.3513399Z Selecting previously unselected package libx264-164:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.3643383Z Preparing to unpack .../44-libx264-164_2%3a0.164.3108+git31e19f9-1_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.3655826Z Unpacking libx264-164:amd64 (2:0.164.3108+git31e19f9-1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.3994036Z Selecting previously unselected package libx265-199:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.4122927Z Preparing to unpack .../45-libx265-199_3.5-2build1_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.4136180Z Unpacking libx265-199:amd64 (3.5-2build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.5570113Z Selecting previously unselected package libxvidcore4:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.5703606Z Preparing to unpack .../46-libxvidcore4_2%3a1.3.7-1build1_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.5716851Z Unpacking libxvidcore4:amd64 (2:1.3.7-1build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.5936352Z Selecting previously unselected package libzvbi-common.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.6066333Z Preparing to unpack .../47-libzvbi-common_0.2.42-2_all.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.6084609Z Unpacking libzvbi-common (0.2.42-2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.6353191Z Selecting previously unselected package libzvbi0t64:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.6476592Z Preparing to unpack .../48-libzvbi0t64_0.2.42-2_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.6497156Z Unpacking libzvbi0t64:amd64 (0.2.42-2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.6719832Z Selecting previously unselected package libavcodec60:amd64.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.6840314Z Preparing to unpack .../49-libavcodec60_7%3a6.1.1-3ubuntu5_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.6850313Z Unpacking libavcodec60:amd64 (7:6.1.1-3ubuntu5) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.8600419Z Preparing to unpack .../50-libxi6_2%3a1.8.1-1ubuntu0.2_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.8636413Z Unpacking libxi6:amd64 (2:1.8.1-1ubuntu0.2) over (2:1.8.1-1ubuntu0.1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.8853592Z Selecting previously unselected package xfonts-encodings.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.8992810Z Preparing to unpack .../51-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.9007701Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.9249869Z Selecting previously unselected package xfonts-utils.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.9373292Z Preparing to unpack .../52-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.9385319Z Unpacking xfonts-utils (1:7.7+6build3) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.9695978Z Selecting previously unselected package xfonts-cyrillic.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.9815335Z Preparing to unpack .../53-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:58.9827071Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.0091844Z Selecting previously unselected package xfonts-scalable.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.0210969Z Preparing to unpack .../54-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.0221746Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.0938322Z Setting up libhwy1t64:amd64 (1.0.7-8.1build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.0973409Z Setting up libspeex1:amd64 (1.2.1-2ubuntu2.24.04.2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1003168Z Setting up libshine3:amd64 (3.1.1-2build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1030643Z Setting up libvpl2 (2023.3.0-1build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1058558Z Setting up libxi6:amd64 (2:1.8.1-1ubuntu0.2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1084107Z Setting up libx264-164:amd64 (2:0.164.3108+git31e19f9-1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1104182Z Setting up libtwolame0:amd64 (0.4.0-2build3) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1125559Z Setting up libgsm1:amd64 (1.0.22-1build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1147438Z Setting up libsoxr0:amd64 (0.1.3-4build3) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1168527Z Setting up libcodec2-1.2:amd64 (1.2.0-2build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1189524Z Setting up libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1210096Z Setting up libgdk-pixbuf2.0-common (2.42.10+dfsg-3ubuntu3.4) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1231797Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1339746Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1361096Z Setting up libsvtav1enc1d1:amd64 (1.7.0+dfsg-2build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1385506Z Setting up libxvidcore4:amd64 (2:1.3.7-1build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1405475Z Setting up librav1e0:amd64 (0.7.1-2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1425165Z Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1445528Z Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1465504Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1487253Z Setting up libva2:amd64 (2.20.0-2ubuntu0.2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1506851Z Setting up libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1528956Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1551024Z Setting up libopus0:amd64 (1.4-1build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1571376Z Setting up libjxl0.7:amd64 (0.7.0-10.2ubuntu6.1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1594600Z Setting up libx265-199:amd64 (3.5-2build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1615273Z Setting up libvpx9:amd64 (1.14.0-1ubuntu2.3) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1635359Z Setting up libdav1d7:amd64 (1.4.1-1build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1656856Z Setting up libva-drm2:amd64 (2.20.0-2ubuntu0.2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1678315Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1739241Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1756181Z Setting up ocl-icd-libopencl1:amd64 (2.3.2-1build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1776760Z Setting up libvdpau1:amd64 (1.5-2build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1805043Z Setting up dbus-session-bus-common (1.14.10-4ubuntu4.2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1825426Z Setting up libtheora0:amd64 (1.1.1+dfsg.1-16.1build3) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1847565Z Setting up libgdk-pixbuf-2.0-0:amd64 (2.42.10+dfsg-3ubuntu3.4) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1961999Z Setting up libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.1991604Z Setting up dbus-system-bus-common (1.14.10-4ubuntu4.2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.2567478Z Setting up libva-x11-2:amd64 (2.20.0-2ubuntu0.2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.2590322Z Setting up dbus-bin (1.14.10-4ubuntu4.2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.2611609Z Setting up libzvbi-common (0.2.42-2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.2633125Z Setting up libmp3lame0:amd64 (3.100-6build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.2692445Z Setting up libvorbisenc2:amd64 (1.3.7-1build3) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.2714399Z Setting up libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.2735586Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.2756120Z Setting up libzvbi0t64:amd64 (0.2.42-2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.2789461Z Setting up libavutil58:amd64 (7:6.1.1-3ubuntu5) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.2810639Z Setting up dbus-daemon (1.14.10-4ubuntu4.2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.2894349Z Setting up xfonts-utils (1:7.7+6build3) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.2936785Z Setting up librsvg2-2:amd64 (2.58.0+dfsg-1ubuntu0.1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.2959542Z Setting up dbus-user-session (1.14.10-4ubuntu4.2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.2993249Z Setting up libswresample4:amd64 (7:6.1.1-3ubuntu5) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.3018652Z Setting up dbus (1.14.10-4ubuntu4.2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.3117244Z A reboot is required to replace the running dbus-daemon.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.3117945Z Please reboot the system when convenient.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.5372136Z Setting up libavcodec60:amd64 (7:6.1.1-3ubuntu5) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.5403174Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.5752323Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.6015698Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.6333273Z Processing triggers for man-db (2.12.0-4build2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.6357113Z Not building database; man-db/auto-update is not 'true'.
+check (firefox)	Playwright and the browser	2026-12-24T18:50:59.6374453Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+check (firefox)	Playwright and the browser	2026-12-24T18:51:00.3488470Z 
+check (firefox)	Playwright and the browser	2026-12-24T18:51:00.3489436Z Running kernel seems to be up-to-date.
+check (firefox)	Playwright and the browser	2026-12-24T18:51:00.3490029Z 
+check (firefox)	Playwright and the browser	2026-12-24T18:51:00.3490383Z Restarting services...
+check (firefox)	Playwright and the browser	2026-12-24T18:51:00.3622117Z 
+check (firefox)	Playwright and the browser	2026-12-24T18:51:00.3622747Z Service restarts being deferred:
+check (firefox)	Playwright and the browser	2026-12-24T18:51:00.3626663Z  /etc/needrestart/restart.d/dbus.service
+check (firefox)	Playwright and the browser	2026-12-24T18:51:00.3627676Z  systemctl restart networkd-dispatcher.service
+check (firefox)	Playwright and the browser	2026-12-24T18:51:00.3628071Z 
+check (firefox)	Playwright and the browser	2026-12-24T18:51:00.3628349Z No containers need to be restarted.
+check (firefox)	Playwright and the browser	2026-12-24T18:51:00.3628654Z 
+check (firefox)	Playwright and the browser	2026-12-24T18:51:00.3629075Z No user sessions are running outdated binaries.
+check (firefox)	Playwright and the browser	2026-12-24T18:51:00.3629343Z 
+check (firefox)	Playwright and the browser	2026-12-24T18:51:00.3629619Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+check (firefox)	Playwright and the browser	2026-12-24T18:51:01.6244496Z Downloading Firefox 159.0 (playwright firefox v1572) from https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1572/firefox-ubuntu-24.04.zip
+check (firefox)	Playwright and the browser	2026-12-24T18:51:02.0236481Z |                                                                                |   0% of 113.5 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:02.1494586Z |■■■■■■■■                                                                        |  10% of 113.5 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:02.2157711Z |■■■■■■■■■■■■■■■■                                                                |  20% of 113.5 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:02.2866620Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 113.5 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:02.3611650Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 113.5 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:02.4241611Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 113.5 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:02.4924529Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 113.5 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:02.5539475Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 113.5 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:02.6101373Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 113.5 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:02.6741864Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 113.5 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:02.7366784Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 113.5 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:04.9093991Z Firefox 159.0 (playwright firefox v1572) downloaded to /home/runner/.cache/ms-playwright/firefox-1572
+check (firefox)	Playwright and the browser	2026-12-24T18:51:04.9096473Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+check (firefox)	Playwright and the browser	2026-12-24T18:51:05.3475391Z |                                                                                |   0% of 2.2 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:05.3952307Z |■■■■■■■■                                                                        |  10% of 2.2 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:05.4159959Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:05.4294402Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:05.4380250Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:05.4455471Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:05.4514480Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:05.4568103Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:05.4613116Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:05.4649331Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:05.4685555Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+check (firefox)	Playwright and the browser	2026-12-24T18:51:05.5196328Z FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+check (firefox)	build both staging sites locally (the expected _headers)	﻿2026-12-24T18:51:05.7196368Z ##[group]Run npm run build:oja -- staging
+check (firefox)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:05.7196868Z [36;1mnpm run build:oja -- staging[0m
+check (firefox)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:05.7197293Z [36;1mnpm run build:tundolari -- staging[0m
+check (firefox)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:05.7226695Z shell: /usr/bin/bash -e {0}
+check (firefox)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:05.7227092Z env:
+check (firefox)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:05.7227476Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+check (firefox)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:05.7228086Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+check (firefox)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:05.7228761Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (firefox)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:05.7229421Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (firefox)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:05.7229890Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (firefox)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:05.7230384Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+check (firefox)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:05.7230855Z ##[endgroup]
+check (firefox)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:05.8177796Z 
+check (firefox)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:05.8178760Z > open-arbiter@1.0.0 build:oja
+check (firefox)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:05.8179534Z > node scripts/build-oja.mjs staging
+check (firefox)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:05.8180063Z 
+check (firefox)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:05.8695169Z /home/runner/work/open-arbiter/open-arbiter/dist/oja-staging
+check (firefox)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:05.9617753Z 
+check (firefox)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:05.9618613Z > open-arbiter@1.0.0 build:tundolari
+check (firefox)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:05.9619365Z > node scripts/build-tundolari.mjs staging
+check (firefox)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:05.9619896Z 
+check (firefox)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:06.0147620Z /home/runner/work/open-arbiter/open-arbiter/dist/tundolari-staging
+check (firefox)	two-site check on the deployed staging sites	﻿2026-12-24T18:51:06.0274441Z ##[group]Run python sites/tundolari/tests/cross_site_check.py
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:06.0275284Z [36;1mpython sites/tundolari/tests/cross_site_check.py[0m
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:06.0304627Z shell: /usr/bin/bash -e {0}
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:06.0305167Z env:
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:06.0305600Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:06.0306167Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:06.0306670Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:06.0307150Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:06.0307638Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:06.0308098Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:06.0308624Z   SHOP_URL: https://tundolari-foodstuff-staging.pages.dev
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:06.0309118Z   OJA_URL: https://oja-staging.openarbiter.workers.dev
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:06.0309703Z   SHOP_DIST: dist/tundolari-staging
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:06.0310140Z   OJA_DIST: dist/oja-staging
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:06.0310531Z   BROWSERS: firefox
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:06.0310837Z ##[endgroup]
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:11.9208591Z mode: deployed; storefront https://tundolari-foodstuff-staging.pages.dev, Oja https://oja-staging.openarbiter.workers.dev; browsers ['firefox']
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:11.9211445Z [firefox] storefront https://tundolari-foodstuff-staging.pages.dev: Assistant connected to this page.
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:11.9217954Z [firefox] card: 🔗 Contact Oja market on your behalf? | oja-staging.openarbiter.workers.dev · est. ~196 tokens | “What does Tundolari Foodstuff list today for rice: price per bag, stock and delivery time?” | Allow | Always allow | Decline
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:11.9221986Z [firefox] after Decline: Oja did not answer: The user declined to contact oja-staging.openarbiter.workers.dev. Proceed without it and n. Our prices are on Oja: https://oja-staging.opena
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:11.9226607Z [firefox] after Allow: From Oja: Tundolari Foodstuff lists rice-50kg at NGN 92,000 per bag, delivery within 24 hours, in stock: true. Negotiating and buying are on Oja's page: https://oja-staging.openarbiter.workers.dev/ Buy there: https://oja-staging.openarbiter.workers.dev/
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:11.9230952Z [firefox] requests to Oja's origin: ['/agent-manifest.json', '/bridge/action-bridge', '/bridge/action-bridge.html', '/bridge/agent-manifest.json', '/bridge/bridge-actions.js', '/js/arbiter-client.js', '/js/config.js', '/js/money.js', '/links.json', '/oja_market.network.json', '/runtime/action-bridge.js', '/runtime/action-transport.js', '/runtime/actions.js', '/runtime/discovered-actions.js', '/runtime/form-actions.js', '/runtime/trusted-types.js', '/runtime/web-crypto.js']
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:11.9233412Z [firefox] requests to Oja's origin with Authorization or the key: 0 of 31
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:11.9234536Z [firefox] frames loaded: ['oja-staging.openarbiter.workers.dev/bridge/action-bridge', 'tundolari-foodstuff-staging.pages.dev/']
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:11.9235812Z [firefox] CSP violations (page and every frame): 0
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:11.9237136Z scripted model calls by agent: {"tundolari_assistant": ["website_get_shop_facts", "oja_market", "text", "website_get_shop_facts", "oja_market", "text"], "oja_steward": ["website_get_market_state", "text"]}
+check (firefox)	two-site check on the deployed staging sites	2026-12-24T18:51:11.9238303Z CROSS-SITE CHECK OK
+check (firefox)	Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	﻿2026-12-24T18:51:11.9632061Z Post job cleanup.
+check (firefox)	Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	﻿2026-12-24T18:51:12.0893728Z Post job cleanup.
+check (firefox)	Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:51:12.2058896Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-cc862720ee62ce6592773fcac44b8dd221cb2fcad071a2886d6bcdc99addae9b, not saving cache.
+check (firefox)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-24T18:51:12.2195070Z Post job cleanup.
+check (firefox)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:12.3029431Z [command]/usr/bin/git version
+check (firefox)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:12.3070207Z git version 2.56.1
+check (firefox)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:12.3101744Z Temporarily overriding HOME='/home/runner/work/_temp/a72b6a6f-ef1d-407c-85ba-1f9024375005' before making global git config changes
+check (firefox)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:12.3103984Z Adding repository directory to the temporary git global config as a safe directory
+check (firefox)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:12.3105588Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-arbiter/open-arbiter
+check (firefox)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:12.3138849Z Removing SSH command configuration
+check (firefox)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:12.3146086Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+check (firefox)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:12.3179656Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+check (firefox)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:12.3392510Z Removing HTTP extra header
+check (firefox)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:12.3398227Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+check (firefox)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:12.3465489Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+check (firefox)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:12.3683648Z Removing includeIf entries pointing to credentials config files
+check (firefox)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:12.3691531Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+check (firefox)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:12.3721631Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+check (firefox)	Complete job	﻿2026-12-24T18:51:12.4141284Z Cleaning up orphan processes
+exit: 0

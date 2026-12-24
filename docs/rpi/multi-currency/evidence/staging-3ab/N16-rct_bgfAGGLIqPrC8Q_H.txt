@@ -1,0 +1,70 @@
+{
+  "receipt": {
+    "audit_hash": "2cbd39b269f4961f103a0334ce4dc65b2c4f23af06ce668b0d24265fff506c24",
+    "caller_origin": "https://oja-staging.openarbiter.workers.dev",
+    "currency": "USDC",
+    "currency_decimals": 6,
+    "currency_id": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "delivery_hours": 120,
+    "grid_step_cents": 160000,
+    "issued_at": 1798138156,
+    "item": {
+      "quantity": 1,
+      "sku": "shea-butter-1kg",
+      "title": "Unrefined shea butter, 1 kg tub (export price)",
+      "unit": "tub"
+    },
+    "list_total_cents": 12500000,
+    "mandate_id": "man_rhSd1Cez-QDZdz6W",
+    "mechanism": {
+      "buyer_weight": "1/2",
+      "currencies": {
+        "EUR": {
+          "decimals": 2,
+          "grid_base": 1,
+          "id": "iso4217:EUR",
+          "max_amount": 1000000000
+        },
+        "NGN": {
+          "decimals": 2,
+          "grid_base": 10000,
+          "id": "iso4217:NGN",
+          "max_amount": 1000000000
+        },
+        "USD": {
+          "decimals": 2,
+          "grid_base": 1,
+          "id": "iso4217:USD",
+          "max_amount": 1000000000
+        },
+        "USDC": {
+          "decimals": 6,
+          "grid_base": 10000,
+          "id": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "max_amount": 10000000000000
+        }
+      },
+      "grid_bps": 250,
+      "grid_rule": "pow2",
+      "name": "open-arbiter/nash-midpoint-grid",
+      "seller_weight": "1/2",
+      "tie": "buyer",
+      "version": "4.0.0"
+    },
+    "offer_id": "off_sz1MvSrzJFrHQXI0",
+    "receipt_id": "rct_bgfAGGLIqPrC8Q_H",
+    "settlement": "simulated",
+    "total_cents": 11680000,
+    "type": "open-arbiter/receipt",
+    "unit_step_cents": 160000,
+    "vendor": {
+      "id": "ven_NiVII7rS1PMxdGGm",
+      "name": "Okapemi Provisions",
+      "origin": "https://oja-staging.openarbiter.workers.dev"
+    },
+    "version": 2
+  },
+  "signature": "91rhFdx-5xcphEHGxueljtz5yh_wQWdObS-rD_UQ_L7o8oAAdqDWR3b78hxWh2Imd-5wR1Bks8uZ8zlxQvm7uA",
+  "key_id": "07b28474641bdfb3"
+}
+exit: 0
