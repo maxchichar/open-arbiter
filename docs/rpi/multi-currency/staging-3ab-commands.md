@@ -1,4 +1,4 @@
-# Staging: Oja (slice 3b), then the arbiter (slice 3a), then the export listings (draft for the owner's approval; NOT approved, NOT run)
+# Staging: Oja (slice 3b), then the arbiter (slice 3a), then the export listings (approved and run on 24 Dec 2026: `evidence/staging-3ab/summary.md`)
 
 **What ships, in this order (owner's rule, 24 Dec: Oja before the arbiter):**
 1. **Oja (#38, Worker `oja-staging`).** It verifies version 2 receipts before any exist, and still verifies version 1.

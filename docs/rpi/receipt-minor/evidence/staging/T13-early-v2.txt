@@ -1,0 +1,3 @@
+BAD rct_bgfAGGLIqPrC8Q_H version 2 | USDC eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 6 decimals | total 11680000 = 11.68, list 12.5 | mechanism 4.0.0 | key 07b28474641bdfb3 | total_minor is undefined; version 2 has total_cents; list_total_minor is undefined; version 2 has list_total_cents; unit_step_minor is undefined; version 2 has unit_step_cents; grid_step_minor is undefined; version 2 has grid_step_cents
+check-receipts: of 1, 1 failed and 0 could not be read
+exit: 1

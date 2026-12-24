@@ -1,0 +1,6 @@
+ok  rct_bPEzbImgCzTgcvPQ version 2 | NGN iso4217:NGN 2 decimals | total 9440000 = 94400, list 100000 | mechanism 4.0.0 | key 07b28474641bdfb3
+ok  rct_Gc0W1SxVKdIS5dN0 version 2 | USD iso4217:USD 2 decimals | total 4224 = 42.24, list 45 | mechanism 4.0.0 | key 07b28474641bdfb3
+ok  rct_jcPK4ewXyFW_uCBH version 2 | USDC eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 6 decimals | total 11680000 = 11.68, list 12.5 | mechanism 4.0.0 | key 07b28474641bdfb3
+ok  rct_MOdT7V1KjbnnS3qR version 2 | NGN iso4217:NGN 2 decimals | total 16320000 = 163200, list 190000 | mechanism 4.0.0 | key 07b28474641bdfb3
+check-receipts: 4 receipt(s), fields and signatures as expected
+exit: 0

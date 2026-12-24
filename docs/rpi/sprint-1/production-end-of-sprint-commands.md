@@ -1,14 +1,14 @@
 # Production, end of Sprint 1 (draft for the owner's review; NOT approved, NOT run)
 
-This list brings production to what staging runs now. It replaces `production-oja-redeploy-commands.md` (R0 to R10) and this file's earlier version, which shipped no arbiter.
+This list brings production to what staging runs now, plus the corrected assistant text (#45). It replaces `production-oja-redeploy-commands.md` (R0 to R10) and this file's earlier version, which shipped no arbiter.
 
 **What ships, in this order:**
 
 | | What | Changes |
 | --- | --- | --- |
-| 1 | **Oja** (Worker `oja-production`) | the two-agent network (#20), the bridge hardening (#21), the runtime at `4eff5fc` (#25), multi-currency (#38), refusal messages (#40), receipts read by version, and `bridge_callers` set to exactly `https://tundolari-foodstuff.pages.dev` |
+| 1 | **Oja** (Worker `oja-production`) | the two-agent network (#20), the bridge hardening (#21), the runtime at `4eff5fc` (#25), multi-currency (#38), refusal messages (#40), receipts read by version (#43), the assistant told the real daily cap (#45), and `bridge_callers` set to exactly `https://tundolari-foodstuff.pages.dev` (#46) |
 | 2 | **Migration `0005_currency.sql`** (D1 `open-arbiter-production`) | currency columns and triggers; no row changes; behind the bookmark gate |
-| 3 | **The arbiter** (Worker `open-arbiter-production`) | mechanism 4.0.0, a currency per mandate and offer, version 2 receipts with `total_minor` |
+| 3 | **The arbiter** (Worker `open-arbiter-production`) | mechanism 4.0.0, a currency per mandate and offer, version 2 receipts with `total_minor` (#43) |
 | 4 | **The storefront's first deploy** (Pages project `tundolari-foodstuff`, branch `main`) | a new public site |
 | 5 | **One seed run** | Tundolari's seller page becomes the storefront; Okapemi's two export listings: sesame USD 45.00 and shea butter USDC 12.50, both "(export price)" |
 
@@ -28,13 +28,19 @@ This list brings production to what staging runs now. It replaces `production-oj
 
 ## Before the run
 
-1. **The receipt change is merged and has passed on staging:** `docs/rpi/receipt-minor/staging-commands.md`, T0 to T15.
-2. **One prep PR**, merged with your approval and CI green. Its merge commit is `P`, the commit this list deploys:
+1. **Done, 24 Dec: the receipt change (#43) is merged and has passed on staging** (T0 to T15, `docs/rpi/receipt-minor/evidence/staging/summary.md`).
+2. **Merge #45** (open, waiting for your approval): the assistant's daily cap comes from the arbiter's configuration, and the README names who may call `verify_receipt`.
+3. **Then merge the prep PR, #46** (open), with your approval and CI green. Its merge commit is `P`, the commit this list deploys:
    - `sites/oja/environments.json`: production `"bridge_callers": ["https://tundolari-foodstuff.pages.dev"]`;
    - `sites/tundolari/environments.json`: production `"oja_page": "https://oja-production.openarbiter.workers.dev/"`;
-   - three tests in `sites/tundolari/tests/build.test.mjs`, which today insist that production is not configured. They must instead check these exact two addresses.
-3. **Your A-approval of this list, naming `P`.** Runbook R3 also asks for your approval at the migration itself: that is the hold after Q8.
-4. **The key backup is current** (R1). This list makes no new key or token: the seed uses the three seller keys that are already backed up.
+   - three tests in `sites/tundolari/tests/build.test.mjs`, which insisted that production was not configured, now check these exact two addresses.
+4. **Oja on staging from `P`** (NOT approved, NOT run). #45 changes Oja's page and its build, so staging should run that before production does. No deal, and no arbiter deploy: #45 and #46 change nothing in `arbiter/`.
+   - `npm run deploy:oja -- staging --dry-run`, then `npm run deploy:oja -- staging` (**changes staging**); served files compared with the build, with `NEGOTIATIONS_PER_ITEM_PER_DAY = 20` in `js/config.js`; `check-headers.mjs`.
+   - `VERIFY_ONLY=1` browser check on staging's three version 1 receipts and the four of T10.
+   - `gh workflow run cross-site.yml --ref main`: the staging storefront still gets `verify_receipt`.
+   - Undo: `(cd sites/oja && npx wrangler rollback 71a2fcf5-a225-4587-81f4-5af8e69d5469 --env staging -m "undo #45" -y)`.
+5. **Your A-approval of this list, naming `P`.** Runbook R3 also asks for your approval at the migration itself: that is the hold after Q8.
+6. **The key backup is current** (R1). This list makes no new key or token: the seed uses the three seller keys that are already backed up.
 
 ## Conventions
 
@@ -56,7 +62,7 @@ This list brings production to what staging runs now. It replaces `production-oj
 
 | # | Command | Effect | Expected; else stop |
 | --- | --- | --- | --- |
-| Q0 | `git rev-parse HEAD origin/main`; `git status --porcelain`; `gh run list --commit <P> --workflow ci`; `git diff --stat <staging commit> <P> -- arbiter sites scripts` | read | HEAD = origin/main = `P`, clean, CI success. Since the commit staging runs, only the two `environments.json` files and `sites/tundolari/tests/build.test.mjs` differ |
+| Q0 | `git rev-parse HEAD origin/main`; `git status --porcelain`; `gh run list --commit <P> --workflow ci`; `git diff --stat 305ab870c369001ab72c6dc07a1ba62a882223cf <P> -- arbiter sites scripts` | read | HEAD = origin/main = `P`, clean, CI success. Since `305ab87`, the commit staging's arbiter runs, exactly eight files differ. #45: `scripts/build-oja.mjs`, `sites/oja/js/config.js`, `sites/oja/js/market.js`, `sites/oja/tests/copy.test.mjs`, `sites/oja/tests/daily-cap.test.mjs`. #46: the two `environments.json` files and `sites/tundolari/tests/build.test.mjs`. Nothing in `arbiter/` |
 | Q1 | `npx wrangler deployments list --env production` in `sites/oja/` and in `arbiter/` | read | record `<oja-previous>`; the arbiter is `eb4b561f-48f9-4936-8cfd-f5c5967790ac`. These are the rollback targets |
 | Q2 | `npx wrangler pages deployment list --project-name tundolari-foodstuff` | read | no deployment |
 | Q3 | `curl -sS <arbiter>/health`; the catalogue; the checkpoint; full verify | read | git `0f1219e…` (`v0.1`), 3.0.0, 0004/0004, kid `b737437804620e87`; 8 items, all NGN, every `vendor_origin` `<oja>`; checkpoint `ok`; verify `ok`, `done`. Record the event count `n` (19 on 24 Dec) |
@@ -67,7 +73,7 @@ This list brings production to what staging runs now. It replaces `production-oj
 
 | # | Command | Effect | Expected; else stop |
 | --- | --- | --- | --- |
-| Q4 | `npm run deploy:oja -- production --confirm-production --dry-run` | read | config, manifest and `_headers` agree; `BRIDGE_CALLERS` is exactly `<shop>` |
+| Q4 | `npm run deploy:oja -- production --confirm-production --dry-run` | read | config, manifest and `_headers` agree; `BRIDGE_CALLERS` is exactly `<shop>`; `NEGOTIATIONS_PER_ITEM_PER_DAY` is 20 |
 | **Q5** | `npm run deploy:oja -- production --confirm-production` | **changes state**: public Oja | record the version. May be repeated as is |
 | Q6 | served `js/config.js`, `js/money.js`, `js/market.js`, `oja_market.network.json` and `runtime/README.md` compared with `dist/oja-production` | read | all equal. Wait 30 s and repeat once, then stop; undo U1 |
 | Q7 | `node scripts/check-headers.mjs <oja> dist/oja-production/_headers` | read | every rule served. Else undo U1 |
@@ -133,6 +139,8 @@ Q24 is what proves version 2 receipts on production. Without it, the first one w
   - 0005 pending: check whether the columns exist (`SELECT COUNT(*) AS n FROM pragma_table_info('mandates') WHERE name = 'currency'`). `n` = 0: Q9 may be run again, and it takes a new bookmark. `n` = 1: stop and report.
 - **Q13 says `migrations_pending`:** never roll the Worker back for that. Check Q10, then stop and report.
 - **Q24 stops on `identical_terms`:** that request wrote nothing (its random deadline repeated an earlier one), and Q24 may be run once more. Q26's count grows by 4 for each deal the first run made.
+- **Q24 prints all four receipts, then times out in its last part, "Connect with Otari"** (as on staging, T10): don't repeat Q24; the deals stand. That part makes no deal and its host is mocked. Run it alone, from a scratch copy of `browser_check.py` without steps 2 to 8, and go on only if it passes.
+- **The scripted model** (`node sites/oja/tests/fake-llm.mjs 8799`) must be running before Q7b, Q14b, Q21 and Q24.
 - Short reports after B, C, D, E and F.
 
 ## Undo (each needs your approval at the time; the arbiter before Oja)
