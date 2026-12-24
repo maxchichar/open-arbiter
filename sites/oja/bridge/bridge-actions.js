@@ -3,6 +3,7 @@
 // file in a hidden frame on Oja's origin. Only reads are shared, the catalogue with every site:
 // negotiating and accepting need the visitor on Oja's own page (or the arbiter's MCP).
 import { ArbiterClient } from "../js/arbiter-client.js";
+import { receiptMoney } from "../js/money.js";
 import { DEFAULT_ARBITER_URL, ARBITER_KEYS, BRIDGE_CALLERS } from "../js/config.js";
 
 class BridgeActions {
@@ -28,7 +29,7 @@ class BridgeActions {
   static readStateAction() {
     return {
       name: "get_market_state",
-      description: "Read the live market from the arbiter: every item (sku), seller, public list price per unit in naira, delivery time and stock. Shared with other sites, so it has no negotiations, offers or receipts. Changes nothing.",
+      description: "Read the live market from the arbiter: every item (sku), seller, public list price per unit in the item's currency (currency, currency_decimals; never converted), delivery time and stock. Shared with other sites, so it has no negotiations, offers or receipts. Changes nothing.",
       effect: "read",
       availability: "bridge",
       callerOrigins: BridgeActions.EVERY_SITE,
@@ -61,7 +62,7 @@ class BridgeActions {
       how_to_buy: "Negotiating and buying happen on Oja's own page, where the visitor seals their maximum and confirms. Give the visitor the oja_page link.",
       catalog: r.items.map((x) => ({
         sku: x.sku, item: x.item, unit: x.unit, seller: x.vendor_name, seller_page: x.vendor_origin,
-        list_price: x.list_price, currency: x.currency, delivery_hours: x.delivery_hours, in_stock: x.in_stock,
+        list_price: x.list_price, currency: x.currency, currency_decimals: x.currency_decimals, delivery_hours: x.delivery_hours, in_stock: x.in_stock,
       })),
     };
   }
@@ -72,7 +73,12 @@ class BridgeActions {
     if (!r.ok) return r;
     const v = await client.verify(r);
     if (!v.ok) return v;
-    return { ok: true, receipt_id, valid: v.valid, key_source: v.key_source, seller: r.receipt.vendor.name, total: r.receipt.total_cents / 100, item: r.receipt.item.title, quantity: r.receipt.item.quantity };
+    const money = receiptMoney(r.receipt); // a receipt with no currency is NGN (MC5)
+    return {
+      ok: true, receipt_id, valid: v.valid, key_source: v.key_source, seller: r.receipt.vendor.name,
+      currency: money.currency, currency_id: money.currency_id, currency_decimals: money.decimals, total: money.total,
+      item: r.receipt.item.title, quantity: r.receipt.item.quantity,
+    };
   }
 }
 

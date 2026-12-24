@@ -43,6 +43,8 @@ PINNED = not re.search(r"^export const ARBITER_KEYS = \[\];$", (SITE_DIR / "js/c
 # (72 h) adds a third offer from 72 h. A seller's price does not depend on the deadline or on the other
 # sellers, so their offers compare with earlier runs seller by seller.
 GARRI_HOURS, RICE_HOURS = (random.randint(48, 2160), random.randint(24, 2160)) if LIVE else (72, 48)
+# The export listings (sesame USD, shea butter USDC) deliver within 120 h.
+EXPORT_HOURS = random.randint(120, 2160) if LIVE else 168
 TEST_ONLY_CONNECT = ["http://127.0.0.1:8799"]  # the scripted LLM, standing in for the AI provider
 
 
@@ -256,6 +258,46 @@ with sync_playwright() as p:
     page.locator("#haggle").scroll_into_view_if_needed()
     shot(page, "3-settled")
 
+    # 3b. Multi-currency (slice 3b): a USD and a USDC deal by hand, where the market lists them (the demo
+    # export listings; skipped on a market that has not been seeded with them). Each amount shows in its
+    # own currency, the receipt is signed and verified, and the verifier names the currency and decimals.
+    for sku, currency, max_total, amount in (("sesame-25kg", "USD", "45", r"\$\d+\.\d\d"), ("shea-butter-1kg", "USDC", "12.5", r"\d+\.\d{2,6} USDC")):
+        if page.locator(f'#h-sku option[value="{sku}"]').count() == 0:
+            print(f"{currency} deal: {sku} is not listed on this market, skipped")
+            continue
+        page.select_option("#h-sku", sku)
+        expect(page.locator("#h-max-currency")).to_have_text(currency)
+        page.fill("#h-qty", "1")
+        page.fill("#h-hours", str(EXPORT_HOURS))
+        page.fill("#h-max", max_total)
+        print(f"{currency} terms: {sku} x1 within {EXPORT_HOURS} h, maximum {max_total}")
+        page.click("#haggle-form button[type=submit]")
+        try:
+            expect(page.locator(".deal").first).to_contain_text(f"1 × {sku}", timeout=10000)
+        except AssertionError:
+            print(f"{currency} negotiation refused, page says:", page.locator("#flash").inner_text())
+            raise
+        offer = page.locator(".deal").first.locator(".offers li").first
+        assert re.search(amount, offer.inner_text()), offer.inner_text()
+        print(f"{currency} offer:", offer.inner_text().replace("\n", " "))
+        receipts_before = page.locator(".receipt").count()
+        offer.locator("button").click()
+        expect(page.locator("#confirm")).to_be_visible()
+        assert re.search(amount, page.locator("#confirm-details").inner_text()), page.locator("#confirm-details").inner_text()
+        page.click("#confirm button[value=confirm]")
+        expect(page.locator(".receipt")).to_have_count(receipts_before + 1, timeout=10000)
+        expect(page.locator(".receipt").first).to_contain_text("Signature verified", timeout=10000)
+        assert re.search(amount, page.locator(".receipt").first.inner_text()), page.locator(".receipt").first.inner_text()
+        rid = page.locator(".receipt .small").first.inner_text().split()[1]
+        page.fill("#v-id", rid)
+        page.click("#verify-form button")
+        decimals = "6" if currency == "USDC" else "2"
+        expect(page.locator("#v-out")).to_contain_text(f"currency {currency}", timeout=10000)
+        expect(page.locator("#v-out")).to_contain_text(f"{decimals} decimals")
+        print(f"{currency} receipt:", rid, "|", page.locator("#v-out").inner_text())
+
+    receipts_by_hand = page.locator(".receipt").count()  # 1, or 3 with the USD and USDC deals
+
     # 4. The assistant: read market, negotiate (visitor confirms), show offers.
     page.locator("#assistant").scroll_into_view_if_needed()
     page.fill("#ns-input", f"I need 2 bags of rice within {RICE_HOURS} hours and won't pay more than 170,000 naira in total.")
@@ -285,7 +327,7 @@ with sync_playwright() as p:
     expect(page.locator("#ns-msgs .ns-msg.bot").last).to_contain_text("rct_", timeout=20000)
     print("agent:", page.locator("#ns-msgs .ns-msg.bot").last.inner_text())
     shot(page, "5-agent-settled")
-    assert page.locator(".receipt").count() == 2
+    assert page.locator(".receipt").count() == receipts_by_hand + 1
     if not LIVE:
         # P5.1: the front agent delegated, and only the dealer negotiated and accepted.
         calls = json.loads(urllib.request.urlopen("http://127.0.0.1:8799/_calls").read())

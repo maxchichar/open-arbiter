@@ -53,11 +53,48 @@ test("cutoff: floors are deterministic at or below ₦499 and step-predictable a
   assert.equal(floorSpread(76_100).steps, 2);
   for (let ask = 50_000; ask <= 10_000_000; ask += 100) assert.ok(floorSpread(ask).values > 1, `ask ${ask}`);
   for (let ask = 76_100; ask <= 10_000_000; ask += 100) assert.ok(floorSpread(ask).steps > 1, `ask ${ask}`);
-  for (const s of CATALOG) for (const l of s.listings) {
+  for (const s of CATALOG) for (const l of s.listings.filter((x) => (x.currency ?? "NGN") === "NGN")) {
     const sp = floorSpread(l.ask * 100);
     assert.ok(sp.values > 1 && sp.steps > 1, `${s.seller_key} ${l.sku}`);
-  }
+  } // other currencies: the catalogue test below
   const readme = readFileSync(new URL("../../README.md", import.meta.url), "utf8");
   assert.match(readme, /₦499/);
   assert.match(readme, /₦760/);
+});
+
+// Multi-currency slice 3b: the demo catalogue names each listing's currency (NGN when absent), in major
+// units; random floors are whole naira for NGN and whole cents for USD, EUR and USDC.
+test("per currency: random floors are whole naira or whole cents, in FLOOR_RANGE, at or below maxFloor, and valid listings", async () => {
+  const { randomFloor: draw, FLOOR_UNIT } = await import("../scripts/seed.mjs");
+  assert.deepEqual(FLOOR_UNIT, { NGN: 100, USD: 1, EUR: 1, USDC: 10_000 });
+  const asks = { USD: [4_000, 4_500, 12_345, 99_999, 1_000_000], EUR: [4_200, 50_000], USDC: [4_000_000, 12_500_000, 99_990_000, 1_000_000_000] };
+  for (const [currency, list] of Object.entries(asks)) for (const ask of list) {
+    const top = maxFloor(ask, { currency });
+    for (let i = 0; i < 2_000; i++) {
+      const floor = draw(ask, undefined, currency);
+      assert.equal(floor % FLOOR_UNIT[currency], 0, `${currency} ${ask}: ${floor} is not whole units`);
+      assert.ok(floor <= top && floor <= ask * FLOOR_RANGE[1], `${currency} ${ask}: ${floor} above range`);
+      assert.ok(floor >= Math.min(ask * FLOOR_RANGE[0], top) - FLOOR_UNIT[currency], `${currency} ${ask}: ${floor} below range`);
+    }
+    assert.deepEqual(checkListing({ sku: "x", title: "x", unit: "bag", currency, ask_cents: ask, floor_cents: draw(ask, undefined, currency), delivery_hours: 24, stock: 1 }), [], `${currency} ${ask}`);
+  }
+  assert.throws(() => draw(4_500, undefined, "GBP"), /currency/);
+});
+
+test("the demo catalogue: Okapemi Provisions' export listings, sesame at USD 45.00 and shea butter at USDC 12.50; every fixture floor valid in its currency", async () => {
+  const { CATALOG, floorSpread, minorOf } = await import("../scripts/seed.mjs");
+  const okapemi = CATALOG.find((s) => s.seller_key === "okapemi-provisions");
+  const byCurrency = Object.groupBy(okapemi.listings, (l) => l.currency ?? "NGN");
+  assert.deepEqual(byCurrency.USD.map((l) => [l.ask, /sesame/i.test(l.title), /\(export price\)/.test(l.title)]), [[45, true, true]]);
+  assert.deepEqual(byCurrency.USDC.map((l) => [l.ask, /shea butter/i.test(l.title), /\(export price\)/.test(l.title)]), [[12.5, true, true]]);
+  assert.equal(minorOf(45, "USD"), 4_500);
+  assert.equal(minorOf(12.5, "USDC"), 12_500_000);
+  assert.equal(minorOf(92_000, "NGN"), 9_200_000);
+  for (const s of CATALOG) for (const l of s.listings) {
+    const currency = l.currency ?? "NGN";
+    const ask = minorOf(l.ask, currency), floor = minorOf(l.floor, currency);
+    assert.deepEqual(checkListing({ sku: l.sku, title: l.title, unit: l.unit, currency, ask_cents: ask, floor_cents: floor, delivery_hours: l.delivery_hours, stock: l.stock }), [], `${s.seller_key} ${l.sku}`);
+    const sp = floorSpread(ask, currency);
+    assert.ok(sp.values > 1 && sp.steps > 1, `${s.seller_key} ${l.sku}: random floors would be predictable`);
+  }
 });

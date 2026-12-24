@@ -1,0 +1,680 @@
+✖ formatAmount: NGN as before; USD and EUR with their sign and 2 decimals; USDC as 'x.xx USDC', up to 6 decimals (2.590122ms)
+✖ toMinor converts exactly through decimal digits and refuses more decimals than the currency has; fromMinor is its inverse (0.504202ms)
+✖ receiptMoney: a version 2 receipt's own currency and decimals; a receipt with no currency is NGN with 2 (MC5) (1.553574ms)
+{
+  ts: '2026-12-24T03:45:20.733Z',
+  level: 'info',
+  request_id: '68a835e4b0246551c108551e69471a07',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 9
+}
+{
+  ts: '2026-12-24T03:45:20.736Z',
+  level: 'info',
+  request_id: '51cc752c796d04807b366bacbfa4c58c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-24T03:45:20.739Z',
+  level: 'info',
+  request_id: '1e0ee2f6d910f687b3bdfd4830a89d83',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-24T03:45:20.740Z',
+  level: 'info',
+  request_id: '5d7deec6fcfc2e7cc80272c69c35ae6e',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:45:20.743Z',
+  level: 'info',
+  request_id: '5b3699d549c533e45109cfc72bfd62b2',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✖ a USD deal through the page: the currency follows the item; offers, receipt and verifier say USD with 2 decimals (93.724015ms)
+{
+  ts: '2026-12-24T03:45:20.769Z',
+  level: 'info',
+  request_id: '62f8f831d1941083865944d842b08a94',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:45:20.770Z',
+  level: 'info',
+  request_id: 'ff30869a6f0da26ac740ed8972532e4e',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:45:20.772Z',
+  level: 'info',
+  request_id: '6f2bf550600e19960e20e7b2f36581c3',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:45:20.773Z',
+  level: 'info',
+  request_id: '0374e1c2e89837f921b5a398d5cd7457',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:45:20.774Z',
+  level: 'info',
+  request_id: '9b82b4d12ac410da9a02477d7fba2655',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-24T03:45:20.777Z',
+  level: 'info',
+  request_id: 'f325adc67b4e146ed36c46a6d2e16116',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'currency_unavailable',
+  duration_ms: 1
+}
+✖ a USDC deal: 6 decimals end to end; the budget converts exactly (13.852771ms)
+{
+  ts: '2026-12-24T03:45:20.783Z',
+  level: 'info',
+  request_id: 'c0e6efa06aac40f6b66c96b196e1e828',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:45:20.785Z',
+  level: 'info',
+  request_id: 'fee1c4c42ae49391bfcd3b294d3711fb',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:45:20.786Z',
+  level: 'info',
+  request_id: '52b0e5221a8df4483003ef57f0839199',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:45:20.787Z',
+  level: 'info',
+  request_id: '7ab0b733aff8ea3ff770e36e775d0339',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:45:20.788Z',
+  level: 'info',
+  request_id: 'b184e65bd67f1f416152a638b175956f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✖ max_total with more decimals than the item's currency has is refused before anything is sent (11.31053ms)
+{
+  ts: '2026-12-24T03:45:20.795Z',
+  level: 'info',
+  request_id: '0a6d47196844ad0152457563b0e5352c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:45:20.796Z',
+  level: 'info',
+  request_id: 'c633962e34994a1b2b6cdc62093b1311',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:45:20.797Z',
+  level: 'info',
+  request_id: '66d732f4f84e948f0e7460624d53a2f9',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-24T03:45:20.799Z',
+  level: 'info',
+  request_id: 'a8659524f8748fed94da87e8b359b5de',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:45:20.800Z',
+  level: 'info',
+  request_id: 'b46a9753e54aa2b7405fb43f9cd49389',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:45:20.801Z',
+  level: 'info',
+  request_id: '344528a829ff7b076dd27e411652d287',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:45:20.801Z',
+  level: 'info',
+  request_id: '49f3f9fdca7ac6603d3683a823407072',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+✖ an sku listed in two currencies: the visitor must name one; then only that currency's sellers negotiate (13.043172ms)
+{
+  ts: '2026-12-24T03:45:20.807Z',
+  level: 'info',
+  request_id: 'dd04df45afc28b7681bde93540d355e2',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:45:20.808Z',
+  level: 'info',
+  request_id: '37c8980ab46a690f16a75bf439b2d750',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-24T03:45:20.809Z',
+  level: 'info',
+  request_id: 'ce9f0c06a6a0b47f88a3c7248eefe728',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-24T03:45:20.811Z',
+  level: 'info',
+  request_id: '3f4398bb2743d94c5ba7cb074df99e84',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:45:20.812Z',
+  level: 'info',
+  request_id: '48f86a4ab5022eb8b5eb5b0ce7d8a6d4',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:45:20.814Z',
+  level: 'info',
+  request_id: 'edc8d9c8739f8668f53ec047a403575e',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-24T03:45:20.817Z',
+  level: 'info',
+  request_id: 'd024cc2479011c7ca6626a840cfaaae9',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 3
+}
+✖ NGN through the page is unchanged: no currency is sent, the same offer as before (₦166,400) (15.032108ms)
+✖ actions: negotiate takes an optional currency (runtime keywords only); every amount is described in the item's currency, never 'in naira' (0.681968ms)
+✖ the bridge's copies: get_market_state says the item's currency and gives its decimals; verify_receipt gives currency and decimals (1.246845ms)
+✖ pages: the verifier and receipts show the currency; no '/ 100' left in Oja's scripts; the vendor page has a currency select (0.577621ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 0
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 257.247954
+
+✖ failing tests:
+
+test at sites/oja/tests/currency.test.mjs:43:1
+✖ formatAmount: NGN as before; USD and EUR with their sign and 2 decimals; USDC as 'x.xx USDC', up to 6 decimals (2.590122ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '' !== '₦94,400'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/currency.test.mjs:44:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: '₦94,400',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/currency.test.mjs:57:1
+✖ toMinor converts exactly through decimal digits and refuses more decimals than the currency has; fromMinor is its inverse (0.504202ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 4501
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/currency.test.mjs:58:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 4501,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/currency.test.mjs:71:1
+✖ receiptMoney: a version 2 receipt's own currency and decimals; a receipt with no currency is NGN with 2 (MC5) (1.553574ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + {}
+  - {
+  -   currency: 'USDC',
+  -   currency_id: 'eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+  -   decimals: 6,
+  -   list_total: 12.5,
+  -   total: 12.16
+  - }
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/currency.test.mjs:72:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: {},
+    expected: { currency: 'USDC', currency_id: 'eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', decimals: 6, total: 12.16, list_total: 12.5 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/currency.test.mjs:78:1
+✖ a USD deal through the page: the currency follows the item; offers, receipt and verifier say USD with 2 decimals (93.724015ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '₦45 in total (sellers never see it)'
+  - '$45.00 in total (sellers never see it)'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/currency.test.mjs:82:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '₦45 in total (sellers never see it)',
+    expected: '$45.00 in total (sellers never see it)',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/currency.test.mjs:100:1
+✖ a USDC deal: 6 decimals end to end; the budget converts exactly (13.852771ms)
+  AssertionError [ERR_ASSERTION]: No seller lists shea-1kg in NGN; it is listed in USDC. Nothing was written.
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/currency.test.mjs:103:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/currency.test.mjs:114:1
+✖ max_total with more decimals than the item's currency has is refused before anything is sent (11.31053ms)
+  AssertionError [ERR_ASSERTION]: sesame-25kg 45.001
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/currency.test.mjs:118:12)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/currency.test.mjs:124:1
+✖ an sku listed in two currencies: the visitor must name one; then only that currency's sellers negotiate (13.043172ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/currency.test.mjs:127:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/currency.test.mjs:139:1
+✖ NGN through the page is unchanged: no currency is sent, the same offer as before (₦166,400) (15.032108ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 'NGN'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/currency.test.mjs:146:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'NGN',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/currency.test.mjs:150:1
+✖ actions: negotiate takes an optional currency (runtime keywords only); every amount is described in the item's currency, never 'in naira' (0.681968ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'string'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/currency.test.mjs:154:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'string',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/currency.test.mjs:163:1
+✖ the bridge's copies: get_market_state says the item's currency and gives its decimals; verify_receipt gives currency and decimals (1.246845ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /in naira/. Input:
+  
+  '// The actions Oja shares with other agent sites, through its action bridge.\n' +
+    "// When another site's assistant calls the oja_market network, the bridge loads this\n" +
+    "// file in a hidden frame on Oja's origin. Only reads are shared, the catalogue with every site:\n" +
+    "// negotiating and accepting need the visitor on Oja's own page (or the arbiter's MCP).\n" +
+    'import { ArbiterClient } from "../js/arbiter-client.js";\n' +
+    'import { DEFAULT_ARBITER_URL, ARBITER_KEYS, BRIDGE_CALLERS } from "../js/config.js";\n' +
+    '\n' +
+    'class BridgeActions {\n' +
+    '  /**\n' +
+    '   * The sites allowed to call the reads that are not shared with every site, as exact origins\n' +
+    '   * with the port. Never "*" (agentic-web linking.md, "Share reads"). The seller storefronts,\n' +
+    '   * per environment: js/config.js BRIDGE_CALLERS, which the build sets from environments.json.\n' +
+    '   */\n' +
+    '  static CALLERS = BRIDGE_CALLERS;\n' +
+    '\n' +
+    '  /**\n' +
+    '   * Every site on the web, only for a read the owner confirmed returns nothing beyond what the\n' +
+    '   * public page shows (owner, 2026-11-27: get_market_state). Writes never use it.\n' +
+    '   * tests/bridge.test.mjs pins the list.\n' +
+    '   */\n' +
+    '  static EVERY_SITE = ["*"];\n' +
+    '\n' +
+    '  static registerActions(actions) {\n' +
+    '    actions.register(BridgeActions.readStateAction());\n' +
+    '    actions.register(BridgeActions.verifyAction());\n' +
+    '  }\n' +
+    '\n' +
+    '  static readStateAction() {\n' +
+    '    return {\n' +
+    '      name: "get_market_state",\n' +
+    '      description: "Read the live market from the arbiter: every item (sku), seller, public list price per unit in naira, delivery time and stock. Shared with other sites, so it has no negotiations, offers or receipts. Changes nothing.",\n' +
+    '      effect: "read",\n' +
+    '      availability: "bridge",\n' +
+    '      callerOrigins: BridgeActions.EVERY_SITE,\n' +
+    '      inputSchema: { type: "object", properties: {}, additionalProperties: false },\n' +
+    '      execute: BridgeActions.readState,\n' +
+    '    };\n' +
+    '  }\n' +
+    '\n' +
+    '  static verifyAction() {\n' +
+    '    return {\n' +
+    '      name: "verify_receipt",\n' +
+    `      description: "Check a receipt's signature against the arbiter key pinned in Oja's site. Changes nothing.",\n` +
+    '      effect: "read",\n' +
+    '      availability: "bridge",\n' +
+    '      callerOrigins: BridgeActions.CALLERS,\n' +
+    '      inputSchema: {\n' +
+    '        type: "object", additionalProperties: false, required: ["receipt_id"],\n' +
+    '        properties: { receipt_id: { type: "string", minLength: 5, maxLength: 64 } },\n' +
+    '      },\n' +
+    '      execute: BridgeActions.verify,\n' +
+    '    };\n' +
+    '  }\n' +
+    '\n' +
+    '  static async readState() {\n' +
+    '    const client = new ArbiterClient(DEFAULT_ARBITER_URL, { pinnedKeys: ARBITER_KEYS });\n' +
+    '    const r = await client.catalog();\n' +
+    '    if (!r.ok) return r;\n' +
+    '    return {\n' +
+    '      oja_page: new URL("../", import.meta.url).href,\n' +
+    `      how_to_buy: "Negotiating and buying happen on Oja's own page, where the visitor seals their maximum and confirms. Give the visitor the oja_page link.",\n` +
+    '      catalog: r.items.map((x) => ({\n' +
+    '        sku: x.sku, item: x.item, unit: x.unit, seller: x.vendor_name, seller_page: x.vendor_origin,\n' +
+    '        list_price: x.list_price, currency: x.currency, delivery_hours: x.delivery_hours, in_stock: x.in_stock,\n' +
+    '      })),\n' +
+    '    };\n' +
+    '  }\n' +
+    '\n' +
+    '  static async verify({ receipt_id }) {\n' +
+    '    const client = new ArbiterClient(DEFAULT_ARBITER_URL, { pinnedKeys: ARBITER_KEYS });\n' +
+    '    const r = await client.receipt(receipt_id);\n' +
+    '    if (!r.ok) return r;\n' +
+    '    const v = await client.verify(r);\n' +
+    '    if (!v.ok) return v;\n' +
+    '    return { ok: true, receipt_id, valid: v.valid, key_source: v.key_source, seller: r.receipt.vendor.name, total: r.receipt.total_cents / 100, item: r.receipt.item.title, quantity: r.receipt.item.quantity };\n' +
+    '  }\n' +
+    '}\n' +
+    '\n' +
+    'export const registerActions = BridgeActions.registerActions;\n'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/currency.test.mjs:165:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `// The actions Oja shares with other agent sites, through its action bridge.\n// When another site's assistant calls the oja_market network, the bridge loads this\n// file in a hidden frame on Oja's origin. Only reads are shared, the catalogue with every site:\n// negotiating and accepting need the visitor on Oja's own page (or the arbiter's MCP).\nimport { ArbiterClient } from "../js/arbiter-client.js";\nimport { DEFAULT_ARBITER_URL, ARBITER_KEYS, BRIDGE_CALLERS } from "../js/config.js";\n\nclass BridgeActions {\n  /**\n   * The sites allowed to call the reads that are not shared with every site, as exact origins\n   * with the port. Never "*" (agentic-web linking.md, "Share reads"). The seller storefronts,\n   * per environment: js/config.js BRIDGE_CALLERS, which the build sets from environments.json.\n   */\n  static CALLERS = BRIDGE_CALLERS;\n\n  /**\n   * Every site on the web, only for a read the owner confirmed returns nothing beyond what the\n   * public page shows (owner, 2026-11-27: get_market_state). Writes never use it.\n   * tests/bridge.test.mjs pins the list.\n   */\n  static EVERY_SITE = ["*"];\n\n  static registerActions(actions) {\n    actions.register(BridgeActions.readStateAction());\n    actions.register(BridgeActions.verifyAction());\n  }\n\n  static readStateAction() {\n    return {\n      name: "get_market_state",\n      description: "Read the live market from the arbiter: every item (sku), seller, public list price per unit in naira, delivery time and stock. Shared with other sites, so it has no negotiations, offers or receipts. Changes nothing.",\n      effect: "read",\n      availability: "bridge",\n      callerOrigins: BridgeActions.EVERY_SITE,\n      inputSchema: { type: "object", properties: {}, additionalProperties: false },\n      execute: BridgeActions.readState,\n    };\n  }\n\n  static verifyAction() {\n    return {\n      name: "verify_receipt",\n      description: "Check a receipt's signature against the arbiter key pinned in Oja's site. Changes nothing.",\n      effect: "read",\n      availability: "bridge",\n      callerOrigins: BridgeActions.CALLERS,\n      inputSchema: {\n        type: "object", additionalProperties: false, required: ["receipt_id"],\n        properties: { receipt_id: { type: "string", minLength: 5, maxLength: 64 } },\n      },\n      execute: BridgeActions.verify,\n    };\n  }\n\n  static async readState() {\n    const client = new ArbiterClient(DEFAULT_ARBITER_URL, { pinnedKeys: ARBITER_KEYS });\n    const r = await client.catalog();\n    if (!r.ok) return r;\n    return {\n      oja_page: new URL("../", import.meta.url).href,\n      how_to_buy: "Negotiating and buying happen on Oja's own page, where the visitor seals their maximum and confirms. Give the visitor the oja_page link.",\n      catalog: r.items.map((x) => ({\n        sku: x.sku, item: x.item, unit: x.unit, seller: x.vendor_name, seller_page: x.vendor_origin,\n        list_price: x.list_price, currency: x.currency, delivery_hours: x.delivery_hours, in_stock: x.in_stock,\n      })),\n    };\n  }\n\n  static async verify({ receipt_id }) {\n    const client = new ArbiterClient(DEFAULT_ARBITER_URL, { pinnedKeys: ARBITER_KEYS });\n    const r = await client.receipt(receipt_id);\n    if (!r.ok) return r;\n    const v = await client.verify(r);\n    if (!v.ok) return v;\n    return { ok: true, receipt_id, valid: v.valid, key_source: v.key_source, seller: r.receipt.vendor.name, total: r.receipt.total_cents / 100, item: r.receipt.item.title, quantity: r.receipt.item.quantity };\n  }\n}\n\nexport const registerActions = BridgeActions.registerActions;\n`,
+    expected: /in naira/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/currency.test.mjs:171:1
+✖ pages: the verifier and receipts show the currency; no '/ 100' left in Oja's scripts; the vendor page has a currency select (0.577621ms)
+  AssertionError [ERR_ASSERTION]: js/app.js still formats everything as naira
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/currency.test.mjs:175:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '// Renders the Oja page and wires its own forms. The assistant uses the same App.page.\nimport { App, naira } from "./market.js";\n\nconst $ = (s) => document.querySelector(s);\nconst el = (tag, attrs = {}, ...kids) => {\n  const e = document.createElement(tag);\n  for (const [k, v] of Object.entries(attrs)) {\n    if (k === "class") e.className = v;\n    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);\n    else if (v !== undefined && v !== null && v !== false) e.setAttribute(k, v === true ? "" : v);\n  }\n  for (const k of kids.flat()) if (k !== null && k !== undefined) e.append(k);\n  return e;\n};\nconst dur = (h) => (h < 24 ? `${h} h` : `${Math.round(h / 24)} d`);\n\nfunction renderCatalog(m) {\n  const box = $("#catalog-body");\n  box.replaceChildren();\n  if (m.catalogError) {\n    box.append(el("p", { class: "error" }, `Could not load the market: ${m.catalogError}`));\n    return;\n  }\n  for (const item of m.items()) {\n    const rows = m.catalog.filter((r) => r.sku === item.sku).sort((a, b) => a.list_price - b.list_price);\n    box.append(el("article", { class: "item-card" },\n      el("header", {},\n        el("h3", {}, item.name.split(",")[0]),\n        el("code", { class: "sku" }, item.sku)),\n      el("table", {},\n        el("thead", {}, el("tr", {}, el("th", {}, "Seller"), el("th", { class: "num" }, "List price"), el("th", { class: "num" }, "Delivery"))),\n        el("tbody", {}, rows.map((r) => el("tr", { class: r.in_stock ? "" : "muted" },\n          el("td", {}, r.vendor_origin ? el("a", { href: r.vendor_origin }, r.vendor_name) : r.vendor_name),\n          el("td", { class: "num" }, `${naira(r.list_price)} / ${r.unit}`),\n          el("td", { class: "num" }, r.in_stock ? dur(r.delivery_hours) : "sold out"))))),\n      el("button", { class: "ghost", type: "button", onclick: () => prefill(item.sku) }, "Haggle for this")));\n  }\n  const sel = $("#h-sku");\n  const current = sel.value;\n  sel.replaceChildren(...m.items().map((i) => el("option", { value: i.sku }, `${i.name.split(",")[0]} (${i.sku})`)));\n  if (current) sel.value = current;\n}\n\nfunction prefill(sku) {\n  $("#h-sku").value = sku;\n  $("#haggle").scrollIntoView({ behavior: "smooth", block: "start" });\n  $("#h-qty").focus();\n}\n\nfunction renderNegotiations(m) {\n  const list = $("#negotiations");\n  list.replaceChildren();\n  const state = m.getState();\n  if (!state.negotiations.length) {\n    list.append(el("p", { class: "muted" }, "No negotiations yet. Sellers never see your sealed maximum."));\n    return;\n  }\n  for (const n of state.negotiations) {\n    list.append(el("article", { class: `deal ${n.state.toLowerCase()}` },\n      el("header", {},\n        el("strong", {}, `${n.terms.quantity} × ${n.terms.sku}`),\n        el("span", { class: `badge ${n.state.toLowerCase()}` }, n.state === "NO_AGREEMENT" ? "No agreement" : n.state === "SETTLED" ? "Settled" : "Offers ready")),\n      n.agreement ? null : el("p", { class: "muted" }, n.message || ""),\n      n.offers.length ? el("ol", { class: "offers" }, n.offers.map((o) => el("li", { class: o.state.toLowerCase() },\n        el("div", {},\n          el("strong", {}, o.seller), " · ", naira(o.total),\n          el("span", { class: "save" }, ` save ${naira(o.saving)}`),\n          el("div", { class: "muted small" }, `list ${naira(o.list_total)} · delivers within ${dur(o.delivery_hours)} · ${o.state === "OPEN" ? `open until ${new Date(o.expires_at).toLocaleTimeString()}` : o.state.toLowerCase()}`)),\n        o.state === "OPEN" && n.state !== "SETTLED"\n          ? el("button", { type: "button", onclick: () => manualAccept(o.offer_id) }, "Accept")\n          : null))) : null));\n  }\n}\n\nfunction renderReceipts(m) {\n  const box = $("#receipts");\n  box.replaceChildren();\n  for (const r of m.getState().receipts) {\n    box.append(el("article", { class: "receipt" },\n      el("header", {}, el("strong", {}, r.seller), el("span", { class: `badge ${r.signature_verified_in_browser ? "settled" : "no_agreement"}`, title: `Checked in this browser with: ${r.verified_with}` },\n        r.signature_verified_in_browser ? (r.verified_with === "pinned key" ? "Signature verified" : "Signature verified (dev key, not pinned)") : "Signature NOT verified")),\n      el("p", {}, `${r.quantity} × ${r.item}: ${naira(r.total)} (list ${naira(r.list_total)})`),\n      el("p", { class: "muted small" }, `Receipt ${r.receipt_id} · settlement ${r.settlement} · delivers within ${dur(r.delivery_hours)}`)));\n  }\n}\n\nasync function manualAccept(offerId) {\n  const check = App.page.checkAccept({ offer_id: offerId });\n  if (!check.ok) { flash(check.reason, true); return; }\n  const dlg = $("#confirm");\n  $("#confirm-details").replaceChildren(...Object.entries(check.details).flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, v)]));\n  dlg.returnValue = "";\n  dlg.showModal();\n  dlg.addEventListener("close", async () => {\n    if (dlg.returnValue !== "confirm") return;\n    try {\n      const r = await App.page.acceptOffer({ offer_id: offerId });\n      flash(r.ok ? `Deal settled with ${r.seller}. Receipt ${r.receipt_id}.` : r.reason, !r.ok);\n    } catch (error) {\n      // Outcome unknown (the arbiter\'s answer was lost). Never retried; the next refresh shows the truth.\n      flash(error.message, true);\n      App.page.refreshCatalog();\n    }\n  }, { once: true });\n}\n\nfunction flash(text, isError = false) {\n  const f = $("#flash");\n  f.textContent = text;\n  f.className = isError ? "flash error" : "flash";\n}\n\nasync function onHaggle(ev) {\n  ev.preventDefault();\n  const args = {\n    sku: $("#h-sku").value,\n    quantity: Number($("#h-qty").value),\n    max_total: Number($("#h-max").value),\n    deliver_within_hours: Number($("#h-hours").value),\n  };\n  const btn = ev.submitter;\n  btn.disabled = true;\n  const r = await App.page.negotiate(args);\n  btn.disabled = false;\n  flash(r.ok ? (r.agreement ? `${r.offers.length} offer(s) ready below.` : "No seller could meet those terms.") : r.reason, !r.ok);\n}\n\nasync function onVerify(ev) {\n  ev.preventDefault();\n  const id = $("#v-id").value.trim();\n  const r = await App.page.verifyReceipt({ receipt_id: id });\n  $("#v-out").textContent = !r.ok ? r.reason\n    : r.valid ? `Valid: signed by the arbiter. ${r.quantity} × ${r.item} from ${r.seller} for ${naira(r.total)}.`\n    : "Invalid: this receipt does not match the arbiter\'s signature.";\n}\n\nexport function start() {\n  const m = App.page;\n  m.onChange(() => { renderCatalog(m); renderNegotiations(m); renderReceipts(m); });\n  $("#haggle-form").addEventListener("submit", onHaggle);\n  $("#verify-form").addEventListener("submit", onVerify);\n  $("#arbiter-host").textContent = new URL(m.client.baseUrl).host;\n  $("#jwks-link").href = `${m.client.baseUrl}/.well-known/jwks.json`;\n  $("#mcp-url").textContent = `${m.client.baseUrl}/mcp`;\n  renderNegotiations(m);\n  m.client.verifyCheckpoint().then((r) => {\n    const status = $("#checkpoint-status");\n    if (r.status === "rewound") status.textContent = "The arbiter reports that the audit log was rewound.";\n    else if (r.valid) status.textContent = `Checkpoint for ${r.event_count} events at ${r.at}. Verified with ${r.key_source === "pinned" ? "the pinned key" : "a local development key (unpinned)"}.`;\n    else if (r.ok && r.checkpoint === null) status.textContent = "No checkpoint has been published yet.";\n    else status.textContent = "The latest checkpoint could not be verified.";\n  }).catch(() => { $("#checkpoint-status").textContent = "Checkpoint unavailable."; });\n  m.refreshCatalog();\n  setInterval(() => renderNegotiations(m), 30_000); // offers expire\n}\n\nstart();\n',
+    expected: /\bnaira\(/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+exit: 1

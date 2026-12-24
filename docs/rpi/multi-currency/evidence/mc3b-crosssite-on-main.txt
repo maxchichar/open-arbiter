@@ -1,0 +1,60 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-pIhfDN
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_VBFG7IpygLMAenAJ created (3 sealed listings)
+Okapemi Provisions: ven_5FKyqdViy6ZVcGGH created (4 sealed listings)
+Zuvaleko Grains: ven_qBxfVvIe857MHZzp created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_VBFG7IpygLMAenAJ unchanged (3 sealed listings)
+Okapemi Provisions: ven_5FKyqdViy6ZVcGGH unchanged (4 sealed listings)
+Zuvaleko Grains: ven_qBxfVvIe857MHZzp unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== crosssite ===
+fake LLM on http://127.0.0.1:8799
+Open http://127.0.0.1:8080/
+Open http://127.0.0.1:8081/
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"website_get_shop_facts"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"oja_market"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"text"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"website_get_shop_facts"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"oja_market"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"website_get_market_state"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"text"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"text"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"website_get_shop_facts"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"oja_market"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"text"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"website_get_shop_facts"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"oja_market"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"website_get_market_state"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"text"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"text"}
+mode: local; storefront http://localhost:8081, Oja http://127.0.0.1:8080; browsers ['chromium', 'firefox']
+[chromium] storefront http://localhost:8081: Assistant connected to this page.
+[chromium] card: 🔗 Contact Oja market on your behalf? | 127.0.0.1:8080 · est. ~196 tokens | “What does Tundolari Foodstuff list today for rice: price per bag, stock and delivery time?” | Allow | Always allow | Decline
+[chromium] after Decline: Oja did not answer: The user declined to contact 127.0.0.1:8080. Proceed without it and note that to the user.. Our prices are on Oja: http://127.0.0.1:8080/
+[chromium] after Allow: From Oja: Tundolari Foodstuff lists rice-50kg at NGN 92,000 per bag, delivery within 24 hours, in stock: true. Negotiating and buying are on Oja's page: http://127.0.0.1:8080/ Buy there: http://127.0.0.1:8080/
+[chromium] requests to Oja's origin: ['/agent-manifest.json', '/bridge/action-bridge.html', '/bridge/agent-manifest.json', '/bridge/bridge-actions.js', '/js/arbiter-client.js', '/js/config.js', '/js/money.js', '/links.json', '/oja_market.network.json', '/runtime/action-bridge.js', '/runtime/action-transport.js', '/runtime/actions.js', '/runtime/discovered-actions.js', '/runtime/form-actions.js', '/runtime/trusted-types.js', '/runtime/web-crypto.js']
+[chromium] requests to Oja's origin with Authorization or the key: 0 of 29
+[chromium] Oja's server log: 29 requests, Authorization sent on 0, cookies []
+[chromium] frames loaded: ['127.0.0.1:8080/bridge/action-bridge.html', 'localhost:8081/']
+[chromium] CSP violations (page and every frame): 0
+[firefox] storefront http://localhost:8081: Assistant connected to this page.
+[firefox] card: 🔗 Contact Oja market on your behalf? | 127.0.0.1:8080 · est. ~196 tokens | “What does Tundolari Foodstuff list today for rice: price per bag, stock and delivery time?” | Allow | Always allow | Decline
+[firefox] after Decline: Oja did not answer: The user declined to contact 127.0.0.1:8080. Proceed without it and note that to the user.. Our prices are on Oja: http://127.0.0.1:8080/
+[firefox] after Allow: From Oja: Tundolari Foodstuff lists rice-50kg at NGN 92,000 per bag, delivery within 24 hours, in stock: true. Negotiating and buying are on Oja's page: http://127.0.0.1:8080/ Buy there: http://127.0.0.1:8080/
+[firefox] requests to Oja's origin: ['/agent-manifest.json', '/bridge/action-bridge.html', '/bridge/agent-manifest.json', '/bridge/bridge-actions.js', '/js/arbiter-client.js', '/js/config.js', '/js/money.js', '/links.json', '/oja_market.network.json', '/runtime/action-bridge.js', '/runtime/action-transport.js', '/runtime/actions.js', '/runtime/discovered-actions.js', '/runtime/form-actions.js', '/runtime/trusted-types.js', '/runtime/web-crypto.js']
+[firefox] requests to Oja's origin with Authorization or the key: 0 of 29
+[firefox] Oja's server log: 29 requests, Authorization sent on 0, cookies []
+[firefox] frames loaded: ['127.0.0.1:8080/bridge/action-bridge.html', 'localhost:8081/']
+[firefox] CSP violations (page and every frame): 0
+scripted model calls by agent: {"tundolari_assistant": ["website_get_shop_facts", "oja_market", "text", "website_get_shop_facts", "oja_market", "text", "website_get_shop_facts", "oja_market", "text", "website_get_shop_facts", "oja_market", "text"], "oja_steward": ["website_get_market_state", "text", "website_get_market_state", "text"]}
+CROSS-SITE CHECK OK
+
+harness results: {"seed":true,"crosssite":true}
+exit: 0

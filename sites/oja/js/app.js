@@ -1,5 +1,6 @@
 // Renders the Oja page and wires its own forms. The assistant uses the same App.page.
-import { App, naira } from "./market.js";
+import { App, formatAmount } from "./market.js";
+import { CURRENCY_DECIMALS } from "./money.js";
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => {
@@ -22,27 +23,46 @@ function renderCatalog(m) {
     return;
   }
   for (const item of m.items()) {
-    const rows = m.catalog.filter((r) => r.sku === item.sku).sort((a, b) => a.list_price - b.list_price);
+    const rows = m.catalog.filter((r) => r.sku === item.sku && r.currency === item.currency).sort((a, b) => a.list_price - b.list_price);
     box.append(el("article", { class: "item-card" },
       el("header", {},
         el("h3", {}, item.name.split(",")[0]),
-        el("code", { class: "sku" }, item.sku)),
+        el("code", { class: "sku" }, item.sku),
+        item.currency === "NGN" ? null : el("span", { class: "badge", title: "Priced in this currency; never converted" }, item.currency)),
       el("table", {},
         el("thead", {}, el("tr", {}, el("th", {}, "Seller"), el("th", { class: "num" }, "List price"), el("th", { class: "num" }, "Delivery"))),
         el("tbody", {}, rows.map((r) => el("tr", { class: r.in_stock ? "" : "muted" },
           el("td", {}, r.vendor_origin ? el("a", { href: r.vendor_origin }, r.vendor_name) : r.vendor_name),
-          el("td", { class: "num" }, `${naira(r.list_price)} / ${r.unit}`),
+          el("td", { class: "num" }, `${formatAmount(r.list_price, r.currency)} / ${r.unit}`),
           el("td", { class: "num" }, r.in_stock ? dur(r.delivery_hours) : "sold out"))))),
-      el("button", { class: "ghost", type: "button", onclick: () => prefill(item.sku) }, "Haggle for this")));
+      el("button", { class: "ghost", type: "button", onclick: () => prefill(item.sku, item.currency) }, "Haggle for this")));
   }
   const sel = $("#h-sku");
   const current = sel.value;
-  sel.replaceChildren(...m.items().map((i) => el("option", { value: i.sku }, `${i.name.split(",")[0]} (${i.sku})`)));
+  // One option per item and currency: an sku listed in two currencies is two choices ("sku|currency"),
+  // never one price. An sku with one currency keeps its plain value.
+  sel.replaceChildren(...m.items().map((i) => el("option", { value: optionValue(m, i.sku, i.currency) }, `${i.name.split(",")[0]} (${i.sku})${i.currency === "NGN" ? "" : ` · ${i.currency}`}`)));
   if (current) sel.value = current;
+  syncCurrency();
 }
 
-function prefill(sku) {
-  $("#h-sku").value = sku;
+const optionValue = (m, sku, currency) => (m.items().filter((i) => i.sku === sku).length > 1 ? `${sku}|${currency}` : sku);
+/** The chosen item and, when its sku has several, the chosen currency. */
+function chosen() {
+  const [sku, named] = $("#h-sku").value.split("|");
+  return { sku, named, currency: named ?? App.page.items().find((i) => i.sku === sku)?.currency ?? "NGN" };
+}
+
+/** The budget field follows the chosen item's currency: its code and its smallest unit. */
+function syncCurrency() {
+  const { currency } = chosen();
+  $("#h-max-currency").textContent = currency;
+  $("#h-max").step = currency === "NGN" ? "1" : String(10 ** -CURRENCY_DECIMALS[currency]);
+}
+
+function prefill(sku, currency) {
+  $("#h-sku").value = optionValue(App.page, sku, currency);
+  syncCurrency();
   $("#haggle").scrollIntoView({ behavior: "smooth", block: "start" });
   $("#h-qty").focus();
 }
@@ -63,9 +83,9 @@ function renderNegotiations(m) {
       n.agreement ? null : el("p", { class: "muted" }, n.message || ""),
       n.offers.length ? el("ol", { class: "offers" }, n.offers.map((o) => el("li", { class: o.state.toLowerCase() },
         el("div", {},
-          el("strong", {}, o.seller), " · ", naira(o.total),
-          el("span", { class: "save" }, ` save ${naira(o.saving)}`),
-          el("div", { class: "muted small" }, `list ${naira(o.list_total)} · delivers within ${dur(o.delivery_hours)} · ${o.state === "OPEN" ? `open until ${new Date(o.expires_at).toLocaleTimeString()}` : o.state.toLowerCase()}`)),
+          el("strong", {}, o.seller), " · ", formatAmount(o.total, o.currency),
+          el("span", { class: "save" }, ` save ${formatAmount(o.saving, o.currency)}`),
+          el("div", { class: "muted small" }, `list ${formatAmount(o.list_total, o.currency)} · delivers within ${dur(o.delivery_hours)} · ${o.state === "OPEN" ? `open until ${new Date(o.expires_at).toLocaleTimeString()}` : o.state.toLowerCase()}`)),
         o.state === "OPEN" && n.state !== "SETTLED"
           ? el("button", { type: "button", onclick: () => manualAccept(o.offer_id) }, "Accept")
           : null))) : null));
@@ -79,7 +99,7 @@ function renderReceipts(m) {
     box.append(el("article", { class: "receipt" },
       el("header", {}, el("strong", {}, r.seller), el("span", { class: `badge ${r.signature_verified_in_browser ? "settled" : "no_agreement"}`, title: `Checked in this browser with: ${r.verified_with}` },
         r.signature_verified_in_browser ? (r.verified_with === "pinned key" ? "Signature verified" : "Signature verified (dev key, not pinned)") : "Signature NOT verified")),
-      el("p", {}, `${r.quantity} × ${r.item}: ${naira(r.total)} (list ${naira(r.list_total)})`),
+      el("p", {}, `${r.quantity} × ${r.item}: ${formatAmount(r.total, r.currency)} (list ${formatAmount(r.list_total, r.currency)})`),
       el("p", { class: "muted small" }, `Receipt ${r.receipt_id} · settlement ${r.settlement} · delivers within ${dur(r.delivery_hours)}`)));
   }
 }
@@ -112,8 +132,9 @@ function flash(text, isError = false) {
 
 async function onHaggle(ev) {
   ev.preventDefault();
+  const { sku, named } = chosen();
   const args = {
-    sku: $("#h-sku").value,
+    sku, ...(named ? { currency: named } : {}),
     quantity: Number($("#h-qty").value),
     max_total: Number($("#h-max").value),
     deliver_within_hours: Number($("#h-hours").value),
@@ -130,7 +151,7 @@ async function onVerify(ev) {
   const id = $("#v-id").value.trim();
   const r = await App.page.verifyReceipt({ receipt_id: id });
   $("#v-out").textContent = !r.ok ? r.reason
-    : r.valid ? `Valid: signed by the arbiter. ${r.quantity} × ${r.item} from ${r.seller} for ${naira(r.total)}.`
+    : r.valid ? `Valid: signed by the arbiter. ${r.quantity} × ${r.item} from ${r.seller} for ${formatAmount(r.total, r.currency)} (currency ${r.currency}, ${r.currency_id}, ${r.currency_decimals} decimals).`
     : "Invalid: this receipt does not match the arbiter's signature.";
 }
 
@@ -138,6 +159,7 @@ export function start() {
   const m = App.page;
   m.onChange(() => { renderCatalog(m); renderNegotiations(m); renderReceipts(m); });
   $("#haggle-form").addEventListener("submit", onHaggle);
+  $("#h-sku").addEventListener("change", syncCurrency);
   $("#verify-form").addEventListener("submit", onVerify);
   $("#arbiter-host").textContent = new URL(m.client.baseUrl).host;
   $("#jwks-link").href = `${m.client.baseUrl}/.well-known/jwks.json`;

@@ -14,13 +14,20 @@
 import { chmodSync, existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { createHash, randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { maxFloor, unitStep } from "../src/mechanism.js";
+import { maxFloor, unitStep, CURRENCIES } from "../src/mechanism.js";
+import { toMinor } from "../src/mcp.js";
 
-// The demo catalogue and these floor helpers (whole naira) are NGN until multi-currency slice 5.
-const NGN = Object.freeze({ currency: "NGN" });
-
+// demo-catalog.json gives each listing's currency (NGN when absent) and its amounts in major units.
 export const CATALOG = JSON.parse(readFileSync(new URL("./demo-catalog.json", import.meta.url), "utf8"));
-const N = (naira) => naira * 100; // kobo
+const currencyOf = (l) => l.currency ?? "NGN";
+/** Major units to the currency's minor units, exactly (45.00 USD is 4500 cents; 12.50 USDC is 12,500,000). */
+export const minorOf = (major, currency) => toMinor(major, currency, "amount");
+/** Random floors are whole units of this many minor units: whole naira, or one cent. */
+export const FLOOR_UNIT = Object.freeze({ NGN: 100, USD: 1, EUR: 1, USDC: 10_000 });
+const unitOf = (currency) => {
+  if (!Object.hasOwn(CURRENCIES, currency) || !Object.hasOwn(FLOOR_UNIT, currency)) throw new Error(`unknown currency ${currency}`);
+  return FLOOR_UNIT[currency];
+};
 
 export const FLOOR_RANGE = [0.8, 0.92]; // of the list price
 
@@ -46,19 +53,21 @@ function uniform(lo, hi) {
 }
 
 /**
- * A random demo floor in whole naira for a list price in kobo: in FLOOR_RANGE of it, and never above
- * maxFloor (mechanism 3.0.0 and later: no floor in the cut-off step just under the ask). For a small list price whose
- * maxFloor is under the range, the floor is maxFloor rounded down to whole naira. `pick(lo, hi)` is for tests.
+ * A random demo floor for a list price in minor units: whole naira for NGN, whole cents otherwise
+ * (FLOOR_UNIT); in FLOOR_RANGE of the list price, and never above maxFloor (mechanism 3.0.0 and later: no
+ * floor in the cut-off step just under the ask). For a small list price whose maxFloor is under the
+ * range, the floor is maxFloor rounded down to whole units. `pick(lo, hi)` is for tests.
  */
-function floorBounds(askCents) {
-  const top = Math.floor(Math.min(maxFloor(askCents, NGN), askCents * FLOOR_RANGE[1]) / 100);
+function floorBounds(askCents, currency) {
+  const unit = unitOf(currency);
+  const top = Math.floor(Math.min(maxFloor(askCents, { currency }), askCents * FLOOR_RANGE[1]) / unit);
   if (top < 1) throw new Error("this list price has no valid floor: it is below one price step");
-  return { lo: Math.min(Math.ceil((askCents * FLOOR_RANGE[0]) / 100), top), top };
+  return { lo: Math.min(Math.ceil((askCents * FLOOR_RANGE[0]) / unit), top), top, unit };
 }
 
-export function randomFloor(askCents, pick = uniform) {
-  const { lo, top } = floorBounds(askCents);
-  return pick(lo, top) * 100;
+export function randomFloor(askCents, pick = uniform, currency = "NGN") {
+  const { lo, top, unit } = floorBounds(askCents, currency);
+  return pick(lo, top) * unit;
 }
 
 /**
@@ -66,10 +75,10 @@ export function randomFloor(askCents, pick = uniform) {
  * and the number of price steps they span. One value (₦499 and below) means the floor is deterministic;
  * one step (₦760 and below) means the deal outcome is, since prices depend on a floor only by its step.
  */
-export function floorSpread(askCents) {
-  const { lo, top } = floorBounds(askCents);
-  const u = unitStep(askCents, NGN);
-  return { values: top - lo + 1, steps: Math.floor((top * 100) / u) - Math.floor((lo * 100) / u) + 1 };
+export function floorSpread(askCents, currency = "NGN") {
+  const { lo, top, unit } = floorBounds(askCents, currency);
+  const u = unitStep(askCents, { currency });
+  return { values: top - lo + 1, steps: Math.floor((top * unit) / u) - Math.floor((lo * unit) / u) + 1 };
 }
 
 /** Refuses a seller_key not in the catalogue, or an address that is not a bare http(s) origin. */
@@ -115,10 +124,11 @@ export async function seed({ fixtureFloors, pick, base, admin, siteBase, sellerO
   if (typeof fixtureFloors !== "boolean") throw new Error("fixtureFloors must be true or false");
   checkSellerOrigins(sellerOrigins, catalog);
   const floorFor = (l, now) => {
-    if (fixtureFloors) return N(l.floor);
+    const currency = currencyOf(l), ask = minorOf(l.ask, currency);
+    if (fixtureFloors) return minorOf(l.floor, currency);
     // Keep the floor the arbiter holds while it is still valid for this list price (mechanism 3.0.0).
-    if (now && now.floor_cents <= maxFloor(N(l.ask), NGN)) return now.floor_cents;
-    return randomFloor(N(l.ask), pick);
+    if (now && now.floor_cents <= maxFloor(ask, { currency })) return now.floor_cents;
+    return randomFloor(ask, pick, currency);
   };
   const keys = existsSync(keysFile) ? JSON.parse(readFileSync(keysFile, "utf8")) : {};
   const save = () => {
@@ -153,7 +163,7 @@ export async function seed({ fixtureFloors, pick, base, admin, siteBase, sellerO
     const have = new Map((await call("GET", "/v1/listings", api_key)).listings.map((l) => [l.sku, l]));
     for (const l of s.listings) {
       const now = have.get(l.sku);
-      const want = { sku: l.sku, title: l.title, unit: l.unit, currency: "NGN", ask_cents: N(l.ask), floor_cents: floorFor(l, now), delivery_hours: l.delivery_hours };
+      const want = { sku: l.sku, title: l.title, unit: l.unit, currency: currencyOf(l), ask_cents: minorOf(l.ask, currencyOf(l)), floor_cents: floorFor(l, now), delivery_hours: l.delivery_hours };
       if (now && Object.entries(want).every(([k, v]) => now[k] === v)) { out.listings.unchanged++; continue; }
       await call("PUT", "/v1/listings", api_key, { ...want, stock: now ? now.stock : l.stock });
       out.listings[now ? "updated" : "created"]++;
