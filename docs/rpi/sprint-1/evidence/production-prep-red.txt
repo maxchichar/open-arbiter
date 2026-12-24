@@ -1,0 +1,81 @@
+✖ environments.json: each environment is its own Pages project, address and Oja page (2.173448ms)
+✖ Oja's bridge_callers name exactly the same environment's storefront (S1-5) (0.358929ms)
+✔ validation refuses anything but a project's own production-branch https address, and an Oja page that is not an origin (0.969523ms)
+✔ the staging build puts Oja's staging address everywhere the local one was, and nothing local is left (14.226382ms)
+✖ the production build names only production's Oja; an environment with no Oja page is still refused (0.358818ms)
+✔ deploy:tundolari deploys to the project's production branch only, with an explicit account and a production guard (0.651041ms)
+✔ check-headers follows Pages' 308 redirects and knows each site's paths (24.21419ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 4
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 812.151871
+
+✖ failing tests:
+
+test at sites/tundolari/tests/build.test.mjs:37:1
+✖ environments.json: each environment is its own Pages project, address and Oja page (2.173448ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   oja_page: null,
+  -   oja_page: 'https://oja-production.openarbiter.workers.dev/',
+      origin: 'https://tundolari-foodstuff.pages.dev',
+      pages_project: 'tundolari-foodstuff'
+    }
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/build.test.mjs:40:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { pages_project: 'tundolari-foodstuff', origin: 'https://tundolari-foodstuff.pages.dev', oja_page: null },
+    expected: { pages_project: 'tundolari-foodstuff', origin: 'https://tundolari-foodstuff.pages.dev', oja_page: 'https://oja-production.openarbiter.workers.dev/' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at sites/tundolari/tests/build.test.mjs:44:1
+✖ Oja's bridge_callers name exactly the same environment's storefront (S1-5) (0.358929ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'https://tundolari-foodstuff.pages.dev'
+  - ]
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/build.test.mjs:47:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'https://tundolari-foodstuff.pages.dev' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at sites/tundolari/tests/build.test.mjs:110:1
+✖ the production build names only production's Oja; an environment with no Oja page is still refused (0.358818ms)
+  Error: production is not configured: set oja_page in sites/tundolari/environments.json
+      at fail (file:///home/maxchichar/open-arbiter/scripts/build-tundolari.mjs:31:31)
+      at buildTundolari (file:///home/maxchichar/open-arbiter/scripts/build-tundolari.mjs:96:30)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/build.test.mjs:111:21)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+exit: 1

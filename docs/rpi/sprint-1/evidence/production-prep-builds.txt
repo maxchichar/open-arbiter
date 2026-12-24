@@ -1,0 +1,12 @@
+<scratch>/built/oja
+<scratch>/built/shop
+Oja bridge callers:
+export const BRIDGE_CALLERS = ["https://tundolari-foodstuff.pages.dev"];
+Oja arbiter:
+export const DEFAULT_ARBITER_URL = "https://open-arbiter-production.openarbiter.workers.dev";
+storefront Oja page:
+export const OJA_PAGE = "https://oja-production.openarbiter.workers.dev/";
+storefront allowed peers:
+["https://oja-production.openarbiter.workers.dev"]
+no staging address in either build
+exit: 0

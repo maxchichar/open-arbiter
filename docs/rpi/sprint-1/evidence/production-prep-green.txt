@@ -1,0 +1,16 @@
+✔ environments.json: each environment is its own Pages project, address and Oja page (1.400938ms)
+✔ Oja's bridge_callers name exactly the same environment's storefront (S1-5) (0.245605ms)
+✔ validation refuses anything but a project's own production-branch https address, and an Oja page that is not an origin (0.739708ms)
+✔ the staging build puts Oja's staging address everywhere the local one was, and nothing local is left (14.009091ms)
+✔ the production build names only production's Oja; an environment with no Oja page is still refused (9.735683ms)
+✔ deploy:tundolari deploys to the project's production branch only, with an explicit account and a production guard (0.582561ms)
+✔ check-headers follows Pages' 308 redirects and knows each site's paths (23.501534ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 820.474292
+exit: 0

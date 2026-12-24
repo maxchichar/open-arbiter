@@ -27,20 +27,27 @@ const STAGING = {
   origin: "https://tundolari-foodstuff-staging.pages.dev",
   oja_page: "https://oja-staging.openarbiter.workers.dev/",
 };
+const PRODUCTION = {
+  pages_project: "tundolari-foodstuff",
+  origin: "https://tundolari-foodstuff.pages.dev",
+  oja_page: "https://oja-production.openarbiter.workers.dev/",
+};
 const tmp = () => join(mkdtempSync(join(tmpdir(), "tundolari-build-")), "out");
 
-test("environments.json: staging is the staging Pages project; production is named but not configured yet", () => {
+test("environments.json: each environment is its own Pages project, address and Oja page", () => {
   const e = envs();
   assert.deepEqual(e.staging, STAGING);
-  assert.deepEqual(e.production, { pages_project: "tundolari-foodstuff", origin: "https://tundolari-foodstuff.pages.dev", oja_page: null });
+  assert.deepEqual(e.production, PRODUCTION);
   validateStorefrontEnvironments(e);
 });
 
-test("Oja's bridge_callers name exactly the configured storefront, and production's stays empty (S1-5)", () => {
+test("Oja's bridge_callers name exactly the same environment's storefront (S1-5)", () => {
   const e = envs(), o = oja();
   assert.deepEqual(o.staging.bridge_callers, [e.staging.origin]);
-  assert.deepEqual(o.production.bridge_callers, [], "production waits for an approved production list");
+  assert.deepEqual(o.production.bridge_callers, ["https://tundolari-foodstuff.pages.dev"]);
+  assert.deepEqual(o.production.bridge_callers, [e.production.origin]);
   assert.equal(new URL(e.staging.oja_page).origin, "https://oja-staging.openarbiter.workers.dev");
+  assert.equal(new URL(e.production.oja_page).origin, "https://oja-production.openarbiter.workers.dev");
 });
 
 test("validation refuses anything but a project's own production-branch https address, and an Oja page that is not an origin", () => {
@@ -100,8 +107,14 @@ test("the staging build puts Oja's staging address everywhere the local one was,
   assert.deepEqual(readdirSync(join(out, "runtime")).sort(), readdirSync(join(REPO, "sites/tundolari/runtime")).sort());
 });
 
-test("the production build is refused until production is configured", async () => {
-  await assert.rejects(() => buildTundolari("production", { outDir: tmp() }), /production is not configured/);
+test("the production build names only production's Oja; an environment with no Oja page is still refused", async () => {
+  const out = await buildTundolari("production", { outDir: tmp() }); // runs the tripwire: config, network, manifest, link and CSP
+  assert.match(readFileSync(join(out, "js/config.js"), "utf8"), /^export const OJA_PAGE = "https:\/\/oja-production\.openarbiter\.workers\.dev\/";$/m);
+  for (const f of files(out)) {
+    assert.doesNotMatch(readFileSync(f, "utf8"), /127\.0\.0\.1|localhost|oja-staging|tundolari-foodstuff-staging/, `${relative(out, f)} names a local or staging address`);
+  }
+  const unset = { staging: STAGING, production: { ...PRODUCTION, oja_page: null } };
+  await assert.rejects(() => buildTundolari("production", { environments: unset, outDir: tmp() }), /production is not configured/);
 });
 
 test("deploy:tundolari deploys to the project's production branch only, with an explicit account and a production guard", () => {

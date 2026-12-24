@@ -7,6 +7,6 @@
   "production": {
     "pages_project": "tundolari-foodstuff",
     "origin": "https://tundolari-foodstuff.pages.dev",
-    "oja_page": null
+    "oja_page": "https://oja-production.openarbiter.workers.dev/"
   }
 }
