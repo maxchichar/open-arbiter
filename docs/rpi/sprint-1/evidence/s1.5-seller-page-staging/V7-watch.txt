@@ -1,0 +1,787 @@
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main cross-site · 51487974885
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* check (webkit) (ID 159116417330)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  * Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* check (chromium) (ID 159116417711)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  * Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* check (firefox) (ID 159116417819)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* conformance (ID 159116418010)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ agentic-web is at the pin
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Chrome on the runner
+  * Stage 1 check on the staging storefront (exit 0 only for PASS)
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main cross-site · 51487974885
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* check (webkit) (ID 159116417330)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* check (chromium) (ID 159116417711)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* check (firefox) (ID 159116417819)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* conformance (ID 159116418010)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ agentic-web is at the pin
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Chrome on the runner
+  * Stage 1 check on the staging storefront (exit 0 only for PASS)
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main cross-site · 51487974885
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* check (webkit) (ID 159116417330)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* check (chromium) (ID 159116417711)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* check (firefox) (ID 159116417819)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+✓ conformance in 21s (ID 159116418010)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ agentic-web is at the pin
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Chrome on the runner
+  ✓ Stage 1 check on the staging storefront (exit 0 only for PASS)
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main cross-site · 51487974885
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* check (webkit) (ID 159116417330)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* check (chromium) (ID 159116417711)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* check (firefox) (ID 159116417819)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+✓ conformance in 21s (ID 159116418010)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ agentic-web is at the pin
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Chrome on the runner
+  ✓ Stage 1 check on the staging storefront (exit 0 only for PASS)
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main cross-site · 51487974885
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* check (webkit) (ID 159116417330)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* check (chromium) (ID 159116417711)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* check (firefox) (ID 159116417819)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  ✓ Playwright and the browser
+  ✓ build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+✓ conformance in 21s (ID 159116418010)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ agentic-web is at the pin
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Chrome on the runner
+  ✓ Stage 1 check on the staging storefront (exit 0 only for PASS)
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main cross-site · 51487974885
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* check (webkit) (ID 159116417330)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* check (chromium) (ID 159116417711)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* check (firefox) (ID 159116417819)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  ✓ Playwright and the browser
+  ✓ build both staging sites locally (the expected _headers)
+  ✓ two-site check on the deployed staging sites
+  ✓ Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+✓ conformance in 21s (ID 159116418010)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ agentic-web is at the pin
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Chrome on the runner
+  ✓ Stage 1 check on the staging storefront (exit 0 only for PASS)
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main cross-site · 51487974885
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* check (webkit) (ID 159116417330)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* check (chromium) (ID 159116417711)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+✓ check (firefox) in 42s (ID 159116417819)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  ✓ Playwright and the browser
+  ✓ build both staging sites locally (the expected _headers)
+  ✓ two-site check on the deployed staging sites
+  ✓ Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ conformance in 21s (ID 159116418010)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ agentic-web is at the pin
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Chrome on the runner
+  ✓ Stage 1 check on the staging storefront (exit 0 only for PASS)
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main cross-site · 51487974885
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* check (webkit) (ID 159116417330)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* check (chromium) (ID 159116417711)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+✓ check (firefox) in 42s (ID 159116417819)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  ✓ Playwright and the browser
+  ✓ build both staging sites locally (the expected _headers)
+  ✓ two-site check on the deployed staging sites
+  ✓ Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ conformance in 21s (ID 159116418010)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ agentic-web is at the pin
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Chrome on the runner
+  ✓ Stage 1 check on the staging storefront (exit 0 only for PASS)
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main cross-site · 51487974885
+Triggered via workflow_dispatch about 1 minute ago
+
+JOBS
+* check (webkit) (ID 159116417330)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* check (chromium) (ID 159116417711)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+✓ check (firefox) in 42s (ID 159116417819)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  ✓ Playwright and the browser
+  ✓ build both staging sites locally (the expected _headers)
+  ✓ two-site check on the deployed staging sites
+  ✓ Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ conformance in 21s (ID 159116418010)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ agentic-web is at the pin
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Chrome on the runner
+  ✓ Stage 1 check on the staging storefront (exit 0 only for PASS)
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main cross-site · 51487974885
+Triggered via workflow_dispatch about 1 minute ago
+
+JOBS
+* check (webkit) (ID 159116417330)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* check (chromium) (ID 159116417711)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+✓ check (firefox) in 42s (ID 159116417819)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  ✓ Playwright and the browser
+  ✓ build both staging sites locally (the expected _headers)
+  ✓ two-site check on the deployed staging sites
+  ✓ Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ conformance in 21s (ID 159116418010)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ agentic-web is at the pin
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Chrome on the runner
+  ✓ Stage 1 check on the staging storefront (exit 0 only for PASS)
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main cross-site · 51487974885
+Triggered via workflow_dispatch about 1 minute ago
+
+JOBS
+* check (webkit) (ID 159116417330)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* check (chromium) (ID 159116417711)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  ✓ Playwright and the browser
+  ✓ build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+✓ check (firefox) in 42s (ID 159116417819)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  ✓ Playwright and the browser
+  ✓ build both staging sites locally (the expected _headers)
+  ✓ two-site check on the deployed staging sites
+  ✓ Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ conformance in 21s (ID 159116418010)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ agentic-web is at the pin
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Chrome on the runner
+  ✓ Stage 1 check on the staging storefront (exit 0 only for PASS)
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main cross-site · 51487974885
+Triggered via workflow_dispatch about 1 minute ago
+
+JOBS
+* check (webkit) (ID 159116417330)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  * Playwright and the browser
+  * build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* check (chromium) (ID 159116417711)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  ✓ Playwright and the browser
+  ✓ build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+✓ check (firefox) in 42s (ID 159116417819)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  ✓ Playwright and the browser
+  ✓ build both staging sites locally (the expected _headers)
+  ✓ two-site check on the deployed staging sites
+  ✓ Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ conformance in 21s (ID 159116418010)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ agentic-web is at the pin
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Chrome on the runner
+  ✓ Stage 1 check on the staging storefront (exit 0 only for PASS)
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main cross-site · 51487974885
+Triggered via workflow_dispatch about 1 minute ago
+
+JOBS
+* check (webkit) (ID 159116417330)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  ✓ Playwright and the browser
+  ✓ build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* check (chromium) (ID 159116417711)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  ✓ Playwright and the browser
+  ✓ build both staging sites locally (the expected _headers)
+  * two-site check on the deployed staging sites
+  * Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+✓ check (firefox) in 42s (ID 159116417819)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  ✓ Playwright and the browser
+  ✓ build both staging sites locally (the expected _headers)
+  ✓ two-site check on the deployed staging sites
+  ✓ Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ conformance in 21s (ID 159116418010)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ agentic-web is at the pin
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Chrome on the runner
+  ✓ Stage 1 check on the staging storefront (exit 0 only for PASS)
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main cross-site · 51487974885
+Triggered via workflow_dispatch about 1 minute ago
+
+JOBS
+* check (webkit) (ID 159116417330)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  ✓ Playwright and the browser
+  ✓ build both staging sites locally (the expected _headers)
+  ✓ two-site check on the deployed staging sites
+  ✓ Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+✓ check (chromium) in 1m22s (ID 159116417711)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  ✓ Playwright and the browser
+  ✓ build both staging sites locally (the expected _headers)
+  ✓ two-site check on the deployed staging sites
+  ✓ Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ check (firefox) in 42s (ID 159116417819)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  ✓ Playwright and the browser
+  ✓ build both staging sites locally (the expected _headers)
+  ✓ two-site check on the deployed staging sites
+  ✓ Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ conformance in 21s (ID 159116418010)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ agentic-web is at the pin
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Chrome on the runner
+  ✓ Stage 1 check on the staging storefront (exit 0 only for PASS)
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ main cross-site · 51487974885
+Triggered via workflow_dispatch about 1 minute ago
+
+JOBS
+✓ check (webkit) in 1m25s (ID 159116417330)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  ✓ Playwright and the browser
+  ✓ build both staging sites locally (the expected _headers)
+  ✓ two-site check on the deployed staging sites
+  ✓ Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ check (chromium) in 1m22s (ID 159116417711)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  ✓ Playwright and the browser
+  ✓ build both staging sites locally (the expected _headers)
+  ✓ two-site check on the deployed staging sites
+  ✓ Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ check (firefox) in 42s (ID 159116417819)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Run npm ci
+  ✓ Playwright and the browser
+  ✓ build both staging sites locally (the expected _headers)
+  ✓ two-site check on the deployed staging sites
+  ✓ Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ conformance in 21s (ID 159116418010)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ agentic-web is at the pin
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Chrome on the runner
+  ✓ Stage 1 check on the staging storefront (exit 0 only for PASS)
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+exit: 0
