@@ -1,5 +1,8 @@
 // Seed the demo sellers and their sealed listings (demo-catalog.json: invented sellers, illustrative prices).
-//   node scripts/seed.mjs http://localhost:8787 <ADMIN_TOKEN> [vendor-origin-base] [--expect-unchanged]
+//   node scripts/seed.mjs http://localhost:8787 <ADMIN_TOKEN> [vendor-origin-base] [--seller-origin <seller_key>=<origin>]... [--expect-unchanged]
+// Each seller's page (its origin, which the market shows as seller_page) is vendor-origin-base, except a seller
+// named in --seller-origin, whose page is that origin (S1-6: the seller's own storefront). Leaving the flag out
+// on a later run puts the market's page back.
 // An empty ADMIN_TOKEN argument ("") takes the token from the ADMIN_TOKEN environment variable, so it is not in the process list.
 // Idempotent: run again after any failure. A seller is found by its seller_key, and its API key is made here
 // and saved to the keys file (SEED_KEYS_OUT, default .seed-keys.json, never in git) before the request, so a
@@ -66,9 +69,48 @@ export function floorSpread(askCents) {
   return { values: top - lo + 1, steps: Math.floor((top * 100) / u) - Math.floor((lo * 100) / u) + 1 };
 }
 
-/** @param fixtureFloors required: true uses the committed floors, false makes random ones */
-export async function seed({ fixtureFloors, pick, base, admin, siteBase, keysFile, fetchImpl = fetch, catalog = CATALOG, log = console.log }) {
+/** Refuses a seller_key not in the catalogue, or an address that is not a bare http(s) origin. */
+export function checkSellerOrigins(sellerOrigins, catalog = CATALOG) {
+  const known = new Set(catalog.map((s) => s.seller_key));
+  for (const [key, origin] of Object.entries(sellerOrigins)) {
+    if (!known.has(key)) throw new Error(`unknown seller_key ${key}`);
+    let u;
+    try { u = new URL(origin); } catch { throw new Error(`${key}: ${origin} is not a URL`); }
+    if (!/^https?:$/.test(u.protocol)) throw new Error(`${key}: the page must be http(s)`);
+    if (u.origin !== origin) throw new Error(`${key}: give a bare origin such as https://shop.example (no path, slash, user or query)`);
+  }
+  return sellerOrigins;
+}
+
+/** The command line: <base> [<admin>] [<site base>], then --seller-origin <seller_key>=<origin> (repeatable) and --expect-unchanged. */
+export function parseSeedArgs(argv) {
+  const pos = [], sellerOrigins = {};
+  let expectUnchanged = false;
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === "--expect-unchanged") { expectUnchanged = true; continue; }
+    if (a === "--seller-origin") {
+      const v = argv[++i], eq = v ? v.indexOf("=") : -1;
+      if (eq < 1) throw new Error("--seller-origin needs <seller_key>=<origin>");
+      const key = v.slice(0, eq);
+      if (key in sellerOrigins) throw new Error(`--seller-origin names ${key} more than once`);
+      sellerOrigins[key] = v.slice(eq + 1);
+      continue;
+    }
+    if (a.startsWith("--")) throw new Error(`unknown option ${a}`);
+    pos.push(a);
+  }
+  const [base = "http://localhost:8787", adminArg, siteBase = "http://localhost:8080"] = pos;
+  return { base, adminArg, siteBase, sellerOrigins, expectUnchanged };
+}
+
+/**
+ * @param fixtureFloors required: true uses the committed floors, false makes random ones
+ * @param sellerOrigins { <seller_key>: <origin> } for sellers whose page is not siteBase; checked before anything is sent
+ */
+export async function seed({ fixtureFloors, pick, base, admin, siteBase, sellerOrigins = {}, keysFile, fetchImpl = fetch, catalog = CATALOG, log = console.log }) {
   if (typeof fixtureFloors !== "boolean") throw new Error("fixtureFloors must be true or false");
+  checkSellerOrigins(sellerOrigins, catalog);
   const floorFor = (l, now) => {
     if (fixtureFloors) return N(l.floor);
     // Keep the floor the arbiter holds while it is still valid for this list price (mechanism 3.0.0).
@@ -95,7 +137,7 @@ export async function seed({ fixtureFloors, pick, base, admin, siteBase, keysFil
     const { api_key } = keys[s.seller_key];
     let reg;
     try {
-      reg = await call("POST", "/v1/vendors", admin, { name: s.name, origin: siteBase, seller_key: s.seller_key, api_key_hash: createHash("sha256").update(api_key).digest("hex") });
+      reg = await call("POST", "/v1/vendors", admin, { name: s.name, origin: sellerOrigins[s.seller_key] ?? siteBase, seller_key: s.seller_key, api_key_hash: createHash("sha256").update(api_key).digest("hex") });
     } catch (e) {
       // Refused: the seller exists with a key that is not in this file. Keep no useless key; restore the file.
       if (isNew && e.code === "seller_key_taken") { delete keys[s.seller_key]; save(); }
@@ -119,16 +161,16 @@ export async function seed({ fixtureFloors, pick, base, admin, siteBase, keysFil
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const args = process.argv.slice(2).filter((a) => a !== "--expect-unchanged");
-  const [base = "http://localhost:8787", adminArg, siteBase = "http://localhost:8080"] = args;
   const keysFile = process.env.SEED_KEYS_OUT || fileURLToPath(new URL("../.seed-keys.json", import.meta.url));
   try {
+    const { base, adminArg, siteBase, sellerOrigins, expectUnchanged } = parseSeedArgs(process.argv.slice(2));
     const fixtureFloors = usesFixtureFloors(base);
     console.log(`floors: ${fixtureFloors ? "committed fixtures (local or staging)" : "random, kept only by the arbiter"}`);
-    const out = await seed({ fixtureFloors, base, admin: adminArg || process.env.ADMIN_TOKEN || "dev-admin-token", siteBase, keysFile });
+    for (const [k, o] of Object.entries(sellerOrigins)) console.log(`seller page: ${k} -> ${o}`);
+    const out = await seed({ fixtureFloors, base, admin: adminArg || process.env.ADMIN_TOKEN || "dev-admin-token", siteBase, sellerOrigins, keysFile });
     console.log(`seed: ${JSON.stringify(out)}`);
     const wrote = out.sellers.created + out.sellers.updated + out.listings.created + out.listings.updated;
-    if (process.argv.includes("--expect-unchanged") && wrote) { console.error("seed: expected no change"); process.exit(1); }
+    if (expectUnchanged && wrote) { console.error("seed: expected no change"); process.exit(1); }
   } catch (e) {
     console.error(`seed: ${e.message}. What was written so far stays; fix the cause and run it again.`);
     process.exit(1);

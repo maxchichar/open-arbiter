@@ -1,0 +1,40 @@
+✔ the draw comes from crypto.getRandomValues; Math.random is never called (11.187548ms)
+✔ mechanism 3.0.0: every floor over 200,000 draws at many list prices is valid and in range (2184.460086ms)
+✔ a list price below one step has no valid floor: refused, never a floor in the cut-off step (2.012832ms)
+✔ cutoff: floors are deterministic at or below ₦499 and step-predictable at or below ₦760; no demo item is near (96.674338ms)
+✔ one seller's page points at its storefront; the others keep the market's page; one VENDOR_UPDATED, no listing writes (511.28671ms)
+✔ the same flag again writes nothing; without the flag the market's page comes back (the undo) (188.475092ms)
+✔ an unknown seller or an address that is not a bare http(s) origin is refused before anything is sent (11.329807ms)
+✔ the CLI: --seller-origin <seller_key>=<origin>, repeatable, once per seller (2.387249ms)
+✔ running the seed twice changes nothing: same rows, same keys, no new audit events (468.720209ms)
+✔ an answer lost after the seller was written: the next run finds the same seller (146.097759ms)
+✔ a changed item is updated in place; sold stock is not put back (145.239508ms)
+✔ a seller made before seller_key existed is adopted by its API key and renamed, not duplicated (102.89682ms)
+{
+  ts: '2026-12-24T01:45:18.984Z',
+  level: 'info',
+  request_id: '4b682766a39fef9ceadabafeb5a9afe8',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 200,
+  code: null,
+  duration_ms: 13
+}
+✔ the database allows one seller per seller_key: another API key is refused, concurrent creates make one row (37.138299ms)
+✔ a lost keys file stops the seed before it changes anything (56.044936ms)
+✔ the demo catalogue has invented sellers and no reviews, ratings or testimonials (1.068238ms)
+✔ committed floors go only to a local or the staging arbiter; any other address gets random ones (5.777061ms)
+✔ production floors: random, in range, kept on a second run, and never printed or saved (156.823124ms)
+✔ two production seeds do not share floors; a price cut below the old floor makes a new one (109.515109ms)
+✔ the sample request still gets two offers when every random floor is at the top of the range (52.120323ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2571.214265
+exit: 0
