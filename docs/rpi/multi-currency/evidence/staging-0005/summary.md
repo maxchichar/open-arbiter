@@ -38,3 +38,14 @@ State left on staging:
 - the chain verifies.
 
 Nothing was rolled back.
+
+## Rerun of M11 to M13 from `5d277ad` (#39's merge commit, CI green), owner-approved, 24 Dec
+
+| Step | Result |
+| --- | --- |
+| R0 | HEAD = origin/main = `5d277ad5a549908fcad87d3bc0831146ffdc1874`, clean |
+| M11 | dist built (exit 0); browser check **OK**, exit 0, 0 CSP violations. Manual: garri ×2 within 1371 h, Zuvaleko Grains ₦94,400 and Tundolari Foodstuff ₦96,000 (= baseline), receipt `rct_T4Mnsr0fBKwWqa-M` "Signature verified". Agent: rice ×2 within 860 h, Tundolari ₦166,400 and Okapemi ₦169,600 (= baseline), plus Zuvaleko Grains ₦163,200 (it delivers in 72 h, so it qualifies from 72 h); the cheapest was accepted, receipt `rct_v_1WoCDebTJ2qMmu` |
+| M12 | both receipts: `mechanism.version` 4.0.0 with currencies EUR, NGN, USD and USDC; `currency` NGN; `key_id` `07b28474641bdfb3` (= M2's kid). Full verify `ok`, `done`, 132 events (124 + 2 deals × 4) |
+| M13 | conformance run 51521523298 on `5d277ad`: success. Staging Oja "2 agents: oja_steward, oja_dealer", Result PASS; production Oja "1 agent: oja_steward", Result PASS (unchanged) |
+
+The staging list M0 to M13 passed. Staging's arbiter runs `72509ca` (mechanism 4.0.0) on migration 0005, Worker version `136d09d4-1ef8-465d-aa96-cd0bdcd50002`. Rollback (R3a U3) target stays `e5974407-774f-4b3a-b47e-09f097f1c898`.

@@ -1,0 +1,68 @@
+{
+  "receipt": {
+    "audit_hash": "95b2baaaec3fcb54db91386764e4661ad065bdc5f3d710ec2404734890bfbcce",
+    "caller_origin": "https://oja-staging.openarbiter.workers.dev",
+    "currency": "NGN",
+    "delivery_hours": 48,
+    "grid_step_cents": 160000,
+    "issued_at": 1798091535,
+    "item": {
+      "quantity": 2,
+      "sku": "garri-ijebu-50kg",
+      "title": "White garri, 50 kg bag",
+      "unit": "bag"
+    },
+    "list_total_cents": 10000000,
+    "mandate_id": "man_1eR9uvY8vQos_6ln",
+    "mechanism": {
+      "buyer_weight": "1/2",
+      "currencies": {
+        "EUR": {
+          "decimals": 2,
+          "grid_base": 1,
+          "id": "iso4217:EUR",
+          "max_amount": 1000000000
+        },
+        "NGN": {
+          "decimals": 2,
+          "grid_base": 10000,
+          "id": "iso4217:NGN",
+          "max_amount": 1000000000
+        },
+        "USD": {
+          "decimals": 2,
+          "grid_base": 1,
+          "id": "iso4217:USD",
+          "max_amount": 1000000000
+        },
+        "USDC": {
+          "decimals": 6,
+          "grid_base": 10000,
+          "id": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "max_amount": 10000000000000
+        }
+      },
+      "grid_bps": 250,
+      "grid_rule": "pow2",
+      "name": "open-arbiter/nash-midpoint-grid",
+      "seller_weight": "1/2",
+      "tie": "buyer",
+      "version": "4.0.0"
+    },
+    "offer_id": "off_54Bhm0auNiX5zNJc",
+    "receipt_id": "rct_T4Mnsr0fBKwWqa-M",
+    "settlement": "simulated",
+    "total_cents": 9440000,
+    "type": "open-arbiter/receipt",
+    "unit_step_cents": 80000,
+    "vendor": {
+      "id": "ven_v9IzfQ7QhnF_uSLK",
+      "name": "Zuvaleko Grains",
+      "origin": "https://oja-staging.openarbiter.workers.dev"
+    },
+    "version": 1
+  },
+  "signature": "cFDCFteYm07x0IMrcFLFk4_uUHx1qJFPka66JH2tksII0vtKu6gWXkM9hfEyKFlazSMgZDZQu7gYFZ0jH61NpQ",
+  "key_id": "07b28474641bdfb3"
+}
+exit: 0
