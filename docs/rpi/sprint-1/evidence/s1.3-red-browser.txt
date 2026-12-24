@@ -1,0 +1,84 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-5iMst3
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_43zCi5UY5Xvz2o3j created (3 sealed listings)
+Okapemi Provisions: ven_N9Ov6qQVVx5UDhT5 created (2 sealed listings)
+Zuvaleko Grains: ven_e_OSuox2BwvcjcTh created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":8,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_43zCi5UY5Xvz2o3j unchanged (3 sealed listings)
+Okapemi Provisions: ven_N9Ov6qQVVx5UDhT5 unchanged (2 sealed listings)
+Zuvaleko Grains: ven_e_OSuox2BwvcjcTh unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":8}}
+
+=== crosssite ===
+fake LLM on http://127.0.0.1:8799
+Open http://127.0.0.1:8081/
+Open http://127.0.0.1:8080/
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"website_get_shop_facts"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"oja_market"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"text"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"website_get_shop_facts"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"oja_market"}
+[chromium] storefront: Assistant connected to this page.
+[chromium] card: 🔗 Contact Oja market on your behalf? | 127.0.0.1:8080 · est. ~196 tokens | “What does Tundolari Foodstuff list today for rice: price per bag, stock and delivery time?” | Allow | Always allow | Decline
+[chromium] after Decline: Oja did not answer: The user declined to contact 127.0.0.1:8080. Proceed without it and note that to the user.. Our prices are on Oja: http://127.0.0.1:8080/
+Traceback (most recent call last):
+  File "/home/maxchichar/open-arbiter/sites/tundolari/tests/cross_site_check.py", line 221, in <module>
+    main()
+    ~~~~^^
+  File "/home/maxchichar/open-arbiter/sites/tundolari/tests/cross_site_check.py", line 208, in main
+    failures += run(p, name)
+                ~~~^^^^^^^^^
+  File "/home/maxchichar/open-arbiter/sites/tundolari/tests/cross_site_check.py", line 170, in run
+    expect(answer).to_contain_text("From Oja:", timeout=30000)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/062483255043/scratchpad/venv/lib/python3.14/site-packages/playwright/sync_api/_generated.py", line 14994, in to_contain_text
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.to_contain_text(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        )
+        ^
+    )
+    ^
+  File "/tmp/claude-1000/s/062483255043/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/tmp/claude-1000/s/062483255043/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/assertions.py", line 306, in to_contain_text
+    await self._expect_impl(
+    ...<9 lines>...
+    )
+  File "/tmp/claude-1000/s/062483255043/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/assertions.py", line 122, in _expect_impl
+    _record_soft_or_raise(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        AssertionError(
+        ^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        self._is_soft,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-1000/s/062483255043/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_assertions.py", line 50, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to contain text 'From Oja:'
+Actual value: Oja market will open its own window, so you can check and finish this there.Opens on 127.0.0.1:8080Open Oja marketCancel 
+Call log:
+  - Expect "to_contain_text" locator("#ns-msgs .ns-msg.bot").last with timeout 30000ms
+  - waiting for locator("#ns-msgs .ns-msg.bot").last
+    23 × locator resolved to <div role="group" class="ns-msg bot ns-consent" aria-label="🔗 Contact Oja market on your behalf?">…</div>
+       - unexpected value "🔗 Contact Oja market on your behalf?127.0.0.1:8080 · est. ~196 tokens“What does Tundolari Foodstuff list today for rice: price per bag, stock and delivery time?”✓ Allowed"
+    39 × locator resolved to <div class="ns-msg bot ns-consent ns-action-window">…</div>
+       - unexpected value "Oja market will open its own window, so you can check and finish this there.Opens on 127.0.0.1:8080Open Oja marketCancel"
+
+Aria snapshot:
+- text: Oja market will open its own window, so you can check and finish this there. Opens on 127.0.0.1:8080
+- button "Open Oja market"
+- button "Cancel"
+
+harness results: {"seed":true,"crosssite":false}
+exit: 1

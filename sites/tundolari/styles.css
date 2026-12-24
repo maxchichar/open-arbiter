@@ -1,0 +1,24 @@
+:root {
+  --leaf: #166534;
+  --ink: #1c1917;
+  --paper: #f7fdf8;
+  --line: #d6e6da;
+  --ns-primary: #166534;
+  --ns-accent: #14532d;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--paper); }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+.top { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
+.demo-banner { margin: 0; padding: 6px 20px; background: var(--leaf); color: #fff; font-weight: 700; text-align: center; }
+.bar { display: flex; align-items: center; justify-content: space-between; min-height: 56px; flex-wrap: wrap; gap: 8px; }
+.brand { font-weight: 800; font-size: 1.25rem; color: var(--leaf); text-decoration: none; }
+nav a { margin-left: 18px; color: var(--ink); text-decoration: none; font-weight: 500; }
+nav a:hover, nav a:focus-visible { color: var(--leaf); text-decoration: underline; }
+.hero { padding-top: 32px; padding-bottom: 8px; }
+.hero h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.2; }
+.card { margin-top: 20px; margin-bottom: 20px; padding-top: 4px; padding-bottom: 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.button { display: inline-block; padding: 10px 16px; border-radius: 8px; background: var(--leaf); color: #fff; font-weight: 700; text-decoration: none; }
+.button:hover, .button:focus-visible { background: #14532d; }
+.assistant { margin-top: 20px; margin-bottom: 20px; }
+.foot { padding-top: 8px; padding-bottom: 32px; color: #57534e; font-size: .9rem; }

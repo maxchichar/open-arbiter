@@ -1,0 +1,30 @@
+# Cloudflare headers for the Tundolari Foodstuff storefront (Sprint 1 slice 3), from Oja's _headers.
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/tundolari_shop.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/.well-known/*
+  Access-Control-Allow-Origin: *
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
+
+# Page CSP: Oja's (invariant 13) with two changes. connect-src has Oja's origin, where the partner's
+# manifest, network and links.json load from after the visitor allows the call, and no arbiter: the
+# storefront reads the market only through Oja (S1-4). frame-src is exactly Oja's origin, for Oja's
+# action bridge, which the runtime loads in a hidden frame. Otherwise: scripts only from this origin,
+# the runtime's one <style> by hash (tests/csp.test.mjs recomputes it), the LLM providers offered in
+# the assistant's settings and their key sign-ins, Trusted Types with only the runtime's policy, and no
+# framing of this page. The browser half, 0 violations with Oja's bridge frame, is
+# tests/cross_site_check.py. Update Oja's origin per environment (slice 4 build).
+/
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src-elem 'self' 'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo='; style-src-attr 'unsafe-inline'; img-src 'self'; connect-src 'self' http://127.0.0.1:8080 https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.openai.com https://api.anthropic.com; worker-src 'self'; frame-src http://127.0.0.1:8080; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types agentify-website
+/index.html
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src-elem 'self' 'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo='; style-src-attr 'unsafe-inline'; img-src 'self'; connect-src 'self' http://127.0.0.1:8080 https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.openai.com https://api.anthropic.com; worker-src 'self'; frame-src http://127.0.0.1:8080; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types agentify-website
+# This site's own bridge shares no action (no bridge/bridge-actions.js), but stays frameable as the
+# skill asks, with this site's scripts only.
+/bridge/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; connect-src 'self' https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.openai.com https://api.anthropic.com; form-action 'none'; base-uri 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types agentify-website

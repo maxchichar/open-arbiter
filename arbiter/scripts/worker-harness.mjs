@@ -6,6 +6,10 @@
 //       browser (P1.3 CI): seed, then serve sites/oja on :8080 with the agentify skill's serve_site.mjs
 //       from $AGENTIC_WEB (a clone at the pinned commit), tests/fake-llm.mjs on :8799, and run
 //       sites/oja/tests/browser_check.py into $BROWSER_OUT. The page expects the arbiter on :8787.
+//   node arbiter/scripts/worker-harness.mjs --port 8787 crosssite
+//       crosssite (Sprint 1 slice 3): seed, then Oja on :8080 (with a request log), the Tundolari
+//       storefront on :8081 and the scripted LLM on :8799, and run sites/tundolari/tests/cross_site_check.py
+//       (BROWSERS, default "chromium firefox"; screenshots into $BROWSER_OUT if set).
 // Exits non-zero if any step fails. Every step runs even if an earlier one failed,
 // except that e2e and concurrency need seed.
 import { spawn, spawnSync } from "node:child_process";
@@ -24,7 +28,7 @@ const portArg = args.indexOf("--port");
 const fixedPort = portArg >= 0 ? Number(args[portArg + 1]) : 0;
 if (portArg >= 0 && !(Number.isInteger(fixedPort) && fixedPort > 0)) { console.error("--port needs a port number"); process.exit(2); }
 const steps = args.filter((a, i) => !a.startsWith("--") && !(portArg >= 0 && i === portArg + 1));
-const unknown = steps.filter((s) => !["seed", "e2e", "concurrency", "browser"].includes(s));
+const unknown = steps.filter((s) => !["seed", "e2e", "concurrency", "browser", "crosssite"].includes(s));
 if (unknown.length) { console.error(`unknown step(s): ${unknown.join(" ")}`); process.exit(2); }
 const want = steps.length ? steps : ["seed", "e2e", "concurrency"];
 
@@ -82,26 +86,39 @@ if (want.length) {
 if (want.includes("e2e")) results.e2e = results.seed && run("e2e", "e2e.mjs", [ADMIN]);
 if (want.includes("concurrency")) results.concurrency = results.seed && run("concurrency", "concurrency.mjs", [ADMIN]);
 if (want.includes("browser")) results.browser = results.seed && await browser();
+if (want.includes("crosssite")) results.crosssite = results.seed && await crosssite();
 
 /** Site on :8080 and the scripted LLM on :8799, then browser_check.py. Both are stopped afterwards. */
 async function browser() {
-  console.log("\n=== browser ===");
+  return withSites("browser", [["sites/oja", 8080]], "sites/oja/tests/browser_check.py", {});
+}
+
+/** Oja on :8080 (logging its requests), the storefront on :8081 and the scripted LLM, then cross_site_check.py. */
+async function crosssite() {
+  const log = join(state, "oja-requests.jsonl");
+  return withSites("crosssite", [["sites/oja", 8080, log], ["sites/tundolari", 8081]], "sites/tundolari/tests/cross_site_check.py", { OJA_LOG: log });
+}
+
+/** Start the scripted LLM and each site with the skill's serve_site.mjs, run one Python check, stop them all. */
+async function withSites(name, sites, check, env) {
+  console.log(`\n=== ${name} ===`);
   const repo = join(arbiterDir, "..");
   const aw = process.env.AGENTIC_WEB;
-  if (!aw) { console.error("browser: set AGENTIC_WEB to a clone of cognizant-ai-labs/agentic-web at the pinned commit"); return false; }
+  if (!aw) { console.error(`${name}: set AGENTIC_WEB to a clone of cognizant-ai-labs/agentic-web at the pinned commit`); return false; }
+  const serve = join(aw, "skills/agentify-website/scripts/serve_site.mjs");
   const kids = [
     spawn(process.execPath, [join(repo, "sites/oja/tests/fake-llm.mjs"), "8799"], { stdio: "inherit", detached: true }),
-    spawn(process.execPath, [join(aw, "skills/agentify-website/scripts/serve_site.mjs"), join(repo, "sites/oja"), "--host", "127.0.0.1", "--port", "8080"], { stdio: "inherit", detached: true }),
+    ...sites.map(([dir, port, log]) => spawn(process.execPath, [serve, join(repo, dir), "--host", "127.0.0.1", "--port", String(port), ...(log ? ["--log", log] : [])], { stdio: "inherit", detached: true })),
   ];
   try {
-    for (const url of ["http://127.0.0.1:8799/", "http://127.0.0.1:8080/"]) {
+    for (const url of ["http://127.0.0.1:8799/", ...sites.map(([, port]) => `http://127.0.0.1:${port}/`)]) {
       let ok = false;
       for (let i = 0; i < 60 && !ok; i++) { try { await fetch(url); ok = true; } catch { await new Promise((r) => setTimeout(r, 250)); } }
-      if (!ok) { console.error(`browser: ${url} did not start`); return false; }
+      if (!ok) { console.error(`${name}: ${url} did not start`); return false; }
     }
     const out = process.env.BROWSER_OUT; // screenshots only when asked for; CI asks for none
-    const r = spawnSync("python3", [join(repo, "sites/oja/tests/browser_check.py"), ...(out ? [out] : [])], { stdio: "inherit", env: process.env });
-    if (out) console.log(`browser: screenshots in ${out}`);
+    const r = spawnSync("python3", [join(repo, check), ...(out ? [out] : [])], { stdio: "inherit", env: { ...process.env, ...env } });
+    if (out) console.log(`${name}: screenshots in ${out}`);
     return r.status === 0;
   } finally {
     for (const k of kids) { try { process.kill(-k.pid, "SIGTERM"); } catch { /* gone */ } }

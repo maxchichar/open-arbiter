@@ -1,0 +1,79 @@
+{
+  "brand": "Tundolari Foodstuff Assistant",
+  "networks": [
+    {
+      "name": "tundolari_shop",
+      "front_man": "tundolari_assistant",
+      "hocon": "./tundolari_shop.network.json",
+      "description": "Ask what Tundolari Foodstuff sells and how to buy, and, with your agreement, ask Oja for today's prices and stock.",
+      "tags": [
+        "agentified-website",
+        "commerce",
+        "storefront"
+      ],
+      "sample_queries": [
+        "What do you sell, and where do you deliver?",
+        "What is your rice price on Oja today?",
+        "How do I buy two bags of beans?",
+        "Can I pay you by bank transfer here?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8080"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner site in allowed_peers, Oja (the market this seller sells on), after the visitor agrees on a card. Local agents and one read-only page action otherwise."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "tundolari_shop",
+    "front_man": "tundolari_assistant",
+    "available": false,
+    "reason": "This site is static; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#166534"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "tundolari_shop",
+        "front_man": "tundolari_assistant",
+        "aliases": [
+          "tundolari_shop",
+          "tundolari_assistant"
+        ],
+        "url": "tundolari_shop"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_shop_facts"
+    ]
+  }
+}

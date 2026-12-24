@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tundolari Foodstuff: rice, beans and garri in Lagos (demo storefront)</title>
+  <meta name="description" content="Tundolari Foodstuff, a demo Lagos foodstuff seller. Live prices and buying are on Oja, the fair-price market it sells on.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="js/shop.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <p class="demo-banner" role="note">Demo: no real payment</p>
+    <div class="wrap bar">
+      <a class="brand" href="./">Tundolari Foodstuff</a>
+      <nav aria-label="Sections">
+        <a href="#shop">What we sell</a>
+        <a href="#buy">How to buy</a>
+        <a href="#assistant">Ask us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <h1>Good rice, beans and garri, by the bag.</h1>
+      <p>A Lagos foodstuff seller. This is a demo storefront: no real goods, orders or payments.</p>
+    </section>
+
+    <section id="shop" class="wrap card" aria-labelledby="shop-heading">
+      <h2 id="shop-heading">What we sell</h2>
+      <ul id="shop-sells">
+        <li>Local parboiled rice, in 50 kg bags</li>
+        <li>Oloyin honey beans, in 50 kg bags</li>
+        <li>Ijebu garri, in 50 kg bags</li>
+      </ul>
+      <p><strong>Delivery:</strong> <span id="shop-delivery">Within Lagos. The delivery time for each item is listed on Oja.</span></p>
+      <p><strong>Contact:</strong> <span id="shop-contact">This demo seller has no phone line or email. Deals and receipts are on Oja.</span></p>
+    </section>
+
+    <section id="buy" class="wrap card" aria-labelledby="buy-heading">
+      <h2 id="buy-heading">How to buy</h2>
+      <p>We sell on Oja, a fair-price market. Live prices and stock are on Oja, and you buy there: you seal your maximum on Oja's page and confirm the deal. This page takes no orders.</p>
+      <p><a id="oja-link" href="http://127.0.0.1:8080/" class="button">See our prices on Oja</a></p>
+    </section>
+
+    <section id="assistant" class="assistant wrap" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Tundolari Foodstuff</h2>
+      <p>Ask what we sell and how to buy. With your agreement, the assistant also asks Oja for today's prices and stock; it cannot buy or negotiate for you.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Before the assistant asks Oja, a card shows you the request, and nothing is sent to Oja unless you allow it. Oja's assistant then runs in this page on your own key.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Demo storefront for the Open Agentic Web Challenge. Prices are illustrative; settlement on Oja is simulated.</p>
+  </footer>
+</body>
+</html>

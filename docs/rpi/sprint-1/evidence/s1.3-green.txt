@@ -1,0 +1,32 @@
+✔ network is valid, has no demo mode and keeps its grounding and partner rules (14.570558ms)
+✔ agentTools are local-only page actions or shared bridge actions, with no TODO left (9.367696ms)
+✔ a shared write lists exact callers, never "*" (2.031455ms)
+✔ front agent reads page state through a website tool (25.019615ms)
+ℹ Each model call sends 6515 characters of system prompt and 1377 of tool definitions.
+✔ the page has no template text left (3.688524ms)
+✔ the consent card gets focus, and focus then returns to the chat (1.685021ms)
+✔ a visitor typing in the page's form keeps focus when a consent card appears (0.487911ms)
+✔ the chat asks for a key only when the site needs one from the visitor (0.293514ms)
+✔ every page gets the same CSP, strict for scripts and locked down elsewhere (20.59897ms)
+✔ frame-src is exactly Oja (its bridge frame); connect-src is Oja's page CSP set with Oja in place of the arbiter (113.244749ms)
+✔ the bridge can be framed but runs only this site's scripts, with Trusted Types (0.697757ms)
+✔ the public agent files send CORS *, and the coded-tool worker keeps the skill's CSP (0.51922ms)
+✔ the storefront's HTML has no inline script, event handler or style attribute (2.185577ms)
+✔ runtime/ is exactly the locked upstream copy Oja uses: same files, same bytes (34.52948ms)
+✔ config: Oja's page and network are the local Oja, on another site than the storefront (8.88787ms)
+✔ the network has one front agent that reads the shop and asks Oja, and nothing else (2.170027ms)
+✔ the manifest allows only Oja as a peer, keeps the policy closed and shares nothing over its bridge (4.915961ms)
+✔ the front agent keeps upstream's partner rules and adds: never a price limit (5.100089ms)
+✔ get_shop_facts returns the page's own facts and Oja's link, and changes nothing (17.416431ms)
+✔ the page links to Oja at the address the read returns (3.693533ms)
+✔ the storefront never reads the arbiter itself (S1-4): no arbiter address or API path in its files (17.12986ms)
+✔ the storefront's own code has no HTML, eval or worker sink (14.847512ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 444.377527
+exit: 0

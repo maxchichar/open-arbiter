@@ -1,5 +1,6 @@
 // A scripted OpenAI-compatible LLM for browser tests: no key, no network, deterministic.
-// It plays Oja's two agents: the front agent delegates, the dealer negotiates, then accepts.
+// It plays Oja's two agents (the front agent delegates, the dealer negotiates, then accepts) and the
+// Tundolari storefront's agent, which asks Oja as a partner (Sprint 1 slice 3).
 //   node tests/fake-llm.mjs [port]
 import http from "node:http";
 
@@ -18,6 +19,29 @@ function decide(messages, tools) {
   const called = (name) => messages.slice(messages.lastIndexOf(userTurns[userTurns.length - 1])).some((m) => (m.tool_calls || []).some((c) => c.function.name === name));
   const call = (name, args) => ({ tool: { name, args } });
   const openOffer = (text) => (text.match(/"offer_id":\s*"(off_[\w-]+)"[^}]*?"state":\s*"OPEN"/) || text.match(/(off_[\w-]+)/) || [])[1];
+
+  // Sprint 1 slice 3: the Tundolari storefront's agent, offered the partner tool oja_market. It reads the
+  // shop's facts, asks Oja (after the visitor's card) for today's rice listing, and passes the answer on.
+  if (tools.includes("oja_market")) {
+    if (!called("website_get_shop_facts")) return call("website_get_shop_facts", {});
+    const ojaPage = (toolsSinceUser.map((t) => t.content).join("\n").match(/"oja_page":\s*"([^"]+)"/) || [])[1] || "(no link)";
+    if (!/price|today|stock/i.test(lastUser)) return { text: `We sell rice, beans and garri in 50 kg bags. Prices and buying are on Oja: ${ojaPage}` };
+    if (!called("oja_market")) return call("oja_market", { request: "What does Tundolari Foodstuff list today for rice: price per bag, stock and delivery time?" });
+    let answer = String(last.content);
+    try { answer = JSON.parse(answer).text ?? answer; } catch {}
+    if (!answer || /^(The user declined|Skipped|Error from)/.test(answer)) return { text: `Oja did not answer: ${answer.slice(0, 90) || "(empty)"}. Our prices are on Oja: ${ojaPage}` };
+    return { text: `From Oja: ${answer} Buy there: ${ojaPage}` };
+  }
+  // Oja's front agent when the storefront calls it (a partner run: only the bridge's shared reads).
+  if (tools.includes("oja_dealer") && /list today/i.test(lastUser)) {
+    if (!called("website_get_market_state")) return call("website_get_market_state", {});
+    const state = toolsSinceUser.map((t) => t.content).join("\n");
+    const page = (state.match(/"oja_page":\s*"([^"]+)"/) || [])[1] || "(no link)";
+    const rice = [...state.matchAll(/\{[^{}]*"seller":\s*"Tundolari Foodstuff"[^{}]*\}/g)].map((m) => m[0]).find((x) => /"sku":\s*"rice-50kg"/.test(x));
+    if (!rice) return { text: `Tundolari Foodstuff lists no rice on Oja today. See ${page}` };
+    const n = (k) => (rice.match(new RegExp(`"${k}":\\s*(\\w+)`)) || [])[1];
+    return { text: `Tundolari Foodstuff lists rice-50kg at NGN ${Number(n("list_price")).toLocaleString("en-US")} per bag, delivery within ${n("delivery_hours")} hours, in stock: ${n("in_stock")}. Negotiating and buying are on Oja's page: ${page}` };
+  }
 
   if (tools.includes("website_negotiate")) {
     // The dealer: its only user message is the front agent's request.
@@ -70,7 +94,7 @@ http.createServer(async (req, res) => {
   seen.push(body);
   const names = (body.tools || []).map((t) => t.function.name);
   const d = decide(body.messages, names);
-  decisions.push({ agent: names.includes("website_negotiate") ? "oja_dealer" : names.includes("oja_dealer") ? "oja_steward" : "other", decision: d.tool ? d.tool.name : "text" });
+  decisions.push({ agent: names.includes("oja_market") ? "tundolari_assistant" : names.includes("website_negotiate") ? "oja_dealer" : names.includes("oja_dealer") ? "oja_steward" : "other", decision: d.tool ? d.tool.name : "text" });
   console.log(JSON.stringify({ tools: names, decision: d.tool ? d.tool.name : "text" }));
   if (d.tool) {
     sse(res, [
