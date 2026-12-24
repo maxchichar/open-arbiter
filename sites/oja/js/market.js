@@ -2,8 +2,9 @@
 // website_* tools call the same methods, so both follow one set of rules.
 import { ArbiterClient } from "./arbiter-client.js";
 import { arbiterUrl, ARBITER_KEYS } from "./config.js";
+import { formatAmount, toMinor, receiptMoney, isCurrency, CURRENCY_DECIMALS } from "./money.js";
 
-export const naira = (n) => `₦${Number(n).toLocaleString("en-NG", { maximumFractionDigits: 2 })}`;
+export { formatAmount };
 const KEY_SOURCES = { pinned: "pinned key", "dev-jwks": "dev JWKS (unpinned)", none: "no pinned key" };
 const hours = (h) => (h < 24 ? `${h} h` : h % 24 === 0 ? `${h / 24} day${h === 24 ? "" : "s"}` : `${h} h`);
 
@@ -21,18 +22,23 @@ export class Market {
   onChange(fn) { this.listeners.add(fn); }
   emit() { for (const fn of this.listeners) fn(this); }
 
-  /** Items grouped by sku, with the lowest list price and fastest delivery. */
+  /**
+   * Items grouped by sku and currency, with the lowest list price and fastest delivery. Prices in two
+   * currencies are never compared: the same sku in USD and EUR is two items.
+   */
   items() {
     const by = new Map();
     for (const r of this.catalog) {
-      const g = by.get(r.sku) || { sku: r.sku, unit: r.unit, sellers: [] };
+      const k = `${r.sku}\u0000${r.currency}`;
+      const g = by.get(k) || { sku: r.sku, unit: r.unit, currency: r.currency, sellers: [] };
       g.sellers.push(r);
-      by.set(r.sku, g);
+      by.set(k, g);
     }
     return [...by.values()].map((g) => ({
       sku: g.sku,
       name: g.sellers[0].item,
       unit: g.unit,
+      currency: g.currency,
       sellers: g.sellers.length,
       lowest_list_price: Math.min(...g.sellers.map((s) => s.list_price)),
       fastest_delivery_hours: Math.min(...g.sellers.map((s) => s.delivery_hours)),
@@ -75,11 +81,11 @@ export class Market {
   getState() {
     return {
       arbiter: this.client.baseUrl,
-      how_prices_work: "Each seller has sealed a lowest price; the buyer seals a highest total. The arbiter (deterministic code, not an AI) offers the midpoint of the overlap, capped at list price and placed on a price step of ₦100, ₦200, ₦400 … per unit (the largest at most 2.5% of the list price), or reports no agreement. Neither limit is shown; an agreed price narrows each to one price step. Offers last 15 minutes. Each set of terms (item, quantity, deadline, sellers) can be negotiated once, and at most 3 times per item per day.",
+      how_prices_work: "Each seller has sealed a lowest price; the buyer seals a highest total. The arbiter (deterministic code, not an AI) offers the midpoint of the overlap, capped at list price and placed on a price step per unit of the item's currency (₦100, ₦200, ₦400 … for NGN; 1, 2, 4 … cents for USD, EUR and USDC; the largest at most 2.5% of the list price), or reports no agreement. Every amount is in its item's currency (see currency); there are no exchange rates, so a negotiation is in one currency. Neither limit is shown; an agreed price narrows each to one price step. Offers last 15 minutes. Each set of terms (item, quantity, deadline, sellers) can be negotiated once, and at most 3 times per item per day.",
       catalog_error: this.catalogError,
       catalog: this.catalog.map((r) => ({
         sku: r.sku, item: r.item, unit: r.unit, seller_id: r.vendor_id, seller: r.vendor_name, seller_page: r.vendor_origin,
-        list_price: r.list_price, currency: r.currency, delivery_hours: r.delivery_hours, in_stock: r.in_stock,
+        list_price: r.list_price, currency: r.currency, currency_decimals: r.currency_decimals ?? CURRENCY_DECIMALS[r.currency], delivery_hours: r.delivery_hours, in_stock: r.in_stock,
       })),
       negotiations: this.negotiations.map((n) => this.#publicNegotiation(n)),
       receipts: this.receipts.map((r) => this.#publicReceipt(r)),
@@ -90,13 +96,13 @@ export class Market {
     const now = Date.now();
     return {
       mandate_id: n.mandate_id,
-      terms: { sku: n.terms.sku, quantity: n.terms.quantity, deliver_within_hours: n.terms.deliverWithinHours, sellers: n.terms.vendorIds || "all" },
+      terms: { sku: n.terms.sku, quantity: n.terms.quantity, currency: n.terms.currency, deliver_within_hours: n.terms.deliverWithinHours, sellers: n.terms.vendorIds || "all" },
       state: n.outcome.state,
       agreement: n.outcome.agreement,
       message: n.outcome.message,
       offers: n.outcome.offers.map((o) => ({
         offer_id: o.offer_id, seller: o.vendor_name, seller_page: o.vendor_origin, item: o.item, quantity: o.quantity,
-        total: o.total, list_total: o.list_total, saving: o.saving, delivery_hours: o.delivery_hours,
+        currency: o.currency, total: o.total, list_total: o.list_total, saving: o.saving, delivery_hours: o.delivery_hours,
         state: this.unknownOffers.has(o.offer_id) ? "UNKNOWN" : o.state === "OPEN" && Date.parse(o.expires_at) <= now ? "EXPIRED" : o.state, expires_at: o.expires_at,
       })),
       receipt_id: n.outcome.receipt_id,
@@ -104,31 +110,53 @@ export class Market {
   }
 
   #publicReceipt(r) {
+    const money = receiptMoney(r.receipt);
     return {
       receipt_id: r.receipt.receipt_id, seller: r.receipt.vendor.name, item: r.receipt.item.title, quantity: r.receipt.item.quantity,
-      total: r.receipt.total_cents / 100, list_total: r.receipt.list_total_cents / 100, delivery_hours: r.receipt.delivery_hours,
+      currency: money.currency, currency_decimals: money.decimals,
+      total: money.total, list_total: money.list_total, delivery_hours: r.receipt.delivery_hours,
       settlement: r.receipt.settlement, signature_verified_in_browser: r.verified, verified_with: KEY_SOURCES[r.key_source] ?? "not checked",
     };
   }
 
   // ---------- negotiate ----------
-  checkNegotiation({ sku, quantity, max_total, deliver_within_hours, seller_ids }) {
-    const rows = this.catalog.filter((r) => r.sku === sku);
-    if (!rows.length) return { ok: false, reason: `No seller lists "${sku}". Pick an item from the catalogue.`, field: "sku" };
+  /**
+   * The negotiation's currency: the one named, or the item's when it is listed in only one. An sku
+   * listed in several currencies needs the visitor to choose (there are no exchange rates).
+   */
+  #currencyFor(sku, currency) {
+    const listed = [...new Set(this.catalog.filter((r) => r.sku === sku).map((r) => r.currency))].sort();
+    if (currency !== undefined) {
+      if (!isCurrency(currency) || !listed.includes(currency)) return { ok: false, reason: `"${sku}" is listed in ${listed.join(" and ")}, not ${currency}.`, field: "currency" };
+      return { ok: true, currency };
+    }
+    if (listed.length > 1) return { ok: false, reason: `"${sku}" is listed in ${listed.join(" and ")}. Ask the visitor which currency to negotiate in: prices in different currencies are never compared or converted.`, field: "currency" };
+    return { ok: true, currency: listed[0] };
+  }
+
+  checkNegotiation({ sku, quantity, max_total, deliver_within_hours, seller_ids, currency: named }) {
+    const listed = this.catalog.filter((r) => r.sku === sku);
+    if (!listed.length) return { ok: false, reason: `No seller lists "${sku}". Pick an item from the catalogue.`, field: "sku" };
+    const cur = this.#currencyFor(sku, named);
+    if (!cur.ok) return cur;
+    const { currency } = cur;
+    const rows = listed.filter((r) => r.currency === currency);
     if (!Number.isInteger(quantity) || quantity < 1) return { ok: false, reason: "Quantity must be a whole number of at least 1.", field: "quantity" };
-    if (!(max_total > 0)) return { ok: false, reason: "Give the most you will pay in total, in naira.", field: "max_total" };
+    if (!(max_total > 0)) return { ok: false, reason: `Give the most you will pay in total, in ${currency}.`, field: "max_total" };
+    if (toMinor(max_total, currency) === null) return { ok: false, reason: `Give the maximum in ${currency} with at most ${CURRENCY_DECIMALS[currency]} decimal places.`, field: "max_total" };
     if (!Number.isInteger(deliver_within_hours) || deliver_within_hours < 0) return { ok: false, reason: "Give a delivery deadline in whole hours.", field: "deliver_within_hours" };
-    if (seller_ids && seller_ids.some((id) => !rows.some((r) => r.vendor_id === id))) return { ok: false, reason: "One of the chosen sellers does not list this item.", field: "seller_ids" };
+    if (seller_ids && seller_ids.some((id) => !rows.some((r) => r.vendor_id === id))) return { ok: false, reason: `One of the chosen sellers does not list this item in ${currency}.`, field: "seller_ids" };
     const pool = seller_ids && seller_ids.length ? rows.filter((r) => seller_ids.includes(r.vendor_id)) : rows;
     const cheapestList = Math.min(...pool.map((r) => r.list_price)) * quantity;
     return {
       ok: true,
+      currency,
       details: {
         Item: `${quantity} × ${rows[0].unit} of ${rows[0].item.split(",")[0].toLowerCase()} (${sku})`,
-        "Your sealed maximum": `${naira(max_total)} in total (sellers never see it)`,
+        "Your sealed maximum": `${formatAmount(max_total, currency)} in total (sellers never see it)`,
         "Deliver within": hours(deliver_within_hours),
         Sellers: pool.map((r) => r.vendor_name).join(", "),
-        "Lowest list price": naira(cheapestList),
+        "Lowest list price": formatAmount(cheapestList, currency),
         Note: "These terms can be negotiated once. Asking again with only a different maximum is refused.",
       },
     };
@@ -137,7 +165,7 @@ export class Market {
   async negotiate(args) {
     const check = this.checkNegotiation(args);
     if (!check.ok) return check;
-    const terms = { sku: args.sku, quantity: args.quantity, maxTotal: args.max_total, deliverWithinHours: args.deliver_within_hours, vendorIds: args.seller_ids };
+    const terms = { sku: args.sku, quantity: args.quantity, currency: check.currency, maxTotal: args.max_total, deliverWithinHours: args.deliver_within_hours, vendorIds: args.seller_ids };
     const r = await this.client.negotiate(terms);
     if (!r.ok) return r;
     const { maxTotal, ...kept } = terms; // the budget is not kept on the page
@@ -168,7 +196,7 @@ export class Market {
       details: {
         Seller: o.vendor_name,
         Item: `${o.quantity} × ${o.item}`,
-        Price: `${naira(o.total)} (list ${naira(o.list_total)}, you save ${naira(o.saving)})`,
+        Price: `${formatAmount(o.total, o.currency)} (list ${formatAmount(o.list_total, o.currency)}, you save ${formatAmount(o.saving, o.currency)})`,
         Delivery: `within ${hours(o.delivery_hours)}`,
         Settlement: "Simulated in this demo: no money moves.",
       },
@@ -211,7 +239,12 @@ export class Market {
     if (!r.ok) return r;
     const v = await this.client.verify(r);
     if (!v.ok) return v;
-    return { ok: true, receipt_id, valid: v.valid, verified_with: KEY_SOURCES[v.key_source], seller: r.receipt.vendor.name, total: r.receipt.total_cents / 100, item: r.receipt.item.title, quantity: r.receipt.item.quantity, issued_at: new Date(r.receipt.issued_at * 1000).toISOString() };
+    const money = receiptMoney(r.receipt);
+    return {
+      ok: true, receipt_id, valid: v.valid, verified_with: KEY_SOURCES[v.key_source], seller: r.receipt.vendor.name,
+      currency: money.currency, currency_id: money.currency_id, currency_decimals: money.decimals, total: money.total,
+      item: r.receipt.item.title, quantity: r.receipt.item.quantity, issued_at: new Date(r.receipt.issued_at * 1000).toISOString(),
+    };
   }
 }
 

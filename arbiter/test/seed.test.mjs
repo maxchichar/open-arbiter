@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 import worker from "../src/index.js";
-import { seed, usesFixtureFloors, CATALOG, FLOOR_RANGE } from "../scripts/seed.mjs";
+import { seed, usesFixtureFloors, minorOf, CATALOG, FLOOR_RANGE } from "../scripts/seed.mjs";
 import { maxFloor } from "../src/mechanism.js";
 import { memoryD1 } from "./sqlite-d1.mjs";
 import { captureLogs } from "./log-capture.mjs";
@@ -103,12 +103,12 @@ test("the demo catalogue has invented sellers and no reviews, ratings or testimo
   assert.deepEqual(CATALOG.map((s) => s.name), ["Tundolari Foodstuff", "Okapemi Provisions", "Zuvaleko Grains"]);
   for (const s of CATALOG) {
     assert.deepEqual(Object.keys(s), ["seller_key", "name", "listings"]);
-    for (const l of s.listings) assert.deepEqual(Object.keys(l), ["sku", "title", "unit", "ask", "floor", "delivery_hours", "stock"]);
+    for (const l of s.listings) assert.deepEqual(Object.keys(l).filter((k) => k !== "currency"), ["sku", "title", "unit", "ask", "floor", "delivery_hours", "stock"]);
   }
 });
 
 const PRODUCTION = "https://open-arbiter-production.openarbiter.workers.dev";
-const committed = new Map(CATALOG.flatMap((s) => s.listings.map((l) => [`${s.name}/${l.sku}`, l.floor * 100])));
+const committed = new Map(CATALOG.flatMap((s) => s.listings.map((l) => [`${s.name}/${l.sku}`, minorOf(l.floor, l.currency ?? "NGN")])));
 
 test("committed floors go only to a local or the staging arbiter; any other address gets random ones", () => {
   for (const base of ["http://localhost:8787", "http://127.0.0.1:8787", "http://[::1]:8787", "https://open-arbiter-staging.openarbiter.workers.dev"]) assert.equal(usesFixtureFloors(base), true, base);
@@ -120,12 +120,12 @@ test("production floors: random, in range, kept on a second run, and never print
   const lines = [];
   const run = (over) => s.run({ fixtureFloors: usesFixtureFloors(PRODUCTION), log: (x) => lines.push(x), ...over });
   lines.push(JSON.stringify(await run()));
-  const rows = () => s.DB.raw.prepare("SELECT v.name || '/' || l.sku AS id, l.ask_cents, l.floor_cents FROM listings l JOIN vendors v ON v.id = l.vendor_id ORDER BY id").all().map((r) => ({ ...r }));
+  const rows = () => s.DB.raw.prepare("SELECT v.name || '/' || l.sku AS id, l.currency, l.ask_cents, l.floor_cents FROM listings l JOIN vendors v ON v.id = l.vendor_id ORDER BY id").all().map((r) => ({ ...r }));
   const first = rows();
   assert.equal(first.length, items);
   assert.ok(first.some((r) => r.floor_cents !== committed.get(r.id)));
   for (const r of first) {
-    assert.ok(r.floor_cents >= r.ask_cents * FLOOR_RANGE[0] && r.floor_cents <= r.ask_cents * FLOOR_RANGE[1] && r.floor_cents <= maxFloor(r.ask_cents, { currency: "NGN" }), r.id);
+    assert.ok(r.floor_cents >= r.ask_cents * FLOOR_RANGE[0] && r.floor_cents <= r.ask_cents * FLOOR_RANGE[1] && r.floor_cents <= maxFloor(r.ask_cents, { currency: r.currency }), r.id);
   }
   const before = s.dump();
   lines.push(JSON.stringify(await run()));
@@ -139,7 +139,12 @@ test("production floors: random, in range, kept on a second run, and never print
   const other = setup(t);
   await assert.rejects(run({ fetchImpl: async (u, i) => (i.method === "PUT" ? refuse(u, i) : other.fetchImpl(u, i)), keysFile: other.keysFile }), (e) => { lines.push(String(e.stack)); return true; });
   const text = `${lines.join("\n")}\n${readFileSync(s.keysFile, "utf8")}${JSON.stringify(s.dump().events)}`;
-  for (const r of first) assert.ok(!text.includes(String(r.floor_cents)) && !text.includes(`"${r.floor_cents / 100}"`), "a floor was printed, saved or put in an event");
+  // A floor as a number of its own (not inside a hex hash or a longer number), in minor or major units.
+  const asNumber = (v) => new RegExp(`(?<![0-9a-f.])${String(v).replace(".", "\\.")}(?![0-9a-f])`);
+  for (const r of first) {
+    const major = r.floor_cents / { NGN: 100, USD: 100, EUR: 100, USDC: 1_000_000 }[r.currency];
+    assert.ok(!asNumber(r.floor_cents).test(text) && !asNumber(major).test(text), `${r.id}: a floor was printed, saved or put in an event`);
+  }
 });
 
 test("two production seeds do not share floors; a price cut below the old floor makes a new one", async (t) => {
@@ -159,4 +164,12 @@ test("the sample request still gets two offers when every random floor is at the
   const post = async (path, token, body) => (await s.fetchImpl(`https://arb.test${path}`, { method: "POST", headers: token ? { authorization: `Bearer ${token}` } : {}, body: JSON.stringify(body ?? {}) })).json();
   const m = await post("/v1/mandates", null, { sku: "rice-50kg", quantity: 2, max_total_cents: 17000000, deliver_within_hours: 48 });
   assert.equal((await post(`/v1/mandates/${m.mandate_id}/resolve`, m.buyer_token)).offers.length, 2);
+});
+
+test("the export listings are stored in their own currency, in exact minor units", async (t) => {
+  const s = setup(t);
+  await s.run();
+  const got = s.DB.raw.prepare("SELECT currency, ask_cents FROM listings WHERE currency != 'NGN' ORDER BY currency").all().map((r) => [r.currency, r.ask_cents]);
+  assert.deepEqual(got, [["USD", 4_500], ["USDC", 12_500_000]]);
+  assert.equal((await s.run()).listings.unchanged, items, "a second run changes nothing, other currencies included");
 });

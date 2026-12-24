@@ -1,6 +1,6 @@
 # ADR 0007: Multi-currency (NGN, USD, EUR, USDC), mechanism 4.0.0
 
-- **Status:** accepted, 2026-12-24 (owner's decisions MC1 to MC6 on `docs/rpi/multi-currency/research-plan.md`). Slice 1 (the mechanism) and slice 2 (migration 0005, the database rules, the rollback test) are implemented; slices 3 to 7 are planned there.
+- **Status:** accepted, 2026-12-24 (owner's decisions MC1 to MC6 on `docs/rpi/multi-currency/research-plan.md`). Slice 1 (the mechanism), slice 2 (migration 0005, the database rules, the rollback test), 3a (the API: mandate currency, receipts version 2) and 3b (Oja, the bridge, the network, the demo listings) are implemented; the staging and production lists are planned there.
 - **Code:** `arbiter/src/mechanism.js` (`MECHANISM.currencies`, `currencyOf`, `unitStep(ask, { currency })`, `maxFloor(ask, { currency })`, `checkListing`, `checkMandate`, `termsKey`, `resolve`)
 - **Database:** `arbiter/migrations/0005_currency.sql` (triggers `listings_currency_known`, `listings_currency_fixed`, `mandates_currency_known`, `mandates_currency_fixed`, `offers_currency_matches`, `offers_currency_fixed`).
 - **Tests:** `arbiter/test/mechanism-currency.test.mjs`, `arbiter/test/cross-currency.test.mjs`, `arbiter/test/migration-0005.test.mjs`, `arbiter/test/m2/rollback-0005.test.mjs`; the 3.0.0 oracle is `arbiter/test/fixtures/mechanism-3.0.0.mjs`.

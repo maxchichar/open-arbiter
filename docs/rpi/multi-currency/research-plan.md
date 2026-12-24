@@ -1,4 +1,4 @@
-# Multi-currency (NGN, USD, EUR, USDC): research and plan (decisions taken 24 Dec; slices 1 and 2 implemented)
+# Multi-currency (NGN, USD, EUR, USDC): research and plan (decisions taken 24 Dec; slices 1, 2, 3a and 3b implemented)
 
 ## Owner's decisions (24 Dec 2026)
 
@@ -10,6 +10,71 @@ These override the proposals below where they differ.
 - **MC5** Yes. The verifier keeps "no currency means NGN".
 - **MC6** P5.7 goes first once the owner names the provider. Until then, multi-currency slice 1.
 - Nothing on staging or production without a list the owner approves.
+
+## Slice 3b (Oja, the bridge, the network, the demo listings): done on branch `mc3b-oja-currency`, on top of 3a, local only
+
+**Oja:**
+- **`js/money.js`** is the one place amounts are shown or converted:
+  - `formatAmount`: NGN unchanged ("₦94,400"); "$45.00" and "€45.00"; "12.50 USDC", with 2 to 6 decimals;
+  - `toMinor`: exact, through decimal digits, and null for more decimals than the currency has;
+  - `fromMinor`;
+  - `receiptMoney`: a version 2 receipt's signed currency, id and decimals. No currency means NGN with 2 decimals (MC5).
+- **`arbiter-client.js`** keeps its own exact converter, so it stays one file to copy. It sends `currency` only when it isn't NGN, so an NGN request is byte-for-byte what it was. A test checks that both decimal tables equal the arbiter's signed one.
+- **`market.js`:**
+  - items are grouped by sku and currency, so prices are never compared across currencies;
+  - the negotiation's currency is the item's. An sku listed in several currencies needs the visitor to choose, otherwise the field `currency` is refused;
+  - `max_total` with too many decimals is refused before anything is sent;
+  - details, offers, receipts and the verifier use the item's currency. The verifier returns `currency`, `currency_id` and `currency_decimals`.
+- **Page:**
+  - amounts in their currency;
+  - a currency badge on non-NGN items;
+  - the budget field shows the chosen item's currency and its smallest step;
+  - the verifier line names the currency, its id and its decimals.
+- **Vendor page:** a currency select (NGN, USD, EUR, USDC); price labels and steps follow it; prices are converted exactly, and too many decimals are refused.
+- **Actions:**
+  - `negotiate` gains an optional `currency` (`enum`, runtime keywords only);
+  - every amount is described "in the item's currency";
+  - the `max_total` schema limit (10,000,000) is unchanged, since it is the mechanism's cap in major units for every currency.
+- **Bridge:** `get_market_state` gives `currency_decimals`, and `verify_receipt` gives the currency, its id and its decimals.
+- **Network:**
+  - the wording says "in the item's currency", never convert;
+  - rebuilt with the pinned `build_network.mjs` (from a `git archive` of `4eff5fc`), and `--check` passes;
+  - upstream since the pin (`287d599`, 11 commits) changed only `docs/agentic_websites.md`.
+- **Storefront:** no naira wording, so no change.
+
+**Demo data:**
+- `demo-catalog.json` gives a listing's `currency` (NGN when absent) and its amounts in major units.
+- Okapemi Provisions has two new listings:
+  - `sesame-25kg`, "Hulled sesame seed, 25 kg bag (export price)", USD 45.00, fixture floor 40.00;
+  - `shea-butter-1kg`, "Unrefined shea butter, 1 kg tub (export price)", USDC 12.50, fixture floor 11.00.
+- The seed converts amounts exactly (`minorOf`).
+- Random floors are whole naira for NGN and whole cents otherwise (`FLOOR_UNIT`), in `FLOOR_RANGE`, at or below `maxFloor`.
+
+**Browser check:** it adds a USD and a USDC deal by hand, wherever the market lists them, and skips them on one not seeded with them (staging, until its seed list). The amounts show in their currency in the offer, the confirmation and the receipt, and the verifier names the currency and decimals.
+
+**Evidence** (each with its exit status):
+- red: `mc3b-red.txt` (11 of 11 fail) and `mc3b-red-seed.txt`;
+- green: `mc3b-green.txt`, `mc3b-green-seed.txt`;
+- `mc3b-npm-test.txt`: 481 of 481;
+- `mc3b-browser.txt`: the NGN offers unchanged (₦94,400, ₦96,000, ₦166,400, ₦169,600); USD $42.24 and USDC 11.68 receipts verified; 0 CSP violations;
+- `mc3b-crosssite.txt`: OK;
+- `mc3b-test-worker.txt`: 10 listings, and a second run changes nothing.
+
+## Slice 3a (the arbiter API): done on branch `mc3a-api-currency`, local only
+
+On 24 Dec the owner named slice 3 as the Oja work (formatting, the vendor's currency select, the verifier, the demo listings). That work needs the API planned here first: mandates in USD or USDC, amounts per currency's decimals, and receipts that carry their decimals. So the API is 3a, its own PR, and the Oja work is 3b on top of it.
+- **Mandates:**
+  - `currency` is optional, NGN when left out, and stored.
+  - An sku listed only in other currencies gets 422 `currency_unavailable`. Nothing is written, and it doesn't count against the daily cap.
+  - An sku nobody lists behaves as before.
+- **Offers and outcomes** use the offer's own currency, not a join on the listing.
+- **Receipts** are `version: 2`. The currency comes from the offer, with `currency_id` and `currency_decimals`. No verifier checks the version, and version 1 receipts verify as before.
+- **MCP and REST:**
+  - amounts are in major units per currency's decimals, with `currency_decimals`;
+  - MCP `negotiate` takes `currency`;
+  - `max_total` converts exactly through its decimal digits, and more decimals than the currency has are refused.
+- **Tests:** `arbiter/test/api-currency.test.mjs` (red `evidence/mc3a-red.txt`, green `mc3a-green.txt`, 8 of 8). The slice 1 "USD-only sku gets no agreement" test now expects 422.
+- **Other evidence:** `npm test` 467 of 467, `test:m2` 15 of 15, and `test:worker` (seed, e2e, concurrency), each with its exit status.
 
 ## Slice 2 (migration 0005, database rules, rollback test): done on branch `mc2-migration-0005`, local only
 

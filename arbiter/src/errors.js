@@ -14,6 +14,7 @@ export const ERRORS = Object.freeze({
   out_of_stock: { status: 409, meaning: "The seller no longer has the stock for this offer; nothing changed." },
   identical_terms: { status: 409, meaning: "These exact terms were already negotiated by this caller; changing only the budget is not allowed." },
   token_reused: { status: 409, meaning: "This buyer secret already belongs to a negotiation with other terms or budget." },
+  currency_unavailable: { status: 422, meaning: "No seller lists this item in that currency; it is listed in another one (see the catalogue). Nothing was written, and the attempt does not count against the daily limit." },
   currency_fixed: { status: 409, meaning: "This listing already has another currency; a listing keeps its currency for life, so list a new sku. Nothing changed." },
   seller_key_taken: { status: 409, meaning: "Admin only: this seller_key belongs to a seller with another API key, or the API key to another seller; nothing changed." },
   offer_expired: { status: 410, meaning: "The offer's 15 minutes have passed." },

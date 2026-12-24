@@ -92,6 +92,11 @@ Then pin the environment in `sites/oja/environments.json`: its arbiter origin as
 
 - **Browser:** copy `sites/oja/js/arbiter-client.js`; register `negotiate` and `accept_offer` as `irreversible` site actions so the runtime confirms them. The client keeps buyer tokens out of page state and agent context.
 - **MCP:** list `{"url": "https://<arbiter>/mcp", "tools": ["list_catalog", "negotiate"]}` in an agent's `tools`. Note that over MCP the `buyer_token` is returned to the caller.
+- **Currencies (mechanism 4.0.0, ADR 0007):**
+  - Each listing and each mandate has one currency: NGN, USD, EUR or USDC (on Base). There are no exchange rates, so a mandate is priced only against listings in its own currency.
+  - `POST /v1/mandates` takes an optional `currency`, NGN when left out. An sku listed only in other currencies is refused with 422 `currency_unavailable`.
+  - REST and MCP amounts are in major units of the item's currency, with `currency_decimals` (2, or 6 for USDC). Fields ending in `_cents` are minor units of that currency, whatever it is.
+  - Receipts are `version: 2`. They add `currency_id` (ISO 4217, or CAIP-19 for USDC) and `currency_decimals`. A version 1 receipt has `currency: "NGN"` and verifies as before.
 - **Peer network:** call `https://<oja-site>/oja_market` from your network; Oja's bridge shares `get_market_state` and `verify_receipt` with every origin.
 
 ## Error codes
@@ -111,6 +116,7 @@ Every error is JSON `{"error": "<code>", "message": "...", "request_id": "..."}`
 | `out_of_stock` | 409 | The seller no longer has the stock for this offer; nothing changed. |
 | `identical_terms` | 409 | These exact terms were already negotiated by this caller; changing only the budget is not allowed. |
 | `token_reused` | 409 | This buyer secret already belongs to a negotiation with other terms or budget. |
+| `currency_unavailable` | 422 | No seller lists this item in that currency; it is listed in another one (see the catalogue). Nothing was written, and the attempt does not count against the daily limit. |
 | `currency_fixed` | 409 | This listing already has another currency; a listing keeps its currency for life, so list a new sku. Nothing changed. |
 | `seller_key_taken` | 409 | Admin only: this seller_key belongs to a seller with another API key, or the API key to another seller; nothing changed. |
 | `offer_expired` | 410 | The offer's 15 minutes have passed. |

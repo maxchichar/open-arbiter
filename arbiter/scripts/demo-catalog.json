@@ -6,7 +6,9 @@
   ] },
   { "seller_key": "okapemi-provisions", "name": "Okapemi Provisions", "listings": [
     { "sku": "rice-50kg", "title": "Ofada rice, 50 kg bag", "unit": "bag", "ask": 89000, "floor": 84000, "delivery_hours": 6, "stock": 8 },
-    { "sku": "palm-oil-25l", "title": "Red palm oil, 25 L keg", "unit": "keg", "ask": 61000, "floor": 55000, "delivery_hours": 6, "stock": 12 }
+    { "sku": "palm-oil-25l", "title": "Red palm oil, 25 L keg", "unit": "keg", "ask": 61000, "floor": 55000, "delivery_hours": 6, "stock": 12 },
+    { "sku": "sesame-25kg", "title": "Hulled sesame seed, 25 kg bag (export price)", "unit": "bag", "currency": "USD", "ask": 45.00, "floor": 40.00, "delivery_hours": 120, "stock": 30 },
+    { "sku": "shea-butter-1kg", "title": "Unrefined shea butter, 1 kg tub (export price)", "unit": "tub", "currency": "USDC", "ask": 12.50, "floor": 11.00, "delivery_hours": 120, "stock": 50 }
   ] },
   { "seller_key": "zuvaleko-grains", "name": "Zuvaleko Grains", "listings": [
     { "sku": "rice-50kg", "title": "Long-grain rice, 50 kg bag", "unit": "bag", "ask": 95000, "floor": 78000, "delivery_hours": 72, "stock": 120 },

@@ -15,7 +15,7 @@
   <main class="wrap">
     <section class="hero compact">
       <h1>Seal your prices. <span>Sell while you sleep.</span></h1>
-      <p class="lead">Set a public list price and a private lowest price for each item. Buyers' agents negotiate through the arbiter; your lowest price stays with the arbiter and is never shown to buyers or their assistants. An agreed price only shows which price step (₦100, ₦200, ₦400 … per unit, between 1.25% and 2.5% of your list price) your lowest price falls in. Your lowest price cannot fall inside the partial step just under your list price; if it does, the arbiter tells you the highest it accepts.</p>
+      <p class="lead">Set a public list price and a private lowest price for each item. Buyers' agents negotiate through the arbiter; your lowest price stays with the arbiter and is never shown to buyers or their assistants. An agreed price only shows which price step (₦100, ₦200, ₦400 … per unit, or 1, 2, 4 … cents for USD, EUR and USDC; between 1.25% and 2.5% of your list price) your lowest price falls in. Each item has one currency for life: to sell it in another, list it under a new item id. Your lowest price cannot fall inside the partial step just under your list price; if it does, the arbiter tells you the highest it accepts.</p>
     </section>
     <section class="two">
       <form id="login" class="card">
@@ -33,9 +33,15 @@
           <label>Unit <input id="unit" value="bag" required></label>
         </div>
         <label>Name <input id="title" required placeholder="Local parboiled rice, 50 kg bag"></label>
+        <label>Currency <select id="currency">
+          <option value="NGN" selected>NGN (naira)</option>
+          <option value="USD">USD (US dollar)</option>
+          <option value="EUR">EUR (euro)</option>
+          <option value="USDC">USDC (on Base)</option>
+        </select></label>
         <div class="row">
-          <label>List price per unit (₦) <input id="ask" type="number" min="1" required></label>
-          <label>Lowest price per unit (₦, sealed) <input id="floor" type="number" min="1" required></label>
+          <label>List price per unit (<span class="price-currency">NGN</span>) <input id="ask" type="number" min="0" step="1" required></label>
+          <label>Lowest price per unit (<span class="price-currency">NGN</span>, sealed) <input id="floor" type="number" min="0" step="1" required></label>
         </div>
         <div class="row">
           <label>Delivery time (hours) <input id="hours" type="number" min="0" max="2160" value="24" required></label>

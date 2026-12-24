@@ -1,0 +1,43 @@
+✔ the draw comes from crypto.getRandomValues; Math.random is never called (4.101034ms)
+✔ mechanism 4.0.0 (NGN, as 3.0.0): every floor over 200,000 draws at many list prices is valid and in range (953.231849ms)
+✔ a list price below one step has no valid floor: refused, never a floor in the cut-off step (0.829687ms)
+✔ cutoff: floors are deterministic at or below ₦499 and step-predictable at or below ₦760; no demo item is near (62.66984ms)
+✔ per currency: random floors are whole naira or whole cents, in FLOOR_RANGE, at or below maxFloor, and valid listings (93.322467ms)
+✔ the demo catalogue: Okapemi Provisions' export listings, sesame at USD 45.00 and shea butter at USDC 12.50; every fixture floor valid in its currency (1.163668ms)
+✔ one seller's page points at its storefront; the others keep the market's page; one VENDOR_UPDATED, no listing writes (94.931756ms)
+✔ the same flag again writes nothing; without the flag the market's page comes back (the undo) (37.176567ms)
+✔ an unknown seller or an address that is not a bare http(s) origin is refused before anything is sent (5.375371ms)
+✔ the CLI: --seller-origin <seller_key>=<origin>, repeatable, once per seller (0.65113ms)
+✔ running the seed twice changes nothing: same rows, same keys, no new audit events (86.762629ms)
+✔ an answer lost after the seller was written: the next run finds the same seller (30.395661ms)
+✔ a changed item is updated in place; sold stock is not put back (39.151807ms)
+✔ a seller made before seller_key existed is adopted by its API key and renamed, not duplicated (25.312842ms)
+{
+  ts: '2026-12-24T03:50:46.391Z',
+  level: 'info',
+  request_id: '148af562c184c82e5e21f50b260379ea',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 200,
+  code: null,
+  duration_ms: 6
+}
+✔ the database allows one seller per seller_key: another API key is refused, concurrent creates make one row (16.916867ms)
+✔ a lost keys file stops the seed before it changes anything (21.436142ms)
+✔ the demo catalogue has invented sellers and no reviews, ratings or testimonials (0.397039ms)
+✔ committed floors go only to a local or the staging arbiter; any other address gets random ones (0.605453ms)
+✔ production floors: random, in range, kept on a second run, and never printed or saved (36.714734ms)
+✔ two production seeds do not share floors; a price cut below the old floor makes a new one (40.028593ms)
+✔ the sample request still gets two offers when every random floor is at the top of the range (21.138159ms)
+✔ the export listings are stored in their own currency, in exact minor units (24.010392ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1220.368598
+exit: 0

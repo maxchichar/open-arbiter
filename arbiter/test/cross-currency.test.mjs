@@ -32,12 +32,13 @@ test("an NGN mandate gets offers only from NGN listings, never from a USD listin
   assert.deepEqual(out.offers.map((o) => o.vendor_id), [vendors["Naira Seller"].id], "the USD listing is not priced for an NGN buyer");
 });
 
-test("an NGN mandate with only a USD listing of its sku gets no agreement", async () => {
-  const { arb } = await market([["Dollar Seller", { ...RICE, currency: "USD" }]]);
-  const m = await arb.createMandate({ sku: "rice-50kg", quantity: 1, max_total_cents: 9_000_000, deliver_within_hours: 48 }, { buyerKey: "b" });
-  const out = await arb.resolveMandate(m.mandate_id, m.buyer_token);
-  assert.equal(out.state, "NO_AGREEMENT");
-  assert.deepEqual(out.offers, []);
+test("an NGN mandate on an sku listed only in USD is refused before it is made (slice 3: 422 currency_unavailable)", async () => {
+  // Slice 1 resolved it to no agreement; since slice 3 a mandate names its currency, and one that no
+  // listing of its sku can serve is refused up front, writing nothing (test/api-currency.test.mjs).
+  const { arb, db } = await market([["Dollar Seller", { ...RICE, currency: "USD" }]]);
+  await assert.rejects(arb.createMandate({ sku: "rice-50kg", quantity: 1, max_total_cents: 9_000_000, deliver_within_hours: 48 }, { buyerKey: "b" }),
+    (e) => e.code === "currency_unavailable");
+  assert.equal(db.raw.prepare("SELECT COUNT(*) AS n FROM mandates").get().n, 0);
 });
 
 test("a listing's currency is NGN, USD, EUR or USDC (stored as given); anything else is refused, not stored as NGN", async () => {

@@ -30,6 +30,24 @@ function fromB64url(s) {
   return Uint8Array.from(bin, (c) => c.charCodeAt(0));
 }
 
+/** Decimals per currency (the arbiter's mechanism 4.0.0 table; test/currency.test.mjs checks it). */
+export const DECIMALS = Object.freeze({ NGN: 2, USD: 2, EUR: 2, USDC: 6 });
+
+/**
+ * Major units to integer minor units, exactly: through the figure's decimal digits, never
+ * `x × 10^d` in floating point. Null for anything but a positive amount with at most the currency's
+ * decimals. Kept in this file so the client stays one file to copy.
+ */
+function toMinor(major, currency = "NGN") {
+  const d = DECIMALS[currency];
+  if (d === undefined) return null;
+  const s = typeof major === "number" && Number.isFinite(major) ? String(major) : typeof major === "string" ? major.trim() : "";
+  const m = /^(\d+)(?:\.(\d+))?$/.exec(s);
+  if (!m || (m[2] ?? "").length > d) return null;
+  const v = BigInt(m[1]) * 10n ** BigInt(d) + BigInt((m[2] ?? "").padEnd(d, "0") || "0");
+  return v > 0n && v <= BigInt(Number.MAX_SAFE_INTEGER) ? Number(v) : null;
+}
+
 export class ArbiterClient {
   #tokens = new Map(); // mandate_id -> buyer token
   #offerToMandate = new Map();
@@ -98,7 +116,9 @@ export class ArbiterClient {
   }
 
   /**
-   * Seal a mandate and resolve it in one step. `maxTotal` is in major units.
+   * Seal a mandate and resolve it in one step. `maxTotal` is in major units of `currency` (NGN when
+   * left out), converted to minor units exactly. NGN is not sent, so an NGN request is what it was
+   * before mechanism 4.0.0 (and an older arbiter, which reads no currency, sees the same request).
    * Returns ranked offers or no agreement; the buyer token is kept here.
    *
    * The secret is made here and only its hash is sent, so creating the mandate can be retried
@@ -106,9 +126,11 @@ export class ArbiterClient {
    * is lost is sent once more; if that is lost too, the secret is kept for these exact terms and
    * budget, so asking again later recovers the same negotiation instead of using another attempt.
    */
-  async negotiate({ sku, quantity, maxTotal, deliverWithinHours, vendorIds }) {
+  async negotiate({ sku, quantity, currency, maxTotal, deliverWithinHours, vendorIds }) {
+    const maxTotalCents = toMinor(maxTotal, currency);
+    if (maxTotalCents === null) return { ok: false, reason: `The maximum must be a positive amount in ${currency ?? "NGN"} with at most its decimal places.`, field: "max_total" };
     const body = {
-      sku, quantity, max_total_cents: Math.round(Number(maxTotal) * 100), deliver_within_hours: deliverWithinHours,
+      sku, quantity, ...(currency && currency !== "NGN" ? { currency } : {}), max_total_cents: maxTotalCents, deliver_within_hours: deliverWithinHours,
       ...(vendorIds && vendorIds.length ? { vendor_ids: [...vendorIds].sort() } : {}),
     };
     const key = canonicalJson(body);

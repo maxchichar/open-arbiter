@@ -1,0 +1,566 @@
+✔ the draw comes from crypto.getRandomValues; Math.random is never called (5.437298ms)
+✔ mechanism 4.0.0 (NGN, as 3.0.0): every floor over 200,000 draws at many list prices is valid and in range (997.525022ms)
+✔ a list price below one step has no valid floor: refused, never a floor in the cut-off step (0.679664ms)
+✔ cutoff: floors are deterministic at or below ₦499 and step-predictable at or below ₦760; no demo item is near (66.364483ms)
+✔ per currency: random floors are whole naira or whole cents, in FLOOR_RANGE, at or below maxFloor, and valid listings (96.409044ms)
+✔ the demo catalogue: Okapemi Provisions' export listings, sesame at USD 45.00 and shea butter at USDC 12.50; every fixture floor valid in its currency (1.188023ms)
+✔ running the seed twice changes nothing: same rows, same keys, no new audit events (93.888454ms)
+✔ an answer lost after the seller was written: the next run finds the same seller (23.520971ms)
+✔ a changed item is updated in place; sold stock is not put back (31.526369ms)
+✔ a seller made before seller_key existed is adopted by its API key and renamed, not duplicated (28.147067ms)
+{
+  ts: '2026-12-24T03:56:44.598Z',
+  level: 'info',
+  request_id: '05f196b84f12dfdaf5367cf0be352e3a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 200,
+  code: null,
+  duration_ms: 6
+}
+✔ the database allows one seller per seller_key: another API key is refused, concurrent creates make one row (17.237244ms)
+✔ a lost keys file stops the seed before it changes anything (20.25364ms)
+✔ the demo catalogue has invented sellers and no reviews, ratings or testimonials (0.596246ms)
+✔ committed floors go only to a local or the staging arbiter; any other address gets random ones (0.627475ms)
+✔ production floors: random, in range, kept on a second run, and never printed or saved (38.874486ms)
+✔ two production seeds do not share floors; a price cut below the old floor makes a new one (43.421304ms)
+✔ the sample request still gets two offers when every random floor is at the top of the range (20.178969ms)
+✔ the export listings are stored in their own currency, in exact minor units (22.875272ms)
+✔ formatAmount: NGN as before; USD and EUR with their sign and 2 decimals; USDC as 'x.xx USDC', up to 6 decimals (3.222396ms)
+✔ toMinor converts exactly through decimal digits and refuses more decimals than the currency has; fromMinor is its inverse (0.623066ms)
+✔ receiptMoney: a version 2 receipt's own currency and decimals; a receipt with no currency is NGN with 2 (MC5) (0.325705ms)
+{
+  ts: '2026-12-24T03:56:44.507Z',
+  level: 'info',
+  request_id: '76cca30790275bdf66a573eb69c8e32d',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 9
+}
+{
+  ts: '2026-12-24T03:56:44.511Z',
+  level: 'info',
+  request_id: '6a337c1153544b8b524d150eb4912605',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-24T03:56:44.514Z',
+  level: 'info',
+  request_id: '7318ba665d916ca1cae31e538138c584',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.516Z',
+  level: 'info',
+  request_id: '973305369bc27d64b318075dce98923f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.519Z',
+  level: 'info',
+  request_id: '237e1fc24c756f2e7da8828bda30a493',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.524Z',
+  level: 'info',
+  request_id: 'a38a747f8ee6f70ea138aa9ffbc0215f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-24T03:56:44.527Z',
+  level: 'info',
+  request_id: 'a2008566b1cba5330f7e792a3f6bca78',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-24T03:56:44.533Z',
+  level: 'info',
+  request_id: 'ca1b7df26e145f5fef68cc8eb9eb07dd',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/offers/:id/accept',
+  status: 200,
+  code: null,
+  duration_ms: 4
+}
+{
+  ts: '2026-12-24T03:56:44.536Z',
+  level: 'info',
+  request_id: '1d092a468ce39b58fc3d0eaba2aab273',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/mandates/:id',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.537Z',
+  level: 'info',
+  request_id: '91630d3e355a51e033203fe427417a6b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/receipts/:id',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+✔ a USD deal through the page: the currency follows the item; offers, receipt and verifier say USD with 2 decimals (103.117683ms)
+{
+  ts: '2026-12-24T03:56:44.544Z',
+  level: 'info',
+  request_id: '8a9b6a6b63ed364eae085ab6a2f63c96',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.545Z',
+  level: 'info',
+  request_id: '36047a0fc00c44a7797ffc0729bde8cc',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.547Z',
+  level: 'info',
+  request_id: 'f60db7109f0d86a6046c999aa2329920',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.548Z',
+  level: 'info',
+  request_id: '7706afa1508f19d436ea2f93d93e17d5',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.549Z',
+  level: 'info',
+  request_id: '125edabc399137268f6639f13fbf49bc',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-24T03:56:44.551Z',
+  level: 'info',
+  request_id: 'db31b823de6149aed97f009cf5a28edc',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.553Z',
+  level: 'info',
+  request_id: 'c18dd8c9a97347b9348b8b443307d304',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.556Z',
+  level: 'info',
+  request_id: '8633555d838b8d390198d053b2a1dcf6',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/offers/:id/accept',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-24T03:56:44.558Z',
+  level: 'info',
+  request_id: 'acc05e0243800e781a9445c6eb8a2be8',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/mandates/:id',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.559Z',
+  level: 'info',
+  request_id: 'e94bab34557af2c8dc245bb652868e1f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/receipts/:id',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+✔ a USDC deal: 6 decimals end to end; the budget converts exactly (22.343648ms)
+{
+  ts: '2026-12-24T03:56:44.570Z',
+  level: 'info',
+  request_id: 'f4fe555baf5c3dcb59bbb8fa297107ed',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-24T03:56:44.572Z',
+  level: 'info',
+  request_id: '0b9470f7cac9de050256224a458f639d',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-24T03:56:44.574Z',
+  level: 'info',
+  request_id: '4e9f05e256c8c3bd924d5bba14c47eac',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-24T03:56:44.576Z',
+  level: 'info',
+  request_id: '66a5e28afac314e5663c10a115fd653c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-24T03:56:44.577Z',
+  level: 'info',
+  request_id: '66817734746ac2ae669c778eb04c069b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ max_total with more decimals than the item's currency has is refused before anything is sent (16.137537ms)
+{
+  ts: '2026-12-24T03:56:44.583Z',
+  level: 'info',
+  request_id: '943ed80406e6f6db815176d07b04c70d',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.586Z',
+  level: 'info',
+  request_id: '2d501759eaefa30e195d6871ee605ca3',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-24T03:56:44.587Z',
+  level: 'info',
+  request_id: '821630be26704c70eee5cca84b5d4264',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.588Z',
+  level: 'info',
+  request_id: '246d8fee8219dc13cc138fc2109adec1',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.589Z',
+  level: 'info',
+  request_id: 'cff9dc1928bc1492db1583d677436d54',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.590Z',
+  level: 'info',
+  request_id: 'abac0354781e8e7ac82ff811055da48e',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.591Z',
+  level: 'info',
+  request_id: '02d53361d6adc2fb801a6877cfa41df4',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.592Z',
+  level: 'info',
+  request_id: '449bc6ccd0d2e09f976932e68d732796',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.594Z',
+  level: 'info',
+  request_id: '64683d857d98442b002eb318ddabb79a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ an sku listed in two currencies: the visitor must name one; then only that currency's sellers negotiate (17.225692ms)
+{
+  ts: '2026-12-24T03:56:44.599Z',
+  level: 'info',
+  request_id: '74904b685a78b9713d3f6bcd0ac34f86',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.600Z',
+  level: 'info',
+  request_id: 'f6f9b537482ed45b9e6a31a5c60fec53',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.601Z',
+  level: 'info',
+  request_id: '1c35617244965915bab16f15fb523ea0',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.602Z',
+  level: 'info',
+  request_id: '213b0b72a4f6bdc49415228e847f8680',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.603Z',
+  level: 'info',
+  request_id: '9e9c1444bcc99c8937ea22f7e730042f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-24T03:56:44.604Z',
+  level: 'info',
+  request_id: '608522d62702b424fa293ac7bf6d5dee',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-24T03:56:44.606Z',
+  level: 'info',
+  request_id: '923dad119478425e8e384ed8c34c5661',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.608Z',
+  level: 'info',
+  request_id: 'b687a7ea1a7e84321b13f10f57927606',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T03:56:44.609Z',
+  level: 'info',
+  request_id: '4b0b5c2592bfd524a0ad29dc69972437',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ NGN through the page is unchanged: no currency is sent, the same offer as before (₦166,400) (14.744055ms)
+✔ actions: negotiate takes an optional currency (runtime keywords only); every amount is described in the item's currency, never 'in naira' (0.903376ms)
+✔ the bridge's copies: get_market_state says the item's currency and gives its decimals; verify_receipt gives currency and decimals (0.429792ms)
+✔ pages: the verifier and receipts show the currency; no '/ 100' left in Oja's scripts; the vendor page has a currency select (1.127379ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1274.312048
+exit: 0
