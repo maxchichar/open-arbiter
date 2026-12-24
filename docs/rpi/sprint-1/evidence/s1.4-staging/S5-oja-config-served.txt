@@ -1,0 +1,2 @@
+served js/config.js equals dist/oja-staging/js/config.js
+exit: 0
