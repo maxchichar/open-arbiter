@@ -1,79 +1,153 @@
-# Production, end of Sprint 1 (draft for the owner's A-approval; NOT approved, NOT run)
+# Production, end of Sprint 1 (draft for the owner's review; NOT approved, NOT run)
 
-This list replaces `production-oja-redeploy-commands.md` (R0 to R10). It covers that redeploy and adds slice 6: the storefront and its seller page.
+This list brings production to what staging runs now. It replaces `production-oja-redeploy-commands.md` (R0 to R10) and this file's earlier version, which shipped no arbiter.
 
 **What ships, in this order:**
-1. **The Oja redeploy (Worker `oja-production`):**
-   - the two-agent network, with `oja_dealer` the only agent that negotiates and accepts (#20);
-   - the bridge hardening (#21);
-   - the runtime re-pin to `4eff5fc` (#25);
-   - production `bridge_callers` set to exactly `https://tundolari-foodstuff.pages.dev`.
-2. **The first storefront deploy** to the Pages project `tundolari-foodstuff`, on its production branch `main`.
-3. **The production `seller_page` for Tundolari Foodstuff**, set to `https://tundolari-foodstuff.pages.dev`: one seed run, one `VENDOR_UPDATED` event.
+
+| | What | Changes |
+| --- | --- | --- |
+| 1 | **Oja** (Worker `oja-production`) | the two-agent network (#20), the bridge hardening (#21), the runtime at `4eff5fc` (#25), multi-currency (#38), refusal messages (#40), receipts read by version, and `bridge_callers` set to exactly `https://tundolari-foodstuff.pages.dev` |
+| 2 | **Migration `0005_currency.sql`** (D1 `open-arbiter-production`) | currency columns and triggers; no row changes; behind the bookmark gate |
+| 3 | **The arbiter** (Worker `open-arbiter-production`) | mechanism 4.0.0, a currency per mandate and offer, version 2 receipts with `total_minor` |
+| 4 | **The storefront's first deploy** (Pages project `tundolari-foodstuff`, branch `main`) | a new public site |
+| 5 | **One seed run** | Tundolari's seller page becomes the storefront; Okapemi's two export listings: sesame USD 45.00 and shea butter USDC 12.50, both "(export price)" |
+
+**Why this order:**
+- **Oja before the arbiter** (owner, 24 Dec). Production's Oja today would show no amount for a version 2 receipt.
+- **The migration before the arbiter** (ADR 0005). Arbiter 4.0.0 refuses writes until 0005 is applied.
+- **The storefront before the seed**, so Oja never links to a seller page that isn't served.
+- **The seed last**, because `v0.1` can't price a USD or USDC listing.
 
 **What doesn't ship:**
-- no arbiter deploy;
-- no migration, secret, KV or key change;
-- no new Cloudflare resource (the Pages project exists, P0 to P3);
-- no listing or floor change;
-- not P5.7 (it would get its own list).
+- no secret, key or KV change, and no new Cloudflare resource (the Pages project exists, P0 to P3);
+- no change to the 8 NGN listings or their floors;
+- no Worker configuration change (both `wrangler.toml` files are the same as in `v0.1`);
+- not P5.7.
 
-**Oja before the arbiter (owner, 24 Dec):**
-- In any production list that ships both, Oja goes first, the earlier production receipts are checked on the new Oja, and the arbiter follows; undo goes arbiter first, then Oja.
-- This list ships no arbiter. But main now carries multi-currency Oja (slice 3b, #38), which verifies version 2 receipts. Production's arbiter (`v0.1`) issues only version 1, so Q7b checks those on the new Oja.
-- The production arbiter's multi-currency deploy (migration 0005, then slice 3a) gets its own list after this one, in that order.
+**Rehearsed locally, 24 Dec** (`evidence/production-list-rehearsal.txt`; the real code of `v0.1` and of the receipt change, in memory, random floors): `v0.1` seeded with two deals (19 events), then 0005, the new arbiter, the Q22 seed and Q24's four deals. The seed counts and event counts below come out exactly. The NGN floors and offers are the same as on `v0.1`, and all six receipts pass the field check. Both production builds succeed with the prep PR's two addresses.
 
-Oja goes before the storefront, so that Oja's bridge shares `verify_receipt` with the storefront from its first page view. The seller page goes last, so that Oja never links to an address that is not served yet.
+## Before the run
 
-## Before the run: one prep PR (needs merge approval)
+1. **The receipt change is merged and has passed on staging:** `docs/rpi/receipt-minor/staging-commands.md`, T0 to T15.
+2. **One prep PR**, merged with your approval and CI green. Its merge commit is `P`, the commit this list deploys:
+   - `sites/oja/environments.json`: production `"bridge_callers": ["https://tundolari-foodstuff.pages.dev"]`;
+   - `sites/tundolari/environments.json`: production `"oja_page": "https://oja-production.openarbiter.workers.dev/"`;
+   - three tests in `sites/tundolari/tests/build.test.mjs`, which today insist that production is not configured. They must instead check these exact two addresses.
+3. **Your A-approval of this list, naming `P`.** Runbook R3 also asks for your approval at the migration itself: that is the hold after Q8.
+4. **The key backup is current** (R1). This list makes no new key or token: the seed uses the three seller keys that are already backed up.
 
-- `sites/oja/environments.json`: production `"bridge_callers": ["https://tundolari-foodstuff.pages.dev"]`.
-- `sites/tundolari/environments.json`: production `"oja_page": "https://oja-production.openarbiter.workers.dev/"`.
-- Tests stay green. `npm run build:oja -- production` and `npm run build:tundolari -- production` must build and pass their checks. The staging builds stay byte-identical (diff against the deployed staging `js/config.js`).
-- Merged with a merge commit, CI green. Nothing is deployed by the merge.
+## Conventions
 
-## Steps
+- `<oja>` = `https://oja-production.openarbiter.workers.dev`
+- `<shop>` = `https://tundolari-foodstuff.pages.dev`
+- `<arbiter>` = `https://open-arbiter-production.openarbiter.workers.dev`
+- `K` = `~/.config/open-arbiter/production`
+- `E` = `~/oa-evidence/production-s1`, outside the repo so the arbiter's version isn't labelled `-dirty`; copied to `docs/rpi/sprint-1/evidence/production-s1/` after Q26.
+- `<aw>` = a clone of `agentic-web` at `4eff5fc`.
+- **Evidence:** each step is saved unfiltered by `node scripts/save-output.mjs $E/<step>.txt -- …`, except the `deployments list` reads (their output names the account's author; ids only).
+- **Secrets:** the admin token goes from its file into the environment or a header, never an argument, URL or evidence. `CLOUDFLARE_ACCOUNT_ID` is exported and never printed. The seed prints no floor.
+- **Network:** `NODE_OPTIONS=--network-family-autoselection-attempt-timeout=3000`, because this line often needs more than Node's 0.25 s per connection attempt.
+- **Full verify** = `bash -c 'curl -sS -H @<(printf "authorization: Bearer %s\n" "$(cat $K/admin-token)") "<arbiter>/v1/audit/verify?full=1"'`, paged with `after` until `done`.
+- **Not between 01:55 and 02:10 UTC** (the daily checkpoint).
 
-Run from the repo root on clean `main` at the stated commit, with `CLOUDFLARE_ACCOUNT_ID` exported (never written).
+**Production's two version 1 receipts**, checked at every stage: `rct_VJXtQOeDgBoOXDVB` (₦91,200) and `rct_xmZns5fu-GWyczeM` (₦160,000), both 3.0.0, key `b737437804620e87`.
 
-Shorthands:
-- `<oja>`: `https://oja-production.openarbiter.workers.dev`
-- `<shop>`: `https://tundolari-foodstuff.pages.dev`
-- `<arbiter>`: `https://open-arbiter-production.openarbiter.workers.dev`
-- `K`: `~/.config/open-arbiter/production`
-- `E`: `docs/rpi/sprint-1/evidence/s1.6-production`
+## A. Before anything changes
 
-Each step is saved unfiltered by `node scripts/save-output.mjs $E/<step>.txt -- …`. The admin token goes from its file into the environment or a header, never an argument, URL or evidence. Seeding prints no floor.
-
-| # | Command | Effect | Expected / if it fails |
+| # | Command | Effect | Expected; else stop |
 | --- | --- | --- | --- |
-| Q0 | `git rev-parse HEAD` = `origin/main`; `git status --porcelain` empty; `gh run list --commit <sha>` | read | ci success on the stated commit; the staging checks for this commit passed. Else stop |
-| Q1 | `(cd sites/oja && npx wrangler deployments list --env production)` | read | record `<oja-previous>`, the rollback target |
-| Q2 | `npx wrangler pages deployment list --project-name tundolari-foodstuff` | read | no deployment. If any: stop |
-| Q3 | `curl -sS <arbiter>/health`; `curl -sS -H "Origin: https://example.com" <arbiter>/v1/catalog`; `curl -sS <arbiter>/v1/audit/checkpoint` | read | record `version.git`. Every `vendor_origin` is `<oja>`, with 8 items. Record `last_seq` |
-| Q4 | `npm run deploy:oja -- production --dry-run` | read: build and agreement checks, no upload | config, manifest and `_headers` agree, and `BRIDGE_CALLERS` is exactly `<shop>`. Else stop |
-| **Q5** | `npm run deploy:oja -- production --confirm-production` | **changes state**: public Oja | record the version. A code deploy may be repeated as is, after Q1 shows no new version |
-| Q6 | `curl -sS <oja>/js/config.js \| cmp - dist/oja-production/js/config.js`; the same for `oja_market.network.json` and `runtime/README.md` | read | all equal. Wait 30 s and repeat once, then stop |
-| Q7 | `node scripts/check-headers.mjs <oja> dist/oja-production/_headers` | read | every rule served. Else stop; undo U1 |
-| Q7b | `VERIFY_ONLY=1 VERIFY_RECEIPTS=rct_VJXtQOeDgBoOXDVB,rct_xmZns5fu-GWyczeM OJA_URL=<oja> OJA_DIST=dist/oja-production python3 sites/oja/tests/browser_check.py` (no screenshots) | read (no deal) | each "Valid: signed by the arbiter … (currency NGN, iso4217:NGN, 2 decimals)"; 0 violations; "VERIFY ONLY OK". Else stop; undo U1 |
-| Q8 (optional) | `browser_check.py` with `OJA_URL=<oja> OJA_DIST=dist/oja-production` (scripted model, no screenshots) | **changes state**: two simulated deals in the public log | OK, 0 violations. On failure, read the receipt count (`(cd arbiter && npx wrangler d1 execute open-arbiter-production --env production --remote --command "SELECT COUNT(*) FROM receipts")`), report it and stop |
-| **Q9** | `npm run deploy:tundolari -- production --confirm-production` | **changes state**: the first `tundolari-foodstuff` deployment, branch `main` | exit 0. **Repeat only if Q10 shows no deployment** |
-| Q10 | Q2 again | read | one deployment: Production, `main`, source = the stated commit. Record its id; its per-deploy address is never used |
-| Q11 | `curl -sS <shop>/js/config.js \| cmp - dist/tundolari-production/js/config.js`; `node scripts/check-headers.mjs <shop> dist/tundolari-production/_headers --site tundolari` | read | equal; every rule served; unpublished paths 404 |
-| Q12 | `node <aw-4eff5fc>/skills/agentify-website/scripts/check_partner.mjs <oja>/oja_market --origin <shop>` | read | OK |
-| Q13 | `python3 -I sites/tundolari/tests/bridge_share_check.py <oja> rct_VJXtQOeDgBoOXDVB <shop> https://<Q10 id prefix>.tundolari-foodstuff.pages.dev` (a production receipt from A3) | read | `<shop>` gets `get_market_state` and `verify_receipt`, and the receipt verifies against the pinned production key. The per-deploy address gets the catalogue only, with `verify_receipt` refused |
-| Q14 | `cross_site_check.py` run locally with `SHOP_URL=<shop> OJA_URL=<oja> SHOP_DIST=dist/tundolari-production OJA_DIST=dist/oja-production`, `BROWSERS=chromium,firefox` (plus `webkit` if its libraries are installed), and `node <aw-4eff5fc>/…/check_site.mjs <shop>/` | read: a market read only, no deal | CROSS-SITE CHECK OK in each browser; check_site PASS. These run locally, because CI workflows may not name production (`ci-guards`) |
-| **Q15** | `sh -c 'ADMIN_TOKEN="$(cat $K/admin-token)" SEED_KEYS_OUT=$K/seed-keys.json node arbiter/scripts/seed.mjs <arbiter> "" <oja> --seller-origin tundolari-foodstuff=<shop>'` | **changes state**: one vendor row, one `VENDOR_UPDATED` | the first line must be `floors: random, kept only by the arbiter`, then `seed: {"sellers":{"created":0,"updated":1,"unchanged":2},"listings":{"created":0,"updated":0,"unchanged":8}}`. Any listing write: stop and report (the catalogue and mechanism are unchanged since the 21 Dec seed, so the kept floors stay). Before any retry, run Q16 first |
-| Q16 | Q3's catalogue read again; then the same seed with `--expect-unchanged` | read (Q15 again writes only if Q15 did not finish) | Tundolari's `vendor_origin` = `<shop>`, the others `<oja>`. The second run writes nothing, exit 0 |
-| Q17 | `bash -c 'curl -sS -H @<(printf "authorization: Bearer %s\n" "$(cat $K/admin-token)") "<arbiter>/v1/audit/verify?full=1"'` (page with `after` until `done`); `curl -sS <arbiter>/health` | read | `ok: true`, `done: true`; `version.git` = Q3 (the arbiter is untouched) |
-| Q18 | `gh workflow run conformance.yml --ref main`, then `gh run watch <id> --exit-status` | read (GitHub runner) | production Oja PASS with "2 agents: oja_steward, oja_dealer" |
+| Q0 | `git rev-parse HEAD origin/main`; `git status --porcelain`; `gh run list --commit <P> --workflow ci`; `git diff --stat <staging commit> <P> -- arbiter sites scripts` | read | HEAD = origin/main = `P`, clean, CI success. Since the commit staging runs, only the two `environments.json` files and `sites/tundolari/tests/build.test.mjs` differ |
+| Q1 | `npx wrangler deployments list --env production` in `sites/oja/` and in `arbiter/` | read | record `<oja-previous>`; the arbiter is `eb4b561f-48f9-4936-8cfd-f5c5967790ac`. These are the rollback targets |
+| Q2 | `npx wrangler pages deployment list --project-name tundolari-foodstuff` | read | no deployment |
+| Q3 | `curl -sS <arbiter>/health`; the catalogue; the checkpoint; full verify | read | git `0f1219e…` (`v0.1`), 3.0.0, 0004/0004, kid `b737437804620e87`; 8 items, all NGN, every `vendor_origin` `<oja>`; checkpoint `ok`; verify `ok`, `done`. Record the event count `n` (19 on 24 Dec) |
+| Q3b | `node scripts/check-receipts.mjs production rct_VJXtQOeDgBoOXDVB=1:NGN:91200 rct_xmZns5fu-GWyczeM=1:NGN:160000` | read | exit 0: the baseline |
+| Q3c | `npm run test:m2` | local | `v0.1`'s own tests pass on a database migrated to 0005: the arbiter rollback is possible |
 
-## Undo (each needs its own approval at the time)
+## B. Oja
 
-- **U1:** `(cd sites/oja && npx wrangler rollback <oja-previous> --env production -m "undo S1 production" -y)`. It is a code rollback: the one-agent network and an empty `bridge_callers` come back.
-- **U2:** `npx wrangler pages deployment delete <Q10 id> --project-name tundolari-foodstuff`. Deleting a Pages deployment needs separate approval.
-- **U3:** the Q15 seed without `--seller-origin`. Every page goes back to `<oja>`; it adds one more `VENDOR_UPDATED`, and the chain keeps both.
-- The Q8 deals stay in the public log, as after A3.
+| # | Command | Effect | Expected; else stop |
+| --- | --- | --- | --- |
+| Q4 | `npm run deploy:oja -- production --confirm-production --dry-run` | read | config, manifest and `_headers` agree; `BRIDGE_CALLERS` is exactly `<shop>` |
+| **Q5** | `npm run deploy:oja -- production --confirm-production` | **changes state**: public Oja | record the version. May be repeated as is |
+| Q6 | served `js/config.js`, `js/money.js`, `js/market.js`, `oja_market.network.json` and `runtime/README.md` compared with `dist/oja-production` | read | all equal. Wait 30 s and repeat once, then stop; undo U1 |
+| Q7 | `node scripts/check-headers.mjs <oja> dist/oja-production/_headers` | read | every rule served. Else undo U1 |
+| **Q7b** | `VERIFY_ONLY=1 VERIFY_RECEIPTS=rct_VJXtQOeDgBoOXDVB,rct_xmZns5fu-GWyczeM OJA_URL=<oja> OJA_DIST=dist/oja-production python3 sites/oja/tests/browser_check.py` | read (no deal) | **the old receipts on the new Oja:** both "Valid: signed by the arbiter", ₦91,200 and ₦160,000, "(currency NGN, iso4217:NGN, 2 decimals)"; 0 CSP violations; "VERIFY ONLY OK". Else undo U1 |
+
+## C. The migration, behind the bookmark gate
+
+| # | Command | Effect | Expected; else stop |
+| --- | --- | --- | --- |
+| Q8 | `npm run migrate:arbiter -- production --confirm-production --dry-run` | read: takes a Time Travel bookmark, runs `premigrate-check` | a bookmark id, also in `$K/bookmarks.log`; `premigrate-check: no findings`; "dry run: nothing applied" |
+| **HOLD** | Report Q0 to Q8, with the bookmark id | none | **Wait for the owner's go** |
+| **Q9** | `npm run migrate:arbiter -- production --confirm-production` | **changes state**: applies `0005_currency.sql` | it takes its own new bookmark first and applies nothing without one, or if the check has a finding. Then `0005_currency.sql` applied, exit 0. **Never repeat before Q10** |
+| Q10 | `(cd arbiter && npx wrangler d1 migrations list open-arbiter-production --env production --remote)`; `curl -sS <arbiter>/health`; the catalogue | read | no migrations to apply. `v0.1` on the new schema: `ok`, `latest` 0004, `applied` 0005, `schema: ok`. The same 8 items |
+
+## D. The arbiter
+
+| # | Command | Effect | Expected; else stop |
+| --- | --- | --- | --- |
+| Q11 | `npm run deploy:arbiter -- production --confirm-production --dry-run` | read | builds; bindings `AUDIT_ANCHOR`, `DB` (`open-arbiter-production`), `IP_RATE_LIMIT`, `CF_VERSION_METADATA` and the variables, `ENVIRONMENT` "production" |
+| **Q12** | `npm run deploy:arbiter -- production --confirm-production`, from a clean tree | **changes state**: public arbiter | record the version. May be repeated as is |
+| Q13 | `curl -sS <arbiter>/health` | read | git = `P` (no `-dirty`), 4.0.0, 0005/0005, kid `b737437804620e87`, `schema: ok`, `rate_limit: binding+instance`. Else undo U2 |
+| Q14 | full verify; checkpoint; the catalogue | read | `ok`, `done`, still `n` events; checkpoint `ok`; the 8 items with the same values, now with `currency_decimals: 2` |
+| Q14b | Q3b and Q7b again | read | the old receipts still verify, now with the new arbiter |
+
+## E. The storefront
+
+| # | Command | Effect | Expected; else stop |
+| --- | --- | --- | --- |
+| Q15 | `npm run deploy:tundolari -- production --confirm-production --dry-run` | read: builds, prints the command | `wrangler pages deploy … --project-name tundolari-foodstuff --branch main`; Oja's production address throughout, no staging or local one |
+| **Q16** | `npm run deploy:tundolari -- production --confirm-production` | **changes state**: the storefront's first deployment | exit 0. **Repeat only if Q17 shows no deployment** |
+| Q17 | Q2 again | read | one deployment: Production, `main`, source `P`. Record its id; its per-deploy address is never published |
+| Q18 | `curl -sS <shop>/js/config.js \| cmp - dist/tundolari-production/js/config.js`; `node scripts/check-headers.mjs <shop> dist/tundolari-production/_headers --site tundolari` | read | equal; every rule served; unpublished paths 404 |
+| Q19 | `node <aw>/skills/agentify-website/scripts/check_partner.mjs <oja>/oja_market --origin <shop>` | read | OK |
+| Q20 | `python3 sites/tundolari/tests/bridge_share_check.py <oja> rct_VJXtQOeDgBoOXDVB <shop> https://<Q17 id prefix>.tundolari-foodstuff.pages.dev` | read | `<shop>` gets `get_market_state` and `verify_receipt`, and the receipt verifies. The per-deploy address gets only the catalogue |
+| Q21 | `cross_site_check.py` run locally with `SHOP_URL=<shop> OJA_URL=<oja> SHOP_DIST=dist/tundolari-production OJA_DIST=dist/oja-production BROWSERS=chromium,firefox`; `node <aw>/conformance/check_site.mjs <shop>/ --chrome /usr/bin/google-chrome` | read: a market read, no deal | "CROSS-SITE CHECK OK" in both; Result: PASS. Local, because CI may not name production (`ci-guards`) |
+
+## F. The seller page and the export listings
+
+| # | Command | Effect | Expected; else stop |
+| --- | --- | --- | --- |
+| **Q22** | `sh -c 'ADMIN_TOKEN="$(cat $K/admin-token)" SEED_KEYS_OUT=$K/seed-keys.json node arbiter/scripts/seed.mjs <arbiter> "" <oja> --seller-origin tundolari-foodstuff=<shop>'` | **changes state**: one seller row, two listings, three events | the first line must be `floors: random, kept only by the arbiter`. Then `seed: {"sellers":{"created":0,"updated":1,"unchanged":2},"listings":{"created":2,"updated":0,"unchanged":8}}`. Any `updated` listing: stop and report. Before any retry, run Q23's catalogue read: the seed writes only what is missing, and keeps a floor already set |
+| Q23 | the Q22 command with `--expect-unchanged`; the catalogue | read | exit 0, nothing written. 10 items: the 8 NGN ones unchanged; sesame USD 45.00 and shea butter USDC 12.50, both Okapemi, "(export price)". Tundolari's `vendor_origin` is `<shop>`, the others `<oja>` |
+| **Q24** | `VERIFY_RECEIPTS=<the two version 1 ids> OJA_URL=<oja> OJA_DIST=dist/oja-production python3 sites/oja/tests/browser_check.py` (scripted model, no screenshots) | **changes state**: four simulated deals in the public log (NGN ×2, USD, USDC) | both old receipts Valid; 0 violations. The floors haven't changed since 21 Dec, so NGN is as in A3: manual Zuvaleko ₦91,200 and Tundolari ₦94,400; agent Tundolari ₦160,000 and Okapemi ₦163,200. Zuvaleko's rice may add a third offer from 72 h. The export floors are random, so USD is between $40.32 and $42.88, and USDC between 11.20 and 12.00. Read the output before any repeat: deals already made stay |
+| Q25 | `node scripts/check-receipts.mjs production` with Q3b's two and Q24's four, each `=2:<currency>:<the amount Q24 printed>` | read | exit 0. Version 2: the four `*_minor` amounts and no `*_cents`, the currency id and decimals equal to the signed table, key `b737437804620e87`. Version 1 as in Q3b |
+| Q26 | full verify; `curl -sS <arbiter>/health` | read | `ok`, `done`, `n` + 19 (3 from the seed, 4 deals × 4); health as in Q13 |
+
+Q24 is what proves version 2 receipts on production. Without it, the first one would be a visitor's.
+
+## G. Afterwards
+
+| # | Command | Effect | Expected; else stop |
+| --- | --- | --- | --- |
+| Q27 | `gh workflow run conformance.yml --ref main`, then `gh run watch <id> --exit-status` | read (GitHub runner) | production Oja PASS with "2 agents: oja_steward, oja_dealer" |
+| Q28 | after the next 02:00 UTC: health, checkpoint, full verify, and the KV anchor (`npx wrangler kv key get checkpoint:latest`, as in A3 step 16) | read | a checkpoint of that night, signed by `b737437804620e87`; the anchor names the same `last_seq` |
+| **Q29** | only after Q28: tag the commit `/health` reports: `git tag -a v0.2 -m "v0.2" <sha> && git push origin v0.2` | **changes state**: a public tag | `test:m2` then also protects this release, as `v0.1` does now. If the tag exists on another commit, stop |
+
+## Stop and retry
+
+- Stop at the first unexpected result, and keep the error text. A timeout doesn't mean nothing happened: run the step's check before repeating it.
+- A read that fails on the network may be repeated; both outputs are kept. After a 429 `rate_limited_ip`, wait 60 s.
+- **Q9 (the migration):** run Q10's list first.
+  - Nothing pending: it was applied; go on.
+  - 0005 pending: check whether the columns exist (`SELECT COUNT(*) AS n FROM pragma_table_info('mandates') WHERE name = 'currency'`). `n` = 0: Q9 may be run again, and it takes a new bookmark. `n` = 1: stop and report.
+- **Q13 says `migrations_pending`:** never roll the Worker back for that. Check Q10, then stop and report.
+- **Q24 stops on `identical_terms`:** that request wrote nothing (its random deadline repeated an earlier one), and Q24 may be run once more. Q26's count grows by 4 for each deal the first run made.
+- Short reports after B, C, D, E and F.
+
+## Undo (each needs your approval at the time; the arbiter before Oja)
+
+| | When | Command | Note |
+| --- | --- | --- | --- |
+| U1 | Oja fails in B (the arbiter is still `v0.1`) | `(cd sites/oja && npx wrangler rollback <oja-previous> --env production -m "undo end of sprint" -y)` | back to the one-agent network, with no bridge caller |
+| U2 | the arbiter fails in D (no export listing yet) | `(cd arbiter && npx wrangler rollback eb4b561f-48f9-4936-8cfd-f5c5967790ac --env production -m "undo 4.0.0" -y)` | `v0.1` runs on 0005; the database stays as it is. Oja stays: it reads both versions |
+| U3 | the arbiter fails after Q22 | runbook R3a: set both export listings' stock to 0, wait 15 minutes, then U2 | an older arbiter would otherwise try to offer them |
+| U4 | the storefront or the seller page | the Q22 command without `--seller-origin` (Tundolari's page is `<oja>` again), then, if wanted, `npx wrangler pages deployment delete <Q17 id> --project-name tundolari-foodstuff` | in that order, so Oja never links to a missing page |
+| U5 | Oja, after a version 2 receipt exists | U2 or U3 first, then U1 | the old Oja shows no amount for version 2 receipts, although their signatures verify |
+
+- **The migration isn't undone:** 0005 only adds. A restore to Q9's bookmark (R7) needs separate approval and loses everything written since.
+- Deleting a deployment or a listing needs separate approval.
+- The simulated deals and all events stay in the public log.
 
 ## Optional, owner-run
 
