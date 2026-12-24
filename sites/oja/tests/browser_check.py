@@ -43,6 +43,8 @@ PINNED = not re.search(r"^export const ARBITER_KEYS = \[\];$", (SITE_DIR / "js/c
 # (72 h) adds a third offer from 72 h. A seller's price does not depend on the deadline or on the other
 # sellers, so their offers compare with earlier runs seller by seller.
 GARRI_HOURS, RICE_HOURS = (random.randint(48, 2160), random.randint(24, 2160)) if LIVE else (72, 48)
+# The export listings (sesame USD, shea butter USDC) deliver within 120 h.
+EXPORT_HOURS = random.randint(120, 2160) if LIVE else 168
 TEST_ONLY_CONNECT = ["http://127.0.0.1:8799"]  # the scripted LLM, standing in for the AI provider
 
 
@@ -266,10 +268,15 @@ with sync_playwright() as p:
         page.select_option("#h-sku", sku)
         expect(page.locator("#h-max-currency")).to_have_text(currency)
         page.fill("#h-qty", "1")
-        page.fill("#h-hours", "168")
+        page.fill("#h-hours", str(EXPORT_HOURS))
         page.fill("#h-max", max_total)
+        print(f"{currency} terms: {sku} x1 within {EXPORT_HOURS} h, maximum {max_total}")
         page.click("#haggle-form button[type=submit]")
-        expect(page.locator(".deal").first).to_contain_text(f"1 × {sku}", timeout=10000)
+        try:
+            expect(page.locator(".deal").first).to_contain_text(f"1 × {sku}", timeout=10000)
+        except AssertionError:
+            print(f"{currency} negotiation refused, page says:", page.locator("#flash").inner_text())
+            raise
         offer = page.locator(".deal").first.locator(".offers li").first
         assert re.search(amount, offer.inner_text()), offer.inner_text()
         print(f"{currency} offer:", offer.inner_text().replace("\n", " "))
