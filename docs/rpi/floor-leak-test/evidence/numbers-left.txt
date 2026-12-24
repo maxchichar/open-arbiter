@@ -1,0 +1,2 @@
+numbers left for the rule to look at, over 400 random seeds (value: runs): 3: 400, 4: 400, timestamp: 400, 50: 400, 25: 400, 1: 400
+exit: 0

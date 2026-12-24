@@ -7,20 +7,24 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 import worker from "../src/index.js";
-import { seed, usesFixtureFloors, minorOf, CATALOG, FLOOR_RANGE } from "../scripts/seed.mjs";
-import { maxFloor } from "../src/mechanism.js";
+import { seed, usesFixtureFloors, minorOf, CATALOG, FLOOR_RANGE, FLOOR_UNIT } from "../scripts/seed.mjs";
+import { maxFloor, CURRENCIES } from "../src/mechanism.js";
+import { formatAmount } from "../../sites/oja/js/money.js";
+import { floorLeaks } from "./floor-leak.mjs";
 import { memoryD1 } from "./sqlite-d1.mjs";
 import { captureLogs } from "./log-capture.mjs";
 
 const sha = (s) => createHash("sha256").update(s).digest("hex");
+let setups = 0;
 function setup(t) {
+  const ip = `198.18.${setups >> 8}.${setups++ & 255}`; // its own address: the per-IP limit is kept per process
   const dir = mkdtempSync(join(tmpdir(), "seed-test-"));
   t.after(() => rmSync(dir, { recursive: true }));
   const DB = memoryD1();
   const env = { DB, ADMIN_TOKEN: "adm", BUYER_SALT: "s", DEV: "1", IP_LIMIT_PER_60S: "1000" };
   const fetchImpl = async (url, init = {}) => {
     let res;
-    await captureLogs(async () => { res = await worker.fetch(new Request(url, { ...init, headers: { "cf-connecting-ip": "198.51.100.7", ...init.headers } }), env); });
+    await captureLogs(async () => { res = await worker.fetch(new Request(url, { ...init, headers: { "cf-connecting-ip": ip, ...init.headers } }), env); });
     return res;
   };
   const keysFile = join(dir, "keys.json");
@@ -115,12 +119,16 @@ test("committed floors go only to a local or the staging arbiter; any other addr
   for (const base of [PRODUCTION, "https://arbiter.example", "https://localhost.example", "https://open-arbiter-staging.openarbiter.workers.dev.evil.example", "nonsense"]) assert.equal(usesFixtureFloors(base), false, base);
 });
 
+const floorRows = (s) => s.DB.raw.prepare("SELECT v.name || '/' || l.sku AS id, l.currency, l.ask_cents, l.floor_cents FROM listings l JOIN vendors v ON v.id = l.vendor_id ORDER BY id").all().map((r) => ({ ...r }));
+/** Everything a seed leaves outside the listings table: its log lines, the keys file and the public events. */
+const written = (s, lines) => `${lines.join("\n")}\n${readFileSync(s.keysFile, "utf8")}\n${JSON.stringify(s.dump().events)}`;
+
 test("production floors: random, in range, kept on a second run, and never printed or saved", async (t) => {
   const s = setup(t);
   const lines = [];
   const run = (over) => s.run({ fixtureFloors: usesFixtureFloors(PRODUCTION), log: (x) => lines.push(x), ...over });
   lines.push(JSON.stringify(await run()));
-  const rows = () => s.DB.raw.prepare("SELECT v.name || '/' || l.sku AS id, l.currency, l.ask_cents, l.floor_cents FROM listings l JOIN vendors v ON v.id = l.vendor_id ORDER BY id").all().map((r) => ({ ...r }));
+  const rows = () => floorRows(s);
   const first = rows();
   assert.equal(first.length, items);
   assert.ok(first.some((r) => r.floor_cents !== committed.get(r.id)));
@@ -138,14 +146,76 @@ test("production floors: random, in range, kept on a second run, and never print
   const refuse = async (url, init) => (init.method === "PUT" ? new Response(JSON.stringify({ error: "invalid", message: "no" }), { status: 400 }) : s.fetchImpl(url, init));
   const other = setup(t);
   await assert.rejects(run({ fetchImpl: async (u, i) => (i.method === "PUT" ? refuse(u, i) : other.fetchImpl(u, i)), keysFile: other.keysFile }), (e) => { lines.push(String(e.stack)); return true; });
-  const text = `${lines.join("\n")}\n${readFileSync(s.keysFile, "utf8")}${JSON.stringify(s.dump().events)}`;
-  // A floor as a number of its own (not inside a hex hash or a longer number), in minor or major units.
-  const asNumber = (v) => new RegExp(`(?<![0-9a-f.])${String(v).replace(".", "\\.")}(?![0-9a-f])`);
-  for (const r of first) {
-    const major = r.floor_cents / { NGN: 100, USD: 100, EUR: 100, USDC: 1_000_000 }[r.currency];
-    assert.ok(!asNumber(r.floor_cents).test(text) && !asNumber(major).test(text), `${r.id}: a floor was printed, saved or put in an event`);
-  }
+  assert.deepEqual(floorLeaks(written(s, lines), first), [], "a floor was printed, saved or put in an event");
 });
+
+test("no floor a listing can have is mistaken for an ordinary number the seed writes", async (t) => {
+  // Until 24 Dec 2026 a USDC floor of exactly 10 or 11 matched an event's "seq", so 1.3% of runs failed.
+  const s = setup(t);
+  const lines = [];
+  lines.push(JSON.stringify(await s.run({ fixtureFloors: false, log: (x) => lines.push(x) })));
+  const text = written(s, lines);
+  for (const n of [10, 11]) assert.ok(text.includes(`"seq":${n},`), `the events reach seq ${n}`);
+  const possible = floorRows(s).flatMap(({ id, currency, ask_cents }) => {
+    const unit = FLOOR_UNIT[currency], all = [];
+    for (let f = Math.ceil(ask_cents * FLOOR_RANGE[0] / unit) * unit; f <= ask_cents * FLOOR_RANGE[1]; f += unit) all.push({ id: `${id} at ${f}`, currency, floor_cents: f });
+    return all;
+  });
+  assert.ok(possible.filter((r) => r.currency === "USDC").length >= 150);
+  assert.deepEqual(floorLeaks(text, possible), []);
+});
+
+// A real leak, planted while the seed runs: the request that carries the floor also writes it somewhere public.
+// `say` adds a log line, `put` a field to that listing's event, `save` a field to the keys file.
+const LEAKS = {
+  "minor units in a log line": ({ say }, minor) => say(`stored ${minor}`),
+  "minor units in an event": ({ put }, minor) => put("floor_cents", minor),
+  "minor units in the keys file": ({ save }, minor) => save("floor_cents", minor),
+  "major units in an event": ({ put }, minor, major) => put("lowest", major),
+  "major units as text in an event": ({ put }, minor, major) => put("note", String(major)),
+  // A bare whole number under 1,000 is not an amount by itself (it would match a count), so that case plants the minor units.
+  "a bare amount in a log line": ({ say }, minor, major) => say(`stored ${major >= 1000 || !Number.isInteger(major) ? major : minor}`),
+  "major units named in a log line": ({ say }, minor, major) => say(`floor: ${major}`),
+  "the amount as Oja shows it, in a log line": ({ say }, minor, major, c) => say(`stored at ${formatAmount(major, c)}.`),
+  "the amount as Oja shows it, in an event": ({ put }, minor, major, c) => put("note", `accepts ${formatAmount(major, c)} or more`),
+  "the code and the amount": ({ say }, minor, major, c) => say(`accepts ${c} ${major.toFixed(2)}`),
+  "a whole or short amount after its code": ({ say }, minor, major, c) => say(`accepts ${c} ${major}`),
+  "a whole or short amount before its code, in an event": ({ put }, minor, major, c) => put("note", `accepts ${major} ${c}`),
+  "the amount and the code, grouped": ({ say }, minor, major, c) => say(`accepts ${major.toLocaleString("en-US", { minimumFractionDigits: 2 })} ${c}`),
+};
+for (const currency of Object.keys(CURRENCIES)) {
+  test(`a planted ${currency} floor is caught in every form, and only that floor`, async (t) => {
+    const catalog = structuredClone(CATALOG);
+    catalog[1].listings.push({ sku: "cocoa-butter-1kg", title: "Cocoa butter, 1 kg", unit: "tub", ask: 15, floor: 12.5, currency: "EUR", delivery_hours: 120, stock: 5 });
+    const missed = [];
+    // The lowest floor is a whole amount for USD, EUR and USDC (36, 12 and 10): the form that looks most like a counter.
+    for (const [where, pick] of [["lowest", (lo) => lo], ["next to highest", (lo, hi) => hi - 1]]) for (const [form, leak] of Object.entries(LEAKS)) {
+      const s = setup(t);
+      const lines = [];
+      let target = null;
+      const fetchImpl = async (url, init = {}) => {
+        const res = await s.fetchImpl(url, init);
+        const b = init.method === "PUT" ? JSON.parse(init.body) : null;
+        if (!b || target || (b.currency ?? "NGN") !== currency) return res;
+        target = b;
+        leak({
+          say: (x) => lines.push(x),
+          put: (k, v) => s.DB.raw.prepare("UPDATE events SET payload = json_set(payload, '$.' || ?, json(?)) WHERE seq = (SELECT MAX(seq) FROM events)").run(k, JSON.stringify(v)),
+          save: (k, v) => { target.save = [k, v]; },
+        }, b.floor_cents, b.floor_cents / 10 ** CURRENCIES[currency].decimals, currency);
+        return res;
+      };
+      lines.push(JSON.stringify(await s.run({ fixtureFloors: false, catalog, pick, fetchImpl, log: (x) => lines.push(x) })));
+      if (target.save) writeFileSync(s.keysFile, JSON.stringify({ ...JSON.parse(readFileSync(s.keysFile, "utf8")), [target.save[0]]: target.save[1] }));
+      const rows = floorRows(s);
+      const own = rows.filter((r) => r.currency === currency && r.floor_cents === target.floor_cents && r.id.endsWith(`/${target.sku}`)).map((r) => r.id);
+      assert.equal(own.length, 1);
+      const got = floorLeaks(written(s, lines), rows).map((l) => l.id);
+      if (got.length !== 1 || got[0] !== own[0]) missed.push(`${where}, ${form}: ${got.length ? got.join(", ") : "not caught"}`);
+    }
+    assert.deepEqual(missed, []);
+  });
+}
 
 test("two production seeds do not share floors; a price cut below the old floor makes a new one", async (t) => {
   const a = setup(t), b = setup(t);

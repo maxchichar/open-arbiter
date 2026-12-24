@@ -1,0 +1,203 @@
+✔ running the seed twice changes nothing: same rows, same keys, no new audit events (105.986934ms)
+✔ an answer lost after the seller was written: the next run finds the same seller (31.049142ms)
+✔ a changed item is updated in place; sold stock is not put back (38.498346ms)
+✔ a seller made before seller_key existed is adopted by its API key and renamed, not duplicated (29.239721ms)
+{
+  ts: '2026-12-24T21:24:05.700Z',
+  level: 'info',
+  request_id: '6a2e205c7b9830abbe2c0358d58aee99',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 200,
+  code: null,
+  duration_ms: 7
+}
+✔ the database allows one seller per seller_key: another API key is refused, concurrent creates make one row (19.792329ms)
+✔ a lost keys file stops the seed before it changes anything (25.300345ms)
+✔ the demo catalogue has invented sellers and no reviews, ratings or testimonials (0.410452ms)
+✔ committed floors go only to a local or the staging arbiter; any other address gets random ones (0.612482ms)
+✔ production floors: random, in range, kept on a second run, and never printed or saved (47.124293ms)
+✖ no floor a listing can have is mistaken for an ordinary number the seed writes (4054.385773ms)
+✖ a planted NGN floor is caught in every form, and only that floor (611.510181ms)
+✖ a planted USD floor is caught in every form, and only that floor (555.537934ms)
+✖ a planted EUR floor is caught in every form, and only that floor (513.585664ms)
+✖ a planted USDC floor is caught in every form, and only that floor (465.856714ms)
+✔ two production seeds do not share floors; a price cut below the old floor makes a new one (40.45791ms)
+✔ the sample request still gets two offers when every random floor is at the top of the range (22.299001ms)
+✔ the export listings are stored in their own currency, in exact minor units (21.306226ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 12
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6848.998901
+
+✖ failing tests:
+
+test at arbiter/test/seed.test.mjs:152:1
+✖ no floor a listing can have is mistaken for an ordinary number the seed writes (4054.385773ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     found: '',
+  +     id: 'Okapemi Provisions/shea-butter-1kg at 10000000'
+  +   },
+  +   {
+  +     found: '',
+  +     id: 'Okapemi Provisions/shea-butter-1kg at 11000000'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seed.test.mjs:165:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { id: 'Okapemi Provisions/shea-butter-1kg at 10000000', found: '' }, { id: 'Okapemi Provisions/shea-butter-1kg at 11000000', found: '' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/seed.test.mjs:187:3
+✖ a planted NGN floor is caught in every form, and only that floor (611.510181ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'lowest, minor units in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg, Tundolari Foodstuff/rice-50kg',
+  +   'lowest, minor units in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg, Tundolari Foodstuff/rice-50kg',
+  +   'lowest, minor units in the keys file: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg, Tundolari Foodstuff/rice-50kg',
+  +   'lowest, major units in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg, Tundolari Foodstuff/rice-50kg',
+  +   'lowest, major units as text in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg, Tundolari Foodstuff/rice-50kg',
+  +   'lowest, a bare amount in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg, Tundolari Foodstuff/rice-50kg',
+  +   'lowest, major units named in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg, Tundolari Foodstuff/rice-50kg',
+  +   'lowest, the amount as Oja shows it, in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, the amount as Oja shows it, in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, the code and the amount: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg, Tundolari Foodstuff/rice-50kg',
+  +   'lowest, a whole or short amount after its code: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg, Tundolari Foodstuff/rice-50kg',
+  +   'lowest, a whole or short amount before its code, in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg, Tundolari Foodstuff/rice-50kg',
+  +   'lowest, the amount and the code, grouped: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'next to highest, the amount as Oja shows it, in a log line: not caught',
+  +   'next to highest, the amount as Oja shows it, in an event: not caught',
+  +   'next to highest, the amount and the code, grouped: not caught'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seed.test.mjs:216:12)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'lowest, minor units in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg, Tundolari Foodstuff/rice-50kg', 'lowest, minor units in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg, Tundolari Foodstuff/rice-50kg', 'lowest, minor units in the keys file: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg, Tundolari Foodstuff/rice-50kg', 'lowest, major units in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg, Tundolari Foodstuff/rice-50kg', 'lowest, major units as text in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg, Tundolari Foodstuff/rice-50kg', 'lowest, a bare amount in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg, Tundolari Foodstuff/rice-50kg', 'lowest, major units named in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg, Tundolari Foodstuff/rice-50kg', 'lowest, the amount as Oja shows it, in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, the amount as Oja shows it, in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, the code and the amount: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg, Tundolari Foodstuff/rice-50kg', 'lowest, a whole or short amount after its code: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg, Tundolari Foodstuff/rice-50kg', 'lowest, a whole or short amount before its code, in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg, Tundolari Foodstuff/rice-50kg', 'lowest, the amount and the code, grouped: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'next to highest, the amount as Oja shows it, in a log line: not caught', 'next to highest, the amount as Oja shows it, in an event: not caught', 'next to highest, the amount and the code, grouped: not caught' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/seed.test.mjs:187:3
+✖ a planted USD floor is caught in every form, and only that floor (555.537934ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'lowest, minor units in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, minor units in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, minor units in the keys file: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, major units in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, major units as text in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, a bare amount in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, major units named in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, the amount as Oja shows it, in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, the amount as Oja shows it, in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, the code and the amount: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, a whole or short amount after its code: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, a whole or short amount before its code, in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, the amount and the code, grouped: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seed.test.mjs:216:12)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'lowest, minor units in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg', 'lowest, minor units in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg', 'lowest, minor units in the keys file: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg', 'lowest, major units in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg', 'lowest, major units as text in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg', 'lowest, a bare amount in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg', 'lowest, major units named in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg', 'lowest, the amount as Oja shows it, in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg', 'lowest, the amount as Oja shows it, in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg', 'lowest, the code and the amount: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg', 'lowest, a whole or short amount after its code: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg', 'lowest, a whole or short amount before its code, in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg', 'lowest, the amount and the code, grouped: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/seed.test.mjs:187:3
+✖ a planted EUR floor is caught in every form, and only that floor (513.585664ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'lowest, minor units in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, minor units in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, minor units in the keys file: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, major units in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, major units as text in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, a bare amount in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, major units named in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, the amount as Oja shows it, in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, the amount as Oja shows it, in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, the code and the amount: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, a whole or short amount after its code: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, a whole or short amount before its code, in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, the amount and the code, grouped: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seed.test.mjs:216:12)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'lowest, minor units in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, minor units in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, minor units in the keys file: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, major units in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, major units as text in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, a bare amount in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, major units named in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, the amount as Oja shows it, in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, the amount as Oja shows it, in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, the code and the amount: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, a whole or short amount after its code: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, a whole or short amount before its code, in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, the amount and the code, grouped: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/seed.test.mjs:187:3
+✖ a planted USDC floor is caught in every form, and only that floor (465.856714ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'lowest, minor units in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, minor units in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, minor units in the keys file: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, major units in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, major units as text in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, a bare amount in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, major units named in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, the amount as Oja shows it, in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, the amount as Oja shows it, in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, the code and the amount: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, a whole or short amount after its code: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, a whole or short amount before its code, in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg',
+  +   'lowest, the amount and the code, grouped: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seed.test.mjs:216:12)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'lowest, minor units in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, minor units in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, minor units in the keys file: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, major units in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, major units as text in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, a bare amount in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, major units named in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, the amount as Oja shows it, in a log line: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, the amount as Oja shows it, in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, the code and the amount: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, a whole or short amount after its code: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, a whole or short amount before its code, in an event: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/shea-butter-1kg', 'lowest, the amount and the code, grouped: Okapemi Provisions/cocoa-butter-1kg, Okapemi Provisions/sesame-25kg, Okapemi Provisions/shea-butter-1kg' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit: 1
