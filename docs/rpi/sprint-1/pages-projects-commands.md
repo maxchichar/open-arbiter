@@ -23,3 +23,17 @@ Rules for later slices:
 - Staging's `bridge_callers` holds the staging Pages address and the staging Worker `tundolari-staging` (same-site check, S1-3), if that Worker is created.
 - Production's holds only the production Pages address, and only through a production list the owner approves.
 - A project with no deployment serves nothing. Deleting a project needs separate approval.
+
+## Result (approved and run 23 to 24 Dec 2026)
+
+- P0, first try: wrangler could not refresh its sign-in ("Your auth token has expired and could not be refreshed because the Cloudflare auth server could not be reached", a connect timeout). Stopped and reported as the table says. Rerun after the owner's go-ahead: exit 0, no Pages projects in the account.
+- P1: created `tundolari-foodstuff-staging`, first try, no suffix.
+- P2: created `tundolari-foodstuff`, first try, no suffix.
+- P3: both listed, Git Provider "No", nothing deployed:
+
+| Project | Production address |
+| --- | --- |
+| `tundolari-foodstuff-staging` | `https://tundolari-foodstuff-staging.pages.dev` |
+| `tundolari-foodstuff` | `https://tundolari-foodstuff.pages.dev` |
+
+No create was retried. `environments.json` is unchanged; nothing serves at either address until a later slice deploys to it.
