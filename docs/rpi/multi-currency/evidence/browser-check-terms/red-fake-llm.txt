@@ -1,0 +1,69 @@
+✖ the dealer names the refusal code (plain JSON) (169.027437ms)
+✖ the dealer names the refusal code (JSON inside a string) (8.687525ms)
+✖ the front agent passes the dealer's refusal code on (5.955322ms)
+✔ offers still come through unchanged (5.075034ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 330.777886
+
+✖ failing tests:
+
+test at sites/oja/tests/fake-llm.test.mjs:51:3
+✖ the dealer names the refusal code (plain JSON) (169.027437ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^No agreement this time \(refusal code: identical_terms\)\./. Input:
+  
+  'No agreement this time. {"ok":false,"reason":"These exact terms were already negotiated. Change the quantity, deadline or vendors to negotiate a'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/fake-llm.test.mjs:55:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'No agreement this time. {"ok":false,"reason":"These exact terms were already negotiated. Change the quantity, deadline or vendors to negotiate a',
+    expected: /^No agreement this time \(refusal code: identical_terms\)\./,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/fake-llm.test.mjs:51:3
+✖ the dealer names the refusal code (JSON inside a string) (8.687525ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^No agreement this time \(refusal code: identical_terms\)\./. Input:
+  
+  'No agreement this time. {"action":"https://oja.example/oja_market#negotiate","result":"{\\"ok\\":false,\\"reason\\":\\"These exact terms were already'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/fake-llm.test.mjs:55:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'No agreement this time. {"action":"https://oja.example/oja_market#negotiate","result":"{\\"ok\\":false,\\"reason\\":\\"These exact terms were already',
+    expected: /^No agreement this time \(refusal code: identical_terms\)\./,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/fake-llm.test.mjs:59:1
+✖ the front agent passes the dealer's refusal code on (5.955322ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^No agreement this time \(refusal code: identical_terms\)\./. Input:
+  
+  'No agreement this time. No agreement this time (refusal code: identical_terms). {"ok":false,"reason":"These exact terms were already negotiated.'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/fake-llm.test.mjs:63:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'No agreement this time. No agreement this time (refusal code: identical_terms). {"ok":false,"reason":"These exact terms were already negotiated.',
+    expected: /^No agreement this time \(refusal code: identical_terms\)\./,
+    operator: 'match',
+    diff: 'simple'
+  }
+exit: 1

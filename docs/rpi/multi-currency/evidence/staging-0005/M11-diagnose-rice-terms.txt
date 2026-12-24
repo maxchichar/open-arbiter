@@ -1,0 +1,60 @@
+[
+  {
+    "results": [
+      {
+        "hours": 30,
+        "state": "SETTLED",
+        "created": "2026-12-21 11:28:46"
+      },
+      {
+        "hours": 36,
+        "state": "SETTLED",
+        "created": "2026-12-21 11:46:22"
+      },
+      {
+        "hours": 67,
+        "state": "SETTLED",
+        "created": "2026-12-21 11:51:19"
+      },
+      {
+        "hours": 60,
+        "state": "SETTLED",
+        "created": "2026-12-21 11:52:05"
+      },
+      {
+        "hours": 47,
+        "state": "SETTLED",
+        "created": "2026-12-23 11:00:40"
+      },
+      {
+        "hours": 63,
+        "state": "SETTLED",
+        "created": "2026-12-24 00:01:19"
+      },
+      {
+        "hours": 32,
+        "state": "SETTLED",
+        "created": "2026-12-24 01:32:54"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "WEUR",
+      "served_by_colo": "LHR",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.4271
+      },
+      "duration": 0.4271,
+      "changes": 0,
+      "last_row_id": 0,
+      "changed_db": false,
+      "size_after": 266240,
+      "rows_read": 63,
+      "rows_written": 0,
+      "total_attempts": 1
+    }
+  }
+]
+exit: 0

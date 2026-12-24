@@ -1,0 +1,6 @@
+
+> open-arbiter@1.0.0 build:oja
+> node scripts/build-oja.mjs staging
+
+/home/maxchichar/open-arbiter/dist/oja-staging
+exit: 0

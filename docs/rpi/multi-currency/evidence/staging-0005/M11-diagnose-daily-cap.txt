@@ -1,0 +1,32 @@
+[
+  {
+    "results": [
+      {
+        "rice_last_24h": 3,
+        "rice_all_time": 7,
+        "rice_24h_terms": "2x/47h/* 2x/63h/* 2x/32h/*",
+        "newest_sku": "garri-ijebu-50kg",
+        "now_utc": null
+      }
+    ],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "WEUR",
+      "served_by_colo": "LHR",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.5008
+      },
+      "duration": 0.5008,
+      "changes": 0,
+      "last_row_id": 0,
+      "changed_db": false,
+      "size_after": 266240,
+      "rows_read": 128,
+      "rows_written": 0,
+      "total_attempts": 1
+    }
+  }
+]
+exit: 0
