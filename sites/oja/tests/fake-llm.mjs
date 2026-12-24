@@ -18,6 +18,12 @@ function decide(messages, tools) {
   for (let i = messages.length - 1; i >= 0 && messages[i].role !== "user"; i--) if (messages[i].role === "tool") toolsSinceUser.unshift(messages[i]);
   const called = (name) => messages.slice(messages.lastIndexOf(userTurns[userTurns.length - 1])).some((m) => (m.tool_calls || []).some((c) => c.function.name === name));
   const call = (name, args) => ({ tool: { name, args } });
+  // A refused negotiation names its code ({ok: false, reason, code}); the dealer's answer passes it on
+  // as "refusal code: …", so the front agent and the browser check can print it.
+  const noAgreement = (text) => {
+    const code = (text.match(/\\*"code\\*":\s*\\*"([a-z_]+)/) || text.match(/refusal code: ([a-z_]+)/) || [])[1];
+    return { text: `No agreement this time${code ? ` (refusal code: ${code})` : ""}. ${text.slice(0, 120)}` };
+  };
   const openOffer = (text) => (text.match(/"offer_id":\s*"(off_[\w-]+)"[^}]*?"state":\s*"OPEN"/) || text.match(/(off_[\w-]+)/) || [])[1];
 
   // Sprint 1 slice 3: the Tundolari storefront's agent, offered the partner tool oja_market. It reads the
@@ -55,7 +61,7 @@ function decide(messages, tools) {
     if (!max) return { text: "Nothing was sent: the total maximum is missing." };
     if (!called("website_negotiate")) return call("website_negotiate", { sku: lastUser.match(/sku ([\w-]+)/)?.[1], quantity: Number(lastUser.match(/quantity (\d+)/)?.[1]), max_total: max, deliver_within_hours: Number(lastUser.match(/within (\d+) hours/)?.[1]) });
     const offers = [...last.content.matchAll(/"seller":\s*"([^"]+)"[^}]*?"total":\s*(\d+)[^}]*?"saving":\s*(\d+)/g)];
-    if (!offers.length) return { text: `No agreement this time. ${last.content.slice(0, 120)}` };
+    if (!offers.length) return noAgreement(String(last.content));
     return { text: offers.map((o) => `${o[1]}: total ${o[2]}, saving ${o[3]}`).join("; ") };
   }
 
@@ -68,7 +74,7 @@ function decide(messages, tools) {
   if (/rice/i.test(lastUser)) {
     if (!called("oja_dealer")) return call("oja_dealer", { request: `Negotiate sku rice-50kg quantity 2, total maximum 170000 naira, within ${Number(lastUser.match(/within (\d+) hours/)?.[1] ?? 48)} hours.` });
     const offers = [...last.content.matchAll(/([^;:"]+): total (\d+), saving (\d+)/g)];
-    if (!offers.length) return { text: `No agreement this time. ${last.content.slice(0, 120)}` };
+    if (!offers.length) return noAgreement(String(last.content));
     return { text: `| Seller | Total | Saving |\n|---|---|---|\n${offers.map((o) => `| ${o[1].trim()} | ₦${Number(o[2]).toLocaleString()} | ₦${Number(o[3]).toLocaleString()} |`).join("\n")}\n\nWhich one would you like?` };
   }
   return { text: "I can find foodstuff and negotiate a fair price for you." };

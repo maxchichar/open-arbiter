@@ -1,0 +1,5 @@
+b72389a: PASS (ℹ tests 260, ℹ pass 260, ℹ fail 0; migrations: 0000_baseline.sql, 0001_settle_attempt.sql, 0002_read_indexes.sql, 0003_checkpoints.sql, 0004_seller_keys.sql, 0005_currency.sql)
+  skipped (own tree): healthy: 200 with versions, db, key (kid only), migrations and schema: expects applied = its own latest migration (0004); with 0005 applied it is 0005; instead: rollback-0005: <target>'s /health is 200 and ok on a 0005 database
+  skipped (own tree): a required migration missing (database at an older level): writes refused, nothing written: drops the record of the folder's last migration, now 0005, which the target does not require; instead: rollback-0005: <target> still refuses writes when one of its own required migrations is missing
+  skipped (own tree): AC-2.6: a parent-table rebuild under PRAGMA defer_foreign_keys keeps every child row: runs the target's own rebuild template, which predates 0005's triggers; its Worker never runs it; instead: migrations.test.mjs AC-2.6 runs HEAD's template, triggers included
+exit: 0

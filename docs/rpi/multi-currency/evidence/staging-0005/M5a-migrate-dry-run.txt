@@ -1,0 +1,8 @@
+
+> open-arbiter@1.0.0 migrate:arbiter
+> node arbiter/scripts/migrate.mjs staging --dry-run
+
+bookmark: 0000004b-00000000-0000514b-2a9dcc690971f907b630be4328aeb510
+premigrate-check: no findings
+dry run: nothing applied
+exit: 0
