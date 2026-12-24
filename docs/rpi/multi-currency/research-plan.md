@@ -1,0 +1,156 @@
+# Multi-currency (NGN, USD, EUR, USDC): research and plan (NOT approved; no code)
+
+Tier: **critical**. It touches money amounts, the pricing mechanism, signed receipts, a production migration and an arbiter deploy.
+
+Target: implemented after the end-of-sprint production rollout, by 30 Dec 2026. ETH and BTC stay post-submission.
+
+## Owner's scope (24 Dec)
+
+- Currencies: NGN, USD, EUR and USDC (6 decimals).
+- Amounts: integer minor units, int64.
+- Currency is recorded on items, mandates and receipts, and signed into every receipt. Codes: ISO 4217, and CAIP-19 for USDC.
+- The price grid has a base per currency. This is mechanism 4.0.0, with the leakage-bound proof and property tests per currency.
+- Cross-currency deals are refused.
+- Existing production receipts still verify as NGN.
+- A migration, with a rollback test.
+- One USD and one USDC demo listing.
+- The verifier shows the currency.
+
+## Research: what is true today
+
+- **Listings already have a currency.** `listings.currency TEXT NOT NULL DEFAULT 'NGN'` (0000 baseline). `upsertListing` accepts any `^[A-Z]{3}$` and otherwise falls back to NGN (`core.js:312`), so `USDC` (4 letters) would silently become NGN today. The Oja vendor form always sends `NGN`.
+- **Mandates and offers have no currency.** A mandate's `max_total_cents` is implicitly in the listing's currency, and `resolve` never compares currencies. Today a mandate could be priced against a listing in any currency: a latent cross-currency bug, unreachable only because every listing is NGN.
+- **Receipts already sign a currency.** Since the first commit (`7a81755`), the receipt payload has `"currency": listing?.currency ?? "NGN"`, inside the signed canonical JSON. A staging receipt read on 24 Dec (`rct_o4x2X8dNosFwa8y6`) has `"currency": "NGN"`, `version: 1`.
+
+  **So existing production receipts are not currency-less: they say `"NGN"`.** The plan keeps "a receipt with no currency is NGN" in the verifier anyway, for robustness.
+
+  One flaw: the currency is read from the listing **at accept time**, not from the offer. If the listing's currency changed between resolve and accept, the receipt would be wrong. The plan fixes this.
+- **The grid is NGN-shaped.** `unitStep` uses a fixed base of 10,000 minor units (₦100) × 2^k. That is $100 for USD cents and $0.01 for USDC micro-units. ADR 0001's proof is stated for "₦100 × 2^k". `LIMITS.maxCents` is 1e9 for every amount (₦10M).
+- **Number safety.** D1 INTEGER is int64; JS Numbers are exact only to 2^53 − 1 (about 9.0e15). Today's largest intermediate is `ask × quantity` ≤ 1e9 × 1e4 = 1e13, which is safe. A USDC cap equivalent to ₦10M (about $10M) is 1e13 micro-units, so `ask × quantity` could reach 1e17. That is **not safe in Number arithmetic**.
+- **The agent-facing surfaces assume naira everywhere:**
+  - `market.js` `naira()`, and `verifyReceipt` returns `total: total_cents / 100`, which is wrong for 6 decimals;
+  - the action schemas ("in naira", `max_total` maximum 10,000,000);
+  - `mcp.js` ("for NGN: naira, not kobo");
+  - the HOCON instructions, the bridge description, `fake-llm.mjs` and `browser_check.py`.
+- **The storefront** sells NGN only and reads the market through Oja's bridge. It is unaffected beyond the wording.
+- **USDC identifiers.** Circle's USDC contract-address page (read 24 Dec) lists mainnet USDC at:
+  - Ethereum `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48`;
+  - Base `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`.
+
+  As CAIP-19: `eip155:1/erc20:0xA0b8…eB48` or `eip155:8453/erc20:0x8335…2913`. Settlement is simulated, so the id is a label. It must still be the real token's, because it is signed.
+
+## Plan
+
+### Mechanism 4.0.0 (`arbiter/src/mechanism.js`, still pure)
+
+- `CURRENCIES`, a frozen table and part of the signed `MECHANISM` object:
+
+| code | standard id | decimals | grid base (minor units) | max per unit and per total (minor units) |
+| --- | --- | --- | --- | --- |
+| NGN | `iso4217:NGN` | 2 | 10,000 (₦100, **unchanged**) | 1e9 (₦10M, unchanged) |
+| USD | `iso4217:USD` | 2 | 5 ($0.05), proposed (MC1) | 1e9 ($10M) |
+| EUR | `iso4217:EUR` | 2 | 5 (€0.05), proposed (MC1) | 1e9 (€10M) |
+| USDC | `eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`, proposed (MC2) | 6 | 50,000 ($0.05), proposed (MC1) | 1e13 ($10M) |
+
+- `unitStep(ask, currency)` is the largest `base_c × 2^k` ≤ round_half_up(2.5% × ask), and `base_c` when 2.5% is below that. `maxFloor(ask, currency)`, `checkListing` and `checkMandate` take the currency and its caps.
+- **Arithmetic in BigInt** inside `resolve` and `unitStep`, so `ask × quantity` and `ask × 250` are exact at every cap. Every output is at most the mandate's maximum, ≤ 1e13 < 2^53, so it leaves as an exact Number. JSON stays integers.
+- **NGN is unchanged.** NGN prices under 4.0.0 equal 3.0.0's for every input. A property test checks this on random inputs, with the 3.0.0 code kept as a test oracle.
+- **Cross-currency:** `resolve` considers only listings whose currency equals the mandate's. Unknown currencies are refused by `checkListing` and `checkMandate`.
+
+### The proof, per currency
+
+ADR 0007 records the design; ADR 0001 is amended to state its proof per currency.
+- Within a currency `c`, every step is `base_c × 2^k`. So steps nest, and ADR 0001's argument holds unchanged with ₦100 replaced by `base_c`: any number of deals narrows a floor to no less than the smallest step used, and the buyer's maximum to no less than `g`.
+- A floor is sealed in exactly one currency, for its whole life (MC3: a listing's currency cannot change; a new currency needs a new sku). So no observation in another currency relates to it. There are no exchange rates anywhere, so there is no cross-currency inference to bound.
+- The relative bound is the same in every currency: 1.25 to 2.5% of the unit list price, for asks ≥ 40 × `base_c`.
+- **Property tests:** the existing suite in `arbiter/test/mechanism.test.mjs` (leakage at q = 1, 2, 3, no-deal cases, nesting across asks, cut-off refusals) runs once per currency with that currency's base and caps. Added tests:
+  - the USDC cap (1e13 at quantity 10,000, exact);
+  - mixed-currency listing sets never price across currencies;
+  - NGN equals 3.0.0.
+
+### Migration 0005 (expand only, M2-compatible)
+
+- Columns:
+  - `mandates.currency TEXT NOT NULL DEFAULT 'NGN'`;
+  - `offers.currency TEXT NOT NULL DEFAULT 'NGN'`.
+
+  The previous Worker names columns in every INSERT and omits these, so its rows are NGN, which is correct for it.
+- Database-enforced rules (invariant 10), as triggers, so no table rebuild:
+  - `listings_currency_known`, `mandates_currency_known`, `offers_currency_known`: insert or update only with NGN, USD, EUR or USDC;
+  - `listings_currency_fixed`: an update that changes a listing's currency aborts;
+  - `offers_currency_matches`: an offer's currency must equal its mandate's and its listing's.
+- Added to `REQUIRED_MIGRATIONS` and `migrations/lock.json`. A test shows each trigger refuses what it must.
+- **Terms key:** NGN keeps today's format, so existing `UNIQUE (buyer_key, terms_key)` rows still block identical NGN terms. Other currencies append `|<code>`.
+- **Rollback test:**
+  - `npm run test:m2` runs each release tag's tests (v0.1 included) on a database migrated to 0005.
+  - A new test runs the previous Worker's code (the last tag) on a 0005 database holding a USD and a USDC listing with stock 0. It never offers them, and its NGN deals are unchanged.
+  - `test:migrations-d1` runs 0005 through wrangler's local D1: empty, seeded, rebuilt.
+- **Rollback runbook:**
+  1. Set every non-NGN listing's stock to 0.
+  2. Wait out the 15-minute offer lifetime.
+  3. Roll back the Worker.
+
+  The columns and triggers stay, since expand-only means nothing to undo. A database restore uses the Time Travel bookmark taken by `migrate:arbiter`, which applies nothing without one.
+
+### Arbiter API (`core.js`, `index.js`, `mcp.js`)
+
+- **Mandates:** `currency` is optional, NGN by default for old clients. If no listing of the sku exists in that currency, the answer is 422 `currency_unavailable`. It is checked before the insert and does not count against the daily cap; the catalogue is public, so this reveals nothing.
+- **Offers** store the mandate's currency.
+- **Receipts:** the receipt takes its currency from the **offer**, which fixes the accept-time read. Receipt `version: 2` adds `currency_id` (the standard id) and `currency_decimals`. `currency` stays the code, as in v1. The signed `mechanism` object is 4.0.0 with the currency table.
+- **Verification** is unchanged: a signature over the canonical payload with the pinned key. Version 1 receipts verify exactly as before.
+- **The catalogue** gives `currency`, `currency_decimals` and the list price in major units. MCP and REST descriptions say "major units of the item's currency".
+- Field names keep `_cents` (minor units) for compatibility. This is documented.
+
+### Oja, the bridge, the network and the storefront
+
+- **Formatting:** one `formatAmount(minor, currency)`. NGN, USD and EUR use `Intl.NumberFormat` with the currency. USDC shows as "12.50 USDC", trailing zeros trimmed to at least 2 of its 6 decimals. Every `naira()` call site moves to it.
+- **Actions:**
+  - amounts are in major units of the item's currency, with at most `decimals` decimal places; more is refused with a message;
+  - conversion to minor units goes through a decimal string, never `x × 10^d` in floating point;
+  - `negotiate` gains an optional `currency` (enum NGN, USD, EUR, USDC; invariant 7 keywords only), required only when an sku is listed in more than one currency;
+  - the `max_total` maximum becomes a per-currency check in code, since the schema allows a single number.
+- **The verifier** (page, `verify_receipt` and the bridge copy) shows the currency and the amount in it. A receipt without `currency` shows as NGN.
+- **The vendor page** gets a currency select.
+- **Wording:** the network HOCON says "in the item's currency"; `fake-llm.mjs` and `browser_check.py` add a USD deal and check the receipt shows USD.
+- **CSP:** no change.
+- **The storefront:** wording only.
+
+### Demo data
+
+`demo-catalog.json` gains `currency` per listing (NGN by default) and amounts in major units with decimals. MC4 proposes two new listings on new skus, for the existing invented seller Zuvaleko Grains:
+- `sesame-export-25kg` in USD at $45.00;
+- `shea-butter-1kg` in USDC at 12.50.
+
+Staging floors are fixtures; production floors are random, in `FLOOR_RANGE`, per currency.
+
+## Acceptance
+
+- No cross-currency offer can exist. Database triggers and `resolve` both refuse it, and a test tries each path.
+- NGN prices are bit-identical to 3.0.0.
+- The leakage property tests pass per currency.
+- The USDC 1e13 caps are exact.
+- A real production v1 receipt (`rct_VJXtQOeDgBoOXDVB`, public, committed as a fixture) verifies against the pinned production key in the new verifier and shows NGN.
+- v2 receipts sign `currency`, `currency_id` and `currency_decimals`. Changing any of them breaks the signature (test).
+- `test:m2`, `test:migrations-d1`, the rollback test, `npm test`, the browser check (a USD deal, 0 CSP violations) and the two-site check all pass.
+
+## Slices
+
+Each slice starts with failing tests.
+1. Mechanism 4.0.0, ADR 0007 and the ADR 0001 amendment: about 4 h.
+2. Migration 0005, its triggers and the rollback test: about 3 h.
+3. Arbiter API and receipts v2: about 3 h.
+4. Oja, the bridge, the network and the tests: about 4 h.
+5. Demo catalogue and seed: about 1 h.
+6. Staging (command list first: Time Travel bookmark, `migrate:arbiter -- staging`, `deploy:arbiter`, seed, `deploy:oja`, checks).
+7. Production, on A-approval. The production migration is manual and owner-approved (invariant 14).
+
+That is about 15 h of work plus the two deploy lists, inside 24 to 30 Dec together with P5.7.
+
+## Decisions for you
+
+- **MC1 Grid bases.** USD and EUR 5 cents, USDC 50,000 micro-units ($0.05), all near ₦100 in value; or 1 cent, a finer grid on items under $2.
+- **MC2 USDC chain.** Base, `eip155:8453` (proposed: it is where agent payments such as x402 use USDC), or Ethereum mainnet, `eip155:1`.
+- **MC3** A listing's currency is fixed for its life; a new currency means a new sku (proposed, and needed for the per-currency proof).
+- **MC4** Demo listings: the two above, or others you name.
+- **MC5 Premise.** Production v1 receipts already sign `"currency": "NGN"`. Is the requirement then "v1 receipts keep verifying and show NGN"? The plan does that, and also treats a missing currency as NGN.
+- **MC6 Order.** If P5.7 and multi-currency don't both fit by 30 Dec, which goes first?
