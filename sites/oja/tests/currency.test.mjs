@@ -75,7 +75,7 @@ test("toMinor converts exactly through decimal digits and refuses more decimals 
 });
 
 test("receiptMoney: a version 2 receipt's own currency and decimals; a receipt with no currency is NGN with 2 (MC5)", () => {
-  assert.deepEqual(receiptMoney({ currency: "USDC", currency_decimals: 6, currency_id: "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", total_cents: 12_160_000, list_total_cents: 12_500_000 }),
+  assert.deepEqual(receiptMoney({ version: 2, currency: "USDC", currency_decimals: 6, currency_id: "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", total_minor: 12_160_000, list_total_minor: 12_500_000 }),
     { currency: "USDC", currency_id: "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", decimals: 6, total: 12.16, list_total: 12.5 });
   assert.deepEqual(receiptMoney({ total_cents: 16_640_000, list_total_cents: 18_400_000 }), { currency: "NGN", currency_id: "iso4217:NGN", decimals: 2, total: 166_400, list_total: 184_000 });
   assert.deepEqual(receiptMoney({ currency: "NGN", total_cents: 100, list_total_cents: 200 }).decimals, 2, "a version 1 receipt names NGN without decimals");

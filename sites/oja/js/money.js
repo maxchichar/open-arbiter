@@ -54,6 +54,14 @@ export function toMinor(major, currency) {
 export const fromMinor = (minor, currency) => minor / 10 ** (CURRENCY_DECIMALS[codeOf(currency)] ?? 2);
 
 /**
+ * A receipt's amount in minor units, by the receipt's version: version 1 (or none) calls it <name>_cents,
+ * version 2 <name>_minor. The version 2 receipts staging issued before that name (24 Dec 2026) say
+ * <name>_cents; they are signed, so they stay as they are and are still read.
+ */
+const receiptMinor = (receipt, name) =>
+  receipt.version >= 2 ? receipt[`${name}_minor`] ?? receipt[`${name}_cents`] : receipt[`${name}_cents`];
+
+/**
  * A receipt's money: a version 2 receipt signs its currency, standard id and decimals; a version 1
  * receipt names NGN (or, before that field, nothing) and is NGN with 2 decimals.
  */
@@ -65,7 +73,7 @@ export function receiptMoney(receipt) {
     currency,
     currency_id: typeof receipt.currency_id === "string" ? receipt.currency_id : CURRENCY_IDS[currency],
     decimals,
-    total: receipt.total_cents / scale,
-    list_total: receipt.list_total_cents / scale,
+    total: receiptMinor(receipt, "total") / scale,
+    list_total: receiptMinor(receipt, "list_total") / scale,
   };
 }
