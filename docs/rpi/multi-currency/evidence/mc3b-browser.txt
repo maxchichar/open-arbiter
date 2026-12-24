@@ -1,0 +1,69 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-tAbrnN
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_oDj1T4BRHe-MV6Ad created (3 sealed listings)
+Okapemi Provisions: ven_MGYw-lulKOlGoRhk created (4 sealed listings)
+Zuvaleko Grains: ven_IY3n6FvG8Py8cQJM created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_oDj1T4BRHe-MV6Ad unchanged (3 sealed listings)
+Okapemi Provisions: ven_MGYw-lulKOlGoRhk unchanged (4 sealed listings)
+Zuvaleko Grains: ven_IY3n6FvG8Py8cQJM unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== browser ===
+fake LLM on http://127.0.0.1:8799
+Open http://127.0.0.1:8080/
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"oja_dealer"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"website_get_market_state"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"website_negotiate"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"text"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"text"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"website_get_market_state"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"oja_dealer"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"website_get_market_state"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"website_accept_offer"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"text"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"text"}
+page CSP (from _headers, + test-only connect-src ['http://127.0.0.1:8799']): default-src 'none'; script-src 'self'; style-src-elem 'self' 'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo='; style-src-attr 'unsafe-inline'; img-src 'self'; connect-src 'self' http://localhost:8787 https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.openai.com https://api.anthropic.com http://127.0.0.1:8799; worker-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types agentify-website
+catalogue: 6 items; assistant: Assistant connected to this page.
+manual offers: Zuvaleko Grains · ₦94,400 save ₦5,600 list ₦100,000 · delivers within 2 d · open until 5:10:18 AM Accept | Tundolari Foodstuff · ₦96,000 save ₦12,000 list ₦108,000 · delivers within 1 d · open until 5:10:18 AM Accept
+manual receipt: rct_02o8A3tZn1tbG6Ov | badge: Signature verified (dev key, not pinned)
+USD offer: Okapemi Provisions · $42.24 save $2.76 list $45.00 · delivers within 5 d · open until 5:10:18 AM Accept
+USD receipt: rct_EFc7-YIquYEURYtz | Valid: signed by the arbiter. 1 × Hulled sesame seed, 25 kg bag (export price) from Okapemi Provisions for $42.24 (currency USD, iso4217:USD, 2 decimals).
+USDC offer: Okapemi Provisions · 11.68 USDC save 0.82 USDC list 12.50 USDC · delivers within 5 d · open until 5:10:19 AM Accept
+USDC receipt: rct_U1U6bvT88xb3FjBn | Valid: signed by the arbiter. 1 × Unrefined shea butter, 1 kg tub (export price) from Okapemi Provisions for 11.68 USDC (currency USDC, eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, 6 decimals).
+agent offers: SELLER	TOTAL	SAVING Tundolari Foodstuff	₦166,400	₦17,600 Okapemi Provisions	₦169,600	₦8,400  Which one would you like?
+agent: Done. Receipt rct_5B8kyP52tLWQGXM7; the arbiter's signature was checked in your browser.
+agent calls: [('oja_steward', 'oja_dealer'), ('oja_dealer', 'website_get_market_state'), ('oja_dealer', 'website_negotiate'), ('oja_dealer', 'text'), ('oja_steward', 'text'), ('oja_steward', 'website_get_market_state'), ('oja_steward', 'oja_dealer'), ('oja_dealer', 'website_get_market_state'), ('oja_dealer', 'website_accept_offer'), ('oja_dealer', 'text'), ('oja_steward', 'text')]
+<style> elements: 1; all allowed by hash: True
+CSP violations on index (after the full flow): 0
+CSP violations on index (phone): 0
+vendor page health line: Arbiter healthy · signing key eef2075bff12b178 · database at 0005_currency.sql
+demo banner: visible on the market (desktop, phone) and seller pages, also after scrolling
+CSP violations on vendor: 0
+bridge from the local storefront (cross-site): {'shared': ['get_market_state', 'verify_receipt'], 'items': 10, 'valid': True} | bridge CSP has Trusted Types: True
+bridge from another site: ['get_market_state']
+blocked provider, before sending: ⚠ This site's security policy blocks https://llm.blocked.example, so the assistant cannot use it. Use one of these providers instead: Otari, Otari EU, Google AI Studio, Groq, OpenRouter, OpenAI, Anthropic.
+blocked provider, violations (expected): ['connect-src blocked https://llm.blocked.example/agent-manifest.json at http://127.0.0.1:8080/runtime/engine.js:44', 'connect-src blocked https://llm.blocked.example/v1/models at http://127.0.0.1:8080/runtime/ui.js:1276', 'connect-src blocked https://llm.blocked.example/v1/chat/completions at http://127.0.0.1:8080/runtime/llm.js:127']
+blocked provider, after sending: This site's security policy blocks https://llm.blocked.example, so the assistant cannot use it. Use one of these providers instead: Otari, Otari EU, Google AI Studio, Groq, OpenRouter, OpenAI, Anthropic.
+otari US: CSP violations so far: []
+otari US: authorize https://api.otari.ai/api/v1/oauth/apps/authorize?client_id=http%3A%2F%2F127.0.0.1%3A8080&redirect_uri=http%3A%2F%2F127.0.0.1%3A8080%2F&response_type=code&state=EWHCoZRELTEZbLRkrMmp-Q&code_challenge=a_197NTeUah-BxoINwSa1Ro-lZeQ1Jwe6wnRbTgZydg&code_challenge_method=S256&limit=5&expiration=30-days
+otari US: token exchange {'grant_type': ['authorization_code'], 'client_id': ['http://127.0.0.1:8080'], 'redirect_uri': ['http://127.0.0.1:8080/'], 'code': ['test-code'], 'code_verifier': ['xdXwmTshbxXcA9UNiwSFcalwIpc63YPYlUI3qX3XO9M']}
+otari US: returned with CSP: http://127.0.0.1:8080/?code=test-code&state=EWHCoZRELTEZbLRkrMmp-Q&iss=https%3A%2F%2Fapi.otari.ai
+otari US: in use: In use: Otari · alibaba/qwen3.8-flash · key ending …_key | refused: []
+CSP violations on index (Connect with Otari, US): 0
+otari EU: CSP violations so far: []
+otari EU: authorize https://eu.api.otari.ai/api/v1/oauth/apps/authorize?client_id=http%3A%2F%2F127.0.0.1%3A8080&redirect_uri=http%3A%2F%2F127.0.0.1%3A8080%2F&response_type=code&state=vFyDOc5vTH3-aew0AKXb0Q&code_challenge=NCuMnjgxebeJ_LhKdG_I8bU_4r3_GnV9Sus91d_ueXg&code_challenge_method=S256&limit=5&expiration=30-days
+otari EU: token exchange {'grant_type': ['authorization_code'], 'client_id': ['http://127.0.0.1:8080'], 'redirect_uri': ['http://127.0.0.1:8080/'], 'code': ['test-code'], 'code_verifier': ['JFCm-OTHDfQaRCJJ8aD30h5fPYILdI6w8Y5Dsxh8LNM']}
+otari EU: returned with CSP: http://127.0.0.1:8080/?code=test-code&state=vFyDOc5vTH3-aew0AKXb0Q&iss=https%3A%2F%2Feu.api.otari.ai
+otari EU: in use: In use: Otari · alibaba/qwen3.8-flash · key ending …_key | refused: []
+CSP violations on index (Connect with Otari, EU): 0
+CSP violations in total: 0
+BROWSER CHECK OK
+
+harness results: {"seed":true,"browser":true}
+exit: 0

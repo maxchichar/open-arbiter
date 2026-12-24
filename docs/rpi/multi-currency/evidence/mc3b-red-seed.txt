@@ -1,0 +1,100 @@
+✔ the draw comes from crypto.getRandomValues; Math.random is never called (6.143672ms)
+✔ mechanism 4.0.0 (NGN, as 3.0.0): every floor over 200,000 draws at many list prices is valid and in range (947.93742ms)
+✔ a list price below one step has no valid floor: refused, never a floor in the cut-off step (0.771677ms)
+✔ cutoff: floors are deterministic at or below ₦499 and step-predictable at or below ₦760; no demo item is near (55.942085ms)
+✖ per currency: random floors are whole naira or whole cents, in FLOOR_RANGE, at or below maxFloor, and valid listings (2.337655ms)
+✖ the demo catalogue: Okapemi Provisions' export listings, sesame at USD 45.00 and shea butter at USDC 12.50; every fixture floor valid in its currency (0.506076ms)
+✔ running the seed twice changes nothing: same rows, same keys, no new audit events (90.493805ms)
+✔ an answer lost after the seller was written: the next run finds the same seller (20.625982ms)
+✔ a changed item is updated in place; sold stock is not put back (28.371729ms)
+✔ a seller made before seller_key existed is adopted by its API key and renamed, not duplicated (19.766118ms)
+{
+  ts: '2026-12-24T03:50:00.425Z',
+  level: 'info',
+  request_id: 'ab690605dbdfa9d35ef93a7773835b5c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 200,
+  code: null,
+  duration_ms: 4
+}
+✔ the database allows one seller per seller_key: another API key is refused, concurrent creates make one row (15.13399ms)
+✔ a lost keys file stops the seed before it changes anything (19.098097ms)
+✔ the demo catalogue has invented sellers and no reviews, ratings or testimonials (0.378966ms)
+✔ committed floors go only to a local or the staging arbiter; any other address gets random ones (0.510033ms)
+✔ production floors: random, in range, kept on a second run, and never printed or saved (32.268658ms)
+✔ two production seeds do not share floors; a price cut below the old floor makes a new one (36.713222ms)
+✔ the sample request still gets two offers when every random floor is at the top of the range (22.906508ms)
+✖ the export listings are stored in their own currency, in exact minor units (17.880968ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 15
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1112.028231
+
+✖ failing tests:
+
+test at arbiter/test/seed-floors.test.mjs:67:1
+✖ per currency: random floors are whole naira or whole cents, in FLOOR_RANGE, at or below maxFloor, and valid listings (2.337655ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - {
+  -   EUR: 1,
+  -   NGN: 100,
+  -   USD: 1,
+  -   USDC: 10000
+  - }
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seed-floors.test.mjs:69:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { NGN: 100, USD: 1, EUR: 1, USDC: 10000 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/seed-floors.test.mjs:84:1
+✖ the demo catalogue: Okapemi Provisions' export listings, sesame at USD 45.00 and shea butter at USDC 12.50; every fixture floor valid in its currency (0.506076ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'map')
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seed-floors.test.mjs:88:35)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+
+test at arbiter/test/seed.test.mjs:169:1
+✖ the export listings are stored in their own currency, in exact minor units (17.880968ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   [
+  -     'USD',
+  -     4500
+  -   ],
+  -   [
+  -     'USDC',
+  -     12500000
+  -   ]
+  - ]
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seed.test.mjs:173:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ [ 'USD', 4500 ], [ 'USDC', 12500000 ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit: 1
