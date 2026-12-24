@@ -1,0 +1,17 @@
+✔ a mandate in USD is stored as USD, priced on USD listings, and its offers and outcome say USD (25.58166ms)
+✔ no currency means NGN, exactly as before: same terms key, same offers (11.666131ms)
+✔ 422 currency_unavailable: the sku is listed, but not in that currency; nothing written, not counted against the cap (12.827966ms)
+✔ an sku nobody lists behaves as before (no currency_unavailable) (8.373413ms)
+✔ an unknown currency on a mandate is 400 invalid (5.945988ms)
+✔ receipts are version 2: the currency comes from the offer, with its id and decimals, signed; they verify (25.001374ms)
+✔ MCP and REST: amounts in major units of each item's currency (USDC 6 decimals), with currency_decimals (7.712836ms)
+✔ MCP negotiate: currency names the mandate's; max_total converts exactly; more decimals than the currency has are refused (14.109275ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 219.464542
+exit: 0

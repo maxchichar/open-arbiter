@@ -406,6 +406,7 @@ export class Arbiter {
       max_total_cents: input.max_total_cents,
       deliver_within_hours: input.deliver_within_hours,
       ...(input.vendor_ids ? { vendor_ids: input.vendor_ids } : {}),
+      currency: input.currency === undefined ? "NGN" : input.currency, // older clients name none: NGN
     };
     const problems = checkMandate(m);
     const clientHash = input.buyer_token_hash;
@@ -429,6 +430,14 @@ export class Arbiter {
     const earlier = await replay();
     if (earlier) return earlier;
 
+    // Listed, but not in this currency: refused before anything is written, so it never counts against
+    // the daily cap. The catalogue is public, so the answer reveals nothing. An sku nobody lists is
+    // left as before (a mandate that resolves to no agreement).
+    const listed = (await this.q("SELECT DISTINCT currency FROM listings WHERE sku = ? ORDER BY currency", m.sku).all()).results.map((r) => r.currency);
+    if (listed.length && !listed.includes(m.currency)) {
+      throw new ArbiterError("currency_unavailable", `No seller lists ${m.sku} in ${m.currency}; it is listed in ${listed.join(", ")}. Nothing was written.`);
+    }
+
     // Both anti-probing limits are enforced by the database in one statement, so concurrent requests
     // cannot slip past a check made earlier: the daily cap by the INSERT's WHERE (0 rows = capped),
     // identical terms by UNIQUE (buyer_key, terms_key). The cap is checked first, as before.
@@ -441,10 +450,10 @@ export class Arbiter {
       created = await this.commit({
         events: [{ mandateId: id, kind: "MANDATE_CREATED", payload: { sku: m.sku, quantity: m.quantity, deliver_within_hours: m.deliver_within_hours, caller_origin: callerOrigin } }],
         statements: () => [this.q(
-          `INSERT INTO mandates (id, token_hash, buyer_key, terms_key, sku, quantity, max_total_cents, deliver_within_hours, vendor_ids, caller_origin, state, created_at)
-           SELECT ?,?,?,?,?,?,?,?,?,?,'OPEN',?
+          `INSERT INTO mandates (id, token_hash, buyer_key, terms_key, sku, quantity, currency, max_total_cents, deliver_within_hours, vendor_ids, caller_origin, state, created_at)
+           SELECT ?,?,?,?,?,?,?,?,?,?,?,'OPEN',?
            WHERE (SELECT COUNT(*) FROM mandates WHERE buyer_key = ? AND sku = ? AND created_at > ?) < ?`,
-          id, tokenHash, buyerKey, tk, m.sku, m.quantity, m.max_total_cents, m.deliver_within_hours,
+          id, tokenHash, buyerKey, tk, m.sku, m.quantity, m.currency, m.max_total_cents, m.deliver_within_hours,
           m.vendor_ids ? JSON.stringify(m.vendor_ids) : null, callerOrigin, now,
           buyerKey, m.sku, now - DAY, this.mandateCap)],
         guard: { sql: "EXISTS (SELECT 1 FROM mandates WHERE id = ?)", args: [id] },
@@ -480,7 +489,7 @@ export class Arbiter {
       const listings = (await this.q("SELECT * FROM listings WHERE sku = ?", m.sku).all()).results;
       const mandate = {
         sku: m.sku, quantity: m.quantity, max_total_cents: m.max_total_cents,
-        deliver_within_hours: m.deliver_within_hours,
+        deliver_within_hours: m.deliver_within_hours, currency: m.currency,
         ...(m.vendor_ids ? { vendor_ids: JSON.parse(m.vendor_ids) } : {}),
       };
       const out = resolve(mandate, listings);
@@ -508,11 +517,11 @@ export class Arbiter {
   }
 
   async outcome(mandateId) {
-    const m = await this.q("SELECT id, sku, quantity, deliver_within_hours, state, created_at FROM mandates WHERE id = ?", mandateId).first();
+    const m = await this.q("SELECT id, sku, quantity, currency, deliver_within_hours, state, created_at FROM mandates WHERE id = ?", mandateId).first();
     const offers = (await this.q(
       `SELECT o.id AS offer_id, o.vendor_id, v.name AS vendor_name, v.origin AS vendor_origin, o.sku, o.quantity,
               o.total_cents, o.list_total_cents, o.list_total_cents - o.total_cents AS saving_cents,
-              o.delivery_hours, o.expires_at, o.state, l.currency, l.title, l.unit
+              o.delivery_hours, o.expires_at, o.state, o.currency, l.title, l.unit
        FROM offers o JOIN vendors v ON v.id = o.vendor_id
        LEFT JOIN listings l ON l.vendor_id = o.vendor_id AND l.sku = o.sku
        WHERE o.mandate_id = ? ORDER BY o.rank`, mandateId).all()).results;
@@ -522,7 +531,7 @@ export class Arbiter {
       mandate_id: m.id,
       state: m.state,
       mechanism: MECHANISM,
-      terms: { sku: m.sku, quantity: m.quantity, deliver_within_hours: m.deliver_within_hours },
+      terms: { sku: m.sku, quantity: m.quantity, currency: m.currency, deliver_within_hours: m.deliver_within_hours },
       agreement: offers.length > 0,
       message: m.state === "NO_AGREEMENT"
         ? "No seller could meet these terms. Neither side's limits are revealed."
@@ -559,12 +568,13 @@ export class Arbiter {
     if (o.expires_at <= now) throw new ArbiterError("offer_expired", "This offer expired; offers last 15 minutes.");
 
     const vendor = await this.q("SELECT id, name, origin FROM vendors WHERE id = ?", o.vendor_id).first();
-    const listing = await this.q("SELECT title, unit, currency FROM listings WHERE vendor_id = ? AND sku = ?", o.vendor_id, o.sku).first();
+    const listing = await this.q("SELECT title, unit FROM listings WHERE vendor_id = ? AND sku = ?", o.vendor_id, o.sku).first();
+    const money = MECHANISM.currencies[o.currency]; // the offer's own currency (0005: equal to its mandate's and listing's)
     const { privateJwk, kid } = await this.signingKey();
     const receiptId = newId("rct");
     const receipt = (auditHash) => ({
       type: RECEIPT_TYPE,
-      version: 1,
+      version: 2, // 2: currency from the offer, plus currency_id and currency_decimals (ADR 0007)
       receipt_id: receiptId,
       mandate_id: m.id,
       offer_id: o.id,
@@ -572,7 +582,9 @@ export class Arbiter {
       mechanism: MECHANISM,
       vendor: { id: vendor.id, name: vendor.name, origin: vendor.origin },
       item: { sku: o.sku, title: listing?.title ?? o.sku, unit: listing?.unit ?? "item", quantity: o.quantity },
-      currency: listing?.currency ?? "NGN",
+      currency: o.currency,
+      currency_id: money.id,
+      currency_decimals: money.decimals,
       total_cents: o.total_cents,
       list_total_cents: o.list_total_cents,
       ...steps(o),
