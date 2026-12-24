@@ -22,7 +22,7 @@
   },
   "production": {
     "arbiter_url": "https://open-arbiter-production.openarbiter.workers.dev",
-    "bridge_callers": [],
+    "bridge_callers": ["https://tundolari-foodstuff.pages.dev"],
     "keys": [
       {
         "kid": "b737437804620e87",
