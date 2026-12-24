@@ -1,4 +1,4 @@
-# Staging: Oja, then the arbiter, for `total_minor` in version 2 receipts (draft for the owner's approval; NOT run)
+# Staging: Oja, then the arbiter, for `total_minor` in version 2 receipts (approved and run on 24 Dec 2026: `evidence/staging/summary.md`)
 
 **What ships, in this order:**
 1. **Oja (Worker `oja-staging`):** reads a receipt's amounts by its version.

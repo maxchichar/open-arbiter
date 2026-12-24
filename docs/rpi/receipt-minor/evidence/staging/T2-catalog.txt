@@ -1,0 +1,136 @@
+{
+  "items": [
+    {
+      "vendor_id": "ven_v9IzfQ7QhnF_uSLK",
+      "vendor_name": "Zuvaleko Grains",
+      "vendor_origin": "https://oja-staging.openarbiter.workers.dev",
+      "sku": "beans-oloyin-50kg",
+      "item": "Oloyin beans, 50 kg bag",
+      "unit": "bag",
+      "currency": "NGN",
+      "currency_decimals": 2,
+      "list_price": 112000,
+      "delivery_hours": 72,
+      "in_stock": true
+    },
+    {
+      "vendor_id": "ven_22tunpjmMPcg4mcv",
+      "vendor_name": "Tundolari Foodstuff",
+      "vendor_origin": "https://tundolari-foodstuff-staging.pages.dev",
+      "sku": "beans-oloyin-50kg",
+      "item": "Oloyin honey beans, 50 kg bag",
+      "unit": "bag",
+      "currency": "NGN",
+      "currency_decimals": 2,
+      "list_price": 118000,
+      "delivery_hours": 24,
+      "in_stock": true
+    },
+    {
+      "vendor_id": "ven_v9IzfQ7QhnF_uSLK",
+      "vendor_name": "Zuvaleko Grains",
+      "vendor_origin": "https://oja-staging.openarbiter.workers.dev",
+      "sku": "garri-ijebu-50kg",
+      "item": "White garri, 50 kg bag",
+      "unit": "bag",
+      "currency": "NGN",
+      "currency_decimals": 2,
+      "list_price": 50000,
+      "delivery_hours": 48,
+      "in_stock": true
+    },
+    {
+      "vendor_id": "ven_22tunpjmMPcg4mcv",
+      "vendor_name": "Tundolari Foodstuff",
+      "vendor_origin": "https://tundolari-foodstuff-staging.pages.dev",
+      "sku": "garri-ijebu-50kg",
+      "item": "Ijebu garri, 50 kg bag",
+      "unit": "bag",
+      "currency": "NGN",
+      "currency_decimals": 2,
+      "list_price": 54000,
+      "delivery_hours": 24,
+      "in_stock": true
+    },
+    {
+      "vendor_id": "ven_NiVII7rS1PMxdGGm",
+      "vendor_name": "Okapemi Provisions",
+      "vendor_origin": "https://oja-staging.openarbiter.workers.dev",
+      "sku": "palm-oil-25l",
+      "item": "Red palm oil, 25 L keg",
+      "unit": "keg",
+      "currency": "NGN",
+      "currency_decimals": 2,
+      "list_price": 61000,
+      "delivery_hours": 6,
+      "in_stock": true
+    },
+    {
+      "vendor_id": "ven_NiVII7rS1PMxdGGm",
+      "vendor_name": "Okapemi Provisions",
+      "vendor_origin": "https://oja-staging.openarbiter.workers.dev",
+      "sku": "rice-50kg",
+      "item": "Ofada rice, 50 kg bag",
+      "unit": "bag",
+      "currency": "NGN",
+      "currency_decimals": 2,
+      "list_price": 89000,
+      "delivery_hours": 6,
+      "in_stock": true
+    },
+    {
+      "vendor_id": "ven_22tunpjmMPcg4mcv",
+      "vendor_name": "Tundolari Foodstuff",
+      "vendor_origin": "https://tundolari-foodstuff-staging.pages.dev",
+      "sku": "rice-50kg",
+      "item": "Local parboiled rice, 50 kg bag",
+      "unit": "bag",
+      "currency": "NGN",
+      "currency_decimals": 2,
+      "list_price": 92000,
+      "delivery_hours": 24,
+      "in_stock": true
+    },
+    {
+      "vendor_id": "ven_v9IzfQ7QhnF_uSLK",
+      "vendor_name": "Zuvaleko Grains",
+      "vendor_origin": "https://oja-staging.openarbiter.workers.dev",
+      "sku": "rice-50kg",
+      "item": "Long-grain rice, 50 kg bag",
+      "unit": "bag",
+      "currency": "NGN",
+      "currency_decimals": 2,
+      "list_price": 95000,
+      "delivery_hours": 72,
+      "in_stock": true
+    },
+    {
+      "vendor_id": "ven_NiVII7rS1PMxdGGm",
+      "vendor_name": "Okapemi Provisions",
+      "vendor_origin": "https://oja-staging.openarbiter.workers.dev",
+      "sku": "sesame-25kg",
+      "item": "Hulled sesame seed, 25 kg bag (export price)",
+      "unit": "bag",
+      "currency": "USD",
+      "currency_decimals": 2,
+      "list_price": 45,
+      "delivery_hours": 120,
+      "in_stock": true
+    },
+    {
+      "vendor_id": "ven_NiVII7rS1PMxdGGm",
+      "vendor_name": "Okapemi Provisions",
+      "vendor_origin": "https://oja-staging.openarbiter.workers.dev",
+      "sku": "shea-butter-1kg",
+      "item": "Unrefined shea butter, 1 kg tub (export price)",
+      "unit": "tub",
+      "currency": "USDC",
+      "currency_decimals": 6,
+      "list_price": 12.5,
+      "delivery_hours": 120,
+      "in_stock": true
+    }
+  ],
+  "next": null
+}
+exit: 0

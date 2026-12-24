@@ -1,0 +1,75 @@
+page CSP (from _headers, as served): default-src 'none'; script-src 'self'; style-src-elem 'self' 'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo='; style-src-attr 'unsafe-inline'; img-src 'self'; connect-src 'self' https://open-arbiter-staging.openarbiter.workers.dev https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.openai.com https://api.anthropic.com; worker-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types agentify-website
+catalogue: 6 items; assistant: Assistant connected to this page.
+earlier receipt: rct_I4lxJlRvDzi6qMkK | Valid: signed by the arbiter. 2 × White garri, 50 kg bag from Alhaji Musa Grains for ₦94,400 (currency NGN, iso4217:NGN, 2 decimals).
+earlier receipt: rct_7n75zGXDVs-NFxak | Valid: signed by the arbiter. 2 × Ofada rice, 50 kg bag from Okapemi Provisions for ₦169,600 (currency NGN, iso4217:NGN, 2 decimals).
+earlier receipt: rct_v_1WoCDebTJ2qMmu | Valid: signed by the arbiter. 2 × Long-grain rice, 50 kg bag from Zuvaleko Grains for ₦163,200 (currency NGN, iso4217:NGN, 2 decimals).
+earlier receipt: rct_4zu8Jmy-WZbUNbpd | Valid: signed by the arbiter. 2 × White garri, 50 kg bag from Zuvaleko Grains for ₦94,400 (currency NGN, iso4217:NGN, 2 decimals).
+earlier receipt: rct_rdTmGnhM9rFyBKrR | Valid: signed by the arbiter. 2 × Long-grain rice, 50 kg bag from Zuvaleko Grains for ₦163,200 (currency NGN, iso4217:NGN, 2 decimals).
+earlier receipt: rct_aa_hUl4hpBW9bw7e | Valid: signed by the arbiter. 1 × Hulled sesame seed, 25 kg bag (export price) from Okapemi Provisions for $42.24 (currency USD, iso4217:USD, 2 decimals).
+earlier receipt: rct_bgfAGGLIqPrC8Q_H | Valid: signed by the arbiter. 1 × Unrefined shea butter, 1 kg tub (export price) from Okapemi Provisions for 11.68 USDC (currency USDC, eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, 6 decimals).
+manual terms: garri-ijebu-50kg x2 within 130 h, maximum 100000
+manual offers: Zuvaleko Grains · ₦94,400 save ₦5,600 list ₦100,000 · delivers within 2 d · open until 9:46:08 PM Accept | Tundolari Foodstuff · ₦96,000 save ₦12,000 list ₦108,000 · delivers within 1 d · open until 9:46:08 PM Accept
+manual receipt: rct_bPEzbImgCzTgcvPQ | badge: Signature verified
+USD terms: sesame-25kg x1 within 212 h, maximum 45
+USD offer: Okapemi Provisions · $42.24 save $2.76 list $45.00 · delivers within 5 d · open until 9:46:15 PM Accept
+USD receipt: rct_Gc0W1SxVKdIS5dN0 | Valid: signed by the arbiter. 1 × Hulled sesame seed, 25 kg bag (export price) from Okapemi Provisions for $42.24 (currency USD, iso4217:USD, 2 decimals).
+USDC terms: shea-butter-1kg x1 within 212 h, maximum 12.5
+USDC offer: Okapemi Provisions · 11.68 USDC save 0.82 USDC list 12.50 USDC · delivers within 5 d · open until 9:46:17 PM Accept
+USDC receipt: rct_jcPK4ewXyFW_uCBH | Valid: signed by the arbiter. 1 × Unrefined shea butter, 1 kg tub (export price) from Okapemi Provisions for 11.68 USDC (currency USDC, eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, 6 decimals).
+agent terms: rice-50kg x2 within 1212 h, maximum 170000
+agent offers: SELLER	TOTAL	SAVING Zuvaleko Grains	₦163,200	₦26,800 Tundolari Foodstuff	₦166,400	₦17,600 Okapemi Provisions	₦169,600	₦8,400  Which one would you like?
+agent: Done. Receipt rct_MOdT7V1KjbnnS3qR; the arbiter's signature was checked in your browser.
+<style> elements: 1; all allowed by hash: True
+CSP violations on index (after the full flow): 0
+CSP violations on index (phone): 0
+vendor page health line: Arbiter healthy · signing key 07b28474641bdfb3 · database at 0005_currency.sql
+demo banner: visible on the market (desktop, phone) and seller pages, also after scrolling
+CSP violations on vendor: 0
+blocked provider, before sending: ⚠ This site's security policy blocks https://llm.blocked.example, so the assistant cannot use it. Use one of these providers instead: Otari, Otari EU, Google AI Studio, Groq, OpenRouter, OpenAI, Anthropic.
+blocked provider, violations (expected): ['connect-src blocked https://llm.blocked.example/agent-manifest.json at https://oja-staging.openarbiter.workers.dev/runtime/engine.js:44', 'connect-src blocked https://llm.blocked.example/v1/models at https://oja-staging.openarbiter.workers.dev/runtime/ui.js:1276', 'connect-src blocked https://llm.blocked.example/v1/chat/completions at https://oja-staging.openarbiter.workers.dev/runtime/llm.js:127']
+blocked provider, after sending: This site's security policy blocks https://llm.blocked.example, so the assistant cannot use it. Use one of these providers instead: Otari, Otari EU, Google AI Studio, Groq, OpenRouter, OpenAI, Anthropic.
+Traceback (most recent call last):
+  File "/home/maxchichar/open-arbiter/sites/oja/tests/browser_check.py", line 492, in <module>
+    opage.wait_for_function("""() => (localStorage.getItem('nsweb-byok-profiles-v1') || '').includes('otk_test_oja_key')
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      || [...(window.__csp || [])].length > 0""", timeout=15000)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/704402349642/scratchpad/venv/lib/python3.14/site-packages/playwright/sync_api/_generated.py", line 21268, in wait_for_function
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.wait_for_function(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        )
+        ^
+    )
+    ^
+  File "/tmp/claude-1000/s/704402349642/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/tmp/claude-1000/s/704402349642/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/page.py", line 1609, in wait_for_function
+    return await self._main_frame.wait_for_function(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        expression=expression, arg=arg, timeout=timeout, polling=polling
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-1000/s/704402349642/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/frame.py", line 1209, in wait_for_function
+    result = await self._channel.waitForFunction(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "/tmp/claude-1000/s/704402349642/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/704402349642/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 387, in finish
+    raise e from None
+  File "/tmp/claude-1000/s/704402349642/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/704402349642/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 15000ms exceeded.
+exit: 1

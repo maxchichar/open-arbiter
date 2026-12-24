@@ -1,0 +1,15 @@
+v0.1 seed {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":8,"updated":0,"unchanged":0}}
+events on v0.1 after two deals: 19
+0005 applied; v0.1 health: {"latest":"0004_seller_keys.sql","applied":"0005_currency.sql"}
+new arbiter health: true 4.0.0 {"latest":"0005_currency.sql","applied":"0005_currency.sql"} ok | events 19
+Q22 seed {"sellers":{"created":0,"updated":1,"unchanged":2},"listings":{"created":2,"updated":0,"unchanged":8}} | events + 3 | NGN floors unchanged: true
+Q23 seed {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}} | events + 3
+same NGN offers as v0.1: true | events + 19
+receipt v1 NGN true valid true problems 0
+receipt v1 NGN true valid true problems 0
+receipt v2 NGN true valid true problems 0
+receipt v2 USD true valid true problems 0
+receipt v2 USDC true valid true problems 0
+receipt v2 NGN true valid true problems 0
+full verify true true 38
+exit: 0

@@ -1,0 +1,5 @@
+ok  rct_I4lxJlRvDzi6qMkK version 1 | NGN iso4217:NGN 2 decimals | total 9440000 = 94400, list 100000 | mechanism 3.0.0 | key 685a95f24d5c71f5
+ok  rct_7n75zGXDVs-NFxak version 1 | NGN iso4217:NGN 2 decimals | total 16960000 = 169600, list 178000 | mechanism 3.0.0 | key 07b28474641bdfb3
+ok  rct_v_1WoCDebTJ2qMmu version 1 | NGN iso4217:NGN 2 decimals | total 16320000 = 163200, list 190000 | mechanism 4.0.0 | key 07b28474641bdfb3
+check-receipts: 3 receipt(s), fields and signatures as expected
+exit: 0
