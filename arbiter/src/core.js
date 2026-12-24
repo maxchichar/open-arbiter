@@ -21,6 +21,7 @@ const EVENT_COLUMNS = "mandate_id, kind, payload, prev_hash, hash, created_at";
 const sqliteMessage = (e) => `${e?.message ?? ""} ${e?.cause?.message ?? ""}`;
 const isPrevHashConflict = (e) => sqliteMessage(e).includes("UNIQUE constraint failed: events.prev_hash");
 const isTermsConflict = (e) => sqliteMessage(e).includes("UNIQUE constraint failed: mandates.buyer_key, mandates.terms_key");
+const isCurrencyFixed = (e) => sqliteMessage(e).includes("currency_fixed");
 const isStockCheck = (e) => sqliteMessage(e).includes("CHECK constraint failed: stock_nonneg");
 const isVendorConflict = (e) => /UNIQUE constraint failed: (vendors\.key_hash|seller_keys\.(seller_key|vendor_id))/.test(sqliteMessage(e));
 const isTokenConflict = (e) => sqliteMessage(e).includes("UNIQUE constraint failed: mandates.token_hash");
@@ -31,7 +32,7 @@ const isTokenConflict = (e) => sqliteMessage(e).includes("UNIQUE constraint fail
  * oversell), UNIQUE events.prev_hash (linear chain), UNIQUE mandates.token_hash (idempotent create);
  * 0001_settle_attempt the R6 settle marker. Always every migration in this tree (a test checks it).
  */
-export const REQUIRED_MIGRATIONS = ["0000_baseline.sql", "0001_settle_attempt.sql", "0002_read_indexes.sql", "0003_checkpoints.sql", "0004_seller_keys.sql"];
+export const REQUIRED_MIGRATIONS = ["0000_baseline.sql", "0001_settle_attempt.sql", "0002_read_indexes.sql", "0003_checkpoints.sql", "0004_seller_keys.sql", "0005_currency.sql"];
 /**
  * Negotiations per item per caller (salted IP hash) per rolling 24 h, unless the environment sets
  * MANDATES_PER_ITEM_PER_DAY. Load protection only: the price leakage bound comes from the nested
@@ -62,7 +63,7 @@ const isNoMigrationsTable = (e) => /no such table: d1_migrations/.test(sqliteMes
 const HEX64 = /^[0-9a-f]{64}$/;
 /** The price step an offer was made on, from the list total it stored (ask × quantity). */
 const steps = (o) => {
-  const unit = unitStep(o.list_total_cents / o.quantity);
+  const unit = unitStep(o.list_total_cents / o.quantity, { currency: o.currency });
   return { unit_step_cents: unit, grid_step_cents: unit * o.quantity };
 };
 
@@ -320,12 +321,13 @@ export class Arbiter {
     if (!l.title) problems.push("title is required");
     if (problems.length) throw new ArbiterError("invalid", problems.join("; "));
     // MC3 (ADR 0007): a floor is observed on one currency's grids only, so a listing keeps its currency
-    // for life. This read gives the clear answer; migration 0005 (slice 2) makes the database refuse it too.
-    const had = await this.q("SELECT currency FROM listings WHERE vendor_id = ? AND sku = ?", vendor.id, l.sku).first();
-    if (had && had.currency !== l.currency) {
-      throw new ArbiterError("currency_fixed", `This listing is already in ${had.currency}, and a listing's currency cannot change. To sell in ${l.currency}, list it under a new sku. Nothing changed.`);
-    }
-    await this.commit({
+    // for life. The database refuses a change (0005 trigger listings_currency_fixed), also when two writes
+    // race; this read only gives the common case its answer without a write attempt.
+    const fixed = (had) => new ArbiterError("currency_fixed", `This listing is already in ${had}, and a listing's currency cannot change. To sell in ${l.currency}, list it under a new sku. Nothing changed.`);
+    const currencyNow = async () => (await this.q("SELECT currency FROM listings WHERE vendor_id = ? AND sku = ?", vendor.id, l.sku).first())?.currency;
+    const had = await currencyNow();
+    if (had !== undefined && had !== l.currency) throw fixed(had);
+    try { await this.commit({
       events: [{ mandateId: null, kind: "LISTING_SEALED", payload: { vendor_id: vendor.id, sku: l.sku } }],
       statements: () => [this.q(
         `INSERT INTO listings (vendor_id, sku, title, unit, currency, ask_cents, floor_cents, delivery_hours, stock, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?)
@@ -333,7 +335,10 @@ export class Arbiter {
            ask_cents=excluded.ask_cents, floor_cents=excluded.floor_cents, delivery_hours=excluded.delivery_hours,
            stock=excluded.stock, updated_at=excluded.updated_at`,
         vendor.id, l.sku, l.title, l.unit, l.currency, l.ask_cents, l.floor_cents, l.delivery_hours, l.stock, this.clock())],
-    });
+    }); } catch (e) {
+      if (!isCurrencyFixed(e)) throw e;
+      throw fixed(await currencyNow()); // a simultaneous write sealed it first in another currency
+    }
     const { floor_cents, ...pub } = l;
     return { vendor_id: vendor.id, ...pub };
   }
@@ -487,9 +492,9 @@ export class Arbiter {
         events: [{ mandateId: m.id, kind, payload: { mechanism: MECHANISM, considered: out.considered, agreements: out.offers.map((o) => o.vendor_id) } }],
         statements: () => [
           ...out.offers.map((o, rank) => this.q(
-            `INSERT INTO offers (id, mandate_id, rank, vendor_id, sku, quantity, total_cents, list_total_cents, delivery_hours, expires_at, state)
-             SELECT ?,?,?,?,?,?,?,?,?,?,'OPEN' WHERE ${stillOpen}`,
-            newId("off"), m.id, rank, o.vendor_id, o.sku, o.quantity, o.total_cents, o.list_total_cents, o.delivery_hours, expires, m.id)),
+            `INSERT INTO offers (id, mandate_id, rank, vendor_id, sku, quantity, currency, total_cents, list_total_cents, delivery_hours, expires_at, state)
+             SELECT ?,?,?,?,?,?,?,?,?,?,?,'OPEN' WHERE ${stillOpen}`,
+            newId("off"), m.id, rank, o.vendor_id, o.sku, o.quantity, o.currency, o.total_cents, o.list_total_cents, o.delivery_hours, expires, m.id)),
           this.q("UPDATE mandates SET state = ? WHERE id = ? AND state = 'OPEN'", next, m.id),
         ],
         // Written only by the resolve that moved the mandate out of OPEN in this batch.

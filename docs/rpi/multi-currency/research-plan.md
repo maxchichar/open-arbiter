@@ -1,4 +1,4 @@
-# Multi-currency (NGN, USD, EUR, USDC): research and plan (decisions taken 24 Dec; slice 1 implemented)
+# Multi-currency (NGN, USD, EUR, USDC): research and plan (decisions taken 24 Dec; slices 1 and 2 implemented)
 
 ## Owner's decisions (24 Dec 2026)
 
@@ -11,6 +11,62 @@ These override the proposals below where they differ.
 - **MC6** P5.7 goes first once the owner names the provider. Until then, multi-currency slice 1.
 - Nothing on staging or production without a list the owner approves.
 
+## Slice 2 (migration 0005, database rules, rollback test): done on branch `mc2-migration-0005`, local only
+
+**Migration `arbiter/migrations/0005_currency.sql`** (expand only, no table rebuilt; in `REQUIRED_MIGRATIONS` and `lock.json`):
+- It refuses a database holding a listing in a currency other than the four: the error is `currency_unknown_listing`, and nothing is applied or recorded. `premigrate-check.mjs` reports such a listing first.
+- It adds `mandates.currency` and `offers.currency`, both `TEXT NOT NULL DEFAULT 'NGN'`. An older Worker names its columns and leaves these out, so its rows are NGN.
+- Its triggers:
+  - `listings_currency_known` and `mandates_currency_known` (`currency_unknown`);
+  - `listings_currency_fixed`, `mandates_currency_fixed` and `offers_currency_fixed` (`currency_fixed`), which also fire through the listing upsert's `ON CONFLICT … DO UPDATE`;
+  - `offers_currency_matches` (`currency_mismatch`): an offer's currency must equal its mandate's and its listing's. This also keeps offers to the four known currencies, so the plan's `offers_currency_known` would only repeat it.
+
+**Code:**
+- `core.js`:
+  - offers store their currency;
+  - `steps()` uses the offer's currency;
+  - when two writes race, the losing upsert's database refusal becomes the same 409 `currency_fixed`, naming the currency that won. The read before the write stays, for the common case.
+- **Owner's suggestion, taken:** `unitStep(ask, { currency })` and `maxFloor(ask, { currency })` take the currency by name. It is required and validated, with no default. A bare string, a missing or unknown currency, or the index that `map` passes all throw `(ask, { currency }): currency must be one of NGN, USD, EUR, USDC`. Every caller passes it, the seed included (NGN until slice 5).
+- **Rebuild template:** dropping `mandates` drops its triggers. `offers_currency_matches` reads `mandates`, so the rename fails while it exists. `test/fixtures/rebuild-mandates.sql` therefore drops that trigger first and creates all three again, and AC-2.6 now compares the triggers before and after. Runbook R2 says this.
+- **`m2-check.mjs`:**
+  - Three of v0.1's own tests check v0.1's own migrations folder, not compatibility:
+    - /health's "applied = latest";
+    - "the last migration missing";
+    - v0.1's rebuild template.
+  - They are skipped by exact name (`scripts/m2-own-tree.mjs`). Each has a replacement that runs the real v0.1 code, and a test checks that each name occurs exactly once in the tag.
+- **`e2e.mjs`:** it takes the expected migration from `REQUIRED_MIGRATIONS` instead of a fixed name.
+
+**Tests** (red first: `evidence/mc2-red.txt`):
+- `arbiter/test/migration-0005.test.mjs`:
+  - the tree, the lock and the required list;
+  - v0.0 data migrated with no row lost;
+  - each trigger;
+  - 200 rounds of two simultaneous upserts of a new sku in two currencies: exactly one wins, and the other gets `currency_fixed` naming the winner;
+  - the XOF database refused;
+  - the Worker storing offer currencies.
+- `arbiter/test/m2/rollback-0005.test.mjs` runs the real v0.1 Worker (3.0.0) on a 0005 database:
+  - its NGN deals equal HEAD's, and accept, the receipt and the chain all work;
+  - it never offers a USD listing at stock 0;
+  - its cross-currency offer is refused, leaving the mandate OPEN with nothing written;
+  - its upsert can't make a USD listing NGN;
+  - /health is ok;
+  - writes are still refused below its own required level.
+- `test:migrations-d1` check 6 does the same on wrangler's local D1: the triggers, the upsert, a cross-currency offer, and an XOF database stopping at 0005 with 0000 to 0004 recorded.
+- `premigrate-check.test.mjs` adds the unknown-currency finding.
+
+**Evidence** (`evidence/`, each with its exit status):
+- `mc2-red.txt` (exit 1);
+- `mc2-green.txt` (76 of 76);
+- `mc2-npm-test.txt`;
+- `mc2-test-m2.txt`;
+- `mc2-migrations-d1.txt` (6 of 6);
+- `mc2-test-worker.txt` (seed, e2e and concurrency);
+- `mc2-ci-guards.txt`.
+
+**For the staging list (slice 6):**
+- the realistic rollback target is the Worker deployed there, not v0.1. Run `node arbiter/scripts/m2-check.mjs --ref <that commit>` first, and add any of its own-tree tests to `m2-own-tree.mjs` with a replacement.
+- Order: migrate (0005), then deploy. The Worker from this slice requires 0005.
+
 ## Slice 1 (mechanism 4.0.0): done on branch `mc1-mechanism-4`
 
 **Code:**
@@ -20,7 +76,7 @@ These override the proposals below where they differ.
   - only listings in the mandate's currency are priced;
   - unknown currencies are refused;
   - NGN terms keys keep the 3.0.0 format.
-- `arbiter/src/core.js`: a listing's currency must be one of the four; it is no longer silently NGN. A currency change on an existing listing is refused with 409 `currency_fixed` (README). For now this is enforced by a read before the write; the database rule is slice 2's migration 0005, which also covers concurrent writes.
+- `arbiter/src/core.js`: a listing's currency must be one of the four; it is no longer silently NGN. A currency change on an existing listing is refused with 409 `currency_fixed` (README). Slice 1 enforced this by a read before the write; slice 2's migration 0005 makes it a database rule that also covers concurrent writes.
 - ADR 0007 is new. ADR 0001 is amended with "Per currency".
 
 **Tests:**

@@ -95,9 +95,8 @@ test("NGN prices exactly as 3.0.0 (20,000 markets against the frozen 3.0.0 oracl
       assert.deepEqual(out.offers.map(({ currency, ...o }) => (assert.equal(currency, "NGN"), o)), was.offers);
     }
     const ask = ls[0].ask_cents;
-    assert.equal(mech.unitStep(ask), old.unitStep(ask));
-    assert.equal(mech.unitStep(ask, "NGN"), old.unitStep(ask));
-    assert.equal(mech.maxFloor(ask, "NGN"), old.maxFloor(ask));
+    assert.equal(mech.unitStep(ask, { currency: "NGN" }), old.unitStep(ask));
+    assert.equal(mech.maxFloor(ask, { currency: "NGN" }), old.maxFloor(ask));
     assert.deepEqual(mech.checkListing({ ...ls[0], currency: "NGN" }), old.checkListing(ls[0]));
     assert.deepEqual(mech.checkMandate(m), old.checkMandate(m));
     assert.equal(mech.termsKey(m), old.termsKey(m), "NGN terms keys keep the 3.0.0 format, so stored UNIQUE rows still apply");
@@ -111,19 +110,33 @@ test("steps per currency: base × 2^k, 1.25-2.5% of the ask from 40 × base, and
     const b = BASE[c];
     for (let i = 0; i < 3_000; i++) {
       const a = between(r, 1, MAX[c]), a2 = between(r, b, MAX[c]);
-      const s = mech.unitStep(a, c), s2 = mech.unitStep(a2, c);
+      const s = mech.unitStep(a, { currency: c }), s2 = mech.unitStep(a2, { currency: c });
       assert.equal(s, unitStep(a, c), `${c} ask ${a}`);
       assert.ok(Number.isInteger(Math.log2(s / b)), `${c}: ${s} is not ${b} × 2^k`);
       assert.equal(Math.max(s, s2) % Math.min(s, s2), 0, `${c}: steps ${s} and ${s2} do not nest`);
       if (a >= 40 * b) assert.ok(s * 80 + 40 >= a && s * 40 <= a + 20, `${c}: step ${s} is not 1.25-2.5% of ${a}`);
-      assert.equal(mech.maxFloor(a, c), topFloor(a, c));
+      assert.equal(mech.maxFloor(a, { currency: c }), topFloor(a, c));
     }
   }
-  assert.equal(mech.unitStep(1, "USD"), 1, "a 1-cent item has a 1-cent step");
-  assert.equal(mech.unitStep(4_500, "USD"), 64, "$45.00: largest 2^k cents not above $1.125");
-  assert.equal(mech.unitStep(12_500_000, "USDC"), 160_000, "12.50 USDC: 10,000 × 16 micro (0.16 USDC), not above 0.3125");
-  assert.throws(() => mech.unitStep(100, "GBP"), /unknown currency GBP/);
+  assert.equal(mech.unitStep(1, { currency: "USD" }), 1, "a 1-cent item has a 1-cent step");
+  assert.equal(mech.unitStep(4_500, { currency: "USD" }), 64, "$45.00: largest 2^k cents not above $1.125");
+  assert.equal(mech.unitStep(12_500_000, { currency: "USDC" }), 160_000, "12.50 USDC: 10,000 × 16 micro (0.16 USDC), not above 0.3125");
 }));
+
+test("unitStep and maxFloor take the currency by name, unitStep(ask, { currency }): required, validated, never a default", () => {
+  assert.equal(mech.unitStep(4_500, { currency: "USD" }), 64);
+  assert.equal(mech.maxFloor(4_500, { currency: "USD" }), 4_480);
+  assert.equal(mech.unitStep(9_000_000, { currency: "NGN" }), 160_000);
+  for (const bad of [undefined, null, "USD", "NGN", 0, 1, [], {}, { currency: undefined }, { currency: "GBP" }, { currency: "usd" }, { currency: 1 }]) {
+    for (const f of [mech.unitStep, mech.maxFloor]) {
+      assert.throws(() => f(4_500, bad), /\(ask, \{ currency \}\): currency must be one of NGN, USD, EUR, USDC/, `${f.name}(4500, ${JSON.stringify(bad)})`);
+    }
+  }
+  // The hazard slice 1 found: Array.prototype.map passes the index as the second argument.
+  assert.throws(() => [4_500, 9_000].map(mech.unitStep), /currency must be one of/);
+  assert.throws(() => [4_500, 9_000].map(mech.maxFloor), /currency must be one of/);
+  assert.throws(() => mech.unitStep(4.5, { currency: "USD" }), /whole number of minor units/);
+});
 
 test("listings and mandates: unknown currencies refused, caps and the cut-off step per currency", () => {
   const l = (o) => ({ sku: "x", ask_cents: 4_500, floor_cents: 4_000, delivery_hours: 1, stock: 1, currency: "USD", ...o });
@@ -134,7 +147,7 @@ test("listings and mandates: unknown currencies refused, caps and the cut-off st
     assert.deepEqual(mech.checkMandate({ sku: "x", quantity: 1, max_total_cents: 100, deliver_within_hours: 1, currency: bad }), ["currency must be one of NGN, USD, EUR, USDC"]);
   }
   // Caps: 1e9 minor units for NGN, USD and EUR (10M major units), 1e13 for USDC (10M USDC).
-  assert.deepEqual(mech.checkListing(l({ currency: "USDC", ask_cents: 1e13, floor_cents: mech.maxFloor(1e13, "USDC") })), []);
+  assert.deepEqual(mech.checkListing(l({ currency: "USDC", ask_cents: 1e13, floor_cents: mech.maxFloor(1e13, { currency: "USDC" }) })), []);
   assert.match(mech.checkListing(l({ currency: "USDC", ask_cents: 1e13 + 1, floor_cents: 1 })).join(" "), /ask_cents must be a positive integer/);
   assert.match(mech.checkListing(l({ ask_cents: 1e9 + 1, floor_cents: 1 })).join(" "), /ask_cents must be a positive integer/);
   assert.deepEqual(mech.checkMandate({ sku: "x", quantity: 1, max_total_cents: 1e13, deliver_within_hours: 1, currency: "USDC" }), []);

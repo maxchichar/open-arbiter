@@ -1,5 +1,5 @@
 // Production demo floors (owner, 2026-12-20): drawn with crypto.getRandomValues, never Math.random or the
-// test PRNG, and always valid under mechanism 3.0.0 (at or below maxFloor: never in the cut-off step under the ask).
+// test PRNG, and always valid under mechanism 4.0.0 (NGN, as 3.0.0) (at or below maxFloor: never in the cut-off step under the ask).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -23,7 +23,7 @@ test("mechanism 4.0.0 (NGN, as 3.0.0): every floor over 200,000 draws at many li
   for (let i = 0; i < 80; i++) { rng = (rng * 48271) % 2147483647; asks.push(10_000 + (rng % 99_990_000)); }
   let draws = 0;
   for (const ask of asks) {
-    const top = maxFloor(ask);
+    const top = maxFloor(ask, { currency: "NGN" });
     const seen = new Set();
     for (let i = 0; i < 2_000; i++, draws++) {
       const floor = randomFloor(ask);
@@ -33,7 +33,7 @@ test("mechanism 4.0.0 (NGN, as 3.0.0): every floor over 200,000 draws at many li
       assert.equal(floor % 100, 0, "whole naira");
       seen.add(floor);
     }
-    if (top - Math.min(ask * FLOOR_RANGE[0], top) >= 10 * unitStep(ask)) assert.ok(seen.size > 50, `ask ${ask}: ${seen.size} distinct floors`);
+    if (top - Math.min(ask * FLOOR_RANGE[0], top) >= 10 * unitStep(ask, { currency: "NGN" })) assert.ok(seen.size > 50, `ask ${ask}: ${seen.size} distinct floors`);
   }
   assert.ok(draws >= 200_000, String(draws));
 });

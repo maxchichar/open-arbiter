@@ -19,8 +19,11 @@ import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import { applyMigrations, migrationNames, schemaScriptOf, MIGRATIONS_DIR } from "../test/migrate.mjs";
+import { OWN_TREE_TESTS } from "./m2-own-tree.mjs";
 
 const REPO = fileURLToPath(new URL("../../", import.meta.url));
+
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const git = (...a) => execFileSync("git", ["-C", REPO, ...a], { encoding: "utf8" }).trim();
 const usage = (msg) => { process.stderr.write(`m2-check: ${msg}\nusage: m2-check.mjs [--ref <tag>]... [--extra-migration <file.sql>]...\n`); process.exit(2); };
 
@@ -63,6 +66,7 @@ for (const ref of refs) {
     }
     writeFileSync(join(oldMigrations, "lock.json"), `${JSON.stringify(lock, null, 2)}\n`);
     testArgs.push("--test-skip-pattern", "\\[tree\\]");
+    for (const t of OWN_TREE_TESTS[ref] ?? []) testArgs.push("--test-skip-pattern", `^${escapeRe(t.name)}$`);
   } else {
     const db = new DatabaseSync(":memory:");
     applyMigrations(db, { extra });
@@ -78,6 +82,7 @@ for (const ref of refs) {
   const ok = r.status === 0;
   failed ||= !ok;
   process.stdout.write(`${ref}: ${ok ? "PASS" : "FAIL"} (${summary}; migrations: ${[...migrationNames(), ...extra.map((x) => x.name)].join(", ")})\n`);
+  for (const t of OWN_TREE_TESTS[ref] ?? []) process.stdout.write(`  skipped (own tree): ${t.name}: ${t.why}; instead: ${t.instead}\n`);
   if (ok) rmSync(join(tmp, ".."), { recursive: true, force: true });
   else {
     const failing = log.split("\n").filter((l) => /^✖ /.test(l) && !/failing tests/.test(l));

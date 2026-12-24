@@ -69,3 +69,10 @@ test("CLI: exit 1 and the findings on a bad database, exit 0 on a clean one", ()
   assert.match(r.stderr, /SETTLED with no receipt/);
   assert.equal(spawnSync(process.execPath, [SCRIPT], { encoding: "utf8" }).status, 2, "usage");
 });
+
+test("a listing in a currency other than NGN, USD, EUR or USDC is reported (migration 0005 would refuse it)", async () => {
+  const db = v0db();
+  db.exec("UPDATE listings SET currency = 'XOF' WHERE rowid = (SELECT MIN(rowid) FROM listings)");
+  const f = await premigrateFindings(sqliteQuery(db));
+  assert.equal(f.filter((x) => /currency XOF: migration 0005 accepts only NGN, USD, EUR or USDC/.test(x)).length, 1, f.join("\n"));
+});

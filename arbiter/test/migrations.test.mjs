@@ -121,6 +121,7 @@ test("AC-2.6: a parent-table rebuild under PRAGMA defer_foreign_keys keeps every
   // Run as D1 runs a migration: one transaction.
   const inTx = (db, sql) => { db.exec("BEGIN"); try { db.exec(sql); db.exec("COMMIT"); } catch (e) { db.exec("ROLLBACK"); throw e; } };
   const shape = (d) => ({
+    triggers: d.prepare("SELECT name, tbl_name FROM sqlite_master WHERE type = 'trigger' ORDER BY name").all().map((t) => ({ ...t })),
     columns: d.prepare("PRAGMA table_info(mandates)").all().map((c) => ({ ...c })),
     indexes: d.prepare("PRAGMA index_list(mandates)").all().map((i) => ({ name: i.name, unique: i.unique, cols: d.prepare(`PRAGMA index_info("${i.name}")`).all().map((c) => c.name) })).sort((a, b) => a.cols.join().localeCompare(b.cols.join())),
   });

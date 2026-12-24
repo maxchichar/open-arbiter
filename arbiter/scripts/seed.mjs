@@ -16,6 +16,9 @@ import { createHash, randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { maxFloor, unitStep } from "../src/mechanism.js";
 
+// The demo catalogue and these floor helpers (whole naira) are NGN until multi-currency slice 5.
+const NGN = Object.freeze({ currency: "NGN" });
+
 export const CATALOG = JSON.parse(readFileSync(new URL("./demo-catalog.json", import.meta.url), "utf8"));
 const N = (naira) => naira * 100; // kobo
 
@@ -44,11 +47,11 @@ function uniform(lo, hi) {
 
 /**
  * A random demo floor in whole naira for a list price in kobo: in FLOOR_RANGE of it, and never above
- * maxFloor (mechanism 3.0.0: no floor in the cut-off step just under the ask). For a small list price whose
+ * maxFloor (mechanism 3.0.0 and later: no floor in the cut-off step just under the ask). For a small list price whose
  * maxFloor is under the range, the floor is maxFloor rounded down to whole naira. `pick(lo, hi)` is for tests.
  */
 function floorBounds(askCents) {
-  const top = Math.floor(Math.min(maxFloor(askCents), askCents * FLOOR_RANGE[1]) / 100);
+  const top = Math.floor(Math.min(maxFloor(askCents, NGN), askCents * FLOOR_RANGE[1]) / 100);
   if (top < 1) throw new Error("this list price has no valid floor: it is below one price step");
   return { lo: Math.min(Math.ceil((askCents * FLOOR_RANGE[0]) / 100), top), top };
 }
@@ -65,7 +68,7 @@ export function randomFloor(askCents, pick = uniform) {
  */
 export function floorSpread(askCents) {
   const { lo, top } = floorBounds(askCents);
-  const u = unitStep(askCents);
+  const u = unitStep(askCents, NGN);
   return { values: top - lo + 1, steps: Math.floor((top * 100) / u) - Math.floor((lo * 100) / u) + 1 };
 }
 
@@ -114,7 +117,7 @@ export async function seed({ fixtureFloors, pick, base, admin, siteBase, sellerO
   const floorFor = (l, now) => {
     if (fixtureFloors) return N(l.floor);
     // Keep the floor the arbiter holds while it is still valid for this list price (mechanism 3.0.0).
-    if (now && now.floor_cents <= maxFloor(N(l.ask))) return now.floor_cents;
+    if (now && now.floor_cents <= maxFloor(N(l.ask), NGN)) return now.floor_cents;
     return randomFloor(N(l.ask), pick);
   };
   const keys = existsSync(keysFile) ? JSON.parse(readFileSync(keysFile, "utf8")) : {};
