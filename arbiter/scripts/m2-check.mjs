@@ -2,7 +2,8 @@
 // version, because a rollback does not roll back D1 and migrations are applied before the Worker
 // that needs them is deployed. For each release ref, run that release's own arbiter tests against
 // a database migrated to HEAD (plus any --extra-migration):
-//   node arbiter/scripts/m2-check.mjs                       every v* release tag not at HEAD
+//   node arbiter/scripts/m2-check.mjs                       every v* release tag not at HEAD, and each
+//                                                           deployed rollback target (m2-own-tree.mjs)
 //   node arbiter/scripts/m2-check.mjs --ref v0.0 [--extra-migration <file.sql>]...
 // Each release runs in a detached git worktree of its tag, so its tests find the files they read
 // outside arbiter/ (README, scripts/, sites/, .githooks, docs/) and the history they run git on;
@@ -19,7 +20,7 @@ import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import { applyMigrations, migrationNames, schemaScriptOf, MIGRATIONS_DIR } from "../test/migrate.mjs";
-import { OWN_TREE_TESTS } from "./m2-own-tree.mjs";
+import { ownTreeTests, ROLLBACK_TARGETS } from "./m2-own-tree.mjs";
 
 const REPO = fileURLToPath(new URL("../../", import.meta.url));
 
@@ -40,6 +41,12 @@ if (!refs.length) {
     if (git("rev-parse", `${t}^{commit}`) !== head) refs.push(t);
   }
   if (!refs.length) usage("no release tags found (CI: check out with fetch-depth: 0)");
+  // The deployed Workers a rollback could return to (m2-own-tree.mjs), unless a tag already names one.
+  const seen = new Set(refs.map((r) => git("rev-parse", `${r}^{commit}`)));
+  for (const t of Object.keys(ROLLBACK_TARGETS)) {
+    const c = git("rev-parse", `${t}^{commit}`);
+    if (!seen.has(c) && c !== head) { refs.push(t.slice(0, 12)); seen.add(c); }
+  }
 }
 for (const r of refs) {
   if (spawnSync("git", ["-C", REPO, "rev-parse", "--verify", "--quiet", `${r}^{commit}`]).status !== 0) usage(`unknown ref ${r}`);
@@ -66,7 +73,7 @@ for (const ref of refs) {
     }
     writeFileSync(join(oldMigrations, "lock.json"), `${JSON.stringify(lock, null, 2)}\n`);
     testArgs.push("--test-skip-pattern", "\\[tree\\]");
-    for (const t of OWN_TREE_TESTS[ref] ?? []) testArgs.push("--test-skip-pattern", `^${escapeRe(t.name)}$`);
+    for (const t of ownTreeTests((r) => git("rev-parse", `${r}^{commit}`), ref)) testArgs.push("--test-skip-pattern", `^${escapeRe(t.name)}$`);
   } else {
     const db = new DatabaseSync(":memory:");
     applyMigrations(db, { extra });
@@ -82,7 +89,7 @@ for (const ref of refs) {
   const ok = r.status === 0;
   failed ||= !ok;
   process.stdout.write(`${ref}: ${ok ? "PASS" : "FAIL"} (${summary}; migrations: ${[...migrationNames(), ...extra.map((x) => x.name)].join(", ")})\n`);
-  for (const t of OWN_TREE_TESTS[ref] ?? []) process.stdout.write(`  skipped (own tree): ${t.name}: ${t.why}; instead: ${t.instead}\n`);
+  for (const t of ownTreeTests((r) => git("rev-parse", `${r}^{commit}`), ref)) process.stdout.write(`  skipped (own tree): ${t.name}: ${t.why}; instead: ${t.instead}\n`);
   if (ok) rmSync(join(tmp, ".."), { recursive: true, force: true });
   else {
     const failing = log.split("\n").filter((l) => /^✖ /.test(l) && !/failing tests/.test(l));
