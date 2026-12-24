@@ -1,5 +1,7 @@
 # Production: code-only Oja redeploy (draft for the owner's review at the end of Sprint 1; NOT approved, NOT run)
 
+**Superseded** by `production-end-of-sprint-commands.md` (24 Dec), which keeps these steps and adds the storefront, production `bridge_callers` and the seller page.
+
 **What ships:**
 - The two-agent network (#20, `oja_dealer` alone negotiates and accepts).
 - The bridge hardening (#21: Trusted Types on `/bridge/*`; `verify_receipt` shared with the listed callers, and production's list stays `[]`).
