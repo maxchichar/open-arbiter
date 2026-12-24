@@ -94,7 +94,7 @@ test("the public agent files send CORS *, and the coded-tool worker keeps the sk
 });
 
 test("the storefront's HTML has no inline script, event handler or style attribute", () => {
-  for (const f of ["index.html", "bridge/action-bridge.html"]) {
+  for (const f of ["index.html", "404.html", "bridge/action-bridge.html"]) {
     const html = read(f);
     assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/i, `${f}: inline <script>`);
     assert.doesNotMatch(html, /\son[a-z]+\s*=/i, `${f}: inline event handler`);
