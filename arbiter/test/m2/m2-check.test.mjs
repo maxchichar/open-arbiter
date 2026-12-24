@@ -29,10 +29,12 @@ test("negative: an 'additive' column on a table v0.0 inserts positionally is cau
   assert.match(r.stdout, /v0\.0: FAIL/);
 });
 
-test("default: every release tag is checked", () => {
+test("default: every release tag and every deployed rollback target is checked", () => {
   const r = m2();
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.match(r.stdout, /v0\.0: PASS/);
+  assert.match(r.stdout, /v0\.1: PASS/);
+  assert.match(r.stdout, /b72389a71434: PASS/, "staging's arbiter commit");
   assert.doesNotMatch(r.stdout, /: FAIL/);
 });
 
