@@ -1,0 +1,13 @@
+✔ the dealer names the refusal code (plain JSON) (164.091445ms)
+✔ the dealer names the refusal code (JSON inside a string) (6.675547ms)
+✔ the front agent passes the dealer's refusal code on (5.708577ms)
+✔ offers still come through unchanged (4.457672ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 313.388679
+exit: 0
