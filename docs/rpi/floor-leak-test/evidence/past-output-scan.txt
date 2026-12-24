@@ -1,0 +1,19 @@
+texts scanned: 845, characters: 104872769, numbers read: 613807, images not readable: docs/rpi/phase-1/evidence/p1.0-shots/8-provider-blocked.png, docs/rpi/phase-1/evidence/p1.0-shots/9-otari-connected.png, docs/rpi/phase-1/evidence/p1.0-shots/1-market.png
+hits: 1120
+ 425  a published list price, per unit or for the quantity: 160 files; 90000, 100000, 92000, 108000, 500, 50000, 54000, 95000
+ 256  test example: numbers written in the mechanism and core tests: 59 files
+  98  an offer's published total, with its saving: 45 files; 94400, 96000, 95000, 97200, 91200
+  76  page code: colours, character codes, crypto constants, cookie and read limits: 23 files
+  57  an offer's or receipt's published total: 33 files; 94400, 96000, 91200
+  46  short commit or deployment id: 13 files; 72389, 72509, 76820, 81755
+  39  cache lifetime header: 39 files; 86400
+  32  the visitor's own typed maximum, or the form's limit: 16 files; 100000
+  31  network port, test timeout or HTTP status count: 17 files
+  20  the price step in a receipt (₦800): 10 files; 80000
+  19  test output: numbers the red runs of the pricing, receipt and limit tests printed: 5 files; 90000, 84800, 4000, 100000, 600, 82298, 45887, 81600
+   8  Cloudflare plan limits (100,000 a day): 1 files; 100000
+   6  test example: a made-up hostile message: 1 files; 81000, 810
+   6  test sentinel: a made-up floor (₦731,496.83) planted in an error message: 1 files; 731496.83
+   1  a character count: 1 files; 51613
+unexplained: 0
+exit: 0

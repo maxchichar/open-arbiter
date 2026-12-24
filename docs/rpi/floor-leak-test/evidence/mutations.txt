@@ -1,0 +1,11 @@
+big: exit 1 ℹ fail 1
+none: exit 0 ℹ fail 0
+minor: exit 1 ℹ fail 4
+decimals: exit 1 ℹ fail 3
+counters: exit 1 ℹ fail 5
+money_after: exit 1 ℹ fail 3
+groups_unread: exit 1 ℹ fail 1
+money_before: exit 1 ℹ fail 3
+named: exit 1 ℹ fail 3
+field: exit 1 ℹ fail 3
+exit: 0
