@@ -1,4 +1,49 @@
-# Multi-currency (NGN, USD, EUR, USDC): research and plan (NOT approved; no code)
+# Multi-currency (NGN, USD, EUR, USDC): research and plan (decisions taken 24 Dec; slice 1 implemented)
+
+## Owner's decisions (24 Dec 2026)
+
+These override the proposals below where they differ.
+- **MC1** The grid base is 1 cent for USD, EUR and USDC: USD and EUR 1, USDC 10,000 micro-units. NGN keeps ₦100.
+- **MC2** USDC is native USDC on Base: `eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`.
+- **MC3** A listing's currency is fixed for its life; a new currency means a new sku.
+- **MC4** The two demo listings are sesame (USD 45.00) and shea butter (USDC 12.50) under **Okapemi Provisions**, labelled as export prices.
+- **MC5** Yes. The verifier keeps "no currency means NGN".
+- **MC6** P5.7 goes first once the owner names the provider. Until then, multi-currency slice 1.
+- Nothing on staging or production without a list the owner approves.
+
+## Slice 1 (mechanism 4.0.0): done on branch `mc1-mechanism-4`
+
+**Code:**
+- `arbiter/src/mechanism.js` is 4.0.0:
+  - a currency table, part of the signed `MECHANISM`;
+  - steps per currency, computed in BigInt;
+  - only listings in the mandate's currency are priced;
+  - unknown currencies are refused;
+  - NGN terms keys keep the 3.0.0 format.
+- `arbiter/src/core.js`: a listing's currency must be one of the four; it is no longer silently NGN. A currency change on an existing listing is refused with 409 `currency_fixed` (README). For now this is enforced by a read before the write; the database rule is slice 2's migration 0005, which also covers concurrent writes.
+- ADR 0007 is new. ADR 0001 is amended with "Per currency".
+
+**Tests:**
+- `arbiter/test/mechanism-currency.test.mjs`:
+  - the table;
+  - the cross-currency bug, on fixed and random markets;
+  - NGN equal to a frozen 3.0.0 on 20,000 markets;
+  - steps and nesting per currency;
+  - caps and refusals;
+  - terms keys;
+  - USDC exactness against a BigInt reference;
+  - the one-deal, three-deal and list-price-change leakage bounds for USD, EUR and USDC.
+- `arbiter/test/cross-currency.test.mjs`: through the arbiter.
+- Version pins updated in `mechanism.test.mjs`, `seed-floors.test.mjs` and `core.test.mjs`.
+
+**Evidence** (`evidence/`):
+- `mc1-red.txt`: 15 of 18 failed against 3.0.0. The 3 USDC leakage tests pass under 3.0.0 too, because USDC's base equals the ₦100 base that 3.0.0 applied to every currency. Two of the 15 failures were mistakes in my own USDC cap and reference cases, corrected before the green run.
+- `mc1-red-api.txt`: the bug through the arbiter. An NGN buyer got an offer from a USD seller, and `USDC` was stored as `NGN`.
+- `mc1-red-currency-fixed.txt`: the MC3 test, red.
+- `mc1-green.txt`: 56 of 56.
+- `mc1-npm-test.txt`: 448 of 448.
+
+`ci-guards.mjs m3` sees 3.0.0 → 4.0.0 and passes: no split-traffic deploy. Nothing is deployed.
 
 Tier: **critical**. It touches money amounts, the pricing mechanism, signed receipts, a production migration and an arbiter deploy.
 

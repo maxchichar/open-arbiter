@@ -111,6 +111,7 @@ Every error is JSON `{"error": "<code>", "message": "...", "request_id": "..."}`
 | `out_of_stock` | 409 | The seller no longer has the stock for this offer; nothing changed. |
 | `identical_terms` | 409 | These exact terms were already negotiated by this caller; changing only the budget is not allowed. |
 | `token_reused` | 409 | This buyer secret already belongs to a negotiation with other terms or budget. |
+| `currency_fixed` | 409 | This listing already has another currency; a listing keeps its currency for life, so list a new sku. Nothing changed. |
 | `seller_key_taken` | 409 | Admin only: this seller_key belongs to a seller with another API key, or the API key to another seller; nothing changed. |
 | `offer_expired` | 410 | The offer's 15 minutes have passed. |
 | `too_large` | 413 | The request body is over 64 KB. |

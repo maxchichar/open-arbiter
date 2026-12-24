@@ -51,14 +51,14 @@ test("AC-F1-5: mechanism.js stays pure (no imports, clock or randomness)", () =>
 
 test("AC-F1-6: mechanism identity, and each offer names its step", () => {
   assert.equal(MECHANISM.name, "open-arbiter/nash-midpoint-grid");
-  assert.equal(MECHANISM.version, "3.0.0");
+  assert.equal(MECHANISM.version, "4.0.0"); // 4.0.0: a grid base per currency; NGN prices as 3.0.0 (mechanism-currency.test.mjs)
   assert.equal(MECHANISM.grid_rule, "pow2");
   assert.equal(MECHANISM.grid_bps, 250);
-  assert.equal(MECHANISM.grid_min_unit_cents, 10_000);
+  assert.equal(MECHANISM.currencies.NGN.grid_base, 10_000);
   assert.equal(MECHANISM.tie, "buyer");
   assert.equal(typeof mech.unitStep, "function");
   for (const ask of [1_000, 61_000, 400_000, 401_000, 800_000, 820_000, 9_000_000, 1_000_000_000]) assert.equal(mech.unitStep(ask), unitStep(ask), `ask ${ask}`);
-  assert.deepEqual([61_000, 800_000, 820_000, 9_000_000, 18_400_000].map(mech.unitStep), [10_000, 20_000, 20_000, 160_000, 320_000]);
+  assert.deepEqual([61_000, 800_000, 820_000, 9_000_000, 18_400_000].map((ask) => mech.unitStep(ask)), [10_000, 20_000, 20_000, 160_000, 320_000]);
   const o = resolve({ sku: "x", quantity: 2, max_total_cents: 17_000_000, deliver_within_hours: 48 },
     [{ vendor_id: "v", sku: "x", ask_cents: 9_000_000, floor_cents: 7_500_000, delivery_hours: 1, stock: 9 }]).offers[0];
   assert.equal(o.unit_step_cents, 160_000); // 2.5% of ₦90,000 is ₦2,250 → ₦1,600 (₦100 × 16)

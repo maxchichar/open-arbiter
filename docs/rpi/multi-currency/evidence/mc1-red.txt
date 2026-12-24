@@ -1,0 +1,458 @@
+✖ 4.0.0: the currency table is NGN, USD, EUR and USDC, with their ids, decimals, grid bases and caps (6.175952ms)
+✖ cross-currency bug: a mandate is never priced against a listing in another currency (2.624216ms)
+✖ cross-currency, random markets: offers equal resolving the mandate's own currency alone (5,000 markets) (1.394594ms)
+ℹ replay with TEST_SEED=2175059851
+✖ NGN prices exactly as 3.0.0 (20,000 markets against the frozen 3.0.0 oracle) (0.956677ms)
+ℹ replay with TEST_SEED=2175059851
+✖ steps per currency: base × 2^k, 1.25-2.5% of the ask from 40 × base, and every two steps of a currency nest (15.013361ms)
+ℹ replay with TEST_SEED=2175059851
+✖ listings and mandates: unknown currencies refused, caps and the cut-off step per currency (0.825249ms)
+✖ terms keys: NGN keeps the 3.0.0 format; other currencies are separate negotiations (0.414814ms)
+✖ USDC at its caps: totals are exact, and a list total past 2^53 - 1 is not offered (0.356764ms)
+✖ USDC exactness: totals equal a BigInt reference on large amounts (5,000 cases) (23.918368ms)
+ℹ replay with TEST_SEED=2175059851
+✖ USD: one agreed price leaves at least one step of possible floors (1,500 deals) (2.832839ms)
+ℹ replay with TEST_SEED=2175059851
+✖ USD: three deals at q = 1, 2, 3 still leave at least one step (1,000 sequences, no-deals included) (3.073895ms)
+ℹ replay with TEST_SEED=2175059851
+✖ USD: deals across 2-3 list-price changes leave at least the smallest step used (800 sequences) (2.92836ms)
+ℹ replay with TEST_SEED=2175059851
+✖ EUR: one agreed price leaves at least one step of possible floors (1,500 deals) (1.324441ms)
+ℹ replay with TEST_SEED=2175059851
+✖ EUR: three deals at q = 1, 2, 3 still leave at least one step (1,000 sequences, no-deals included) (2.322987ms)
+ℹ replay with TEST_SEED=2175059851
+✖ EUR: deals across 2-3 list-price changes leave at least the smallest step used (800 sequences) (1.563112ms)
+ℹ replay with TEST_SEED=2175059851
+✔ USDC: one agreed price leaves at least one step of possible floors (1,500 deals) (32.612526ms)
+✔ USDC: three deals at q = 1, 2, 3 still leave at least one step (1,000 sequences, no-deals included) (71.297529ms)
+✔ USDC: deals across 2-3 list-price changes leave at least the smallest step used (800 sequences) (43.074423ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 3
+ℹ fail 15
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 323.74845
+
+✖ failing tests:
+
+test at arbiter/test/mechanism-currency.test.mjs:31:1
+✖ 4.0.0: the currency table is NGN, USD, EUR and USDC, with their ids, decimals, grid bases and caps (6.175952ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '3.0.0' !== '4.0.0'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/mechanism-currency.test.mjs:32:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '3.0.0',
+    expected: '4.0.0',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/mechanism-currency.test.mjs:45:1
+✖ cross-currency bug: a mandate is never priced against a listing in another currency (2.624216ms)
+  AssertionError [ERR_ASSERTION]: a mandate without a currency is NGN
+  + actual - expected
+  ... Skipped lines
+  
+    {
+  +   agreement: true,
+  +   considered: 1,
+  -   agreement: false,
+  -   considered: 0,
+      mechanism: {
+        buyer_weight: '1/2',
+        grid_bps: 250,
+        grid_min_unit_cents: 10000,
+        grid_rule: 'pow2',
+  ...
+      },
+  +   offers: [
+  +     {
+  +       delivery_hours: 1,
+  +       grid_step_cents: 160000,
+  +       list_total_cents: 9000000,
+  +       quantity: 1,
+  +       saving_cents: 520000,
+  +       sku: 'x',
+  +       total_cents: 8480000,
+  +       unit_step_cents: 160000,
+  +       vendor_id: 'u'
+  +     }
+  +   ]
+  -   offers: []
+    }
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/mechanism-currency.test.mjs:51:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { mechanism: { name: 'open-arbiter/nash-midpoint-grid', version: '3.0.0', buyer_weight: '1/2', seller_weight: '1/2', grid_bps: 250, grid_min_unit_cents: 10000, grid_rule: 'pow2', tie: 'buyer' }, considered: 1, agreement: true, offers: [ [Object] ] },
+    expected: { mechanism: { name: 'open-arbiter/nash-midpoint-grid', version: '3.0.0', buyer_weight: '1/2', seller_weight: '1/2', grid_bps: 250, grid_min_unit_cents: 10000, grid_rule: 'pow2', tie: 'buyer' }, considered: 0, agreement: false, offers: [] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/mechanism-currency.test.mjs:65:1
+✖ cross-currency, random markets: offers equal resolving the mandate's own currency alone (5,000 markets) (1.394594ms)
+  Error: replay with TEST_SEED=2175059851
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seeded.mjs:29:11)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      ... 4 lines matching cause stack trace ...
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    [cause]: AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      {
+    +   agreement: true,
+    +   considered: 6,
+    -   agreement: false,
+    -   considered: 3,
+        mechanism: {
+          buyer_weight: '1/2',
+          grid_bps: 250,
+          grid_min_unit_cents: 10000,
+          grid_rule: 'pow2',
+    ...
+        },
+    +   offers: [
+    +     {
+    +       delivery_hours: 1,
+    +       grid_step_cents: 30000,
+    +       list_total_cents: 613485,
+    +       quantity: 3,
+    +       saving_cents: 163485,
+    +       sku: 'x',
+    +       total_cents: 450000,
+    +       unit_step_cents: 10000,
+    +       vendor_id: 'v5'
+    +     }
+    +   ]
+    -   offers: []
+      }
+    
+        at file:///home/maxchichar/open-arbiter/arbiter/test/mechanism-currency.test.mjs:77:12
+        at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seeded.mjs:24:11)
+        at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+        at Test.run (node:internal/test_runner/test:1446:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+        at Test.postRun (node:internal/test_runner/test:1588:19)
+        at Test.run (node:internal/test_runner/test:1511:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+      generatedMessage: true,
+      code: 'ERR_ASSERTION',
+      actual: { mechanism: [Object], considered: 6, agreement: true, offers: [Array] },
+      expected: { mechanism: [Object], considered: 3, agreement: false, offers: [] },
+      operator: 'deepStrictEqual',
+      diff: 'simple'
+    }
+  }
+
+test at arbiter/test/mechanism-currency.test.mjs:82:1
+✖ NGN prices exactly as 3.0.0 (20,000 markets against the frozen 3.0.0 oracle) (0.956677ms)
+  Error: replay with TEST_SEED=2175059851
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seeded.mjs:29:11)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      ... 4 lines matching cause stack trace ...
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    [cause]: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+    
+    undefined !== 'NGN'
+    
+        at file:///home/maxchichar/open-arbiter/arbiter/test/mechanism-currency.test.mjs:95:71
+        at Array.map (<anonymous>)
+        at file:///home/maxchichar/open-arbiter/arbiter/test/mechanism-currency.test.mjs:95:35
+        at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seeded.mjs:24:11)
+        at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+        at Test.run (node:internal/test_runner/test:1446:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+        at Test.postRun (node:internal/test_runner/test:1588:19)
+        at Test.run (node:internal/test_runner/test:1511:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+      generatedMessage: true,
+      code: 'ERR_ASSERTION',
+      actual: undefined,
+      expected: 'NGN',
+      operator: 'strictEqual',
+      diff: 'simple'
+    }
+  }
+
+test at arbiter/test/mechanism-currency.test.mjs:108:1
+✖ steps per currency: base × 2^k, 1.25-2.5% of the ask from 40 × base, and every two steps of a currency nest (15.013361ms)
+  Error: replay with TEST_SEED=2175059851
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seeded.mjs:29:11)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      ... 4 lines matching cause stack trace ...
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    [cause]: AssertionError [ERR_ASSERTION]: USD ask 822068844
+    + actual - expected
+    
+    + 20480000
+    - 16777216
+    
+        at file:///home/maxchichar/open-arbiter/arbiter/test/mechanism-currency.test.mjs:115:14
+        at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seeded.mjs:24:11)
+        at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+        at Test.run (node:internal/test_runner/test:1446:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+        at Test.postRun (node:internal/test_runner/test:1588:19)
+        at Test.run (node:internal/test_runner/test:1511:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+      generatedMessage: false,
+      code: 'ERR_ASSERTION',
+      actual: 20480000,
+      expected: 16777216,
+      operator: 'strictEqual',
+      diff: 'simple'
+    }
+  }
+
+test at arbiter/test/mechanism-currency.test.mjs:128:1
+✖ listings and mandates: unknown currencies refused, caps and the cut-off step per currency (0.825249ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'ask_cents must be at least 10000: prices move in steps of at least 10000'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/mechanism-currency.test.mjs:130:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'ask_cents must be at least 10000: prices move in steps of at least 10000' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/mechanism-currency.test.mjs:150:1
+✖ terms keys: NGN keeps the 3.0.0 format; other currencies are separate negotiations (0.414814ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'x|2|24|*'
+  - 'x|2|24|*|USD'
+             ^
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/mechanism-currency.test.mjs:153:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'x|2|24|*',
+    expected: 'x|2|24|*|USD',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/mechanism-currency.test.mjs:157:1
+✖ USDC at its caps: totals are exact, and a list total past 2^53 - 1 is not offered (0.356764ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'list_total_cents')
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/mechanism-currency.test.mjs:161:29)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+
+test at arbiter/test/mechanism-currency.test.mjs:167:1
+✖ USDC exactness: totals equal a BigInt reference on large amounts (5,000 cases) (23.918368ms)
+  Error: replay with TEST_SEED=2175059851
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seeded.mjs:29:11)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      ... 4 lines matching cause stack trace ...
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    [cause]: AssertionError [ERR_ASSERTION]: only 11 agreements sampled
+        at file:///home/maxchichar/open-arbiter/arbiter/test/mechanism-currency.test.mjs:183:10
+        at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seeded.mjs:24:11)
+        at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+        at Test.run (node:internal/test_runner/test:1446:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+        at Test.postRun (node:internal/test_runner/test:1588:19)
+        at Test.run (node:internal/test_runner/test:1511:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+      generatedMessage: false,
+      code: 'ERR_ASSERTION',
+      actual: false,
+      expected: true,
+      operator: '==',
+      diff: 'simple'
+    }
+  }
+
+test at arbiter/test/mechanism-currency.test.mjs:199:3
+✖ USD: one agreed price leaves at least one step of possible floors (1,500 deals) (2.832839ms)
+  Error: replay with TEST_SEED=2175059851
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seeded.mjs:29:11)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      ... 4 lines matching cause stack trace ...
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    [cause]: AssertionError [ERR_ASSERTION]: USD: floors 2960001..3000000 < step 65536 (ask 3020923, q 1)
+        at file:///home/maxchichar/open-arbiter/arbiter/test/mechanism-currency.test.mjs:209:14
+        at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seeded.mjs:24:11)
+        at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+        at Test.run (node:internal/test_runner/test:1446:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+        at Test.postRun (node:internal/test_runner/test:1588:19)
+        at Test.run (node:internal/test_runner/test:1511:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+      generatedMessage: false,
+      code: 'ERR_ASSERTION',
+      actual: false,
+      expected: true,
+      operator: '==',
+      diff: 'simple'
+    }
+  }
+
+test at arbiter/test/mechanism-currency.test.mjs:214:3
+✖ USD: three deals at q = 1, 2, 3 still leave at least one step (1,000 sequences, no-deals included) (3.073895ms)
+  Error: replay with TEST_SEED=2175059851
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seeded.mjs:29:11)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      ... 4 lines matching cause stack trace ...
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    [cause]: AssertionError [ERR_ASSERTION]: USD: floors 2080001..2120000 < 65536 (ask 3042370, floor 2113749)
+        at file:///home/maxchichar/open-arbiter/arbiter/test/mechanism-currency.test.mjs:225:14
+        at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seeded.mjs:24:11)
+        at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+        at Test.run (node:internal/test_runner/test:1446:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+        at Test.postRun (node:internal/test_runner/test:1588:19)
+        at Test.run (node:internal/test_runner/test:1511:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+      generatedMessage: false,
+      code: 'ERR_ASSERTION',
+      actual: false,
+      expected: true,
+      operator: '==',
+      diff: 'simple'
+    }
+  }
+
+test at arbiter/test/mechanism-currency.test.mjs:229:3
+✖ USD: deals across 2-3 list-price changes leave at least the smallest step used (800 sequences) (2.92836ms)
+  Error: replay with TEST_SEED=2175059851
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seeded.mjs:29:11)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      ... 4 lines matching cause stack trace ...
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    [cause]: AssertionError [ERR_ASSERTION]: USD: floors 380001..400000 < 32768 (asks 1387203,2257833,2530651, floor 385161)
+        at file:///home/maxchichar/open-arbiter/arbiter/test/mechanism-currency.test.mjs:246:14
+        at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seeded.mjs:24:11)
+        at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+        at Test.run (node:internal/test_runner/test:1446:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+        at Test.postRun (node:internal/test_runner/test:1588:19)
+        at Test.run (node:internal/test_runner/test:1511:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+      generatedMessage: false,
+      code: 'ERR_ASSERTION',
+      actual: false,
+      expected: true,
+      operator: '==',
+      diff: 'simple'
+    }
+  }
+
+test at arbiter/test/mechanism-currency.test.mjs:199:3
+✖ EUR: one agreed price leaves at least one step of possible floors (1,500 deals) (1.324441ms)
+  Error: replay with TEST_SEED=2175059851
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seeded.mjs:29:11)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      ... 4 lines matching cause stack trace ...
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    [cause]: AssertionError [ERR_ASSERTION]: EUR: floors 2960001..3000000 < step 65536 (ask 3020923, q 1)
+        at file:///home/maxchichar/open-arbiter/arbiter/test/mechanism-currency.test.mjs:209:14
+        at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seeded.mjs:24:11)
+        at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+        at Test.run (node:internal/test_runner/test:1446:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+        at Test.postRun (node:internal/test_runner/test:1588:19)
+        at Test.run (node:internal/test_runner/test:1511:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+      generatedMessage: false,
+      code: 'ERR_ASSERTION',
+      actual: false,
+      expected: true,
+      operator: '==',
+      diff: 'simple'
+    }
+  }
+
+test at arbiter/test/mechanism-currency.test.mjs:214:3
+✖ EUR: three deals at q = 1, 2, 3 still leave at least one step (1,000 sequences, no-deals included) (2.322987ms)
+  Error: replay with TEST_SEED=2175059851
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seeded.mjs:29:11)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      ... 4 lines matching cause stack trace ...
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    [cause]: AssertionError [ERR_ASSERTION]: EUR: floors 2080001..2120000 < 65536 (ask 3042370, floor 2113749)
+        at file:///home/maxchichar/open-arbiter/arbiter/test/mechanism-currency.test.mjs:225:14
+        at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seeded.mjs:24:11)
+        at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+        at Test.run (node:internal/test_runner/test:1446:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+        at Test.postRun (node:internal/test_runner/test:1588:19)
+        at Test.run (node:internal/test_runner/test:1511:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+      generatedMessage: false,
+      code: 'ERR_ASSERTION',
+      actual: false,
+      expected: true,
+      operator: '==',
+      diff: 'simple'
+    }
+  }
+
+test at arbiter/test/mechanism-currency.test.mjs:229:3
+✖ EUR: deals across 2-3 list-price changes leave at least the smallest step used (800 sequences) (1.563112ms)
+  Error: replay with TEST_SEED=2175059851
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seeded.mjs:29:11)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      ... 4 lines matching cause stack trace ...
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    [cause]: AssertionError [ERR_ASSERTION]: EUR: floors 380001..400000 < 32768 (asks 1387203,2257833,2530651, floor 385161)
+        at file:///home/maxchichar/open-arbiter/arbiter/test/mechanism-currency.test.mjs:246:14
+        at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/seeded.mjs:24:11)
+        at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+        at Test.run (node:internal/test_runner/test:1446:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+        at Test.postRun (node:internal/test_runner/test:1588:19)
+        at Test.run (node:internal/test_runner/test:1511:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+      generatedMessage: false,
+      code: 'ERR_ASSERTION',
+      actual: false,
+      expected: true,
+      operator: '==',
+      diff: 'simple'
+    }
+  }
+exit: 1

@@ -309,7 +309,8 @@ export class Arbiter {
       sku: input.sku,
       title: typeof input.title === "string" ? input.title.trim().slice(0, 120) : "",
       unit: typeof input.unit === "string" ? input.unit.trim().slice(0, 24) || "item" : "item",
-      currency: typeof input.currency === "string" && /^[A-Z]{3}$/.test(input.currency) ? input.currency : "NGN",
+      // Absent means NGN; anything else must be one of the mechanism's currencies (checkListing).
+      currency: input.currency === undefined ? "NGN" : input.currency,
       ask_cents: input.ask_cents,
       floor_cents: input.floor_cents,
       delivery_hours: input.delivery_hours,
@@ -318,6 +319,12 @@ export class Arbiter {
     const problems = checkListing(l);
     if (!l.title) problems.push("title is required");
     if (problems.length) throw new ArbiterError("invalid", problems.join("; "));
+    // MC3 (ADR 0007): a floor is observed on one currency's grids only, so a listing keeps its currency
+    // for life. This read gives the clear answer; migration 0005 (slice 2) makes the database refuse it too.
+    const had = await this.q("SELECT currency FROM listings WHERE vendor_id = ? AND sku = ?", vendor.id, l.sku).first();
+    if (had && had.currency !== l.currency) {
+      throw new ArbiterError("currency_fixed", `This listing is already in ${had.currency}, and a listing's currency cannot change. To sell in ${l.currency}, list it under a new sku. Nothing changed.`);
+    }
     await this.commit({
       events: [{ mandateId: null, kind: "LISTING_SEALED", payload: { vendor_id: vendor.id, sku: l.sku } }],
       statements: () => [this.q(
