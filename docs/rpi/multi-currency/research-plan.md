@@ -10,6 +10,12 @@ These override the proposals below where they differ.
 - **MC5** Yes. The verifier keeps "no currency means NGN".
 - **MC6** P5.7 goes first once the owner names the provider. Until then, multi-currency slice 1.
 - Nothing on staging or production without a list the owner approves.
+- **Release order (24 Dec):** Oja is deployed before the arbiter, so Oja can verify version 2 receipts before any are issued. Every list that ships both:
+  - deploys Oja first;
+  - checks the environment's earlier version 1 receipts on the new Oja (`VERIFY_ONLY=1 VERIFY_RECEIPTS=…`, read-only), then deploys the arbiter;
+  - seeds the export listings last;
+  - on undo, rolls back the arbiter first, then Oja.
+  - Staging: `staging-3ab-commands.md`. Production: the same order, on A-approval.
 
 ## Slice 3b (Oja, the bridge, the network, the demo listings): done on branch `mc3b-oja-currency`, on top of 3a, local only
 
@@ -307,8 +313,8 @@ Each slice starts with failing tests.
 3. Arbiter API and receipts v2: about 3 h.
 4. Oja, the bridge, the network and the tests: about 4 h.
 5. Demo catalogue and seed: about 1 h.
-6. Staging (command list first: Time Travel bookmark, `migrate:arbiter -- staging`, `deploy:arbiter`, seed, `deploy:oja`, checks).
-7. Production, on A-approval. The production migration is manual and owner-approved (invariant 14).
+6. Staging, in two lists: migration 0005 with mechanism 4.0.0 (`staging-0005-commands.md`, run 24 Dec), then Oja, the arbiter's slice 3a and the seed, in that order (`staging-3ab-commands.md`).
+7. Production, on A-approval, in the same order: Oja, then migration 0005 and the arbiter, then the seed. The production migration is manual and owner-approved (invariant 14).
 
 That is about 15 h of work plus the two deploy lists, inside 24 to 30 Dec together with P5.7.
 

@@ -18,6 +18,11 @@ This list replaces `production-oja-redeploy-commands.md` (R0 to R10). It covers 
 - no listing or floor change;
 - not P5.7 (it would get its own list).
 
+**Oja before the arbiter (owner, 24 Dec):**
+- In any production list that ships both, Oja goes first, the earlier production receipts are checked on the new Oja, and the arbiter follows; undo goes arbiter first, then Oja.
+- This list ships no arbiter. But main now carries multi-currency Oja (slice 3b, #38), which verifies version 2 receipts. Production's arbiter (`v0.1`) issues only version 1, so Q7b checks those on the new Oja.
+- The production arbiter's multi-currency deploy (migration 0005, then slice 3a) gets its own list after this one, in that order.
+
 Oja goes before the storefront, so that Oja's bridge shares `verify_receipt` with the storefront from its first page view. The seller page goes last, so that Oja never links to an address that is not served yet.
 
 ## Before the run: one prep PR (needs merge approval)
@@ -50,6 +55,7 @@ Each step is saved unfiltered by `node scripts/save-output.mjs $E/<step>.txt -- 
 | **Q5** | `npm run deploy:oja -- production --confirm-production` | **changes state**: public Oja | record the version. A code deploy may be repeated as is, after Q1 shows no new version |
 | Q6 | `curl -sS <oja>/js/config.js \| cmp - dist/oja-production/js/config.js`; the same for `oja_market.network.json` and `runtime/README.md` | read | all equal. Wait 30 s and repeat once, then stop |
 | Q7 | `node scripts/check-headers.mjs <oja> dist/oja-production/_headers` | read | every rule served. Else stop; undo U1 |
+| Q7b | `VERIFY_ONLY=1 VERIFY_RECEIPTS=rct_VJXtQOeDgBoOXDVB,rct_xmZns5fu-GWyczeM OJA_URL=<oja> OJA_DIST=dist/oja-production python3 sites/oja/tests/browser_check.py` (no screenshots) | read (no deal) | each "Valid: signed by the arbiter … (currency NGN, iso4217:NGN, 2 decimals)"; 0 violations; "VERIFY ONLY OK". Else stop; undo U1 |
 | Q8 (optional) | `browser_check.py` with `OJA_URL=<oja> OJA_DIST=dist/oja-production` (scripted model, no screenshots) | **changes state**: two simulated deals in the public log | OK, 0 violations. On failure, read the receipt count (`(cd arbiter && npx wrangler d1 execute open-arbiter-production --env production --remote --command "SELECT COUNT(*) FROM receipts")`), report it and stop |
 | **Q9** | `npm run deploy:tundolari -- production --confirm-production` | **changes state**: the first `tundolari-foodstuff` deployment, branch `main` | exit 0. **Repeat only if Q10 shows no deployment** |
 | Q10 | Q2 again | read | one deployment: Production, `main`, source = the stated commit. Record its id; its per-deploy address is never used |

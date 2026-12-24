@@ -45,6 +45,12 @@ PINNED = not re.search(r"^export const ARBITER_KEYS = \[\];$", (SITE_DIR / "js/c
 GARRI_HOURS, RICE_HOURS = (random.randint(48, 2160), random.randint(24, 2160)) if LIVE else (72, 48)
 # The export listings (sesame USD, shea butter USDC) deliver within 120 h.
 EXPORT_HOURS = random.randint(120, 2160) if LIVE else 168
+# Receipts issued earlier (for example by an older arbiter, or under a retired key) that this page's own
+# verifier must still call valid, by id, comma-separated. Read-only: nothing is negotiated for them.
+VERIFY_RECEIPTS = [r for r in os.environ.get("VERIFY_RECEIPTS", "").split(",") if r.strip()]
+# VERIFY_ONLY=1 stops after those receipts: a read-only check of a deployed page (no deal is made).
+VERIFY_ONLY = os.environ.get("VERIFY_ONLY") == "1"
+assert VERIFY_RECEIPTS or not VERIFY_ONLY, "VERIFY_ONLY=1 needs VERIFY_RECEIPTS"
 TEST_ONLY_CONNECT = ["http://127.0.0.1:8799"]  # the scripted LLM, standing in for the AI provider
 
 
@@ -226,6 +232,27 @@ with sync_playwright() as p:
         refused = page.evaluate("""() => { const d = document.createElement('div');
             try { d.innerHTML = '<b>tt probe</b>'; return false; } catch (e) { return String(e); } }""")
         print("TT_PROBE: raw innerHTML write refused:", refused)
+
+    # 1b. Earlier receipts still verify on this page (VERIFY_RECEIPTS), before anything is negotiated.
+    for rid in VERIFY_RECEIPTS:
+        page.evaluate("() => { document.querySelector('#v-out').textContent = ''; }")
+        page.fill("#v-id", rid.strip())
+        page.click("#verify-form button")
+        expect(page.locator("#v-out")).to_have_text(re.compile(r"\S"), timeout=10000)
+        said = page.locator("#v-out").inner_text()
+        assert said.startswith("Valid"), f"{rid}: {said}"
+        print("earlier receipt:", rid.strip(), "|", said)
+    if VERIFY_ONLY:
+        violations += collect_csp(page, "index (earlier receipts)")
+        browser.close()
+        violations += [f"console: {m}" for m in csp_console]
+        print("CSP violations in total:", len(violations))
+        for v in violations:
+            print("  ", v)
+        assert not errors, errors
+        assert not violations, "CSP violations"
+        print(f"VERIFY ONLY OK: {len(VERIFY_RECEIPTS)} earlier receipt(s) valid; nothing was negotiated")
+        sys.exit(0)
 
     # 2. Haggle by hand, then accept through the page's own dialog.
     page.select_option("#h-sku", "garri-ijebu-50kg")
