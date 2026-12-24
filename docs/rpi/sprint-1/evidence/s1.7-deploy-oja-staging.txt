@@ -1,0 +1,30 @@
+
+> open-arbiter@1.0.0 deploy:oja
+> node scripts/deploy-oja.mjs staging
+
+built /home/maxchichar/open-arbiter/dist/oja-staging
+
+ ⛅️ wrangler 4.166.0
+────────────────────
+🌀 Building list of assets...
+✨ Read 70 files from the assets directory /home/maxchichar/open-arbiter/dist/oja-staging
+🌀 Starting asset upload...
+🌀 Found 7 new or modified static assets to upload. Proceeding with upload...
++ /js/provider-guard.js
++ /runtime/README.md
++ /runtime/ui.js
++ /site.js
++ /runtime/engine.js
++ /runtime/otari-connect.js
++ /runtime/runner.js
+Uploaded 2 of 7 assets
+Uploaded 4 of 7 assets
+Uploaded 7 of 7 assets
+✨ Success! Uploaded 7 files (55 already uploaded) (2.81 sec)
+
+Total Upload: 0.31 KiB / gzip: 0.22 KiB
+Uploaded oja-staging (10.05 sec)
+Deployed oja-staging triggers (2.19 sec)
+  https://oja-staging.openarbiter.workers.dev
+Current Version ID: 03764e1c-c10e-44ba-abb8-4762db2668f3
+exit: 0
