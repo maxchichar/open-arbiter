@@ -1,0 +1,29 @@
+
+> open-arbiter@1.0.0 migrate:arbiter
+> node arbiter/scripts/migrate.mjs staging
+
+bookmark: 0000004b-00000000-0000514b-2a9dcc690971f907b630be4328aeb510
+premigrate-check: no findings
+
+ ⛅️ wrangler 4.166.0 (update available 4.177.0)
+───────────────────────────────────────────────
+Resource location: remote 
+
+Migrations to be applied:
+┌───────────────────┐
+│ name              │
+├───────────────────┤
+│ 0005_currency.sql │
+└───────────────────┘
+? About to apply 1 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on remote database open-arbiter-staging (922441f6-7046-437e-8a7a-b7c1ac2e2c6f):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 12 commands in 1.21ms
+┌───────────────────┬────────┐
+│ name              │ status │
+├───────────────────┼────────┤
+│ 0005_currency.sql │ ✅     │
+└───────────────────┴────────┘
+exit: 0

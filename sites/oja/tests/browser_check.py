@@ -37,8 +37,12 @@ SITE = f"{ORIGIN}/"
 SITE_DIR = Path(os.environ["OJA_DIST"]) if LIVE else Path(__file__).parent.parent
 ARBITER = re.search(r'^export const DEFAULT_ARBITER_URL = "([^"]*)";$', (SITE_DIR / "js/config.js").read_text(), re.M).group(1)
 PINNED = not re.search(r"^export const ARBITER_KEYS = \[\];$", (SITE_DIR / "js/config.js").read_text(), re.M)
-# Identical terms are refused per caller, so repeated runs against one deployment vary the deadline.
-GARRI_HOURS, RICE_HOURS = (random.randint(49, 167), random.randint(25, 71)) if LIVE else (72, 48)
+# Identical terms (sku, quantity, deadline, sellers) are refused per caller for good, so repeated runs
+# against one deployment draw the deadline from the whole allowed range (up to 2160 h). Every garri
+# seller delivers within 48 h; rice's Tundolari (24 h) and Okapemi (6 h) always qualify, and Zuvaleko
+# (72 h) adds a third offer from 72 h. A seller's price does not depend on the deadline or on the other
+# sellers, so their offers compare with earlier runs seller by seller.
+GARRI_HOURS, RICE_HOURS = (random.randint(48, 2160), random.randint(24, 2160)) if LIVE else (72, 48)
 TEST_ONLY_CONNECT = ["http://127.0.0.1:8799"]  # the scripted LLM, standing in for the AI provider
 
 
@@ -226,8 +230,13 @@ with sync_playwright() as p:
     page.fill("#h-qty", "2")
     page.fill("#h-hours", str(GARRI_HOURS))
     page.fill("#h-max", "100000")
+    print(f"manual terms: garri-ijebu-50kg x2 within {GARRI_HOURS} h, maximum 100000")
     page.click("#haggle-form button[type=submit]")
-    expect(page.locator(".deal").first).to_be_visible(timeout=10000)
+    try:
+        expect(page.locator(".deal").first).to_be_visible(timeout=10000)
+    except AssertionError:
+        print("manual negotiation refused, page says:", page.locator("#flash").inner_text())
+        raise
     first_offer = page.locator(".offers li").first.inner_text()
     print("manual offers:", " | ".join(page.locator(".offers li").all_inner_texts()).replace("\n", " "))
     page.locator(".offers li button").first.click()
@@ -291,8 +300,15 @@ with sync_playwright() as p:
     dtext = dialog.inner_text()
     assert "Send this sealed bid" in dtext and "170,000" in dtext, dtext
     shot(page, "4-agent-bid-dialog")
+    print(f"agent terms: rice-50kg x2 within {RICE_HOURS} h, maximum 170000")
     dialog.locator("button", has_text="Seal and negotiate").click()
-    expect(page.locator("#ns-msgs .ns-msg.bot").last).to_contain_text("Which one", timeout=20000)
+    try:
+        expect(page.locator("#ns-msgs .ns-msg.bot").last).to_contain_text("Which one", timeout=20000)
+    except AssertionError:
+        said = page.locator("#ns-msgs .ns-msg.bot").last.inner_text()
+        code = re.search(r"refusal code: ([a-z_]+)", said)
+        print("agent got no offers; refusal code:", code.group(1) if code else "(none)", "| said:", said[:400])
+        raise
     print("agent offers:", page.locator("#ns-msgs .ns-msg.bot").last.inner_text().replace("\n", " ")[:300])
 
     # 5. Accept the cheapest: the runtime-owned confirmation, then a signed receipt.
