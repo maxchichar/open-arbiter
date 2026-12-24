@@ -570,11 +570,14 @@ export class Arbiter {
     const vendor = await this.q("SELECT id, name, origin FROM vendors WHERE id = ?", o.vendor_id).first();
     const listing = await this.q("SELECT title, unit FROM listings WHERE vendor_id = ? AND sku = ?", o.vendor_id, o.sku).first();
     const money = MECHANISM.currencies[o.currency]; // the offer's own currency (0005: equal to its mandate's and listing's)
+    const step = steps(o);
     const { privateJwk, kid } = await this.signingKey();
     const receiptId = newId("rct");
     const receipt = (auditHash) => ({
       type: RECEIPT_TYPE,
-      version: 2, // 2: currency from the offer, plus currency_id and currency_decimals (ADR 0007)
+      // 2: currency from the offer, plus currency_id and currency_decimals; amounts are *_minor, minor units
+      // of that currency (micro-units for USDC). Version 1 called them *_cents (ADR 0007).
+      version: 2,
       receipt_id: receiptId,
       mandate_id: m.id,
       offer_id: o.id,
@@ -585,9 +588,10 @@ export class Arbiter {
       currency: o.currency,
       currency_id: money.id,
       currency_decimals: money.decimals,
-      total_cents: o.total_cents,
-      list_total_cents: o.list_total_cents,
-      ...steps(o),
+      total_minor: o.total_cents,
+      list_total_minor: o.list_total_cents,
+      unit_step_minor: step.unit_step_cents,
+      grid_step_minor: step.grid_step_cents,
       delivery_hours: o.delivery_hours,
       caller_origin: m.caller_origin,
       audit_hash: auditHash,

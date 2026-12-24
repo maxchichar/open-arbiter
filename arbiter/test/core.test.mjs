@@ -96,14 +96,14 @@ test("full negotiation: mandate, resolve, accept, signed receipt, audit chain", 
   assert.deepEqual(again.offers.map((o) => o.offer_id), out.offers.map((o) => o.offer_id), "resolve is idempotent");
 
   const signed = await arb.acceptOffer(out.offers[0].offer_id, buyer_token);
-  assert.equal(signed.receipt.total_cents, 8_160_000);
+  assert.equal(signed.receipt.total_minor, 8_160_000);
   assert.equal(signed.receipt.mechanism.version, "4.0.0");
   assert.equal(signed.receipt.currency, "NGN");
-  assert.equal(signed.receipt.grid_step_cents, 160_000);
+  assert.equal(signed.receipt.grid_step_minor, 160_000);
   assert.equal(signed.receipt.caller_origin, "https://oja.example");
   assert.deepEqual(await arb.verifyReceipt(signed), { valid: true, recorded: true, receipt_id: signed.receipt.receipt_id });
 
-  const forged = { ...signed, receipt: { ...signed.receipt, total_cents: 1 } };
+  const forged = { ...signed, receipt: { ...signed.receipt, total_minor: 1 } };
   assert.equal((await arb.verifyReceipt(forged)).valid, false);
 
   const after = await arb.outcome(mandate_id);

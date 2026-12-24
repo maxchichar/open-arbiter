@@ -1,0 +1,564 @@
+✔ a mandate in USD is stored as USD, priced on USD listings, and its offers and outcome say USD (32.648849ms)
+✔ no currency means NGN, exactly as before: same terms key, same offers (15.837697ms)
+✔ 422 currency_unavailable: the sku is listed, but not in that currency; nothing written, not counted against the cap (13.952787ms)
+✔ an sku nobody lists behaves as before (no currency_unavailable) (7.424838ms)
+✔ an unknown currency on a mandate is 400 invalid (5.259428ms)
+✔ receipts are version 2: the currency comes from the offer, with its id and decimals, signed; they verify (30.741967ms)
+✔ MCP and REST: amounts in major units of each item's currency (USDC 6 decimals), with currency_decimals (6.994769ms)
+✔ MCP negotiate: currency names the mandate's; max_total converts exactly; more decimals than the currency has are refused (10.525718ms)
+✔ midpoint of the zone of agreement (1.95753ms)
+✔ budget above list price is capped at list price (0.274919ms)
+✔ no overlap, too slow or no stock gives no agreement and reveals nothing (1.412369ms)
+✔ offers ranked by price, then delivery, then vendor id (0.682485ms)
+✔ vendor filter is respected (0.360284ms)
+✔ listing validation (1.470642ms)
+✔ terms key ignores budget and vendor order (0.314416ms)
+✔ canonical json sorts keys at every level (0.400832ms)
+✔ catalog never exposes floors (27.775555ms)
+✔ full negotiation: mandate, resolve, accept, signed receipt, audit chain (31.046412ms)
+✔ cannot accept twice, with a wrong token, or after expiry (15.957678ms)
+✔ anti-probing: same terms with a new budget are refused, and attempts are capped per day (31.319328ms)
+✔ out-of-stock at acceptance voids the offer and reopens the mandate (11.281964ms)
+✔ tampering with the audit log is detected (6.281015ms)
+✔ formatAmount: NGN as before; USD and EUR with their sign and 2 decimals; USDC as 'x.xx USDC', up to 6 decimals (5.057218ms)
+✔ toMinor converts exactly through decimal digits and refuses more decimals than the currency has; fromMinor is its inverse (0.963545ms)
+✔ receiptMoney: a version 2 receipt's own currency and decimals; a receipt with no currency is NGN with 2 (MC5) (0.478512ms)
+{
+  ts: '2026-12-24T19:00:53.422Z',
+  level: 'info',
+  request_id: 'b6ac8c3d443e19adddd48e13bea61812',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 11
+}
+{
+  ts: '2026-12-24T19:00:53.428Z',
+  level: 'info',
+  request_id: 'd7bf5116622ea5d97abef054a1ca256b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 5
+}
+{
+  ts: '2026-12-24T19:00:53.432Z',
+  level: 'info',
+  request_id: '48e52043706761c6096dc67ada11c524',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-24T19:00:53.434Z',
+  level: 'info',
+  request_id: '44d66e99c2d5a3cc824fcf871c219d43',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.436Z',
+  level: 'info',
+  request_id: '0e86bf5edfee50910cfb672d05388e94',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.441Z',
+  level: 'info',
+  request_id: '1a113480a25fd0089eb8299b24b4f949',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-24T19:00:53.443Z',
+  level: 'info',
+  request_id: 'adb70349637304fc89bdf633b74aba2e',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-24T19:00:53.449Z',
+  level: 'info',
+  request_id: '14c48424613ac8c27a0769b0090894e0',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/offers/:id/accept',
+  status: 200,
+  code: null,
+  duration_ms: 4
+}
+{
+  ts: '2026-12-24T19:00:53.452Z',
+  level: 'info',
+  request_id: 'dbbe1cd52f344eb0bfc36498e92e7866',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/mandates/:id',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.453Z',
+  level: 'info',
+  request_id: 'd21cec880021844c97da9d7fa97001c3',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/receipts/:id',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+✔ a USD deal through the page: the currency follows the item; offers, receipt and verifier say USD with 2 decimals (115.140184ms)
+{
+  ts: '2026-12-24T19:00:53.461Z',
+  level: 'info',
+  request_id: '0905e9fc32a21752fdbbe439a5b8540d',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.463Z',
+  level: 'info',
+  request_id: '296caf512fc242146c7d4f6c0ce25f8c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-24T19:00:53.465Z',
+  level: 'info',
+  request_id: '010e2db74fb3e357f303e931630799cc',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-24T19:00:53.466Z',
+  level: 'info',
+  request_id: 'abc383306e57756d01bf2780b8fab8f4',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.467Z',
+  level: 'info',
+  request_id: 'b7203a10d6a124c97705a8422393446d',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.469Z',
+  level: 'info',
+  request_id: '79321452d5a850a234b03d22de597b12',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.470Z',
+  level: 'info',
+  request_id: 'fc9f71a7661af542d8023a5eae8efde0',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.473Z',
+  level: 'info',
+  request_id: 'ed00fb30cc1c3d23fc3fa71a9278fe77',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/offers/:id/accept',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-24T19:00:53.475Z',
+  level: 'info',
+  request_id: '4d196fc85fbf229893d0fd45f4816e11',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/mandates/:id',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.475Z',
+  level: 'info',
+  request_id: '2b3367106dcbd7a06180e2fea00b7db9',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/receipts/:id',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+✔ a USDC deal: 6 decimals end to end; the budget converts exactly (21.858892ms)
+{
+  ts: '2026-12-24T19:00:53.483Z',
+  level: 'info',
+  request_id: 'fc732f2b574d59a79039f09a26427562',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.485Z',
+  level: 'info',
+  request_id: '08c2576144cb77d775875e747da8b39a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.486Z',
+  level: 'info',
+  request_id: 'b2042a99d693f2e6c9d1e56e2281552b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.487Z',
+  level: 'info',
+  request_id: 'ed8b208bb76f368774b8264abd0958d6',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.488Z',
+  level: 'info',
+  request_id: '82213399e1327c45afe02a92c7d34c88',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+✔ max_total with more decimals than the item's currency has is refused before anything is sent (11.992533ms)
+{
+  ts: '2026-12-24T19:00:53.494Z',
+  level: 'info',
+  request_id: '7e6eed3be42db7834eeb93b4e88373e3',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.495Z',
+  level: 'info',
+  request_id: 'a07a061c7196e525c3349508ef0c55f9',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.498Z',
+  level: 'info',
+  request_id: '72dcc0a0656e9a83738276800ab67214',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-24T19:00:53.499Z',
+  level: 'info',
+  request_id: '938c09d112e06852f2c64f4b77625b41',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.500Z',
+  level: 'info',
+  request_id: '3deb0008f426437b392a084472afeec0',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.501Z',
+  level: 'info',
+  request_id: '093ea0b88f1d6ca375eb720f90b10a0e',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.502Z',
+  level: 'info',
+  request_id: '84c498a65852a9f2f927b93d2a736ee3',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.503Z',
+  level: 'info',
+  request_id: 'b08359275b8953e20e5355c7648e9d5c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.505Z',
+  level: 'info',
+  request_id: 'b4992c6a68014f25af12e2be79f5e46e',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+✔ an sku listed in two currencies: the visitor must name one; then only that currency's sellers negotiate (17.066243ms)
+{
+  ts: '2026-12-24T19:00:53.510Z',
+  level: 'info',
+  request_id: '7ebe337747b30bdeeef55e3dd3ed549d',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-24T19:00:53.511Z',
+  level: 'info',
+  request_id: 'e843aacc4f92e4f08fbf797e6ff8acc5',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-24T19:00:53.515Z',
+  level: 'info',
+  request_id: '5dbe2635954e4b17df05880116fd44b9',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-24T19:00:53.517Z',
+  level: 'info',
+  request_id: '5b20ab40f9530d816a274e8acf499d60',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-24T19:00:53.518Z',
+  level: 'info',
+  request_id: 'eda3d8b7712de83ecb817c3a8479b3a0',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.520Z',
+  level: 'info',
+  request_id: 'affcb4de8938b4d9aa408420c43cedbb',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.522Z',
+  level: 'info',
+  request_id: '9babcfb65d5b65ec5905d568b60d8007',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.524Z',
+  level: 'info',
+  request_id: '08166e6e29255f7671a90b5acb6ae7b7',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-24T19:00:53.525Z',
+  level: 'info',
+  request_id: '8d555905d0f32e81d1671bfea046d09d',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ NGN through the page is unchanged: no currency is sent, the same offer as before (₦166,400) (19.91555ms)
+✔ actions: negotiate takes an optional currency (runtime keywords only); every amount is described in the item's currency, never 'in naira' (1.00766ms)
+✔ the bridge's copies: get_market_state says the item's currency and gives its decimals; verify_receipt gives currency and decimals (0.448725ms)
+✔ pages: the verifier and receipts show the currency; no '/ 100' left in Oja's scripts; the vendor page has a currency select (1.202055ms)
+✔ version 2 amounts are read from *_minor, in the receipt's own currency (6.581143ms)
+✔ the version decides: version 1 reads only *_cents, and version 2 prefers *_minor (0.291752ms)
+✔ real version 1 receipts still verify and show their amounts, the retired key's included (61.657988ms)
+✔ the version 2 receipts staging issued before the rename still verify and show their amounts (4.371478ms)
+✔ a receipt whose amount was renamed or changed after signing does not verify (4.323095ms)
+✔ scripts/check-receipts.mjs: fields by version, the expected amount, and *_cents in version 2 refused (4.14427ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 364.316226
+exit: 0

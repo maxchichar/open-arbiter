@@ -74,7 +74,7 @@ On 24 Dec the owner named slice 3 as the Oja work (formatting, the vendor's curr
   - An sku listed only in other currencies gets 422 `currency_unavailable`. Nothing is written, and it doesn't count against the daily cap.
   - An sku nobody lists behaves as before.
 - **Offers and outcomes** use the offer's own currency, not a join on the listing.
-- **Receipts** are `version: 2`. The currency comes from the offer, with `currency_id` and `currency_decimals`. No verifier checks the version, and version 1 receipts verify as before.
+- **Receipts** are `version: 2`. The currency comes from the offer, with `currency_id` and `currency_decimals`. No verifier checks the version, and version 1 receipts verify as before. (Since 24 Dec the amounts in version 2 are `*_minor`, and readers choose by version: `docs/rpi/receipt-minor/plan.md`.)
 - **MCP and REST:**
   - amounts are in major units per currency's decimals, with `currency_decimals`;
   - MCP `negotiate` takes `currency`;
@@ -271,7 +271,7 @@ ADR 0007 records the design; ADR 0001 is amended to state its proof per currency
 - **Receipts:** the receipt takes its currency from the **offer**, which fixes the accept-time read. Receipt `version: 2` adds `currency_id` (the standard id) and `currency_decimals`. `currency` stays the code, as in v1. The signed `mechanism` object is 4.0.0 with the currency table.
 - **Verification** is unchanged: a signature over the canonical payload with the pinned key. Version 1 receipts verify exactly as before.
 - **The catalogue** gives `currency`, `currency_decimals` and the list price in major units. MCP and REST descriptions say "major units of the item's currency".
-- Field names keep `_cents` (minor units) for compatibility. This is documented.
+- Field names keep `_cents` (minor units) for compatibility. This is documented. (Receipts no longer do, from version 2: `docs/rpi/receipt-minor/plan.md`.)
 
 ### Oja, the bridge, the network and the storefront
 

@@ -41,7 +41,9 @@ const acc = await call("POST", `/v1/offers/${out.data.offers[0].offer_id}/accept
 assert.equal(acc.status, 200, JSON.stringify(acc.data));
 const ver = await call("POST", "/v1/receipts/verify", { body: acc.data });
 assert.equal(ver.data.valid, true);
-const tampered = await call("POST", "/v1/receipts/verify", { body: { ...acc.data, receipt: { ...acc.data.receipt, total_cents: 100 } } });
+assert.equal(acc.data.receipt.version, 2);
+assert.ok(Number.isSafeInteger(acc.data.receipt.total_minor) && !JSON.stringify(acc.data.receipt).includes('_cents"'), "version 2 amounts are *_minor");
+const tampered = await call("POST", "/v1/receipts/verify", { body: { ...acc.data, receipt: { ...acc.data.receipt, total_minor: 100 } } });
 assert.equal(tampered.data.valid, false);
 console.log(`receipt ${acc.data.receipt.receipt_id} signed by key ${acc.data.key_id}; verifies, tampered copy fails`);
 const again = await call("POST", "/v1/mandates", { body: { sku: "rice-50kg", quantity: 2, max_total_cents: 18_000_000, deliver_within_hours: 30 + (run % 40) } });
