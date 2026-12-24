@@ -1,0 +1,113 @@
+✖ no shipped copy makes a banned claim (9.01114ms)
+✔ every mention of the midpoint also mentions the price step (1.607011ms)
+✔ README and the page state the bounded leak and the AI-provider caveat (0.336287ms)
+✔ README explains Connect with Otari and where its sign-in exchanges the code (P1.0, S1.7) (0.244453ms)
+✖ the README says who Oja's bridge shares each read with, as the bridge does (S1-5) (15.228785ms)
+✖ locally, the assistant is told the cap the local arbiter enforces, from config.js (8.117419ms)
+✖ each environment's build tells the assistant that environment's cap (16.22016ms)
+✖ another cap in the arbiter's configuration changes the built text, and the tripwire checks it (9.95202ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 3
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 771.100343
+
+✖ failing tests:
+
+test at sites/oja/tests/copy.test.mjs:41:1
+✖ no shipped copy makes a banned claim (9.01114ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'README.md: "verify_receipt` with every origin" (says verify_receipt is shared with every origin)',
+  +   'sites/oja/js/market.js: "at most 3 times per item" (hard-codes the daily negotiation cap)'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/copy.test.mjs:50:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'README.md: "verify_receipt` with every origin" (says verify_receipt is shared with every origin)', 'sites/oja/js/market.js: "at most 3 times per item" (hard-codes the daily negotiation cap)' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/copy.test.mjs:83:1
+✖ the README says who Oja's bridge shares each read with, as the bridge does (S1-5) (15.228785ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /`get_market_state` with every origin/. Input:
+  
+  "- **Peer network:** call `https://<oja-site>/oja_market` from your network; Oja's bridge shares `get_market_state` and `verify_receipt` with every origin."
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/copy.test.mjs:90:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "- **Peer network:** call `https://<oja-site>/oja_market` from your network; Oja's bridge shares `get_market_state` and `verify_receipt` with every origin.",
+    expected: /`get_market_state` with every origin/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/daily-cap.test.mjs:22:1
+✖ locally, the assistant is told the cap the local arbiter enforces, from config.js (8.117419ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 20
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/daily-cap.test.mjs:23:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 20,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/daily-cap.test.mjs:27:1
+✖ each environment's build tells the assistant that environment's cap (16.22016ms)
+  AssertionError [ERR_ASSERTION]: staging
+  
+  undefined !== '20'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/daily-cap.test.mjs:32:14)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: '20',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/daily-cap.test.mjs:41:1
+✖ another cap in the arbiter's configuration changes the built text, and the tripwire checks it (9.95202ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '3' !== '7'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/daily-cap.test.mjs:51:12)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '3',
+    expected: '7',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit: 1

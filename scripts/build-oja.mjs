@@ -6,7 +6,9 @@
 // copies the site, then sets that URL and those keys in js/config.js, agent-manifest.json
 // "open_arbiter" and every _headers connect-src (replacing the local arbiter origin), and finally
 // runs the same tripwire on the output. It also sets js/config.js BRIDGE_CALLERS, the storefronts
-// that may call verify_receipt through the bridge, from the environment's bridge_callers. It refuses an environment without a URL or keys, a URL
+// that may call verify_receipt through the bridge, from the environment's bridge_callers, and
+// NEGOTIATIONS_PER_ITEM_PER_DAY, the daily cap the assistant is told, from the arbiter's own
+// configuration (arbiter/wrangler.toml). It refuses an environment without a URL or keys, a URL
 // that is not public https, private key fields, a kid that is not its key's thumbprint, and a kid
 // that appears in both environments (staging keys never verify production receipts, invariant 12).
 import { readFileSync, writeFileSync, cpSync, existsSync, rmSync, mkdtempSync, renameSync, readdirSync, mkdirSync } from "node:fs";
@@ -14,10 +16,12 @@ import { dirname, join, resolve, relative, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 import { keyId, retiredAtMs } from "../arbiter/src/crypto.js";
+import { mandateCap } from "../arbiter/src/quota.js";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = join(REPO, "sites", "oja");
 const ENVS = ["staging", "production"];
+const ARBITER_TOML = join(REPO, "arbiter", "wrangler.toml");
 const MARKER = ".oja-build";
 const PAGE_RULES = ["/", "/index.html", "/vendor", "/vendor.html", "/bridge/*"];
 const LOOPBACK = /^(localhost|127\.0\.0\.1|\[::1\])$/;
@@ -116,8 +120,17 @@ export const directives = (csp) => Object.fromEntries(csp.split(";").map((d) => 
 }));
 const connectSrc = (csp) => (csp.split(";").map((d) => d.trim().split(/\s+/)).find(([n]) => n === "connect-src") || []).slice(1);
 
-/** The tripwire on a built site: the arbiter URL and keys agree in config.js, the manifest and the CSP. */
-export function checkBuiltSite(dir, env) {
+/** The daily cap this environment's arbiter enforces, read as wrangler and the Worker read it. */
+async function dailyCap(name, configPath) {
+  const { unstable_readConfig } = await import("wrangler"); // only a build needs it; other scripts import this file
+  return mandateCap(unstable_readConfig({ config: configPath, env: name }, { hideWarnings: true }).vars);
+}
+
+/**
+ * The tripwire on a built site: the arbiter URL and keys agree in config.js, the manifest and the CSP,
+ * and the daily cap in config.js is the arbiter's when `cap` is given.
+ */
+export function checkBuiltSite(dir, env, cap) {
   const config = readFileSync(join(dir, "js", "config.js"), "utf8");
   const url = config.match(/^export const DEFAULT_ARBITER_URL = "([^"]*)";$/m)?.[1];
   const keysText = config.match(/^export const ARBITER_KEYS = (\[[\s\S]*?\]);$/m)?.[1];
@@ -126,6 +139,8 @@ export function checkBuiltSite(dir, env) {
   if (!env.keys.length) fail("config.js: a public arbiter needs a pinned key");
   const callersText = config.match(/^export const BRIDGE_CALLERS = (\[[\s\S]*?\]);$/m)?.[1];
   if (!callersText || !isDeepStrictEqual(JSON.parse(callersText), env.bridge_callers)) fail("config.js: BRIDGE_CALLERS differs from environments.json bridge_callers");
+  const told = config.match(/^export const NEGOTIATIONS_PER_ITEM_PER_DAY = (\d+);$/m)?.[1];
+  if (!told || (cap !== undefined && Number(told) !== cap)) fail(`config.js: NEGOTIATIONS_PER_ITEM_PER_DAY is ${told}, the arbiter's cap is ${cap}`);
   const manifest = JSON.parse(readFileSync(join(dir, "agent-manifest.json"), "utf8"));
   if (!isDeepStrictEqual(manifest.open_arbiter, { url: env.arbiter_url, keys: env.keys })) fail("agent-manifest.json: open_arbiter differs from config.js");
   const origin = new URL(env.arbiter_url).origin;
@@ -141,13 +156,14 @@ export function checkBuiltSite(dir, env) {
 }
 
 /** Build one environment into outDir. Writes nothing unless the environment is valid and configured. */
-export async function buildOja(name, { environments, outDir } = {}) {
+export async function buildOja(name, { environments, outDir, arbiterToml = ARBITER_TOML } = {}) {
   if (!ENVS.includes(name)) fail(`name an environment: ${ENVS.join("|")}`);
   const envs = environments ?? JSON.parse(readFileSync(join(SITE, "environments.json"), "utf8"));
   validateEnvironments(envs);
   await verifyKids(envs);
   const env = envs[name];
   if (!env.arbiter_url || !env.keys.length) fail(`${name} is not configured: set arbiter_url and keys in sites/oja/environments.json`);
+  const cap = await dailyCap(name, arbiterToml);
   const out = resolve(outDir ?? join(REPO, "dist", `oja-${name}`));
   if (out === SITE || !relative(SITE, out).startsWith("..")) fail("the output must be outside sites/oja");
   if (existsSync(out) && readdirSync(out).length && !existsSync(join(out, MARKER))) fail(`${out} exists and is not an Oja build; not replacing it`);
@@ -170,6 +186,7 @@ export async function buildOja(name, { environments, outDir } = {}) {
     config = replaceOnce(config, /^export const DEFAULT_ARBITER_URL = "[^"]*";$/m, `export const DEFAULT_ARBITER_URL = ${JSON.stringify(env.arbiter_url)};`, "config.js DEFAULT_ARBITER_URL");
     config = replaceOnce(config, /^export const ARBITER_KEYS = \[\];$/m, `export const ARBITER_KEYS = ${JSON.stringify(env.keys, null, 2)};`, "config.js ARBITER_KEYS");
     config = replaceOnce(config, /^export const BRIDGE_CALLERS = \[[^\]\n]*\];$/m, `export const BRIDGE_CALLERS = ${JSON.stringify(env.bridge_callers)};`, "config.js BRIDGE_CALLERS");
+    config = replaceOnce(config, /^export const NEGOTIATIONS_PER_ITEM_PER_DAY = \d+;$/m, `export const NEGOTIATIONS_PER_ITEM_PER_DAY = ${cap};`, "config.js NEGOTIATIONS_PER_ITEM_PER_DAY");
     writeFileSync(configPath, config);
 
     const manifestPath = join(tmp, "agent-manifest.json");
@@ -188,7 +205,7 @@ export async function buildOja(name, { environments, outDir } = {}) {
 
     writeFileSync(join(tmp, MARKER), `${name}\n`);
     writeFileSync(join(tmp, ".assetsignore"), `${MARKER}\n`); // wrangler itself leaves out _headers and .assetsignore
-    checkBuiltSite(tmp, env);
+    checkBuiltSite(tmp, env, cap);
     rmSync(out, { recursive: true, force: true });
     renameSync(tmp, out);
   } catch (e) {
