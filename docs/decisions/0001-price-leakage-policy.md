@@ -1,9 +1,9 @@
 # ADR 0001: Price leakage policy (B2 snap-then-midpoint on a nested per-unit grid)
 
-- **Status:** accepted, 2026-11-23 (owner decision B2, amendments A1 and A2 in `docs/rpi/arbiter-hardening/plan.md`). **Amended 2026-11-24** after review finding R1: nested ₦100 × 2^k steps and valid listings only (mechanism 3.0.0, owner decision). **Amended 2026-11-27** (owner): the daily negotiation cap is load protection, not price protection, and rises from 3 to 20 (see "The daily cap" below).
+- **Status:** accepted, 2026-11-23 (owner decision B2, amendments A1 and A2 in `docs/rpi/arbiter-hardening/plan.md`). **Amended 2026-11-24** after review finding R1: nested ₦100 × 2^k steps and valid listings only (mechanism 3.0.0, owner decision). **Amended 2026-11-27** (owner): the daily negotiation cap is load protection, not price protection, and rises from 3 to 20 (see "The daily cap" below). **Amended 2026-12-24** (mechanism 4.0.0, ADR 0007): the bound is stated per currency, below.
 - **Task:** P0.5 (F1), slice 5, commit `14aac06`; amended at the Phase 0 gate, commit `175b4d1`
-- **Code:** `arbiter/src/mechanism.js` (`unitStep`, `maxFloor`, `checkListing`, `resolve`, `MECHANISM` 3.0.0)
-- **Tests:** `arbiter/test/mechanism.test.mjs` (AC-F1-1 to AC-F1-7, R1)
+- **Code:** `arbiter/src/mechanism.js` (`unitStep`, `maxFloor`, `checkListing`, `resolve`, `MECHANISM` 4.0.0; 3.0.0 until 2026-12-24)
+- **Tests:** `arbiter/test/mechanism.test.mjs` (AC-F1-1 to AC-F1-7, R1, NGN); `arbiter/test/mechanism-currency.test.mjs` (the same bound for USD, EUR and USDC, and NGN equal to 3.0.0)
 
 ## Context
 
@@ -64,6 +64,18 @@ This follows from the code, and the property tests check it:
 | 20 deals (the deployed daily cap) by an adaptive prober, each budget bisecting the floors still possible, q 1–12, still leave ≥ `unit_step` possible floors; with the bound doubled to 2 steps the same test fails, so the prober is strong | "cap: 20 deals", 400 sellers (`evidence/p1.7b-negative-control.txt`) |
 
 So **any number of deals narrows a floor to no less than one step** (1.25–2.5% of the unit list price, at least ₦100), and across list-price changes to no less than the smallest step used. The buyer's maximum is narrowed only to one `g` per mandate.
+
+## Per currency (4.0.0, 2026-12-24)
+
+Everything above is written for NGN, with its grid base of ₦100 (10,000 kobo). Since 4.0.0, each currency `c` has its own grid base `b_c` in its own minor units: NGN 10,000, USD 1, EUR 1, USDC 10,000 (micro-units; 1 cent). The table is in `MECHANISM.currencies`, which every receipt signs. The argument is unchanged with ₦100 replaced by `b_c`:
+
+- Within a currency, every step is `b_c × 2^k`, so the cells of any two steps nest. The outcome depends on a floor only through its cell. So any number of deals in that currency narrows a floor to no less than the smallest step used, which is 1.25–2.5% of the unit list price for asks from `40 × b_c`, and at least `b_c`. A buyer's maximum is narrowed to no less than one `g`.
+- A floor is sealed in exactly one currency, and no price anywhere converts between currencies. A mandate is priced only against listings in its own currency. So an observation in one currency is never an observation of a floor in another, and nothing combines across currencies.
+
+  **The listing's currency must not change while its floor stays.** Changing a listing's currency in place would let deals on two different grids observe one floor. Owner's decision MC3: a currency is fixed for a listing's life, and a new currency means a new sku. The arbiter refuses the change, and so does the database, from migration 0005.
+- **NGN is unchanged.** NGN prices under 4.0.0 equal 3.0.0's for every input; a property test checks this against a frozen copy of 3.0.0.
+
+The property tests for one deal, three deals at q = 1, 2, 3 and list-price changes run for USD, EUR and USDC as well (`mechanism-currency.test.mjs`).
 
 ## Multi-deal caveat (what the bound does *not* say)
 
