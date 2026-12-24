@@ -1,4 +1,4 @@
-# Multi-currency (NGN, USD, EUR, USDC): research and plan (decisions taken 24 Dec; slices 1 and 2 implemented)
+# Multi-currency (NGN, USD, EUR, USDC): research and plan (decisions taken 24 Dec; slices 1, 2 and 3a implemented)
 
 ## Owner's decisions (24 Dec 2026)
 
@@ -10,6 +10,22 @@ These override the proposals below where they differ.
 - **MC5** Yes. The verifier keeps "no currency means NGN".
 - **MC6** P5.7 goes first once the owner names the provider. Until then, multi-currency slice 1.
 - Nothing on staging or production without a list the owner approves.
+
+## Slice 3a (the arbiter API): done on branch `mc3a-api-currency`, local only
+
+On 24 Dec the owner named slice 3 as the Oja work (formatting, the vendor's currency select, the verifier, the demo listings). That work needs the API planned here first: mandates in USD or USDC, amounts per currency's decimals, and receipts that carry their decimals. So the API is 3a, its own PR, and the Oja work is 3b on top of it.
+- **Mandates:**
+  - `currency` is optional, NGN when left out, and stored.
+  - An sku listed only in other currencies gets 422 `currency_unavailable`. Nothing is written, and it doesn't count against the daily cap.
+  - An sku nobody lists behaves as before.
+- **Offers and outcomes** use the offer's own currency, not a join on the listing.
+- **Receipts** are `version: 2`. The currency comes from the offer, with `currency_id` and `currency_decimals`. No verifier checks the version, and version 1 receipts verify as before.
+- **MCP and REST:**
+  - amounts are in major units per currency's decimals, with `currency_decimals`;
+  - MCP `negotiate` takes `currency`;
+  - `max_total` converts exactly through its decimal digits, and more decimals than the currency has are refused.
+- **Tests:** `arbiter/test/api-currency.test.mjs` (red `evidence/mc3a-red.txt`, green `mc3a-green.txt`, 8 of 8). The slice 1 "USD-only sku gets no agreement" test now expects 422.
+- **Other evidence:** `npm test` 467 of 467, `test:m2` 15 of 15, and `test:worker` (seed, e2e, concurrency), each with its exit status.
 
 ## Slice 2 (migration 0005, database rules, rollback test): done on branch `mc2-migration-0005`, local only
 

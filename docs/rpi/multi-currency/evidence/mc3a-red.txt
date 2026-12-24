@@ -1,0 +1,108 @@
+✖ a mandate in USD is stored as USD, priced on USD listings, and its offers and outcome say USD (23.720867ms)
+✔ no currency means NGN, exactly as before: same terms key, same offers (17.647408ms)
+✖ 422 currency_unavailable: the sku is listed, but not in that currency; nothing written, not counted against the cap (6.161085ms)
+✔ an sku nobody lists behaves as before (no currency_unavailable) (8.341162ms)
+✖ an unknown currency on a mandate is 400 invalid (6.476791ms)
+✖ receipts are version 2: the currency comes from the offer, with its id and decimals, signed; they verify (7.259048ms)
+✖ MCP and REST: amounts in major units of each item's currency (USDC 6 decimals), with currency_decimals (6.934486ms)
+✖ MCP negotiate: currency names the mandate's; max_total converts exactly; more decimals than the currency has are refused (7.581789ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 2
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 180.302152
+
+✖ failing tests:
+
+test at arbiter/test/api-currency.test.mjs:32:1
+✖ a mandate in USD is stored as USD, priced on USD listings, and its offers and outcome say USD (23.720867ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'NGN' !== 'USD'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/api-currency.test.mjs:35:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'NGN',
+    expected: 'USD',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/api-currency.test.mjs:56:1
+✖ 422 currency_unavailable: the sku is listed, but not in that currency; nothing written, not counted against the cap (6.161085ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'status')
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/api-currency.test.mjs:58:44)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+
+test at arbiter/test/api-currency.test.mjs:79:1
+✖ an unknown currency on a mandate is 400 invalid (6.476791ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection: GBP
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/api-currency.test.mjs:82:5)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at arbiter/test/api-currency.test.mjs:86:1
+✖ receipts are version 2: the currency comes from the offer, with its id and decimals, signed; they verify (7.259048ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'offer_id')
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/api-currency.test.mjs:91:51)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+
+test at arbiter/test/api-currency.test.mjs:101:1
+✖ MCP and REST: amounts in major units of each item's currency (USDC 6 decimals), with currency_decimals (6.934486ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      'rice-50kg': [
+        'NGN',
+  +     undefined,
+  -     2,
+        90000
+      ],
+      'sesame-25kg': [
+        'USD',
+  +     undefined,
+  -     2,
+        45
+      ],
+      'shea-1kg': [
+        'USDC',
+  +     undefined,
+  +     125000
+  -     6,
+  -     12.5
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/api-currency.test.mjs:105:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { 'rice-50kg': [ 'NGN', undefined, 90000 ], 'sesame-25kg': [ 'USD', undefined, 45 ], 'shea-1kg': [ 'USDC', undefined, 125000 ] },
+    expected: { 'rice-50kg': [ 'NGN', 2, 90000 ], 'sesame-25kg': [ 'USD', 2, 45 ], 'shea-1kg': [ 'USDC', 6, 12.5 ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/api-currency.test.mjs:110:1
+✖ MCP negotiate: currency names the mandate's; max_total converts exactly; more decimals than the currency has are refused (7.581789ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'currency')
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/api-currency.test.mjs:114:30)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+exit: 1
