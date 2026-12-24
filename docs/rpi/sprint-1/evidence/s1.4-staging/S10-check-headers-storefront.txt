@@ -1,0 +1,17 @@
+200 /: content-security-policy
+308 /index.html -> /: content-security-policy
+200 /agent-manifest.json: access-control-allow-origin
+200 /tundolari_shop.network.json: access-control-allow-origin
+200 /links.json: access-control-allow-origin
+200 /agent-mcp.json: access-control-allow-origin
+200 /.well-known/nsdeploy.json: access-control-allow-origin
+308 /bridge/action-bridge.html -> /bridge/action-bridge: content-security-policy
+200 /runtime/sandbox-worker.js: content-security-policy
+200 /bridge/action-bridge: content-security-policy
+404 /_headers: must be absent
+404 /environments.json: must be absent
+404 /tests/cross_site_check.py: must be absent
+404 /tests/storefront.test.mjs: must be absent
+404 /no-such-page: must be absent
+check-headers: every rule is served
+exit: 0

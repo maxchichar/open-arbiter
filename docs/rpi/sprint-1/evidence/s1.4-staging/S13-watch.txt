@@ -1,0 +1,73 @@
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main conformance · 51484259064
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* check (https://oja-production.openarbiter.workers.dev/) (ID 159104129683)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ agentic-web is at the pin
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Chrome version
+  * Stage 1 check (files and page; exit 0 only for PASS)
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* check (https://oja-staging.openarbiter.workers.dev/) (ID 159104129904)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ agentic-web is at the pin
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Chrome version
+  * Stage 1 check (files and page; exit 0 only for PASS)
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 3 seconds. Press Ctrl+C to quit.
+
+* main conformance · 51484259064
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+* check (https://oja-production.openarbiter.workers.dev/) (ID 159104129683)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ agentic-web is at the pin
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Chrome version
+  * Stage 1 check (files and page; exit 0 only for PASS)
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* check (https://oja-staging.openarbiter.workers.dev/) (ID 159104129904)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ agentic-web is at the pin
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Chrome version
+  * Stage 1 check (files and page; exit 0 only for PASS)
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+✓ main conformance · 51484259064
+Triggered via workflow_dispatch less than a minute ago
+
+JOBS
+✓ check (https://oja-production.openarbiter.workers.dev/) in 18s (ID 159104129683)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ agentic-web is at the pin
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Chrome version
+  ✓ Stage 1 check (files and page; exit 0 only for PASS)
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ check (https://oja-staging.openarbiter.workers.dev/) in 18s (ID 159104129904)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ agentic-web is at the pin
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Chrome version
+  ✓ Stage 1 check (files and page; exit 0 only for PASS)
+  ✓ Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+exit: 0

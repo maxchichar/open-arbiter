@@ -1,0 +1,18 @@
+
+> open-arbiter@1.0.0 deploy:tundolari
+> node scripts/deploy-tundolari.mjs staging
+
+built /home/maxchichar/open-arbiter/dist/tundolari-staging
+
+ ⛅️ wrangler 4.166.0
+────────────────────
+Uploading... (0/57)
+Uploading... (19/57)
+Uploading... (38/57)
+Uploading... (57/57)
+✨ Success! Uploaded 57 files (70.19 sec)
+
+✨ Uploading _headers
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://ad76820a.tundolari-foodstuff-staging.pages.dev
+exit: 0
