@@ -1,0 +1,104 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-4JFa2I
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_Dhx5qsoX1Sw-oOiB created (3 sealed listings)
+Okapemi Provisions: ven_sos2efhv17rfFe6z created (2 sealed listings)
+Zuvaleko Grains: ven_2o1bagZG92XepEJk created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":8,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_Dhx5qsoX1Sw-oOiB unchanged (3 sealed listings)
+Okapemi Provisions: ven_sos2efhv17rfFe6z unchanged (2 sealed listings)
+Zuvaleko Grains: ven_2o1bagZG92XepEJk unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":8}}
+
+=== browser ===
+fake LLM on http://127.0.0.1:8799
+Open http://127.0.0.1:8080/
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"oja_dealer"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"website_get_market_state"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"website_negotiate"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"text"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"text"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"website_get_market_state"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"oja_dealer"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"website_get_market_state"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"website_accept_offer"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"text"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"text"}
+page CSP (from _headers, + test-only connect-src ['http://127.0.0.1:8799']): default-src 'none'; script-src 'self'; style-src-elem 'self' 'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo='; style-src-attr 'unsafe-inline'; img-src 'self'; connect-src 'self' http://localhost:8787 https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.openai.com https://api.anthropic.com http://127.0.0.1:8799; worker-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types agentify-website
+catalogue: 4 items; assistant: Assistant connected to this page.
+manual offers: Zuvaleko Grains · ₦94,400 save ₦5,600 list ₦100,000 · delivers within 2 d · open until 1:31:22 AM Accept | Tundolari Foodstuff · ₦96,000 save ₦12,000 list ₦108,000 · delivers within 1 d · open until 1:31:22 AM Accept
+manual receipt: rct_pQDCcQYO0QdngDmr | badge: Signature verified (dev key, not pinned)
+agent offers: SELLER	TOTAL	SAVING Tundolari Foodstuff	₦166,400	₦17,600 Okapemi Provisions	₦169,600	₦8,400  Which one would you like?
+agent: Done. Receipt rct_0eDjoK0fKDsyWh2_; the arbiter's signature was checked in your browser.
+agent calls: [('oja_steward', 'oja_dealer'), ('oja_dealer', 'website_get_market_state'), ('oja_dealer', 'website_negotiate'), ('oja_dealer', 'text'), ('oja_steward', 'text'), ('oja_steward', 'website_get_market_state'), ('oja_steward', 'oja_dealer'), ('oja_dealer', 'website_get_market_state'), ('oja_dealer', 'website_accept_offer'), ('oja_dealer', 'text'), ('oja_steward', 'text')]
+<style> elements: 1; all allowed by hash: True
+CSP violations on index (after the full flow): 0
+CSP violations on index (phone): 0
+vendor page health line: Arbiter healthy · signing key b6b4db615dd56320 · database at 0004_seller_keys.sql
+demo banner: visible on the market (desktop, phone) and seller pages, also after scrolling
+CSP violations on vendor: 0
+bridge from the local storefront (cross-site): {'shared': ['get_market_state', 'verify_receipt'], 'items': 8, 'valid': True} | bridge CSP has Trusted Types: True
+bridge from another site: ['get_market_state']
+blocked provider, before sending: ⚠ This site's security policy blocks https://llm.blocked.example, so the assistant cannot use it. Use one of these providers instead: Otari, Otari EU, Google AI Studio, Groq, OpenRouter, OpenAI, Anthropic.
+blocked provider, violations (expected): ['connect-src blocked https://llm.blocked.example/agent-manifest.json at http://127.0.0.1:8080/runtime/engine.js:44', 'connect-src blocked https://llm.blocked.example/v1/models at http://127.0.0.1:8080/runtime/ui.js:1276', 'connect-src blocked https://llm.blocked.example/v1/chat/completions at http://127.0.0.1:8080/runtime/llm.js:127']
+blocked provider, after sending: This site's security policy blocks https://llm.blocked.example, so the assistant cannot use it. Use one of these providers instead: Otari, Otari EU, Google AI Studio, Groq, OpenRouter, OpenAI, Anthropic.
+otari US: CSP violations so far: []
+otari US: authorize https://api.otari.ai/api/v1/oauth/apps/authorize?client_id=http%3A%2F%2F127.0.0.1%3A8080&redirect_uri=http%3A%2F%2F127.0.0.1%3A8080%2F&response_type=code&state=gXeQGAH_21IFVwEjMkTDVA&code_challenge=P4cb2V4jnXVNryEPEsS1C3dFvNsNfwEFEws7hxA2r9U&code_challenge_method=S256&limit=5&expiration=30-days
+otari US: token exchange {'grant_type': ['authorization_code'], 'client_id': ['http://127.0.0.1:8080'], 'redirect_uri': ['http://127.0.0.1:8080/'], 'code': ['test-code'], 'code_verifier': ['4OOY4A76pmIUiDFtwPpg4qNLrsder1YKxC6wFG0IAMA']}
+otari US: returned with CSP: http://127.0.0.1:8080/?code=test-code&state=gXeQGAH_21IFVwEjMkTDVA&iss=https%3A%2F%2Fapi.otari.ai
+otari US: in use: In use: Otari · alibaba/qwen3.8-flash · key ending …_key | refused: []
+CSP violations on index (Connect with Otari, US): 0
+otari EU: CSP violations so far: []
+otari EU: authorize https://eu.api.otari.ai/api/v1/oauth/apps/authorize?client_id=http%3A%2F%2F127.0.0.1%3A8080&redirect_uri=http%3A%2F%2F127.0.0.1%3A8080%2F&response_type=code&state=Wq1k3NVa3m-Sf9T9hhCLmw&code_challenge=Wdkr6aw0g2msrPHnR0MahRE6MfFGTPmnJcTig__iZ44&code_challenge_method=S256&limit=5&expiration=30-days
+otari EU: token exchange {'grant_type': ['authorization_code'], 'client_id': ['http://127.0.0.1:8080'], 'redirect_uri': ['http://127.0.0.1:8080/'], 'code': ['test-code'], 'code_verifier': ['gHPHHBr0Ud-yePfFELVL5Lm7uGWyB7GqWbIdMuo7A-0']}
+otari EU: returned with CSP: http://127.0.0.1:8080/?code=test-code&state=Wq1k3NVa3m-Sf9T9hhCLmw&iss=https%3A%2F%2Feu.api.otari.ai
+otari EU: in use: In use: Otari · alibaba/qwen3.8-flash · key ending …_key | refused: []
+CSP violations on index (Connect with Otari, EU): 0
+CSP violations in total: 0
+BROWSER CHECK OK
+
+=== crosssite ===
+fake LLM on http://127.0.0.1:8799
+Open http://127.0.0.1:8080/
+Open http://127.0.0.1:8081/
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"website_get_shop_facts"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"oja_market"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"text"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"website_get_shop_facts"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"oja_market"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"website_get_market_state"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"text"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"text"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"website_get_shop_facts"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"oja_market"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"text"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"website_get_shop_facts"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"oja_market"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"website_get_market_state"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"text"}
+{"tools":["website_get_shop_facts","oja_market","render_cruse"],"decision":"text"}
+[chromium] storefront: Assistant connected to this page.
+[chromium] card: 🔗 Contact Oja market on your behalf? | 127.0.0.1:8080 · est. ~196 tokens | “What does Tundolari Foodstuff list today for rice: price per bag, stock and delivery time?” | Allow | Always allow | Decline
+[chromium] after Decline: Oja did not answer: The user declined to contact 127.0.0.1:8080. Proceed without it and note that to the user.. Our prices are on Oja: http://127.0.0.1:8080/
+[chromium] after Allow: From Oja: Tundolari Foodstuff lists rice-50kg at NGN 92,000 per bag, delivery within 24 hours, in stock: true. Negotiating and buying are on Oja's page: http://127.0.0.1:8080/ Buy there: http://127.0.0.1:8080/
+[chromium] requests to Oja's origin: ['/agent-manifest.json', '/bridge/action-bridge.html', '/bridge/agent-manifest.json', '/bridge/bridge-actions.js', '/js/arbiter-client.js', '/js/config.js', '/links.json', '/oja_market.network.json', '/runtime/action-bridge.js', '/runtime/action-transport.js', '/runtime/actions.js', '/runtime/discovered-actions.js', '/runtime/form-actions.js', '/runtime/trusted-types.js', '/runtime/web-crypto.js']
+[chromium] Oja's server log: 27 requests, Authorization sent on 0, cookies []
+[chromium] frames loaded: ['127.0.0.1:8080/bridge/action-bridge.html', 'localhost:8081/']
+[chromium] CSP violations (page and every frame): 0
+[firefox] storefront: Assistant connected to this page.
+[firefox] card: 🔗 Contact Oja market on your behalf? | 127.0.0.1:8080 · est. ~196 tokens | “What does Tundolari Foodstuff list today for rice: price per bag, stock and delivery time?” | Allow | Always allow | Decline
+[firefox] after Decline: Oja did not answer: The user declined to contact 127.0.0.1:8080. Proceed without it and note that to the user.. Our prices are on Oja: http://127.0.0.1:8080/
+[firefox] after Allow: From Oja: Tundolari Foodstuff lists rice-50kg at NGN 92,000 per bag, delivery within 24 hours, in stock: true. Negotiating and buying are on Oja's page: http://127.0.0.1:8080/ Buy there: http://127.0.0.1:8080/
+[firefox] requests to Oja's origin: ['/agent-manifest.json', '/bridge/action-bridge.html', '/bridge/agent-manifest.json', '/bridge/bridge-actions.js', '/js/arbiter-client.js', '/js/config.js', '/links.json', '/oja_market.network.json', '/runtime/action-bridge.js', '/runtime/action-transport.js', '/runtime/actions.js', '/runtime/discovered-actions.js', '/runtime/form-actions.js', '/runtime/trusted-types.js', '/runtime/web-crypto.js']
+[firefox] Oja's server log: 27 requests, Authorization sent on 0, cookies []
+[firefox] frames loaded: ['127.0.0.1:8080/bridge/action-bridge.html', 'localhost:8081/']
+[firefox] CSP violations (page and every frame): 0
+scripted model calls by agent: {"tundolari_assistant": ["website_get_shop_facts", "oja_market", "text", "website_get_shop_facts", "oja_market", "text", "website_get_shop_facts", "oja_market", "text", "website_get_shop_facts", "oja_market", "text"], "oja_steward": ["website_get_market_state", "text", "website_get_market_state", "text"]}
+CROSS-SITE CHECK OK
+
+harness results: {"seed":true,"browser":true,"crosssite":true}
+exit: 0

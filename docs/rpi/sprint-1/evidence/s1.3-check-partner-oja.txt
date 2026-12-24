@@ -1,0 +1,31 @@
+Partner network: http://127.0.0.1:8080/oja_market
+Caller origin: http://localhost:8081
+Read: http://127.0.0.1:8080/agent-manifest.json (200)
+Read: http://127.0.0.1:8080/oja_market.network.json (200)
+Read: http://127.0.0.1:8080/links.json (200)
+Read: http://127.0.0.1:8080/bridge/action-bridge.html (200)
+Read: http://127.0.0.1:8080/runtime/action-bridge.js (200)
+Read: http://127.0.0.1:8080/bridge/agent-manifest.json (200)
+Read: http://127.0.0.1:8080/bridge/bridge-actions.js (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge loads http://127.0.0.1:8080/bridge/bridge-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins, are in the partner's actions.agentTools, and that each agent lists in its tools. Each runs in a hidden frame on the partner's origin.
+Its front agent's instructions start: "You are the buyer's assistant on Oja, a market for Lagos foodstuff such as rice, beans, garri and palm oil, where prices are settled by a sealed-bid arbiter. You work for the buyer, never for a seller."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - oja_steward (front agent): model alibaba/qwen3.8-flash, max_steps 12
+      website action get_market_state, if the partner's bridge shares it with this site
+      website action verify_receipt, if the partner's bridge shares it with this site
+  - oja_dealer: model alibaba/qwen3.8-flash, max_steps 12
+      website action get_market_state, if the partner's bridge shares it with this site
+      website action negotiate, if the partner's bridge shares it with this site
+      website action accept_offer, if the partner's bridge shares it with this site
+  links.json: none
+
+Add to this site:
+  allowed_peers in agent-manifest.json: "http://127.0.0.1:8080"
+  tools of the calling agent: "http://127.0.0.1:8080/oja_market"
+  link_labels in the .hocon: "http://127.0.0.1:8080/oja_market": "Oja Market Assistant" (suggested; write your own)
+  Tool name the model sees: oja_market
+
+OK: http://127.0.0.1:8080/oja_market can be called from http://localhost:8081.
+exit: 0

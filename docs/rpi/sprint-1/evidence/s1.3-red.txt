@@ -1,0 +1,257 @@
+✖ every page gets the same CSP, strict for scripts and locked down elsewhere (1.713245ms)
+✖ frame-src is exactly Oja (its bridge frame); connect-src is Oja's page CSP set with Oja in place of the arbiter (0.384887ms)
+✖ the bridge can be framed but runs only this site's scripts, with Trusted Types (0.249822ms)
+✖ the public agent files send CORS *, and the coded-tool worker keeps the skill's CSP (0.308432ms)
+✖ the storefront's HTML has no inline script, event handler or style attribute (0.278536ms)
+✖ runtime/ is exactly the locked upstream copy Oja uses: same files, same bytes (1.429149ms)
+✖ config: Oja's page and network are the local Oja, on another site than the storefront (2.482557ms)
+✖ the network has one front agent that reads the shop and asks Oja, and nothing else (0.356182ms)
+✖ the manifest allows only Oja as a peer, keeps the policy closed and shares nothing over its bridge (0.279217ms)
+✖ the front agent keeps upstream's partner rules and adds: never a price limit (0.321457ms)
+✖ get_shop_facts returns the page's own facts and Oja's link, and changes nothing (0.884099ms)
+✖ the page links to Oja at the address the read returns (0.514772ms)
+✔ the storefront never reads the arbiter itself (S1-4): no arbiter address or API path in its files (0.542084ms)
+✖ the storefront's own code has no HTML, eval or worker sink (2.24592ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 1
+ℹ fail 13
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 111.985632
+
+✖ failing tests:
+
+test at sites/tundolari/tests/csp.test.mjs:40:1
+✖ every page gets the same CSP, strict for scripts and locked down elsewhere (1.713245ms)
+  Error: ENOENT: no such file or directory, open '/home/maxchichar/open-arbiter/sites/tundolari/_headers'
+      at readFileSync (node:fs:627:20)
+      at read (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/csp.test.mjs:11:21)
+      at rules (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/csp.test.mjs:29:34)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/csp.test.mjs:41:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/maxchichar/open-arbiter/sites/tundolari/_headers'
+  }
+
+test at sites/tundolari/tests/csp.test.mjs:65:1
+✖ frame-src is exactly Oja (its bridge frame); connect-src is Oja's page CSP set with Oja in place of the arbiter (0.384887ms)
+  Error: ENOENT: no such file or directory, open '/home/maxchichar/open-arbiter/sites/tundolari/_headers'
+      at readFileSync (node:fs:627:20)
+      at read (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/csp.test.mjs:11:21)
+      at rules (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/csp.test.mjs:29:34)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/csp.test.mjs:66:24)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/maxchichar/open-arbiter/sites/tundolari/_headers'
+  }
+
+test at sites/tundolari/tests/csp.test.mjs:80:1
+✖ the bridge can be framed but runs only this site's scripts, with Trusted Types (0.249822ms)
+  Error: ENOENT: no such file or directory, open '/home/maxchichar/open-arbiter/sites/tundolari/_headers'
+      at readFileSync (node:fs:627:20)
+      at read (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/csp.test.mjs:11:21)
+      at rules (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/csp.test.mjs:29:34)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/csp.test.mjs:81:24)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/maxchichar/open-arbiter/sites/tundolari/_headers'
+  }
+
+test at sites/tundolari/tests/csp.test.mjs:88:1
+✖ the public agent files send CORS *, and the coded-tool worker keeps the skill's CSP (0.308432ms)
+  Error: ENOENT: no such file or directory, open '/home/maxchichar/open-arbiter/sites/tundolari/_headers'
+      at readFileSync (node:fs:627:20)
+      at read (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/csp.test.mjs:11:21)
+      at rules (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/csp.test.mjs:29:34)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/csp.test.mjs:89:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/maxchichar/open-arbiter/sites/tundolari/_headers'
+  }
+
+test at sites/tundolari/tests/csp.test.mjs:96:1
+✖ the storefront's HTML has no inline script, event handler or style attribute (0.278536ms)
+  Error: ENOENT: no such file or directory, open '/home/maxchichar/open-arbiter/sites/tundolari/index.html'
+      at readFileSync (node:fs:627:20)
+      at read (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/csp.test.mjs:11:21)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/csp.test.mjs:98:18)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/maxchichar/open-arbiter/sites/tundolari/index.html'
+  }
+
+test at sites/tundolari/tests/runtime-copy.test.mjs:17:1
+✖ runtime/ is exactly the locked upstream copy Oja uses: same files, same bytes (1.429149ms)
+  Error: ENOENT: no such file or directory, scandir '/home/maxchichar/open-arbiter/sites/tundolari/runtime/'
+      at readdirSync (node:fs:1963:26)
+      at walk (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/runtime-copy.test.mjs:12:23)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/runtime-copy.test.mjs:18:37)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'scandir',
+    path: '/home/maxchichar/open-arbiter/sites/tundolari/runtime/'
+  }
+
+test at sites/tundolari/tests/storefront.test.mjs:21:1
+✖ config: Oja's page and network are the local Oja, on another site than the storefront (2.482557ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/maxchichar/open-arbiter/sites/tundolari/js/config.js' imported from /home/maxchichar/open-arbiter/sites/tundolari/tests/storefront.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:758:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:778:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:816:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:693:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:689:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///home/maxchichar/open-arbiter/sites/tundolari/js/config.js'
+  }
+
+test at sites/tundolari/tests/storefront.test.mjs:27:1
+✖ the network has one front agent that reads the shop and asks Oja, and nothing else (0.356182ms)
+  Error: ENOENT: no such file or directory, open '/home/maxchichar/open-arbiter/sites/tundolari/tundolari_shop.network.json'
+      at readFileSync (node:fs:627:20)
+      at read (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/storefront.test.mjs:12:21)
+      at json (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/storefront.test.mjs:13:32)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/storefront.test.mjs:28:15)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/maxchichar/open-arbiter/sites/tundolari/tundolari_shop.network.json'
+  }
+
+test at sites/tundolari/tests/storefront.test.mjs:37:1
+✖ the manifest allows only Oja as a peer, keeps the policy closed and shares nothing over its bridge (0.279217ms)
+  Error: ENOENT: no such file or directory, open '/home/maxchichar/open-arbiter/sites/tundolari/agent-manifest.json'
+      at readFileSync (node:fs:627:20)
+      at read (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/storefront.test.mjs:12:21)
+      at json (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/storefront.test.mjs:13:32)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/storefront.test.mjs:38:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/maxchichar/open-arbiter/sites/tundolari/agent-manifest.json'
+  }
+
+test at sites/tundolari/tests/storefront.test.mjs:52:1
+✖ the front agent keeps upstream's partner rules and adds: never a price limit (0.321457ms)
+  Error: ENOENT: no such file or directory, open '/home/maxchichar/open-arbiter/sites/tundolari/tundolari_shop.network.json'
+      at readFileSync (node:fs:627:20)
+      at read (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/storefront.test.mjs:12:21)
+      at json (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/storefront.test.mjs:13:32)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/storefront.test.mjs:53:15)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/maxchichar/open-arbiter/sites/tundolari/tundolari_shop.network.json'
+  }
+
+test at sites/tundolari/tests/storefront.test.mjs:66:1
+✖ get_shop_facts returns the page's own facts and Oja's link, and changes nothing (0.884099ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/maxchichar/open-arbiter/sites/tundolari/site-actions.js' imported from /home/maxchichar/open-arbiter/sites/tundolari/tests/storefront.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:758:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:778:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:816:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:693:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:689:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///home/maxchichar/open-arbiter/sites/tundolari/site-actions.js'
+  }
+
+test at sites/tundolari/tests/storefront.test.mjs:85:1
+✖ the page links to Oja at the address the read returns (0.514772ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/maxchichar/open-arbiter/sites/tundolari/js/config.js' imported from /home/maxchichar/open-arbiter/sites/tundolari/tests/storefront.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:758:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:778:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:816:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:693:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:689:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///home/maxchichar/open-arbiter/sites/tundolari/js/config.js'
+  }
+
+test at sites/tundolari/tests/trusted-types.test.mjs:24:1
+✖ the storefront's own code has no HTML, eval or worker sink (2.24592ms)
+  AssertionError [ERR_ASSERTION]: expected site.js, site-actions.js and js/*.js, found 
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/trusted-types.test.mjs:26:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit: 1

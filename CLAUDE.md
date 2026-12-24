@@ -5,8 +5,9 @@
 An entry in the Open Agentic Web Challenge (Devpost, deadline **11 Jan 2027, 16:00 UTC**).
 - `arbiter/`: **Open Arbiter**, shared infrastructure. A Cloudflare Worker + D1 that runs deterministic sealed-bid negotiation (Nash midpoint), anti-probing limits, ECDSA P-256 signed receipts and a hash-chained audit log. REST + MCP (`/mcp`).
 - `sites/oja/`: **Oja**, the first agentic website using it. A static site whose agent network runs in the visitor's browser on their own LLM key.
+- `sites/tundolari/`: the **Tundolari Foodstuff storefront** (Sprint 1, demo seller), a second static agentic site whose one agent reads the shop's own facts and asks Oja's network as a partner after the visitor's consent. It reads the market only through Oja (no arbiter of its own, S1-4) and takes no orders (buying stays on Oja, S1-7). Locally it is `http://localhost:8081` and Oja `http://127.0.0.1:8080`, two sites.
 
-Target spec: Worldwide Agentic Web MVP spec, Profile 0.3 (18 Nov 2026), in `cognizant-ai-labs/agentic-web`, pinned at commit `4eff5fcebd44f65deb901a2056e8b8ba9fbe1385` (2026-12-23; the spec text is unchanged since `c178171`). `sites/oja/runtime/` is the `4eff5fc` copy (S1.7, after P1.3c); `sites/oja/tests/runtime-lock.json` (written by `scripts/runtime-lock.mjs`) holds each file's hash and `tests/runtime-pin.test.mjs` checks it and the CI pin. Before any change touching the runtime, the manifest or the network format, check upstream for spec or runtime changes since the pin.
+Target spec: Worldwide Agentic Web MVP spec, Profile 0.3 (18 Nov 2026), in `cognizant-ai-labs/agentic-web`, pinned at commit `4eff5fcebd44f65deb901a2056e8b8ba9fbe1385` (2026-12-23; the spec text is unchanged since `c178171`). `sites/oja/runtime/` and `sites/tundolari/runtime/` are the `4eff5fc` copy (S1.7, after P1.3c; `sites/tundolari/tests/runtime-copy.test.mjs` checks the storefront's against the same lock); `sites/oja/tests/runtime-lock.json` (written by `scripts/runtime-lock.mjs`) holds each file's hash and `tests/runtime-pin.test.mjs` checks it and the CI pin. Before any change touching the runtime, the manifest or the network format, check upstream for spec or runtime changes since the pin.
 
 ## Workflow
 
@@ -43,6 +44,8 @@ node <agentic-web>/skills/agentify-website/scripts/serve_site.mjs sites/oja --po
 (cd sites/oja && node <agentic-web>/skills/agentify-website/scripts/build_network.mjs oja_market.hocon --manifest agent-manifest.json)
 # Browser check with a scripted LLM (no key): start tests/fake-llm.mjs on 8799, then
 python3 sites/oja/tests/browser_check.py /tmp/shots   # needs Playwright; applies the _headers CSP and fails on any violation
+# The storefront calling Oja, two sites, Chrome and Firefox (arbiter, both sites and the scripted LLM, as CI does):
+AGENTIC_WEB=<agentic-web> node arbiter/scripts/worker-harness.mjs --port 8787 crosssite
 ```
 
 Arbiter environments: `[env.staging]` and `[env.production]` in `arbiter/wrangler.toml`, each with its own D1, KV, secrets (`secrets.required`) and signing key; the top level is local dev only. Deploy with `npm run deploy:arbiter -- <staging|production>` (refuses without one). `keygen.mjs` never writes inside the repo.

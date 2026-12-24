@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "tundolari_shop",
+  "front_man": "tundolari_assistant",
+  "available": false,
+  "reason": "This site is static; a public MCP facade requires an application host."
+}

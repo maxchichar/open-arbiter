@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "tundolari_shop",
+      "front_man": "tundolari_assistant",
+      "aliases": [
+        "tundolari_shop",
+        "tundolari_assistant"
+      ],
+      "url": "tundolari_shop"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

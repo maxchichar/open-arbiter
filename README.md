@@ -37,6 +37,9 @@ sites/oja/              the agentic website (static)
   vendor.html           seller console to seal prices
   runtime/              browser runtime from the agentic-web repo's agentify skill (Apache 2.0)
   tests/                Node tests, scripted LLM, headless browser check
+sites/tundolari/        a seller's storefront (demo), a second agentic site that asks Oja (Sprint 1)
+  tundolari_shop.hocon  one agent: website_get_shop_facts, and Oja's network as a partner
+  tests/                Node tests, the two-site browser check (cross_site_check.py)
 ```
 
 ## Run locally
@@ -58,6 +61,8 @@ node <agentic-web>/skills/agentify-website/scripts/serve_site.mjs sites/oja --po
 The demo sellers are invented. The lowest prices in `arbiter/scripts/demo-catalog.json` are public fixtures for local runs, CI and staging only, so nothing sealed there is secret. For any other arbiter, production included, the seed makes random ones between 80% and 92% of the list price and keeps them nowhere but in the arbiter's database. Randomness needs room: at a list price of ₦499 or less that range (capped at the highest allowed floor) holds a single whole-naira value, so the floor is deterministic and anyone can work it out from this code; at ₦760 or less every possible floor falls in one price step, so deal outcomes are predictable. Every demo item is priced far above both (the cheapest is ₦50,000), and `arbiter/test/seed-floors.test.mjs` checks it.
 
 Open `http://127.0.0.1:8080/?arbiter=http://127.0.0.1:8787` (the `?arbiter=` override works only on a page served from this machine), add an Otari or OpenRouter key under **AI model settings** (or use **Connect with Otari (US)** or **(EU)**, for your Otari account's region, which signs you in to Otari and saves a key you approve, with nothing to paste), and try "I need 2 bags of rice within 48 hours and won't pay more than 170,000 naira in total." Sellers sign in at `/vendor.html` with a key from `arbiter/.seed-keys.json`.
+
+Linked site: the Tundolari Foodstuff storefront (`sites/tundolari/`, a demo seller) calls Oja's network, `http://127.0.0.1:8080/oja_market`. Serve it on another host name, so the runtime's loopback key cookie does not reach Oja: `node <agentic-web>/skills/agentify-website/scripts/serve_site.mjs sites/tundolari --port 8081 --open-as localhost`, and open `http://localhost:8081/`. Asked for prices, its assistant first shows a card with Oja's name, host and the first 140 characters of the request; nothing reaches Oja unless the visitor allows it, and **Always allow** skips the card for Oja's host until the page is reloaded. The request is told never to hold names, emails, phone numbers or a price limit, but the runtime does not filter it, so the visitor checks it on the card. Oja's network then runs in the storefront's page on the visitor's own key, with only what Oja's bridge shares with that page (the catalogue, and receipt checks for the listed storefront origins), and a call costs more than the card's token estimate. Buying stays on Oja's page. `node arbiter/scripts/worker-harness.mjs --port 8787 crosssite` runs the two-site check in Chrome and Firefox.
 
 CI: `.github/workflows/ci.yml` runs all of the checks below on every push and pull request, without any Cloudflare credential (P1.3). `node arbiter/scripts/worker-harness.mjs --port 8787 browser` runs the browser check the way CI does (needs `AGENTIC_WEB=<clone at the pin>` and `pip install --require-hashes -r sites/oja/tests/requirements.txt`).
 
