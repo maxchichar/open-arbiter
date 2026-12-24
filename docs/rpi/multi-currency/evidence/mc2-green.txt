@@ -1,0 +1,125 @@
+✔ an NGN mandate gets offers only from NGN listings, never from a USD listing of the same sku (52.991961ms)
+✔ an NGN mandate with only a USD listing of its sku gets no agreement (18.2695ms)
+✔ a listing's currency is NGN, USD, EUR or USDC (stored as given); anything else is refused, not stored as NGN (13.639878ms)
+✔ MC3: a listing's currency is fixed for its life; a new currency needs a new sku (409 currency_fixed, nothing written) (9.585972ms)
+✔ v0.1 is the 3.0.0 Worker this rollback test is about (1.981793ms)
+✔ rolled back to v0.1: NGN deals are unchanged (same offers as HEAD), accept and receipt work, the chain verifies (64.175199ms)
+✔ rolled back, runbook followed: a non-NGN listing at stock 0 is never offered by v0.1 (14.363645ms)
+✔ rolled back, runbook not followed: v0.1's cross-currency offer is refused by the database; nothing is written (11.874955ms)
+✔ rolled back: v0.1's listing upsert (a missing currency means NGN) cannot change a USD listing's currency (10.977069ms)
+{
+  ts: '2026-12-24T03:16:35.390Z',
+  level: 'info',
+  request_id: '2ad88b0cce7eff3a7e390c5991b308c0',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/health',
+  status: 200,
+  code: null,
+  duration_ms: 7
+}
+✔ rolled back: v0.1's /health is 200 and ok on a 0005 database, latest 0004 (its own) and applied 0005 (71.39342ms)
+✔ rolled back: v0.1 still refuses writes when one of its own required migrations is missing, 0005 present or not (14.170931ms)
+✔ v0.1's own rebuild template predates 0005's triggers, and HEAD's (AC-2.6) is the one later migrations follow (10.100203ms)
+✔ m2-check skips only tests named exactly, each found once in its tag, each with a replacement here (306.412442ms)
+✔ 4.0.0: the currency table is NGN, USD, EUR and USDC, with their ids, decimals, grid bases and caps (7.475687ms)
+✔ cross-currency bug: a mandate is never priced against a listing in another currency (1.941636ms)
+✔ cross-currency, random markets: offers equal resolving the mandate's own currency alone (5,000 markets) (133.676025ms)
+✔ NGN prices exactly as 3.0.0 (20,000 markets against the frozen 3.0.0 oracle) (307.896545ms)
+✔ steps per currency: base × 2^k, 1.25-2.5% of the ask from 40 × base, and every two steps of a currency nest (56.289789ms)
+✔ unitStep and maxFloor take the currency by name, unitStep(ask, { currency }): required, validated, never a default (1.948911ms)
+✔ listings and mandates: unknown currencies refused, caps and the cut-off step per currency (1.39798ms)
+✔ terms keys: NGN keeps the 3.0.0 format; other currencies are separate negotiations (0.624749ms)
+✔ USDC at its caps: totals are exact; a list total past 2^53 - 1 is never offered, and nothing throws (0.558525ms)
+✔ USDC exactness: totals equal a BigInt reference on large amounts (5,000 cases) (38.955334ms)
+✔ USD: one agreed price leaves at least one step of possible floors (1,500 deals) (55.418332ms)
+✔ USD: three deals at q = 1, 2, 3 still leave at least one step (1,000 sequences, no-deals included) (111.907778ms)
+✔ USD: deals across 2-3 list-price changes leave at least the smallest step used (800 sequences) (67.910994ms)
+✔ EUR: one agreed price leaves at least one step of possible floors (1,500 deals) (50.387232ms)
+✔ EUR: three deals at q = 1, 2, 3 still leave at least one step (1,000 sequences, no-deals included) (104.266498ms)
+✔ EUR: deals across 2-3 list-price changes leave at least the smallest step used (800 sequences) (60.089634ms)
+✔ USDC: one agreed price leaves at least one step of possible floors (1,500 deals) (78.63248ms)
+✔ USDC: three deals at q = 1, 2, 3 still leave at least one step (1,000 sequences, no-deals included) (176.330394ms)
+✔ USDC: deals across 2-3 list-price changes leave at least the smallest step used (800 sequences) (110.777252ms)
+✔ AC-F1-5: mechanism.js stays pure (no imports, clock or randomness) (6.38139ms)
+✔ AC-F1-6: mechanism identity, and each offer names its step (2.579912ms)
+✔ worked example (plan D1): rice, q 2, max ₦170,000, ask ₦90,000, floor ₦75,000 → ₦160,000 (0.298113ms)
+✔ AC-F1-2: a zone with no grid point gives no offer (0.244171ms)
+✔ tie between two grid points goes to the buyer (lower) (0.58241ms)
+✔ AC-F1-1: totals are on the grid and inside [floor·q, min(max, ask·q)] (20,000 cases) (82.86909ms)
+✔ the outcome is monotone in the floor (exhaustive on small asks), so binary search is exact (467.964148ms)
+✔ AC-F1-4: two floors in the same unit_step cell give the same result, at q = 1..12 (5.684564ms)
+✔ AC-F1-3: one agreed price leaves at least one unit_step of possible floors, and g of possible maxima (86.839989ms)
+✔ AC-F1-7: three deals at q = 1, 2, 3 still leave at least one unit_step of possible floors (2,000 sequences, no-deals included) (92.769527ms)
+✔ AC-F1-7, low price: ask ₦610 uses the ₦100 minimum step (18.815451ms)
+✔ R1: every step is ₦100 × 2^k, so the grids of any two asks nest (4.688303ms)
+✔ R1/R2: a listing whose floor is in the cut-off top step is refused (it could never trade, and a no-deal would pin it) (0.869101ms)
+✔ R1: the reviewer's example: floor ₦162,000, asks ₦184,000 then ₦180,000, still one step of possible floors (0.721693ms)
+✔ R1: deals across 2-4 ask changes (same floor, q 1-3, any budgets) leave at least the smallest step used (2,000 sequences) (207.341245ms)
+✔ cap: 20 deals by an adaptive prober (bisecting budgets, q 1-12) still leave at least one unit_step of possible floors (400 sellers) (92.906936ms)
+✔ [tree] 0005_currency is required by the Worker and pinned in lock.json (2.862837ms)
+✔ v0.0-seeded database: 0005 applies; existing mandates and offers are NGN; no row lost (8.254047ms)
+✔ listings: only NGN, USD, EUR or USDC can be stored (6.747673ms)
+✔ listings: the currency never changes, by UPDATE or by the upsert the Worker uses; other fields still update (6.085372ms)
+✔ simultaneous writes: two sellers' tabs list the same new sku in two currencies at once; one wins, the other gets currency_fixed (200 rounds) (229.443133ms)
+✔ mandates: only the four currencies; NGN when the column is not named (an older Worker); never changed (4.620105ms)
+✔ offers: the currency must equal the mandate's and the listing's, so no cross-currency offer can be stored (4.894543ms)
+✔ the migration refuses a database holding a listing in another currency, and records nothing (4.480331ms)
+✔ the Worker stores each offer's currency (NGN until mandates carry one, slice 3) (17.738337ms)
+✔ [tree] migration files are numbered 0000…, in order, with no gaps (3.991728ms)
+✔ [tree] the Worker requires exactly the migrations in its tree (1.444938ms)
+✔ [tree] migrations/lock.json pins every migration's SHA-256: an applied migration is never edited (2.095627ms)
+✔ empty database: every migration applies and is recorded (5.008238ms)
+✔ AC-2.1: 0000_baseline alone gives exactly v0.0's schema (sqlite_master name, type, sql) (2.912089ms)
+✔ v0.0-seeded database: migrations apply; no row lost; chain, receipt and accept still work (46.841907ms)
+✔ 0000_baseline refuses a database made before CHECK stock_nonneg; nothing is recorded (3.385613ms)
+✔ 0000_baseline refuses a database whose audit chain forked (the unique index cannot be built) (2.517764ms)
+✔ [tree] HEAD inserts name their columns, so an added column never breaks a running Worker (M2) (12.918515ms)
+✔ AC-2.6: a parent-table rebuild under PRAGMA defer_foreign_keys keeps every child row (65.613014ms)
+✔ a clean v0.0 database, before and after migrating: no findings (16.194391ms)
+✔ SETTLED mandate without a receipt is reported (2.686383ms)
+✔ ACCEPTED offer without a receipt is reported (2.143398ms)
+✔ receipt whose audit_hash names no event is reported (2.017109ms)
+✔ missing unique indexes are reported (1.962767ms)
+✔ a database without CHECK stock_nonneg is reported (2.055281ms)
+✔ CLI: exit 1 and the findings on a bad database, exit 0 on a clean one (255.205703ms)
+✔ a listing in a currency other than NGN, USD, EUR or USDC is reported (migration 0005 would refuse it) (3.817439ms)
+✔ a database with no tables has no findings; Cloudflare's own _cf_ tables do not count (4.516158ms)
+✔ any other table means the database is not new, so a missing schema is still a finding (4.711126ms)
+✔ the draw comes from crypto.getRandomValues; Math.random is never called (6.844816ms)
+✔ mechanism 4.0.0 (NGN, as 3.0.0): every floor over 200,000 draws at many list prices is valid and in range (1213.135817ms)
+✔ a list price below one step has no valid floor: refused, never a floor in the cut-off step (0.89513ms)
+✔ cutoff: floors are deterministic at or below ₦499 and step-predictable at or below ₦760; no demo item is near (62.202273ms)
+✔ running the seed twice changes nothing: same rows, same keys, no new audit events (147.560204ms)
+✔ an answer lost after the seller was written: the next run finds the same seller (35.194431ms)
+✔ a changed item is updated in place; sold stock is not put back (49.973921ms)
+✔ a seller made before seller_key existed is adopted by its API key and renamed, not duplicated (27.29275ms)
+{
+  ts: '2026-12-24T03:16:35.476Z',
+  level: 'info',
+  request_id: '0fcaa83300d69b58639fda3851b588ae',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 200,
+  code: null,
+  duration_ms: 6
+}
+✔ the database allows one seller per seller_key: another API key is refused, concurrent creates make one row (20.092974ms)
+✔ a lost keys file stops the seed before it changes anything (25.544258ms)
+✔ the demo catalogue has invented sellers and no reviews, ratings or testimonials (0.484114ms)
+✔ committed floors go only to a local or the staging arbiter; any other address gets random ones (0.891994ms)
+✔ production floors: random, in range, kept on a second run, and never printed or saved (39.870281ms)
+✔ two production seeds do not share floors; a price cut below the old floor makes a new one (55.327702ms)
+✔ the sample request still gets two offers when every random floor is at the top of the range (34.808854ms)
+ℹ tests 92
+ℹ suites 0
+ℹ pass 92
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1494.458389
+exit: 0

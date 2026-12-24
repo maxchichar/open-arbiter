@@ -22,6 +22,7 @@ A migration that rebuilds a table (create new, copy, drop, rename) **must** do a
    DROP TABLE _fk_check;
    ```
 4. `PRAGMA defer_foreign_keys = false;`
+5. Since 0005: dropping a table drops its triggers, so create them again after the rename. Drop `offers_currency_matches` before dropping `mandates` or `listings` (it reads both, and the rename fails while it exists), and create it again afterwards. The template does this; AC-2.6 compares the triggers before and after.
 
 **Why the guard is required:**
 - On hosted D1, `wrangler d1 migrations apply --remote` **committed** a rebuild that orphaned rows when the guard was left out. It recorded the migration and left 2 orphaned offers (`docs/rpi/phase-1/evidence/p1.2-hosted-h4-unguarded-orphaning.txt`).
@@ -35,6 +36,14 @@ Template and tests: `arbiter/test/fixtures/rebuild-mandates.sql`, `arbiter/test/
 3. `npm run test:m2` passes on the commit being deployed.
 4. Migrate, then deploy (never the reverse).
 5. Production: owner approval at this step, manual, never from CI.
+
+### R3a. Roll back the arbiter Worker after 0005_currency (multi-currency, ADR 0007)
+0005 is expand-only, so a rollback leaves the database as it is: nothing to undo there. A Worker older than 0005 runs on it (`npm run test:m2`), and the database refuses what it would get wrong. Its cross-currency offer fails the resolve, and its upsert cannot make a non-NGN listing NGN. Even so, do this, in order:
+1. Set every non-NGN listing's stock to 0 (the seller's upsert with `stock: 0`, same currency). An older Worker then never offers them and no resolve fails.
+2. Wait 15 minutes, the offer lifetime, so no non-NGN offer is still open to accept.
+3. Roll the Worker back to its previous version.
+
+A database restore uses the Time Travel bookmark that `migrate:arbiter` recorded before 0005 (R7). It needs separate approval.
 
 ### R4. Check the Cloudflare account first (P1.4, 2026-12-20)
 `npx wrangler whoami` must show the Open Arbiter account, and `npx wrangler secret list --env <env>` in `arbiter/` must list the three secrets. Set `CLOUDFLARE_ACCOUNT_ID` to that account for every command. `npm run deploy:oja -- <env>` refuses without it.

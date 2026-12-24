@@ -5,6 +5,9 @@
 //   3. a database made before CHECK stock_nonneg: 0000_baseline fails, nothing recorded
 //   4. AC-2.6: the rebuild fixture keeps child rows; an orphaning rebuild is refused
 //   5. premigrate-check reads a local D1 through wrangler
+//   6. 0005_currency on local D1: its triggers refuse an unknown currency, a currency change (UPDATE
+//      and the Worker's upsert) and a cross-currency offer; a database holding an XOF listing stops
+//      at 0005 with currency_unknown_listing, 0000 to 0004 recorded and 0005 not
 // Run: npm run test:migrations-d1. Prints PASS/FAIL per check; exits 1 on any failure.
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
@@ -106,6 +109,36 @@ check("5. premigrate-check through wrangler on a local D1", () => {
   const r = spawnSync(process.execPath, [join(ARBITER, "scripts", "premigrate-check.mjs"), "--d1-local-persist", p], { encoding: "utf8" });
   ok(r.status === 0, `exit ${r.status}: ${r.stderr}${r.stdout}`);
   return r.stdout.trim();
+});
+
+check("6. 0005_currency on local D1: the currency rules hold; an XOF database stops at 0005", () => {
+  const p = fresh("currency");
+  ok(apply(p).status === 0, "setup");
+  const LISTING = "INSERT INTO listings (vendor_id, sku, title, unit, currency, ask_cents, floor_cents, delivery_hours, stock, updated_at) VALUES";
+  const run = (sql) => { const r = execFile(p, sql); return { ok: r.status === 0, out: `${r.stdout}${r.stderr}` }; };
+  const refused = (sql, code) => { const r = run(sql); ok(!r.ok && r.out.includes(code), `must fail with ${code}: ${sql}\n${r.out}`); };
+  ok(run(`INSERT INTO vendors (id, name, origin, key_hash, created_at) VALUES ('ven_a', 'A', NULL, 'h1', 1);
+    ${LISTING} ('ven_a', 'rice', 't', 'bag', 'NGN', 9000000, 8000000, 24, 5, 1);
+    ${LISTING} ('ven_a', 'sesame', 't', 'bag', 'USD', 4500, 4000, 24, 5, 1);
+    INSERT INTO mandates (id, token_hash, buyer_key, terms_key, sku, quantity, max_total_cents, deliver_within_hours, state, created_at) VALUES ('man_n', 'h', 'b', 't1', 'sesame', 1, 9000, 48, 'OPEN', 1);`).ok, "seed rows");
+  refused(`${LISTING} ('ven_a', 'x', 't', 'bag', 'GBP', 100, 50, 24, 5, 1);`, "currency_unknown");
+  refused("UPDATE listings SET currency = 'NGN' WHERE sku = 'sesame';", "currency_fixed");
+  refused(`${LISTING} ('ven_a', 'sesame', 't', 'bag', 'NGN', 460000, 400000, 24, 5, 2) ON CONFLICT (vendor_id, sku) DO UPDATE SET currency = excluded.currency, ask_cents = excluded.ask_cents;`, "currency_fixed");
+  ok(run(`${LISTING} ('ven_a', 'sesame', 't', 'bag', 'USD', 4600, 4000, 24, 5, 2) ON CONFLICT (vendor_id, sku) DO UPDATE SET currency = excluded.currency, ask_cents = excluded.ask_cents;`).ok, "same-currency upsert");
+  refused("UPDATE mandates SET currency = 'USD' WHERE id = 'man_n';", "currency_fixed");
+  refused(`INSERT INTO offers (id, mandate_id, rank, vendor_id, sku, quantity, total_cents, list_total_cents, delivery_hours, expires_at, state)
+    VALUES ('off_x', 'man_n', 1, 'ven_a', 'sesame', 1, 4500, 4600, 24, 9, 'OPEN');`, "currency_mismatch");
+  same(query(p, "SELECT sku, currency, ask_cents FROM listings ORDER BY sku"), [{ sku: "rice", currency: "NGN", ask_cents: 9000000 }, { sku: "sesame", currency: "USD", ask_cents: 4600 }], "listings after");
+  same(count(p, "offers"), 0, "no offer stored");
+
+  const x = fresh("xof");
+  ok(execFile(x, `${V0_SQL}\n${LISTING} ('${V0_SQL.match(/VALUES \('(ven_[^']+)'/)[1]}', 'cocoa', 't', 'bag', 'XOF', 100000, 90000, 24, 5, 1);`).status === 0, "load v0.0 + XOF listing");
+  const r = apply(x);
+  ok(r.status !== 0 && /currency_unknown_listing/.test(r.stdout + r.stderr), `apply must stop on currency_unknown_listing: ${r.stdout}${r.stderr}`);
+  same(applied(x), migrationNames().filter((n) => n < "0005"), "0000 to 0004 recorded, 0005 not");
+  same(query(x, "SELECT COUNT(*) AS n FROM pragma_table_info('mandates') WHERE name = 'currency'")[0].n, 0, "no mandates.currency");
+  same(query(x, "SELECT name FROM sqlite_master WHERE name = '_currency_check'"), [], "check table rolled back");
+  return "unknown, changed and cross-currency writes refused; XOF database stopped at 0005";
 });
 
 for (const [name, pass, detail] of results) process.stdout.write(`${pass ? "PASS" : "FAIL"} ${name}${detail ? `\n     ${detail.split("\n").join("\n     ")}` : ""}\n`);

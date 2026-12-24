@@ -7,6 +7,7 @@
 //   - SETTLED mandates with no receipt
 //   - ACCEPTED offers with no receipt for their mandate
 //   - receipts whose audit_hash names no event
+//   - listings in a currency other than NGN, USD, EUR or USDC (0005_currency refuses to apply)
 //   - missing CHECK stock_nonneg, UNIQUE events.prev_hash, UNIQUE mandates.token_hash
 // Exits 1 on any finding (resolve them, or block the migration), 0 when clean, 2 on a usage error.
 // Read-only: it only runs SELECTs. Prints ids, never floors, budgets or token hashes.
@@ -19,6 +20,8 @@ const CHECKS = [
     (r) => `mandate ${r.id}: SETTLED with no receipt`],
   ["SELECT o.id, o.mandate_id FROM offers o WHERE o.state = 'ACCEPTED' AND NOT EXISTS (SELECT 1 FROM receipts r WHERE r.mandate_id = o.mandate_id) ORDER BY o.id",
     (r) => `offer ${r.id}: ACCEPTED with no receipt for mandate ${r.mandate_id}`],
+  ["SELECT l.vendor_id, l.sku, l.currency FROM listings l WHERE l.currency NOT IN ('NGN', 'USD', 'EUR', 'USDC') ORDER BY l.vendor_id, l.sku",
+    (r) => `listing ${r.vendor_id}/${r.sku}: currency ${r.currency}: migration 0005 accepts only NGN, USD, EUR or USDC`],
   ["SELECT r.id FROM receipts r WHERE NOT EXISTS (SELECT 1 FROM events e WHERE e.hash = json_extract(r.payload, '$.audit_hash')) ORDER BY r.id",
     (r) => `receipt ${r.id}: audit_hash names no event`],
 ];

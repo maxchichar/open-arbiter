@@ -1,8 +1,9 @@
 # ADR 0007: Multi-currency (NGN, USD, EUR, USDC), mechanism 4.0.0
 
-- **Status:** accepted, 2026-12-24 (owner's decisions MC1 to MC6 on `docs/rpi/multi-currency/research-plan.md`). Slice 1, the mechanism, is implemented; slices 2 to 7 are planned there.
-- **Code:** `arbiter/src/mechanism.js` (`MECHANISM.currencies`, `currencyOf`, `unitStep(ask, currency)`, `maxFloor(ask, currency)`, `checkListing`, `checkMandate`, `termsKey`, `resolve`)
-- **Tests:** `arbiter/test/mechanism-currency.test.mjs`, `arbiter/test/cross-currency.test.mjs`; the 3.0.0 oracle is `arbiter/test/fixtures/mechanism-3.0.0.mjs`.
+- **Status:** accepted, 2026-12-24 (owner's decisions MC1 to MC6 on `docs/rpi/multi-currency/research-plan.md`). Slice 1 (the mechanism) and slice 2 (migration 0005, the database rules, the rollback test) are implemented; slices 3 to 7 are planned there.
+- **Code:** `arbiter/src/mechanism.js` (`MECHANISM.currencies`, `currencyOf`, `unitStep(ask, { currency })`, `maxFloor(ask, { currency })`, `checkListing`, `checkMandate`, `termsKey`, `resolve`)
+- **Database:** `arbiter/migrations/0005_currency.sql` (triggers `listings_currency_known`, `listings_currency_fixed`, `mandates_currency_known`, `mandates_currency_fixed`, `offers_currency_matches`, `offers_currency_fixed`).
+- **Tests:** `arbiter/test/mechanism-currency.test.mjs`, `arbiter/test/cross-currency.test.mjs`, `arbiter/test/migration-0005.test.mjs`, `arbiter/test/m2/rollback-0005.test.mjs`; the 3.0.0 oracle is `arbiter/test/fixtures/mechanism-3.0.0.mjs`.
 
 ## Context
 
@@ -38,7 +39,8 @@ Settlement is simulated, so the CAIP-19 id is a label, but it is the real token'
 
 - Receipts and `BARGAINING_RESOLVED` events sign `MECHANISM` 4.0.0, with the currency table. Receipts signed under 3.0.0 verify exactly as before: verification is the signature over their own canonical JSON.
 - The deploy that ships 4.0.0 is a full `wrangler deploy` (M3; `ci-guards.mjs m3` checks it). It needs no migration by itself. Migration 0005 (slice 2) adds the currency columns and the database-enforced rules: known currencies only, a listing's currency fixed, an offer's currency equal to its mandate's and its listing's.
-- `unitStep`, `maxFloor` and `resolve` refuse an unknown currency by throwing. `[...].map(unitStep)` would pass the element's index as the currency and throw, as one test did: call them with an explicit currency.
+- `unitStep` and `maxFloor` take the currency by name, `unitStep(ask, { currency })`: required, validated, no default (slice 2, the owner's suggestion after `[...].map(unitStep)` passed an index as the currency). `resolve` refuses an unknown currency by throwing.
+- Migration 0005's triggers make the currency rules hold for simultaneous writes and for a Worker rolled back to 3.0.0: v0.1's cross-currency offer and its NGN-defaulting upsert of a USD listing are both refused by the database (`test/m2/rollback-0005.test.mjs`). A later rebuild of `mandates` or `listings` must recreate their triggers and drop `offers_currency_matches` around the drop (runbook R2).
 - ETH and BTC stay post-submission.
 
 ## Alternatives

@@ -125,7 +125,7 @@ test("production floors: random, in range, kept on a second run, and never print
   assert.equal(first.length, items);
   assert.ok(first.some((r) => r.floor_cents !== committed.get(r.id)));
   for (const r of first) {
-    assert.ok(r.floor_cents >= r.ask_cents * FLOOR_RANGE[0] && r.floor_cents <= r.ask_cents * FLOOR_RANGE[1] && r.floor_cents <= maxFloor(r.ask_cents), r.id);
+    assert.ok(r.floor_cents >= r.ask_cents * FLOOR_RANGE[0] && r.floor_cents <= r.ask_cents * FLOOR_RANGE[1] && r.floor_cents <= maxFloor(r.ask_cents, { currency: "NGN" }), r.id);
   }
   const before = s.dump();
   lines.push(JSON.stringify(await run()));

@@ -40,16 +40,23 @@ const CURRENCY_PROBLEM = `currency must be one of ${CURRENCY_LIST}`;
 export const currencyOf = (x) => (x.currency === undefined ? "NGN" : x.currency);
 const known = (c) => typeof c === "string" && Object.prototype.hasOwnProperty.call(CURRENCY_TABLE, c);
 
+/** The currency named in a call's options, validated: unitStep(ask, { currency }) never defaults one. */
+function currencyArg(fn, opts) {
+  const c = opts !== null && typeof opts === "object" && !Array.isArray(opts) ? opts.currency : undefined;
+  if (!known(c)) throw new Error(`${fn}(ask, { currency }): currency must be one of ${CURRENCY_LIST}`);
+  return c;
+}
+
 /**
  * Price step per unit, in minor units: the largest grid_base × 2^k not above 2.5% of the unit list
  * price (rounded half up), and grid_base when 2.5% is below that (NGN: ₦100, ₦200, ₦400, …). So the
  * step is between 1.25% and 2.5% of the list price from 40 × grid_base up, and within a currency every
  * step divides every larger one: when a seller changes its list price, the old and new grids nest, and
  * deals on both still leave at least the smaller step of possible floors. BigInt inside, so it is
- * exact at every cap (USDC: ask ≤ 1e13).
+ * exact at every cap (USDC: ask ≤ 1e13). The currency is named and required: unitStep(ask, { currency }).
  */
-export function unitStep(askCents, currency = "NGN") {
-  if (!known(currency)) throw new Error(`unknown currency ${currency}`);
+export function unitStep(askCents, opts) {
+  const currency = currencyArg("unitStep", opts);
   if (!Number.isSafeInteger(askCents)) throw new Error("ask must be a whole number of minor units");
   const target = (BigInt(askCents) * BigInt(MECHANISM.grid_bps) + 5_000n) / 10_000n;
   let step = BigInt(CURRENCY_TABLE[currency].grid_base);
@@ -62,8 +69,9 @@ export function unitStep(askCents, currency = "NGN") {
  * above it sits in a step cut off by the ask, so it could never trade, and "no deal even at list
  * price" would reveal it to less than one step. 0 when the ask is below one step.
  */
-export function maxFloor(askCents, currency = "NGN") {
-  const u = unitStep(askCents, currency);
+export function maxFloor(askCents, opts) {
+  const currency = currencyArg("maxFloor", opts);
+  const u = unitStep(askCents, { currency });
   return Math.floor(askCents / u) * u;
 }
 
@@ -89,9 +97,9 @@ export function checkListing(l) {
     if (!isInt(l.floor_cents) || l.floor_cents <= 0 || l.floor_cents > max) p.push("floor_cents must be a positive integer");
     if (isInt(l.ask_cents) && isInt(l.floor_cents) && l.floor_cents > l.ask_cents) p.push("floor_cents cannot exceed ask_cents");
     else if (isInt(l.ask_cents) && l.ask_cents > 0 && l.ask_cents <= max) {
-      const top = maxFloor(l.ask_cents, c);
+      const top = maxFloor(l.ask_cents, { currency: c });
       if (top === 0) p.push(`ask_cents must be at least ${base}: prices move in steps of at least ${base}`);
-      else if (isInt(l.floor_cents) && l.floor_cents > top) p.push(`floor_cents must be at most ${top} for this ask_cents: prices move in steps of ${unitStep(l.ask_cents, c)}, and a floor in the last, cut-off step could never be met`);
+      else if (isInt(l.floor_cents) && l.floor_cents > top) p.push(`floor_cents must be at most ${top} for this ask_cents: prices move in steps of ${unitStep(l.ask_cents, { currency: c })}, and a floor in the last, cut-off step could never be met`);
     }
   }
   if (!isInt(l.delivery_hours) || l.delivery_hours < 0 || l.delivery_hours > LIMITS.maxDeliveryHours) p.push("delivery_hours must be an integer between 0 and 2160");
@@ -166,7 +174,7 @@ export function resolve(mandate, listings) {
     const q = BigInt(mandate.quantity);
     const list = BigInt(l.ask_cents) * q;
     if (list > MAX_SAFE) continue;
-    const unit = BigInt(unitStep(l.ask_cents, currency));
+    const unit = BigInt(unitStep(l.ask_cents, { currency }));
     const g = unit * q;
     const lo = (BigInt(l.floor_cents) * q + g - 1n) / g; // grid indexes: L' = lo·g, U' = hi·g
     const max = BigInt(mandate.max_total_cents);

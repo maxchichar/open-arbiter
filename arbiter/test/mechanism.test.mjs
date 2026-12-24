@@ -57,8 +57,8 @@ test("AC-F1-6: mechanism identity, and each offer names its step", () => {
   assert.equal(MECHANISM.currencies.NGN.grid_base, 10_000);
   assert.equal(MECHANISM.tie, "buyer");
   assert.equal(typeof mech.unitStep, "function");
-  for (const ask of [1_000, 61_000, 400_000, 401_000, 800_000, 820_000, 9_000_000, 1_000_000_000]) assert.equal(mech.unitStep(ask), unitStep(ask), `ask ${ask}`);
-  assert.deepEqual([61_000, 800_000, 820_000, 9_000_000, 18_400_000].map((ask) => mech.unitStep(ask)), [10_000, 20_000, 20_000, 160_000, 320_000]);
+  for (const ask of [1_000, 61_000, 400_000, 401_000, 800_000, 820_000, 9_000_000, 1_000_000_000]) assert.equal(mech.unitStep(ask, { currency: "NGN" }), unitStep(ask), `ask ${ask}`);
+  assert.deepEqual([61_000, 800_000, 820_000, 9_000_000, 18_400_000].map((ask) => mech.unitStep(ask, { currency: "NGN" })), [10_000, 20_000, 20_000, 160_000, 320_000]);
   const o = resolve({ sku: "x", quantity: 2, max_total_cents: 17_000_000, deliver_within_hours: 48 },
     [{ vendor_id: "v", sku: "x", ask_cents: 9_000_000, floor_cents: 7_500_000, delivery_hours: 1, stock: 9 }]).offers[0];
   assert.equal(o.unit_step_cents, 160_000); // 2.5% of ₦90,000 is ₦2,250 → ₦1,600 (₦100 × 16)
@@ -188,7 +188,7 @@ test("AC-F1-7, low price: ask ₦610 uses the ₦100 minimum step", replayable((
 test("R1: every step is ₦100 × 2^k, so the grids of any two asks nest", replayable(() => {
   const r = prng();
   for (let i = 0; i < 5_000; i++) {
-    const a = mech.unitStep(randomAsk(r)), b = mech.unitStep(randomAsk(r));
+    const a = mech.unitStep(randomAsk(r), { currency: "NGN" }), b = mech.unitStep(randomAsk(r), { currency: "NGN" });
     assert.equal(Math.max(a, b) % Math.min(a, b), 0, `steps ${a} and ${b} do not nest`);
     assert.ok(Number.isInteger(Math.log2(a / 10_000)), `step ${a} is not ₦100 × 2^k`);
   }
