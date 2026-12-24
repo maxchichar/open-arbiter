@@ -3,7 +3,7 @@
 //  - 422 currency_unavailable when the sku is listed, but not in that currency (checked before the
 //    insert, so it never counts against the daily cap; the catalogue is public, so it reveals nothing);
 //  - offers and outcomes carry the offer's own currency; receipts are version 2, take their currency
-//    from the offer and sign its id and decimals;
+//    from the offer, sign its id and decimals, and name their amounts *_minor;
 //  - MCP and REST give amounts in major units of each item's currency (USDC has 6 decimals), and
 //    MCP's max_total converts to minor units exactly, refusing more decimals than the currency has.
 import { test } from "node:test";
@@ -94,7 +94,13 @@ test("receipts are version 2: the currency comes from the offer, with its id and
     assert.equal(r.receipt.currency_id, MECHANISM.currencies[currency].id);
     assert.equal(r.receipt.currency_decimals, MECHANISM.currencies[currency].decimals);
     assert.equal(r.receipt.mechanism.version, "4.0.0");
+    // Amounts are minor units of the receipt's currency (micro-units for USDC), and their names say so.
+    const o = out.offers[0], { total_minor, list_total_minor, unit_step_minor, grid_step_minor } = r.receipt;
+    assert.deepEqual({ total_minor, list_total_minor, unit_step_minor, grid_step_minor },
+      { total_minor: o.total_cents, list_total_minor: o.list_total_cents, unit_step_minor: o.unit_step_cents, grid_step_minor: o.grid_step_cents });
+    assert.ok(!JSON.stringify(r.receipt).includes('_cents"'), "no field of a version 2 receipt is called cents");
     assert.equal((await arb.verifyReceipt({ receipt: r.receipt, signature: r.signature, key_id: r.key_id })).valid, true);
+    assert.equal((await arb.verifyReceipt({ receipt: { ...r.receipt, total_minor: 1 }, signature: r.signature, key_id: r.key_id })).valid, false);
   }
 });
 
