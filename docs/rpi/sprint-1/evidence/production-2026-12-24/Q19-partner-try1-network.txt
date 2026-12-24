@@ -1,0 +1,6 @@
+Partner network: https://oja-production.openarbiter.workers.dev/oja_market
+Caller origin: https://tundolari-foodstuff.pages.dev
+
+ERROR: The manifest at https://oja-production.openarbiter.workers.dev/agent-manifest.json cannot be fetched: Connect Timeout Error (attempted address: oja-production.openarbiter.workers.dev:443, timeout: 10000ms).
+FAILED with 1 error(s).
+exit: 1

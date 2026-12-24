@@ -1,0 +1,5 @@
+curl: (28) Resolving timed out after 8001 milliseconds
+curl: (28) Resolving timed out after 8001 milliseconds
+curl: (28) Resolving timed out after 8001 milliseconds
+equal
+exit: 0

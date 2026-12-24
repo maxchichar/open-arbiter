@@ -1,0 +1,7 @@
+
+> open-arbiter@1.0.0 deploy:tundolari
+> node scripts/deploy-tundolari.mjs production --confirm-production --dry-run
+
+built /home/maxchichar/open-arbiter/dist/tundolari-production
+dry run, not run: wrangler pages deploy /home/maxchichar/open-arbiter/dist/tundolari-production --project-name tundolari-foodstuff --branch main --commit-hash f4049b1ea6b67aefa5a822aa9c6a012babdf20c9 --commit-dirty=false
+exit: 0

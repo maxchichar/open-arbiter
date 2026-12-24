@@ -1,0 +1,4 @@
+https://tundolari-foodstuff.pages.dev {"shared": ["get_market_state", "verify_receipt"], "items": 8, "verify": {"ok": true, "receipt_id": "rct_VJXtQOeDgBoOXDVB", "valid": true, "key_source": "pinned", "seller": "Zuvaleko Grains", "currency": "NGN", "currency_id": "iso4217:NGN", "currency_decimals": 2, "total": 91200, "item": "White garri, 50 kg bag", "quantity": 2}, "page_status": 200, "csp_console": []}
+https://[per-deploy].tundolari-foodstuff.pages.dev {"shared": ["get_market_state"], "items": 8, "verify": {"refused": "Action is not exposed to this caller."}, "page_status": 200, "csp_console": []}
+BRIDGE SHARE CHECK OK
+exit: 0

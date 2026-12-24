@@ -1,0 +1,2 @@
+f4049b1: PASS (ℹ tests 329, ℹ pass 329, ℹ fail 0; migrations: 0000_baseline.sql, 0001_settle_attempt.sql, 0002_read_indexes.sql, 0003_checkpoints.sql, 0004_seller_keys.sql, 0005_currency.sql)
+exit: 0

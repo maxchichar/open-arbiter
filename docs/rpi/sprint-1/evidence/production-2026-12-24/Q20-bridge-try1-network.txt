@@ -1,0 +1,43 @@
+Traceback (most recent call last):
+  File "/home/maxchichar/open-arbiter/sites/tundolari/tests/bridge_share_check.py", line 33, in <module>
+    r = page.goto(f"{origin}/")
+  File "/tmp/claude-1000/s/704402349642/scratchpad/venv/lib/python3.14/site-packages/playwright/sync_api/_generated.py", line 18561, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        )
+        ^
+    )
+    ^
+  File "/tmp/claude-1000/s/704402349642/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/tmp/claude-1000/s/704402349642/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/page.py", line 600, in goto
+    return await self._main_frame.goto(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        url=url, timeout=timeout, wait_until=wait_until, referer=referer
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-1000/s/704402349642/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/frame.py", line 217, in goto
+    await self._channel.goto(
+    ...<4 lines>...
+    )
+  File "/tmp/claude-1000/s/704402349642/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/704402349642/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 387, in finish
+    raise e from None
+  File "/tmp/claude-1000/s/704402349642/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/704402349642/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://tundolari-foodstuff.pages.dev/", waiting until "load"
+
+exit: 1

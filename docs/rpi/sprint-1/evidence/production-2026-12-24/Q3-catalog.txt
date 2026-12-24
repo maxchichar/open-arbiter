@@ -1,0 +1,102 @@
+{
+  "items": [
+    {
+      "vendor_id": "ven_Xy6qsR7f1fyDaQHS",
+      "vendor_name": "Zuvaleko Grains",
+      "vendor_origin": "https://oja-production.openarbiter.workers.dev",
+      "sku": "beans-oloyin-50kg",
+      "item": "Oloyin beans, 50 kg bag",
+      "unit": "bag",
+      "currency": "NGN",
+      "list_price": 112000,
+      "delivery_hours": 72,
+      "in_stock": true
+    },
+    {
+      "vendor_id": "ven_bsO4fSHy1QZUhnk2",
+      "vendor_name": "Tundolari Foodstuff",
+      "vendor_origin": "https://oja-production.openarbiter.workers.dev",
+      "sku": "beans-oloyin-50kg",
+      "item": "Oloyin honey beans, 50 kg bag",
+      "unit": "bag",
+      "currency": "NGN",
+      "list_price": 118000,
+      "delivery_hours": 24,
+      "in_stock": true
+    },
+    {
+      "vendor_id": "ven_Xy6qsR7f1fyDaQHS",
+      "vendor_name": "Zuvaleko Grains",
+      "vendor_origin": "https://oja-production.openarbiter.workers.dev",
+      "sku": "garri-ijebu-50kg",
+      "item": "White garri, 50 kg bag",
+      "unit": "bag",
+      "currency": "NGN",
+      "list_price": 50000,
+      "delivery_hours": 48,
+      "in_stock": true
+    },
+    {
+      "vendor_id": "ven_bsO4fSHy1QZUhnk2",
+      "vendor_name": "Tundolari Foodstuff",
+      "vendor_origin": "https://oja-production.openarbiter.workers.dev",
+      "sku": "garri-ijebu-50kg",
+      "item": "Ijebu garri, 50 kg bag",
+      "unit": "bag",
+      "currency": "NGN",
+      "list_price": 54000,
+      "delivery_hours": 24,
+      "in_stock": true
+    },
+    {
+      "vendor_id": "ven_RN7Nh_ZXRkKhJ7p1",
+      "vendor_name": "Okapemi Provisions",
+      "vendor_origin": "https://oja-production.openarbiter.workers.dev",
+      "sku": "palm-oil-25l",
+      "item": "Red palm oil, 25 L keg",
+      "unit": "keg",
+      "currency": "NGN",
+      "list_price": 61000,
+      "delivery_hours": 6,
+      "in_stock": true
+    },
+    {
+      "vendor_id": "ven_RN7Nh_ZXRkKhJ7p1",
+      "vendor_name": "Okapemi Provisions",
+      "vendor_origin": "https://oja-production.openarbiter.workers.dev",
+      "sku": "rice-50kg",
+      "item": "Ofada rice, 50 kg bag",
+      "unit": "bag",
+      "currency": "NGN",
+      "list_price": 89000,
+      "delivery_hours": 6,
+      "in_stock": true
+    },
+    {
+      "vendor_id": "ven_bsO4fSHy1QZUhnk2",
+      "vendor_name": "Tundolari Foodstuff",
+      "vendor_origin": "https://oja-production.openarbiter.workers.dev",
+      "sku": "rice-50kg",
+      "item": "Local parboiled rice, 50 kg bag",
+      "unit": "bag",
+      "currency": "NGN",
+      "list_price": 92000,
+      "delivery_hours": 24,
+      "in_stock": true
+    },
+    {
+      "vendor_id": "ven_Xy6qsR7f1fyDaQHS",
+      "vendor_name": "Zuvaleko Grains",
+      "vendor_origin": "https://oja-production.openarbiter.workers.dev",
+      "sku": "rice-50kg",
+      "item": "Long-grain rice, 50 kg bag",
+      "unit": "bag",
+      "currency": "NGN",
+      "list_price": 95000,
+      "delivery_hours": 72,
+      "in_stock": true
+    }
+  ],
+  "next": null
+}
+exit: 0

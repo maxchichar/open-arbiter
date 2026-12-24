@@ -1,0 +1,4 @@
+ok  rct_VJXtQOeDgBoOXDVB version 1 | NGN iso4217:NGN 2 decimals | total 9120000 = 91200, list 100000 | mechanism 3.0.0 | key b737437804620e87
+ok  rct_xmZns5fu-GWyczeM version 1 | NGN iso4217:NGN 2 decimals | total 16000000 = 160000, list 184000 | mechanism 3.0.0 | key b737437804620e87
+check-receipts: 2 receipt(s), fields and signatures as expected
+exit: 0

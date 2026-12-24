@@ -1,0 +1,19 @@
+200 /: content-security-policy
+307 /index.html -> /: content-security-policy
+200 /vendor: content-security-policy
+307 /vendor.html -> /vendor: content-security-policy
+200 /agent-manifest.json: access-control-allow-origin
+200 /oja_market.network.json: access-control-allow-origin
+200 /links.json: access-control-allow-origin
+200 /agent-mcp.json: access-control-allow-origin
+307 /bridge/action-bridge.html -> /bridge/action-bridge: content-security-policy
+200 /runtime/sandbox-worker.js: content-security-policy
+200 /bridge/action-bridge: content-security-policy
+404 /_headers: must be absent
+404 /.oja-build: must be absent
+404 /.assetsignore: must be absent
+404 /environments.json: must be absent
+404 /wrangler.toml: must be absent
+404 /tests/browser_check.py: must be absent
+check-headers: every rule is served
+exit: 0

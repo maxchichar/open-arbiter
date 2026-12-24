@@ -1,4 +1,6 @@
-# Production, end of Sprint 1 (draft for the owner's review; NOT approved, NOT run)
+# Production, end of Sprint 1 (approved as A4 and run on 24 Dec 2026)
+
+**Run from `f4049b1`: Q0 to Q27 done, every step as expected, nothing rolled back.** Results: `evidence/production-2026-12-24/summary.md`. Q28 and Q29 follow after the 02:00 UTC checkpoint of 25 Dec. The text below is the list as approved, plus the owner's Q21b and two corrections found in the run (Q21, Q27).
 
 This list brings production to what staging runs now. It replaces `production-oja-redeploy-commands.md` (R0 to R10) and this file's earlier version, which shipped no arbiter.
 
@@ -31,9 +33,9 @@ This list brings production to what staging runs now. It replaces `production-oj
 1. **Done, 24 Dec: the receipt change (#43) is merged and has passed on staging** (T0 to T15, `docs/rpi/receipt-minor/evidence/staging/summary.md`).
 2. **Done, 24 Dec: #45 and #46 are merged.** #45: the assistant's daily cap comes from the arbiter's configuration. #46: production's two addresses, `"bridge_callers": ["https://tundolari-foodstuff.pages.dev"]` and `"oja_page": "https://oja-production.openarbiter.workers.dev/"`.
 3. **Done, 24 Dec: Oja on staging from #46's merge commit `2c6d6aa`** passed (`docs/rpi/oja-daily-cap/evidence/staging/summary.md`). Staging's arbiter runs `305ab87`; `arbiter/src`, its migrations and its configuration are the same in both.
-4. **Merge #47** (open, waiting for your approval): the floor-leak test fix and this update. It must be merged before Q29's tag. `test:m2` runs a tagged commit's own tests in every CI run from then on, and the old test fails by chance in 1.3% of runs.
-5. **Your A-approval of this list.** `P`, the commit it deploys, is `main`'s head when the run starts. Q0 checks it, and the report names it. Nothing is merged to `main` from Q0 until the run ends: a merge moves the head and cancels CI on the commit before it. Runbook R3 also asks for your approval at the migration itself: that is the hold after Q8.
-6. **The key backup is current** (R1). This list makes no new key or token: the seed uses the three seller keys that are already backed up.
+4. **Done, 24 Dec: #47 is merged** (`f4049b1`): the floor-leak test fix and this update. It had to come before Q29's tag. `test:m2` runs a tagged commit's own tests in every CI run from then on, and the old test fails by chance in 1.3% of runs.
+5. **Done, 24 Dec: your A-approval of this list (A4).** `P`, the commit it deploys, is `main`'s head when the run starts. Q0 checks it, and the report names it. Nothing is merged to `main` from Q0 until the run ends: a merge moves the head and cancels CI on the commit before it. Runbook R3 also asks for your approval at the migration itself: that is the hold after Q8.
+6. **Done, 24 Dec: you confirmed the key backup is current** (R1). This list makes no new key or token: the seed uses the three seller keys that are already backed up.
 
 ## Conventions
 
@@ -115,12 +117,13 @@ diff -rq dist/oja-staging dist/oja-production
 | Q18 | `curl -sS <shop>/js/config.js \| cmp - dist/tundolari-production/js/config.js`; `node scripts/check-headers.mjs <shop> dist/tundolari-production/_headers --site tundolari` | read | equal; every rule served; unpublished paths 404 |
 | Q19 | `node <aw>/skills/agentify-website/scripts/check_partner.mjs <oja>/oja_market --origin <shop>` | read | OK |
 | Q20 | `python3 sites/tundolari/tests/bridge_share_check.py <oja> rct_VJXtQOeDgBoOXDVB <shop> https://<Q17 id prefix>.tundolari-foodstuff.pages.dev` | read | `<shop>` gets `get_market_state` and `verify_receipt`, and the receipt verifies. The per-deploy address gets only the catalogue |
-| Q21 | `cross_site_check.py` run locally with `SHOP_URL=<shop> OJA_URL=<oja> SHOP_DIST=dist/tundolari-production OJA_DIST=dist/oja-production BROWSERS=chromium,firefox`; `node <aw>/conformance/check_site.mjs <shop>/ --chrome /usr/bin/google-chrome` | read: a market read, no deal | "CROSS-SITE CHECK OK" in both; Result: PASS. Local, because CI may not name production (`ci-guards`) |
+| Q21 | `cross_site_check.py` run locally with `SHOP_URL=<shop> OJA_URL=<oja> SHOP_DIST=dist/tundolari-production OJA_DIST=dist/oja-production BROWSERS="chromium firefox"` (a space, not a comma); `node <aw>/conformance/check_site.mjs <shop>/ --chrome /usr/bin/google-chrome` | read: a market read, no deal | "CROSS-SITE CHECK OK" in both; Result: PASS. Local, because CI may not name production (`ci-guards`) |
 
 ## F. The seller page and the export listings
 
 | # | Command | Effect | Expected; else stop |
 | --- | --- | --- | --- |
+| Q21b | `sha256sum $K/seed-keys.json`, before Q22 and again after Q23 (added by the owner with A4) | read | the same hash. If it differs: stop, and wait for the owner to rerun `~/backup-keys.sh` and confirm, before Q24 |
 | **Q22** | `sh -c 'ADMIN_TOKEN="$(cat $K/admin-token)" SEED_KEYS_OUT=$K/seed-keys.json node arbiter/scripts/seed.mjs <arbiter> "" <oja> --seller-origin tundolari-foodstuff=<shop>'` | **changes state**: one seller row, two listings, three events | the first line must be `floors: random, kept only by the arbiter`. Then `seed: {"sellers":{"created":0,"updated":1,"unchanged":2},"listings":{"created":2,"updated":0,"unchanged":8}}`. Any `updated` listing: stop and report. Before any retry, run Q23's catalogue read: the seed writes only what is missing, and keeps a floor already set |
 | Q23 | the Q22 command with `--expect-unchanged`; the catalogue | read | exit 0, nothing written. 10 items: the 8 NGN ones unchanged; sesame USD 45.00 and shea butter USDC 12.50, both Okapemi, "(export price)". Tundolari's `vendor_origin` is `<shop>`, the others `<oja>` |
 | **Q24** | `VERIFY_RECEIPTS=<the two version 1 ids> OJA_URL=<oja> OJA_DIST=dist/oja-production python3 sites/oja/tests/browser_check.py` (scripted model, no screenshots) | **changes state**: four simulated deals in the public log (NGN ×2, USD, USDC) | both old receipts Valid; 0 violations. The floors haven't changed since 21 Dec, so NGN is as in A3: manual Zuvaleko ₦91,200 and Tundolari ₦94,400; agent Tundolari ₦160,000 and Okapemi ₦163,200. Zuvaleko's rice may add a third offer from 72 h. The export floors are random, so USD is between $40.32 and $42.88, and USDC between 11.20 and 12.00. Read the output before any repeat: deals already made stay |
@@ -133,7 +136,7 @@ Q24 is what proves version 2 receipts on production. Without it, the first one w
 
 | # | Command | Effect | Expected; else stop |
 | --- | --- | --- | --- |
-| Q27 | `gh workflow run conformance.yml --ref main`, then `gh run watch <id> --exit-status` | read (GitHub runner) | production Oja PASS with "2 agents: oja_steward, oja_dealer" |
+| Q27 | `gh workflow run conformance.yml --ref main`, then `gh run watch <id> --exit-status` | read (GitHub runner) | production Oja PASS with "2 agents: oja_steward, oja_dealer". The run has one job per site: read the job named after `<oja>` |
 | Q28 | after the next 02:00 UTC: health, checkpoint, full verify, and the KV anchor (`npx wrangler kv key get checkpoint:latest`, as in A3 step 16) | read | a checkpoint of that night, signed by `b737437804620e87`; the anchor names the same `last_seq` |
 | **Q29** | only after Q28: tag the commit `/health` reports: `git tag -a v0.2 -m "v0.2" <sha> && git push origin v0.2` | **changes state**: a public tag | `test:m2` then also protects this release, as `v0.1` does now. If the tag exists on another commit, stop |
 

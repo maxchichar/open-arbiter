@@ -1,0 +1,29 @@
+
+> open-arbiter@1.0.0 migrate:arbiter
+> node arbiter/scripts/migrate.mjs production --confirm-production
+
+bookmark: 00000029-00000000-0000514b-2479e6734d13b5e72925f7b7a9016b68
+premigrate-check: no findings
+
+ ⛅️ wrangler 4.166.0 (update available 4.177.0)
+───────────────────────────────────────────────
+Resource location: remote 
+
+Migrations to be applied:
+┌───────────────────┐
+│ name              │
+├───────────────────┤
+│ 0005_currency.sql │
+└───────────────────┘
+? About to apply 1 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on remote database open-arbiter-production (ce3cef45-3966-4dcc-9731-dc7dc51e4f65):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 12 commands in 1.77ms
+┌───────────────────┬────────┐
+│ name              │ status │
+├───────────────────┼────────┤
+│ 0005_currency.sql │ ✅     │
+└───────────────────┴────────┘
+exit: 0
