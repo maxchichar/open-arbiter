@@ -1,0 +1,34 @@
+
+> open-arbiter@1.0.0 deploy:oja
+> node scripts/deploy-oja.mjs staging
+
+built /home/maxchichar/open-arbiter/dist/oja-staging
+
+ ⛅️ wrangler 4.166.0 (update available 4.177.0)
+───────────────────────────────────────────────
+🌀 Building list of assets...
+✨ Read 71 files from the assets directory /home/maxchichar/open-arbiter/dist/oja-staging
+🌀 Starting asset upload...
+🌀 Found 11 new or modified static assets to upload. Proceeding with upload...
++ /js/money.js
++ /js/vendor.js
++ /js/app.js
++ /js/arbiter-client.js
++ /vendor.html
++ /site-actions.js
++ /oja_market.network.json
++ /js/market.js
++ /bridge/bridge-actions.js
++ /index.html
++ /oja_market.hocon
+Uploaded 3 of 11 assets
+Uploaded 7 of 11 assets
+Uploaded 11 of 11 assets
+✨ Success! Uploaded 11 files (52 already uploaded) (2.77 sec)
+
+Total Upload: 0.31 KiB / gzip: 0.22 KiB
+Uploaded oja-staging (12.71 sec)
+Deployed oja-staging triggers (1.92 sec)
+  https://oja-staging.openarbiter.workers.dev
+Current Version ID: beccc67b-764b-4251-b129-974d737d859a
+exit: 0

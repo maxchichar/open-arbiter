@@ -1,0 +1,70 @@
+{
+  "receipt": {
+    "audit_hash": "f7272677087de629fb80b7884260019b303e604d311dc90e544c14c948b3cbfc",
+    "caller_origin": "https://oja-staging.openarbiter.workers.dev",
+    "currency": "NGN",
+    "currency_decimals": 2,
+    "currency_id": "iso4217:NGN",
+    "delivery_hours": 72,
+    "grid_step_cents": 320000,
+    "issued_at": 1798138160,
+    "item": {
+      "quantity": 2,
+      "sku": "rice-50kg",
+      "title": "Long-grain rice, 50 kg bag",
+      "unit": "bag"
+    },
+    "list_total_cents": 19000000,
+    "mandate_id": "man_q8kxn6f2nzuyp7Ct",
+    "mechanism": {
+      "buyer_weight": "1/2",
+      "currencies": {
+        "EUR": {
+          "decimals": 2,
+          "grid_base": 1,
+          "id": "iso4217:EUR",
+          "max_amount": 1000000000
+        },
+        "NGN": {
+          "decimals": 2,
+          "grid_base": 10000,
+          "id": "iso4217:NGN",
+          "max_amount": 1000000000
+        },
+        "USD": {
+          "decimals": 2,
+          "grid_base": 1,
+          "id": "iso4217:USD",
+          "max_amount": 1000000000
+        },
+        "USDC": {
+          "decimals": 6,
+          "grid_base": 10000,
+          "id": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "max_amount": 10000000000000
+        }
+      },
+      "grid_bps": 250,
+      "grid_rule": "pow2",
+      "name": "open-arbiter/nash-midpoint-grid",
+      "seller_weight": "1/2",
+      "tie": "buyer",
+      "version": "4.0.0"
+    },
+    "offer_id": "off_vMm8QEQIQVcExsFw",
+    "receipt_id": "rct_rdTmGnhM9rFyBKrR",
+    "settlement": "simulated",
+    "total_cents": 16320000,
+    "type": "open-arbiter/receipt",
+    "unit_step_cents": 160000,
+    "vendor": {
+      "id": "ven_v9IzfQ7QhnF_uSLK",
+      "name": "Zuvaleko Grains",
+      "origin": "https://oja-staging.openarbiter.workers.dev"
+    },
+    "version": 2
+  },
+  "signature": "mHmeaL1LZLrKzHlZQrG9A5cmLHCXmV7x4l5oSzNIFNe7ZlSzUH-psqQVBpP6H8nX9WEUph9MHfWz6fz860tD6A",
+  "key_id": "07b28474641bdfb3"
+}
+exit: 0

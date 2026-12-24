@@ -1,0 +1,18 @@
+{
+  "status": "ok",
+  "checkpoint": {
+    "payload": {
+      "at": "2026-12-24T02:00:12.000Z",
+      "env": "staging",
+      "event_count": 119,
+      "head_hash": "16f7caff17bbb362b846e7469d813acd856405971cbd1140aaa413049cc05251",
+      "last_seq": 119,
+      "prev_checkpoint_hash": "05fd377a88d06e027cc4a7498ec487e0a9b733e307c5a391b2645f987cdae1d5",
+      "type": "open-arbiter/checkpoint",
+      "v": 1
+    },
+    "signature": "L0cgK5IOhLPrkw0TBmE_B6gwqVlFZcHRe7u2HeFPf4XSielJO7EYz8mrWNnGR99stpl1PJwDfrTs4F0nY2lAvA",
+    "key_id": "07b28474641bdfb3"
+  }
+}
+exit: 0

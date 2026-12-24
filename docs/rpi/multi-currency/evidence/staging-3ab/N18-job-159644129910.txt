@@ -1,0 +1,587 @@
+check (chromium)	Set up job	﻿2026-12-24T18:50:18.9326519Z Current runner version: '2.338.2'
+check (chromium)	Set up job	2026-12-24T18:50:18.9343800Z ##[group]Runner Image Provisioner
+check (chromium)	Set up job	2026-12-24T18:50:18.9344525Z Hosted Compute Agent
+check (chromium)	Set up job	2026-12-24T18:50:18.9345037Z Version: 20261111.635
+check (chromium)	Set up job	2026-12-24T18:50:18.9345487Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+check (chromium)	Set up job	2026-12-24T18:50:18.9345988Z Build Date: 2026-11-11T01:49:01Z
+check (chromium)	Set up job	2026-12-24T18:50:18.9346485Z Worker ID: {343b345f-c555-4f20-a65f-17a9d8444369}
+check (chromium)	Set up job	2026-12-24T18:50:18.9346980Z Region: us-west-2
+check (chromium)	Set up job	2026-12-24T18:50:18.9347381Z Cloud: AWS
+check (chromium)	Set up job	2026-12-24T18:50:18.9347757Z ##[endgroup]
+check (chromium)	Set up job	2026-12-24T18:50:18.9348635Z ##[group]Operating System
+check (chromium)	Set up job	2026-12-24T18:50:18.9349072Z Ubuntu
+check (chromium)	Set up job	2026-12-24T18:50:18.9349429Z 24.04.5
+check (chromium)	Set up job	2026-12-24T18:50:18.9349830Z LTS
+check (chromium)	Set up job	2026-12-24T18:50:18.9350191Z ##[endgroup]
+check (chromium)	Set up job	2026-12-24T18:50:18.9350805Z ##[group]Runner Image
+check (chromium)	Set up job	2026-12-24T18:50:18.9351261Z Image: ubuntu-24.04
+check (chromium)	Set up job	2026-12-24T18:50:18.9351701Z Version: 20261129.29.1
+check (chromium)	Set up job	2026-12-24T18:50:18.9352444Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+check (chromium)	Set up job	2026-12-24T18:50:18.9353719Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+check (chromium)	Set up job	2026-12-24T18:50:18.9354390Z ##[endgroup]
+check (chromium)	Set up job	2026-12-24T18:50:18.9355163Z ##[group]GITHUB_TOKEN Permissions
+check (chromium)	Set up job	2026-12-24T18:50:18.9356721Z Contents: read
+check (chromium)	Set up job	2026-12-24T18:50:18.9357112Z Metadata: read
+check (chromium)	Set up job	2026-12-24T18:50:18.9357719Z ##[endgroup]
+check (chromium)	Set up job	2026-12-24T18:50:18.9359180Z Secret source: Actions
+check (chromium)	Set up job	2026-12-24T18:50:18.9359824Z Cache mode: write
+check (chromium)	Set up job	2026-12-24T18:50:18.9360294Z Prepare workflow directory
+check (chromium)	Set up job	2026-12-24T18:50:18.9584021Z Prepare all required actions
+check (chromium)	Set up job	2026-12-24T18:50:18.9633997Z Getting action download info
+check (chromium)	Set up job	2026-12-24T18:50:19.4009469Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+check (chromium)	Set up job	2026-12-24T18:50:20.6233539Z Download action repository 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+check (chromium)	Set up job	2026-12-24T18:50:20.8199255Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+check (chromium)	Set up job	2026-12-24T18:50:21.0765680Z Complete job name: check (chromium)
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-24T18:50:21.1487234Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:21.1488691Z with:
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:21.1489423Z   persist-credentials: false
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:21.1490317Z   repository: maxchichar/open-arbiter
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:21.1496947Z   token: ***
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:21.1497688Z   ssh-strict: true
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:21.1498459Z   ssh-user: git
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:21.1499166Z   clean: true
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:21.1499924Z   sparse-checkout-cone-mode: true
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:21.1500947Z   fetch-depth: 1
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:21.1501715Z   fetch-tags: false
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:21.1502487Z   show-progress: true
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:21.1503401Z   lfs: false
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:21.1504132Z   submodules: false
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:21.1504917Z   set-safe-directory: true
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:21.1505770Z   allow-unsafe-pr-checkout: false
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:21.1506876Z ##[endgroup]
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.7135161Z Syncing repository: maxchichar/open-arbiter
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.7136695Z ##[group]Getting Git version info
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.7137297Z Working directory is '/home/runner/work/open-arbiter/open-arbiter'
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.7137940Z [command]/usr/bin/git version
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.7795210Z git version 2.56.1
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.7808659Z ##[endgroup]
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.7817679Z Temporarily overriding HOME='/home/runner/work/_temp/2c8b5efa-dd4c-4335-b23b-d048bc184af7' before making global git config changes
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.7819160Z Adding repository directory to the temporary git global config as a safe directory
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.7821390Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-arbiter/open-arbiter
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.8286683Z Deleting the contents of '/home/runner/work/open-arbiter/open-arbiter'
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.8288867Z ##[group]Determining repository object format
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.8290137Z ##[endgroup]
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.8291085Z ##[group]Initializing the repository
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.8293685Z [command]/usr/bin/git init /home/runner/work/open-arbiter/open-arbiter
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9171773Z hint: Using 'master' as the name for the initial branch. This default branch name
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9172892Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9173349Z hint: to use in all of your new repositories, which will suppress this warning,
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9173703Z hint: call:
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9173982Z hint:
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9174322Z hint: 	git config --global init.defaultBranch <name>
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9174650Z hint:
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9174965Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9175389Z hint: 'development'. The just-created branch can be renamed via this command:
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9175768Z hint:
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9176016Z hint: 	git branch -m <name>
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9176302Z hint:
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9176632Z hint: Disable this message with "git config set advice.defaultBranchName false"
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9192788Z Initialized empty Git repository in /home/runner/work/open-arbiter/open-arbiter/.git/
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9199659Z [command]/usr/bin/git remote add origin https://github.com/maxchichar/open-arbiter
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9268961Z ##[endgroup]
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9269457Z ##[group]Disabling automatic garbage collection
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9271394Z [command]/usr/bin/git config --local gc.auto 0
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9293538Z ##[endgroup]
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9294044Z ##[group]Setting up auth
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9294416Z Removing SSH command configuration
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9297032Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:23.9326960Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:24.1158076Z Removing HTTP extra header
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:24.1163005Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:24.1190960Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:24.1335985Z Removing includeIf entries pointing to credentials config files
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:24.1340979Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:24.1373686Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:24.1528954Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-8b8e05a3-b78c-4615-84bc-0a4e8fc64048.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:24.1558874Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/open-arbiter/open-arbiter/.git.path /home/runner/work/_temp/git-credentials-8b8e05a3-b78c-4615-84bc-0a4e8fc64048.config
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:24.1583280Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/open-arbiter/open-arbiter/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8b8e05a3-b78c-4615-84bc-0a4e8fc64048.config
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:24.1609300Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8b8e05a3-b78c-4615-84bc-0a4e8fc64048.config
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:24.1634908Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8b8e05a3-b78c-4615-84bc-0a4e8fc64048.config
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:24.1656314Z ##[endgroup]
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:24.1656696Z ##[group]Fetching the repository
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:24.1663016Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +243b99c74136db1e6a5501c9b58d04cd8e2dfa54:refs/remotes/origin/main
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:32.8339995Z From https://github.com/maxchichar/open-arbiter
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:32.8340999Z  * [new ref]         243b99c74136db1e6a5501c9b58d04cd8e2dfa54 -> origin/main
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:32.8348500Z [command]/usr/bin/git branch --list --remote origin/main
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:32.8393058Z   origin/main
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:32.8401638Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:32.8421697Z 243b99c74136db1e6a5501c9b58d04cd8e2dfa54
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:32.8424449Z ##[endgroup]
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:32.8424921Z ##[group]Determining the checkout info
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:32.8425561Z ##[endgroup]
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:32.8428998Z [command]/usr/bin/git sparse-checkout disable
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:32.8499963Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:32.8522306Z ##[group]Checking out the ref
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:32.8524552Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0395333Z Switched to a new branch 'main'
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0407228Z branch 'main' set up to track 'origin/main'.
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0422386Z ##[endgroup]
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0465138Z [command]/usr/bin/git log -1 --format=%H
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0489876Z 243b99c74136db1e6a5501c9b58d04cd8e2dfa54
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0497972Z ##[group]Removing auth
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0498388Z Removing SSH command configuration
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0502058Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0530793Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0685792Z Removing HTTP extra header
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0688832Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0712087Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0859172Z Removing includeIf entries pointing to credentials config files
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0873052Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0896787Z includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.git.path
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0897390Z includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.git/worktrees/*.path
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0898229Z includeif.gitdir:/github/workspace/.git.path
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0898684Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0912041Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.git.path
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0926848Z /home/runner/work/_temp/git-credentials-8b8e05a3-b78c-4615-84bc-0a4e8fc64048.config
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0934951Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-8b8e05a3\-b78c\-4615\-84bc\-0a4e8fc64048\.config
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0963066Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.git/worktrees/*.path
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0980335Z /home/runner/work/_temp/git-credentials-8b8e05a3-b78c-4615-84bc-0a4e8fc64048.config
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.0988316Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/open-arbiter/open-arbiter/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-8b8e05a3\-b78c\-4615\-84bc\-0a4e8fc64048\.config
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.1012237Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.1068233Z /github/runner_temp/git-credentials-8b8e05a3-b78c-4615-84bc-0a4e8fc64048.config
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.1093167Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-8b8e05a3\-b78c\-4615\-84bc\-0a4e8fc64048\.config
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.1117286Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.1135065Z /github/runner_temp/git-credentials-8b8e05a3-b78c-4615-84bc-0a4e8fc64048.config
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.1140351Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-8b8e05a3\-b78c\-4615\-84bc\-0a4e8fc64048\.config
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.1164572Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.1308027Z Removing credentials config '/home/runner/work/_temp/git-credentials-8b8e05a3-b78c-4615-84bc-0a4e8fc64048.config'
+check (chromium)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:50:33.1314425Z ##[endgroup]
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	﻿2026-12-24T18:50:33.1506265Z ##[group]Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:33.1506623Z with:
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:33.1506841Z   node-version: 24
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:33.1507051Z   cache: npm
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:33.1507246Z   check-latest: false
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:33.1509132Z   token: ***
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:33.1509375Z   package-manager-cache: true
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:33.1509631Z ##[endgroup]
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:33.3578230Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:34.2517824Z ##[group]Environment details
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:36.3235928Z node: v24.22.3
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:36.3236458Z npm: 11.19.1
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:36.3236722Z yarn: 1.22.22
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:36.3237562Z ##[endgroup]
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:36.3249895Z [command]/opt/hostedtoolcache/node/24.22.3/x64/bin/npm config get cache
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:36.6789236Z /home/runner/.npm
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:36.9909234Z Cache hit for: node-cache-Linux-x64-npm-cc862720ee62ce6592773fcac44b8dd221cb2fcad071a2886d6bcdc99addae9b
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:38.4065022Z Received 0 of 82454847 (0.0%), 0.0 MBs/sec
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:39.4070797Z Received 75497472 of 82454847 (91.6%), 36.0 MBs/sec
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:39.5257365Z Received 82454847 of 82454847 (100.0%), 37.1 MBs/sec
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:39.5257984Z Cache Size: ~79 MB (82454847 B)
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:39.5286083Z [command]/usr/bin/tar -xf /home/runner/work/_temp/e49f4e85-9820-42da-8d3e-f762c3fddca5/cache.tzst -P -C /home/runner/work/open-arbiter/open-arbiter --use-compress-program unzstd
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:39.5964751Z Cache restored successfully
+check (chromium)	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:50:39.5995313Z Cache restored from key: node-cache-Linux-x64-npm-cc862720ee62ce6592773fcac44b8dd221cb2fcad071a2886d6bcdc99addae9b
+check (chromium)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	﻿2026-12-24T18:50:39.6169286Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+check (chromium)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:39.6169640Z with:
+check (chromium)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:39.6169848Z   python-version: 3.12
+check (chromium)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:39.6170125Z   check-latest: false
+check (chromium)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:39.6172188Z   token: ***
+check (chromium)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:39.6172559Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+check (chromium)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:39.6172903Z   update-environment: true
+check (chromium)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:39.6173146Z   allow-prereleases: false
+check (chromium)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:39.6173571Z   freethreaded: false
+check (chromium)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:39.6173821Z ##[endgroup]
+check (chromium)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:39.7052186Z ##[group]Installed versions
+check (chromium)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:39.7673940Z Successfully set up CPython (3.12.16)
+check (chromium)	Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	2026-12-24T18:50:39.7674807Z ##[endgroup]
+check (chromium)	Run npm ci	﻿2026-12-24T18:50:39.7753612Z ##[group]Run npm ci
+check (chromium)	Run npm ci	2026-12-24T18:50:39.7753928Z [36;1mnpm ci[0m
+check (chromium)	Run npm ci	2026-12-24T18:50:40.1934792Z shell: /usr/bin/bash -e {0}
+check (chromium)	Run npm ci	2026-12-24T18:50:40.1935284Z env:
+check (chromium)	Run npm ci	2026-12-24T18:50:40.1935566Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+check (chromium)	Run npm ci	2026-12-24T18:50:40.1935996Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+check (chromium)	Run npm ci	2026-12-24T18:50:40.1936372Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (chromium)	Run npm ci	2026-12-24T18:50:40.1936697Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (chromium)	Run npm ci	2026-12-24T18:50:40.1937236Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (chromium)	Run npm ci	2026-12-24T18:50:40.1937607Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+check (chromium)	Run npm ci	2026-12-24T18:50:40.1937910Z ##[endgroup]
+check (chromium)	Run npm ci	2026-12-24T18:50:42.4536469Z npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+check (chromium)	Run npm ci	2026-12-24T18:50:46.6569782Z 
+check (chromium)	Run npm ci	2026-12-24T18:50:46.6570978Z > open-arbiter@1.0.0 prepare
+check (chromium)	Run npm ci	2026-12-24T18:50:46.6571648Z > git config core.hooksPath .githooks || true
+check (chromium)	Run npm ci	2026-12-24T18:50:46.6572040Z 
+check (chromium)	Run npm ci	2026-12-24T18:50:46.6716293Z 
+check (chromium)	Run npm ci	2026-12-24T18:50:46.6717689Z added 79 packages, and audited 80 packages in 6s
+check (chromium)	Run npm ci	2026-12-24T18:50:46.6718340Z 
+check (chromium)	Run npm ci	2026-12-24T18:50:46.6719198Z 17 packages are looking for funding
+check (chromium)	Run npm ci	2026-12-24T18:50:46.6719829Z   run `npm fund` for details
+check (chromium)	Run npm ci	2026-12-24T18:50:46.7133173Z 
+check (chromium)	Run npm ci	2026-12-24T18:50:46.7134253Z 3 high severity vulnerabilities
+check (chromium)	Run npm ci	2026-12-24T18:50:46.7134567Z 
+check (chromium)	Run npm ci	2026-12-24T18:50:46.7134757Z To address all issues, run:
+check (chromium)	Run npm ci	2026-12-24T18:50:46.7135245Z   npm audit fix
+check (chromium)	Run npm ci	2026-12-24T18:50:46.7135473Z 
+check (chromium)	Run npm ci	2026-12-24T18:50:46.7135728Z Run `npm audit` for details.
+check (chromium)	Run npm ci	2026-12-24T18:50:46.7140731Z npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+check (chromium)	Run npm ci	2026-12-24T18:50:46.7141557Z npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+check (chromium)	Run npm ci	2026-12-24T18:50:46.7142287Z npm warn install-scripts   workerd@1.20261119.1 (postinstall: node install.js)
+check (chromium)	Run npm ci	2026-12-24T18:50:46.7142747Z npm warn install-scripts
+check (chromium)	Run npm ci	2026-12-24T18:50:46.7143546Z npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+check (chromium)	Playwright and the browser	﻿2026-12-24T18:50:46.7533791Z ##[group]Run python -m pip install --require-hashes -r sites/oja/tests/requirements.txt
+check (chromium)	Playwright and the browser	2026-12-24T18:50:46.7534339Z [36;1mpython -m pip install --require-hashes -r sites/oja/tests/requirements.txt[0m
+check (chromium)	Playwright and the browser	2026-12-24T18:50:46.7534738Z [36;1mpython -m playwright install --with-deps chromium[0m
+check (chromium)	Playwright and the browser	2026-12-24T18:50:46.7565798Z shell: /usr/bin/bash -e {0}
+check (chromium)	Playwright and the browser	2026-12-24T18:50:46.7566094Z env:
+check (chromium)	Playwright and the browser	2026-12-24T18:50:46.7566382Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+check (chromium)	Playwright and the browser	2026-12-24T18:50:46.7566793Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+check (chromium)	Playwright and the browser	2026-12-24T18:50:46.7567189Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (chromium)	Playwright and the browser	2026-12-24T18:50:46.7567529Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (chromium)	Playwright and the browser	2026-12-24T18:50:46.7567866Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (chromium)	Playwright and the browser	2026-12-24T18:50:46.7568220Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+check (chromium)	Playwright and the browser	2026-12-24T18:50:46.7568553Z ##[endgroup]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:51.0794197Z Collecting playwright==1.65.2 (from -r sites/oja/tests/requirements.txt (line 3))
+check (chromium)	Playwright and the browser	2026-12-24T18:50:51.1352650Z   Downloading playwright-1.65.2-py3-none-manylinux1_x86_64.whl (53.5 MB)
+check (chromium)	Playwright and the browser	2026-12-24T18:50:51.6946695Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 53.5/53.5 MB 101.1 MB/s  0:00:00
+check (chromium)	Playwright and the browser	2026-12-24T18:50:51.8583846Z Collecting greenlet==3.5.6 (from -r sites/oja/tests/requirements.txt (line 5))
+check (chromium)	Playwright and the browser	2026-12-24T18:50:51.8680320Z   Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (621 kB)
+check (chromium)	Playwright and the browser	2026-12-24T18:50:51.8719291Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 621.4/621.4 kB 161.2 MB/s  0:00:00
+check (chromium)	Playwright and the browser	2026-12-24T18:50:52.1701790Z Installing collected packages: greenlet, playwright
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.0272997Z 
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.0280971Z Successfully installed greenlet-3.5.6 playwright-1.65.2
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.0286579Z 
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.0287296Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.0287883Z [notice] To update, run: pip install --upgrade pip
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.3159049Z Installing dependencies...
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.3240355Z Switching to root user to install dependencies...
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.4452082Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.4650752Z Hit:2 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble InRelease
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.4685694Z Get:3 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.4768555Z Get:4 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.5128151Z Get:5 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.5546871Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.6249016Z Get:7 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1597 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.6557258Z Get:8 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [336 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.6602917Z Get:9 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1760 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.6761897Z Get:10 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [365 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.6810871Z Get:11 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2151 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.7029712Z Get:12 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [488 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.7121885Z Get:13 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.7137105Z Get:14 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [15.2 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.7163320Z Get:15 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [64.9 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.7203027Z Get:16 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [34.8 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.7258094Z Get:17 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1318 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.7423930Z Get:18 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/main Translation-en [261 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.7452039Z Get:25 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.7466511Z Get:19 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1292 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.7564186Z Get:20 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [275 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.7623136Z Get:21 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1983 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.7651247Z Get:26 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [945 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.7745119Z Get:22 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [453 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.7810769Z Get:23 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.7844245Z Get:24 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:50:53.8597689Z Get:27 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [1023 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:06.5033098Z Fetched 14.9 MB in 1s (11.7 MB/s)
+check (chromium)	Playwright and the browser	2026-12-24T18:51:07.8185321Z Reading package lists...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:07.8443974Z Reading package lists...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.1277987Z Building dependency tree...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.1284373Z Reading state information...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2738073Z libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2739458Z libatk-bridge2.0-0t64 set to manually installed.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2740906Z libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2741870Z libatk1.0-0t64 set to manually installed.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2742483Z libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2743333Z libatspi2.0-0t64 set to manually installed.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2743970Z libcairo2 is already the newest version (1.18.0-3build1).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2744497Z libcairo2 set to manually installed.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2745205Z libdrm2 is already the newest version (2.4.125-1ubuntu0.1~24.04.2).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2746529Z libdrm2 set to manually installed.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2747204Z libgbm1 is already the newest version (25.2.8-0ubuntu0.24.04.5).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2747821Z libgbm1 set to manually installed.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2748486Z libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2749089Z libglib2.0-0t64 set to manually installed.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2749696Z libnspr4 is already the newest version (2:4.35-1.1build1).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2750314Z libnspr4 set to manually installed.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2751132Z libnss3 is already the newest version (2:3.98-1ubuntu0.3).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2751710Z libnss3 set to manually installed.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2752226Z libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2752654Z libx11-6 set to manually installed.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2753098Z libxcb1 is already the newest version (1.15-1ubuntu2).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2753457Z libxcb1 set to manually installed.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2753839Z libxcomposite1 is already the newest version (1:0.4.5-1build3).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2754195Z libxcomposite1 set to manually installed.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2754592Z libxdamage1 is already the newest version (1:1.1.6-1build1).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2754935Z libxdamage1 set to manually installed.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2755271Z libxext6 is already the newest version (2:1.3.4-1build2).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2755625Z libxext6 set to manually installed.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2755976Z libxfixes3 is already the newest version (1:6.0.0-2build1).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2756308Z libxfixes3 set to manually installed.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2756887Z libxkbcommon0 is already the newest version (1.6.0-1build1).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2757220Z libxkbcommon0 set to manually installed.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2757589Z libxrandr2 is already the newest version (2:1.5.2-2build1).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2757960Z libxrandr2 set to manually installed.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2758308Z xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2758740Z fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2759232Z libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2759720Z libfontconfig1 set to manually installed.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2760095Z libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2760752Z libfreetype6 set to manually installed.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2761118Z fonts-liberation is already the newest version (1:2.1.5-3).
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2761471Z fonts-liberation set to manually installed.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2761874Z The following additional packages will be installed:
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2762262Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2762738Z   dbus-user-session libasound2-data libpangocairo-1.0-0 libpangoft2-1.0-0
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2763127Z   xfonts-encodings xfonts-utils
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2763416Z Suggested packages:
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2763720Z   alsa-utils libasound2-plugins cups-common
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2764001Z Recommended packages:
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.2764348Z   fonts-ipafont-mincho fonts-tlwg-loma alsa-ucm-conf alsa-topology-conf
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.3647685Z The following NEW packages will be installed:
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.3648600Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.3657616Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.3658268Z   xfonts-utils
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.3661420Z The following packages will be upgraded:
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.3662596Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.3678618Z   dbus-user-session libasound2-data libasound2t64 libcups2t64 libdbus-1-3
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.3679113Z   libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.3817907Z 13 upgraded, 9 newly installed, 0 to remove and 237 not upgraded.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.3818573Z Need to get 22.7 MB of archives.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.3818970Z After this operation, 79.6 MB of additional disk space will be used.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.3819718Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.3968101Z Get:2 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.5282320Z Get:3 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-system-bus-common all 1.14.10-4ubuntu4.2 [82.4 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.5331939Z Get:4 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-session-bus-common all 1.14.10-4ubuntu4.2 [81.2 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.5384759Z Get:5 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-user-session amd64 1.14.10-4ubuntu4.2 [9968 B]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.5416445Z Get:6 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-daemon amd64 1.14.10-4ubuntu4.2 [118 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.5470373Z Get:7 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-bin amd64 1.14.10-4ubuntu4.2 [39.3 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.5513016Z Get:8 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus amd64 1.14.10-4ubuntu4.2 [24.3 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.5536143Z Get:9 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libdbus-1-3 amd64 1.14.10-4ubuntu4.2 [211 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.5612402Z Get:10 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/main amd64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.6166305Z Get:11 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.6232539Z Get:12 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.6519884Z Get:13 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.7240136Z Get:14 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2t64 amd64 1.2.11-1ubuntu0.6 [397 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.7308821Z Get:15 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.7331565Z Get:16 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libcups2t64 amd64 2.4.7-1.2ubuntu7.17 [275 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.7394744Z Get:17 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpangocairo-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [28.8 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.7428766Z Get:18 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpangoft2-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [42.6 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.7488279Z Get:19 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpango-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [232 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.7565066Z Get:20 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.7647075Z Get:21 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-utils amd64 1:7.7+6build3 [94.4 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.7695083Z Get:22 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 xfonts-cyrillic all 1:1.0.5+nmu1 [384 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:08.7892356Z Get:23 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-scalable all 1:1.0.3-1.3 [304 kB]
+check (chromium)	Playwright and the browser	2026-12-24T18:51:09.7634365Z Fetched 22.7 MB in 0s (54.2 MB/s)
+check (chromium)	Playwright and the browser	2026-12-24T18:51:09.8620537Z Selecting previously unselected package fonts-ipafont-gothic.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:10.0399057Z (Reading database ... 
+check (chromium)	Playwright and the browser	2026-12-24T18:51:10.0399590Z (Reading database ... 5%
+check (chromium)	Playwright and the browser	2026-12-24T18:51:10.0400063Z (Reading database ... 10%
+check (chromium)	Playwright and the browser	2026-12-24T18:51:10.0400314Z (Reading database ... 15%
+check (chromium)	Playwright and the browser	2026-12-24T18:51:10.0400879Z (Reading database ... 20%
+check (chromium)	Playwright and the browser	2026-12-24T18:51:10.0401146Z (Reading database ... 25%
+check (chromium)	Playwright and the browser	2026-12-24T18:51:10.0401673Z (Reading database ... 30%
+check (chromium)	Playwright and the browser	2026-12-24T18:51:10.0401957Z (Reading database ... 35%
+check (chromium)	Playwright and the browser	2026-12-24T18:51:10.0402223Z (Reading database ... 40%
+check (chromium)	Playwright and the browser	2026-12-24T18:51:10.0402473Z (Reading database ... 45%
+check (chromium)	Playwright and the browser	2026-12-24T18:51:10.0402721Z (Reading database ... 50%
+check (chromium)	Playwright and the browser	2026-12-24T18:51:10.1143616Z (Reading database ... 55%
+check (chromium)	Playwright and the browser	2026-12-24T18:51:10.6295328Z (Reading database ... 60%
+check (chromium)	Playwright and the browser	2026-12-24T18:51:10.8732960Z (Reading database ... 65%
+check (chromium)	Playwright and the browser	2026-12-24T18:51:11.1268681Z (Reading database ... 70%
+check (chromium)	Playwright and the browser	2026-12-24T18:51:11.2273271Z (Reading database ... 75%
+check (chromium)	Playwright and the browser	2026-12-24T18:51:11.9234892Z (Reading database ... 80%
+check (chromium)	Playwright and the browser	2026-12-24T18:51:13.0814394Z (Reading database ... 85%
+check (chromium)	Playwright and the browser	2026-12-24T18:51:14.0359644Z (Reading database ... 90%
+check (chromium)	Playwright and the browser	2026-12-24T18:51:14.7982178Z (Reading database ... 95%
+check (chromium)	Playwright and the browser	2026-12-24T18:51:14.7982600Z (Reading database ... 100%
+check (chromium)	Playwright and the browser	2026-12-24T18:51:14.7983319Z (Reading database ... 216822 files and directories currently installed.)
+check (chromium)	Playwright and the browser	2026-12-24T18:51:14.8027458Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:14.8112220Z Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.0225946Z Preparing to unpack .../01-dbus-system-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.0235301Z Unpacking dbus-system-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.0536173Z Preparing to unpack .../02-dbus-session-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.0546434Z Unpacking dbus-session-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.0801793Z Preparing to unpack .../03-dbus-user-session_1.14.10-4ubuntu4.2_amd64.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.0813926Z Unpacking dbus-user-session (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.1099282Z Preparing to unpack .../04-dbus-daemon_1.14.10-4ubuntu4.2_amd64.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.1110123Z Unpacking dbus-daemon (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.1440972Z Preparing to unpack .../05-dbus-bin_1.14.10-4ubuntu4.2_amd64.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.1450586Z Unpacking dbus-bin (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.2475011Z Preparing to unpack .../06-dbus_1.14.10-4ubuntu4.2_amd64.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.2533644Z Unpacking dbus (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.2833023Z Preparing to unpack .../07-libdbus-1-3_1.14.10-4ubuntu4.2_amd64.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.2861949Z Unpacking libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.3010926Z Selecting previously unselected package fonts-freefont-ttf.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.3111887Z Preparing to unpack .../08-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.3119056Z Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.3788962Z Selecting previously unselected package fonts-tlwg-loma-otf.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.3887832Z Preparing to unpack .../09-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.3892220Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.4026617Z Selecting previously unselected package fonts-unifont.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.4123823Z Preparing to unpack .../10-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.4127839Z Unpacking fonts-unifont (1:15.1.01-1build1) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.5050916Z Selecting previously unselected package fonts-wqy-zenhei.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.5150087Z Preparing to unpack .../11-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.5231376Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.9320737Z Preparing to unpack .../12-libasound2t64_1.2.11-1ubuntu0.6_amd64.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.9338075Z Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.9938041Z Preparing to unpack .../13-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:15.9948347Z Unpacking libasound2-data (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.1651887Z Preparing to unpack .../14-libcups2t64_2.4.7-1.2ubuntu7.17_amd64.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.1669160Z Unpacking libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) over (2.4.7-1.2ubuntu7.14) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.2274479Z Preparing to unpack .../15-libpangocairo-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.2293642Z Unpacking libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.2546826Z Preparing to unpack .../16-libpangoft2-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.2564295Z Unpacking libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.2809548Z Preparing to unpack .../17-libpango-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.2827856Z Unpacking libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) over (1.52.1+ds-1build1) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.2976494Z Selecting previously unselected package xfonts-encodings.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.3069941Z Preparing to unpack .../18-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.3074183Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.3238177Z Selecting previously unselected package xfonts-utils.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.3329519Z Preparing to unpack .../19-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.3335005Z Unpacking xfonts-utils (1:7.7+6build3) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.3854770Z Selecting previously unselected package xfonts-cyrillic.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.3949016Z Preparing to unpack .../20-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.3953515Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.4131691Z Selecting previously unselected package xfonts-scalable.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.4226905Z Preparing to unpack .../21-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.4231036Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.4497642Z Setting up libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.4512731Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.4589187Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.4599964Z Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.4610945Z Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.4621215Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.4632272Z Setting up libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.4643147Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.4653707Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.4696021Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.4705859Z Setting up dbus-session-bus-common (1.14.10-4ubuntu4.2) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.4716183Z Setting up libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.4726371Z Setting up dbus-system-bus-common (1.14.10-4ubuntu4.2) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.5408745Z Setting up libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.5419984Z Setting up dbus-bin (1.14.10-4ubuntu4.2) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.5430039Z Setting up libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.5441824Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.5452453Z Setting up dbus-daemon (1.14.10-4ubuntu4.2) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.5509431Z Setting up xfonts-utils (1:7.7+6build3) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.5536839Z Setting up dbus-user-session (1.14.10-4ubuntu4.2) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.5558546Z Setting up dbus (1.14.10-4ubuntu4.2) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.5652724Z A reboot is required to replace the running dbus-daemon.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.5653242Z Please reboot the system when convenient.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.7600057Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.7868247Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:16.8069202Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:21.7336376Z Processing triggers for man-db (2.12.0-4build2) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:21.7362745Z Not building database; man-db/auto-update is not 'true'.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:21.7374351Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:22.3261936Z 
+check (chromium)	Playwright and the browser	2026-12-24T18:51:22.3262770Z Running kernel seems to be up-to-date.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:22.3263270Z 
+check (chromium)	Playwright and the browser	2026-12-24T18:51:22.3263970Z Restarting services...
+check (chromium)	Playwright and the browser	2026-12-24T18:51:22.3354204Z 
+check (chromium)	Playwright and the browser	2026-12-24T18:51:22.3354666Z Service restarts being deferred:
+check (chromium)	Playwright and the browser	2026-12-24T18:51:22.3361651Z  /etc/needrestart/restart.d/dbus.service
+check (chromium)	Playwright and the browser	2026-12-24T18:51:22.3362233Z  systemctl restart networkd-dispatcher.service
+check (chromium)	Playwright and the browser	2026-12-24T18:51:22.3362457Z 
+check (chromium)	Playwright and the browser	2026-12-24T18:51:22.3362640Z No containers need to be restarted.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:22.3362814Z 
+check (chromium)	Playwright and the browser	2026-12-24T18:51:22.3362965Z No user sessions are running outdated binaries.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:22.3363152Z 
+check (chromium)	Playwright and the browser	2026-12-24T18:51:22.3363382Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+check (chromium)	Playwright and the browser	2026-12-24T18:51:23.3409359Z Downloading Chrome for Testing 159.0.8154.6 (playwright chromium v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-linux64.zip
+check (chromium)	Playwright and the browser	2026-12-24T18:51:23.6736887Z |                                                                                |   0% of 199.3 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:23.8431925Z |■■■■■■■■                                                                        |  10% of 199.3 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:23.8847569Z |■■■■■■■■■■■■■■■■                                                                |  20% of 199.3 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:23.9329977Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 199.3 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:23.9804210Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 199.3 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:24.0219396Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 199.3 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:24.0808239Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 199.3 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:24.1235180Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 199.3 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:24.1889836Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 199.3 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:24.2349519Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 199.3 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:24.3074918Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 199.3 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:26.8938071Z Chrome for Testing 159.0.8154.6 (playwright chromium v1255) downloaded to /home/runner/.cache/ms-playwright/chromium-1255
+check (chromium)	Playwright and the browser	2026-12-24T18:51:26.8941197Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+check (chromium)	Playwright and the browser	2026-12-24T18:51:27.4652066Z |                                                                                |   0% of 2.2 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:27.5243585Z |■■■■■■■■                                                                        |  10% of 2.2 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:27.5514135Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:27.5690579Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:27.5782063Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:27.5867111Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:27.5950265Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:27.6005597Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:27.6062363Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:27.6112185Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:27.6197779Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:27.6572962Z FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+check (chromium)	Playwright and the browser	2026-12-24T18:51:27.6575306Z Downloading Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-headless-shell-linux64.zip
+check (chromium)	Playwright and the browser	2026-12-24T18:51:27.9802027Z |                                                                                |   0% of 125.7 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:28.1125248Z |■■■■■■■■                                                                        |  10% of 125.7 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:28.1580959Z |■■■■■■■■■■■■■■■■                                                                |  20% of 125.7 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:28.2263265Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 125.7 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:28.2860315Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 125.7 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:28.3546712Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 125.7 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:28.4321196Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 125.7 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:28.5451262Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 125.7 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:28.6291651Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 125.7 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:28.7207045Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 125.7 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:28.8235058Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 125.7 MiB
+check (chromium)	Playwright and the browser	2026-12-24T18:51:30.3173985Z Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1255
+check (chromium)	build both staging sites locally (the expected _headers)	﻿2026-12-24T18:51:30.3359258Z ##[group]Run npm run build:oja -- staging
+check (chromium)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:30.3359593Z [36;1mnpm run build:oja -- staging[0m
+check (chromium)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:30.3359918Z [36;1mnpm run build:tundolari -- staging[0m
+check (chromium)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:30.3388300Z shell: /usr/bin/bash -e {0}
+check (chromium)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:30.3388615Z env:
+check (chromium)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:30.3388940Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+check (chromium)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:30.3389329Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+check (chromium)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:30.3389691Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (chromium)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:30.3390065Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (chromium)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:30.3390514Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (chromium)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:30.3390905Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+check (chromium)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:30.3391220Z ##[endgroup]
+check (chromium)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:30.4120069Z 
+check (chromium)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:30.4120947Z > open-arbiter@1.0.0 build:oja
+check (chromium)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:30.4121450Z > node scripts/build-oja.mjs staging
+check (chromium)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:30.4121850Z 
+check (chromium)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:30.4570528Z /home/runner/work/open-arbiter/open-arbiter/dist/oja-staging
+check (chromium)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:30.5274656Z 
+check (chromium)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:30.5275162Z > open-arbiter@1.0.0 build:tundolari
+check (chromium)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:30.5275598Z > node scripts/build-tundolari.mjs staging
+check (chromium)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:30.5275833Z 
+check (chromium)	build both staging sites locally (the expected _headers)	2026-12-24T18:51:30.5686924Z /home/runner/work/open-arbiter/open-arbiter/dist/tundolari-staging
+check (chromium)	two-site check on the deployed staging sites	﻿2026-12-24T18:51:30.5776765Z ##[group]Run python sites/tundolari/tests/cross_site_check.py
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:30.5777198Z [36;1mpython sites/tundolari/tests/cross_site_check.py[0m
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:30.5806256Z shell: /usr/bin/bash -e {0}
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:30.5806596Z env:
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:30.5806893Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:30.5807313Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:30.5807687Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:30.5808052Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:30.5808392Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:30.5808726Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:30.5809113Z   SHOP_URL: https://tundolari-foodstuff-staging.pages.dev
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:30.5809491Z   OJA_URL: https://oja-staging.openarbiter.workers.dev
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:30.5809789Z   SHOP_DIST: dist/tundolari-staging
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:30.5810142Z   OJA_DIST: dist/oja-staging
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:30.5810385Z   BROWSERS: chromium
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:30.5810823Z ##[endgroup]
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:45.6315713Z mode: deployed; storefront https://tundolari-foodstuff-staging.pages.dev, Oja https://oja-staging.openarbiter.workers.dev; browsers ['chromium']
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:45.6343065Z [chromium] storefront https://tundolari-foodstuff-staging.pages.dev: Assistant connected to this page.
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:45.6345929Z [chromium] card: 🔗 Contact Oja market on your behalf? | oja-staging.openarbiter.workers.dev · est. ~196 tokens | “What does Tundolari Foodstuff list today for rice: price per bag, stock and delivery time?” | Allow | Always allow | Decline
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:45.6347265Z [chromium] after Decline: Oja did not answer: The user declined to contact oja-staging.openarbiter.workers.dev. Proceed without it and n. Our prices are on Oja: https://oja-staging.opena
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:45.6348564Z [chromium] after Allow: From Oja: Tundolari Foodstuff lists rice-50kg at NGN 92,000 per bag, delivery within 24 hours, in stock: true. Negotiating and buying are on Oja's page: https://oja-staging.openarbiter.workers.dev/ Buy there: https://oja-staging.openarbiter.workers.dev/
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:45.6350704Z [chromium] requests to Oja's origin: ['/agent-manifest.json', '/bridge/action-bridge', '/bridge/action-bridge.html', '/bridge/agent-manifest.json', '/bridge/bridge-actions.js', '/js/arbiter-client.js', '/js/config.js', '/js/money.js', '/links.json', '/oja_market.network.json', '/runtime/action-bridge.js', '/runtime/action-transport.js', '/runtime/actions.js', '/runtime/discovered-actions.js', '/runtime/form-actions.js', '/runtime/trusted-types.js', '/runtime/web-crypto.js']
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:45.6352254Z [chromium] requests to Oja's origin with Authorization or the key: 0 of 31
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:45.6352889Z [chromium] frames loaded: ['oja-staging.openarbiter.workers.dev/bridge/action-bridge', 'tundolari-foodstuff-staging.pages.dev/']
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:45.6353488Z [chromium] CSP violations (page and every frame): 0
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:45.6354221Z scripted model calls by agent: {"tundolari_assistant": ["website_get_shop_facts", "oja_market", "text", "website_get_shop_facts", "oja_market", "text"], "oja_steward": ["website_get_market_state", "text"]}
+check (chromium)	two-site check on the deployed staging sites	2026-12-24T18:51:45.6354865Z CROSS-SITE CHECK OK
+check (chromium)	Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0	﻿2026-12-24T18:51:45.6682749Z Post job cleanup.
+check (chromium)	Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	﻿2026-12-24T18:51:45.7575969Z Post job cleanup.
+check (chromium)	Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-12-24T18:51:45.8426538Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-cc862720ee62ce6592773fcac44b8dd221cb2fcad071a2886d6bcdc99addae9b, not saving cache.
+check (chromium)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-24T18:51:45.8518798Z Post job cleanup.
+check (chromium)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:45.9134871Z [command]/usr/bin/git version
+check (chromium)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:45.9169559Z git version 2.56.1
+check (chromium)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:45.9197722Z Temporarily overriding HOME='/home/runner/work/_temp/1f8d09c8-cfdf-4f7a-8a30-62f842791939' before making global git config changes
+check (chromium)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:45.9198801Z Adding repository directory to the temporary git global config as a safe directory
+check (chromium)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:45.9202540Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-arbiter/open-arbiter
+check (chromium)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:45.9231950Z Removing SSH command configuration
+check (chromium)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:45.9232515Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+check (chromium)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:45.9257019Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+check (chromium)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:45.9424188Z Removing HTTP extra header
+check (chromium)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:45.9428218Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+check (chromium)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:45.9452590Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+check (chromium)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:45.9616627Z Removing includeIf entries pointing to credentials config files
+check (chromium)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:45.9620248Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+check (chromium)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-24T18:51:45.9643431Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+check (chromium)	Complete job	﻿2026-12-24T18:51:45.9922444Z Cleaning up orphan processes
+exit: 0
