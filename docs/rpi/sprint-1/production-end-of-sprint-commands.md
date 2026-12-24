@@ -1,6 +1,6 @@
 # Production, end of Sprint 1 (draft for the owner's review; NOT approved, NOT run)
 
-This list brings production to what staging runs now, plus the corrected assistant text (#45). It replaces `production-oja-redeploy-commands.md` (R0 to R10) and this file's earlier version, which shipped no arbiter.
+This list brings production to what staging runs now. It replaces `production-oja-redeploy-commands.md` (R0 to R10) and this file's earlier version, which shipped no arbiter.
 
 **What ships, in this order:**
 
@@ -29,17 +29,10 @@ This list brings production to what staging runs now, plus the corrected assista
 ## Before the run
 
 1. **Done, 24 Dec: the receipt change (#43) is merged and has passed on staging** (T0 to T15, `docs/rpi/receipt-minor/evidence/staging/summary.md`).
-2. **Merge #45** (open, waiting for your approval): the assistant's daily cap comes from the arbiter's configuration, and the README names who may call `verify_receipt`.
-3. **Then merge the prep PR, #46** (open), with your approval and CI green. Its merge commit is `P`, the commit this list deploys:
-   - `sites/oja/environments.json`: production `"bridge_callers": ["https://tundolari-foodstuff.pages.dev"]`;
-   - `sites/tundolari/environments.json`: production `"oja_page": "https://oja-production.openarbiter.workers.dev/"`;
-   - three tests in `sites/tundolari/tests/build.test.mjs`, which insisted that production was not configured, now check these exact two addresses.
-4. **Oja on staging from `P`** (NOT approved, NOT run). #45 changes Oja's page and its build, so staging should run that before production does. No deal, and no arbiter deploy: #45 and #46 change nothing in `arbiter/`.
-   - `npm run deploy:oja -- staging --dry-run`, then `npm run deploy:oja -- staging` (**changes staging**); served files compared with the build, with `NEGOTIATIONS_PER_ITEM_PER_DAY = 20` in `js/config.js`; `check-headers.mjs`.
-   - `VERIFY_ONLY=1` browser check on staging's three version 1 receipts and the four of T10.
-   - `gh workflow run cross-site.yml --ref main`: the staging storefront still gets `verify_receipt`.
-   - Undo: `(cd sites/oja && npx wrangler rollback 71a2fcf5-a225-4587-81f4-5af8e69d5469 --env staging -m "undo #45" -y)`.
-5. **Your A-approval of this list, naming `P`.** Runbook R3 also asks for your approval at the migration itself: that is the hold after Q8.
+2. **Done, 24 Dec: #45 and #46 are merged.** #45: the assistant's daily cap comes from the arbiter's configuration. #46: production's two addresses, `"bridge_callers": ["https://tundolari-foodstuff.pages.dev"]` and `"oja_page": "https://oja-production.openarbiter.workers.dev/"`.
+3. **Done, 24 Dec: Oja on staging from #46's merge commit `2c6d6aa`** passed (`docs/rpi/oja-daily-cap/evidence/staging/summary.md`). Staging's arbiter runs `305ab87`; `arbiter/src`, its migrations and its configuration are the same in both.
+4. **Merge #47** (open, waiting for your approval): the floor-leak test fix and this update. It must be merged before Q29's tag. `test:m2` runs a tagged commit's own tests in every CI run from then on, and the old test fails by chance in 1.3% of runs.
+5. **Your A-approval of this list.** `P`, the commit it deploys, is `main`'s head when the run starts. Q0 checks it, and the report names it. Nothing is merged to `main` from Q0 until the run ends: a merge moves the head and cancels CI on the commit before it. Runbook R3 also asks for your approval at the migration itself: that is the hold after Q8.
 6. **The key backup is current** (R1). This list makes no new key or token: the seed uses the three seller keys that are already backed up.
 
 ## Conventions
@@ -62,12 +55,26 @@ This list brings production to what staging runs now, plus the corrected assista
 
 | # | Command | Effect | Expected; else stop |
 | --- | --- | --- | --- |
-| Q0 | `git rev-parse HEAD origin/main`; `git status --porcelain`; `gh run list --commit <P> --workflow ci`; `git diff --stat 305ab870c369001ab72c6dc07a1ba62a882223cf <P> -- arbiter sites scripts` | read | HEAD = origin/main = `P`, clean, CI success. Since `305ab87`, the commit staging's arbiter runs, exactly eight files differ. #45: `scripts/build-oja.mjs`, `sites/oja/js/config.js`, `sites/oja/js/market.js`, `sites/oja/tests/copy.test.mjs`, `sites/oja/tests/daily-cap.test.mjs`. #46: the two `environments.json` files and `sites/tundolari/tests/build.test.mjs`. Nothing in `arbiter/` |
+| Q0 | `git fetch origin`; `git rev-parse HEAD origin/main`; `git status --porcelain`; `gh run list --commit <P> --workflow ci --json conclusion,headSha` | read | HEAD = origin/main; that commit is `P`. Clean. CI on `P` is `success`; if a later merge cancelled it, rerun that run and wait |
+| **Q0b** | "Same build as staging", below | read: builds locally, reads staging | staging serves Oja version `05c0745e-b85a-4c4f-901b-62be7a74fd4f` at 100%. `P`'s staging build equals what it serves: 63 `equal`, 0 `DIFFERS`, 0 `UNREAD`, and every header rule served. Between `P`'s two builds only `js/config.js`, `agent-manifest.json`, `_headers` and the build marker differ. So production gets what staging verified, with production's own addresses and keys |
+| Q0c | `git diff --stat <the git commit in staging's /health> <P> -- arbiter/src arbiter/migrations arbiter/wrangler.toml package-lock.json` | read | empty: the arbiter is also what staging runs |
 | Q1 | `npx wrangler deployments list --env production` in `sites/oja/` and in `arbiter/` | read | record `<oja-previous>`; the arbiter is `eb4b561f-48f9-4936-8cfd-f5c5967790ac`. These are the rollback targets |
 | Q2 | `npx wrangler pages deployment list --project-name tundolari-foodstuff` | read | no deployment |
 | Q3 | `curl -sS <arbiter>/health`; the catalogue; the checkpoint; full verify | read | git `0f1219e…` (`v0.1`), 3.0.0, 0004/0004, kid `b737437804620e87`; 8 items, all NGN, every `vendor_origin` `<oja>`; checkpoint `ok`; verify `ok`, `done`. Record the event count `n` (19 on 24 Dec) |
 | Q3b | `node scripts/check-receipts.mjs production rct_VJXtQOeDgBoOXDVB=1:NGN:91200 rct_xmZns5fu-GWyczeM=1:NGN:160000` | read | exit 0: the baseline |
 | Q3c | `npm run test:m2` | local | `v0.1`'s own tests pass on a database migrated to 0005: the arbiter rollback is possible |
+
+**Same build as staging (Q0b).** `UNREAD`, or a header check that stops on a network error, means a connection was lost: repeat the check. `DIFFERS` means stop.
+
+```sh
+(cd sites/oja && npx wrangler deployments list --env staging)   # the version only; not saved, it names the account's author
+npm run build:oja -- staging && npm run build:oja -- production
+(cd dist/oja-staging && find . -type f ! -name _headers ! -name .assetsignore ! -name .oja-build | sort) | xargs -P 6 -I{} sh -c '
+  t=$(mktemp); if curl -sSL --compressed --fail --connect-timeout 8 --max-time 60 --retry 5 --retry-all-errors -o "$t" "https://oja-staging.openarbiter.workers.dev/{}"
+  then cmp -s "$t" "dist/oja-staging/{}" && echo "equal {}" || echo "DIFFERS {}"; else echo "UNREAD {}"; fi; rm -f "$t"'
+node scripts/check-headers.mjs https://oja-staging.openarbiter.workers.dev dist/oja-staging/_headers
+diff -rq dist/oja-staging dist/oja-production
+```
 
 ## B. Oja
 

@@ -1,0 +1,13 @@
+page CSP (from _headers, as served): default-src 'none'; script-src 'self'; style-src-elem 'self' 'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo='; style-src-attr 'unsafe-inline'; img-src 'self'; connect-src 'self' https://open-arbiter-staging.openarbiter.workers.dev https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.openai.com https://api.anthropic.com; worker-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types agentify-website
+catalogue: 6 items; assistant: Assistant connected to this page.
+earlier receipt: rct_I4lxJlRvDzi6qMkK | Valid: signed by the arbiter. 2 × White garri, 50 kg bag from Alhaji Musa Grains for ₦94,400 (currency NGN, iso4217:NGN, 2 decimals).
+earlier receipt: rct_7n75zGXDVs-NFxak | Valid: signed by the arbiter. 2 × Ofada rice, 50 kg bag from Okapemi Provisions for ₦169,600 (currency NGN, iso4217:NGN, 2 decimals).
+earlier receipt: rct_v_1WoCDebTJ2qMmu | Valid: signed by the arbiter. 2 × Long-grain rice, 50 kg bag from Zuvaleko Grains for ₦163,200 (currency NGN, iso4217:NGN, 2 decimals).
+earlier receipt: rct_bPEzbImgCzTgcvPQ | Valid: signed by the arbiter. 2 × White garri, 50 kg bag from Zuvaleko Grains for ₦94,400 (currency NGN, iso4217:NGN, 2 decimals).
+earlier receipt: rct_Gc0W1SxVKdIS5dN0 | Valid: signed by the arbiter. 1 × Hulled sesame seed, 25 kg bag (export price) from Okapemi Provisions for $42.24 (currency USD, iso4217:USD, 2 decimals).
+earlier receipt: rct_jcPK4ewXyFW_uCBH | Valid: signed by the arbiter. 1 × Unrefined shea butter, 1 kg tub (export price) from Okapemi Provisions for 11.68 USDC (currency USDC, eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, 6 decimals).
+earlier receipt: rct_MOdT7V1KjbnnS3qR | Valid: signed by the arbiter. 2 × Long-grain rice, 50 kg bag from Zuvaleko Grains for ₦163,200 (currency NGN, iso4217:NGN, 2 decimals).
+CSP violations on index (earlier receipts): 0
+CSP violations in total: 0
+VERIFY ONLY OK: 7 earlier receipt(s) valid; nothing was negotiated
+exit: 0

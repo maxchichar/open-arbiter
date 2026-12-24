@@ -1,0 +1,96 @@
+
+> open-arbiter@1.0.0 build:oja
+> node scripts/build-oja.mjs staging
+
+/home/maxchichar/open-arbiter/dist/oja-staging
+
+> open-arbiter@1.0.0 build:oja
+> node scripts/build-oja.mjs production
+
+/home/maxchichar/open-arbiter/dist/oja-production
+equal ./bridge/agent-manifest.json
+equal ./assistant.css
+equal ./agent-manifest.json
+equal ./agent-mcp.json
+equal ./bridge/bridge-actions.js
+equal ./bridge/action-bridge.html
+equal ./js/arbiter-client.js
+equal ./js/config.js
+equal ./js/money.js
+equal ./js/provider-guard.js
+equal ./js/market.js
+equal ./favicon.svg
+equal ./js/app.js
+equal ./index.html
+equal ./js/vendor.js
+equal ./oja_market.network.json
+equal ./links.json
+equal ./runtime/action-bridge.js
+equal ./oja_market.hocon
+equal ./runtime/action-transport.js
+equal ./runtime/byok.js
+equal ./runtime/actions.js
+equal ./runtime/engine.js
+equal ./runtime/enter-key.js
+equal ./runtime/discovered-actions.js
+equal ./runtime/execution-stream.js
+equal ./runtime/cruse.js
+equal ./runtime/generated/graph.gen.mjs
+equal ./runtime/generated/validation.gen.mjs
+equal ./runtime/generated/sly_data.gen.mjs
+equal ./runtime/cruse-render.js
+equal ./runtime/kernel.js
+equal ./runtime/index.js
+equal ./runtime/hocon.js
+equal ./runtime/in-use-line.js
+equal ./runtime/form-actions.js
+equal ./runtime/LICENSE.txt
+equal ./runtime/generated/agent-runner.bundle.js
+equal ./runtime/llm.js
+equal ./runtime/langchain-runner.mjs
+equal ./runtime/mcp.js
+equal ./runtime/model.js
+equal ./runtime/provider-error.js
+equal ./runtime/provider-http-error.js
+equal ./runtime/otari-connect.js
+equal ./runtime/sandbox.js
+equal ./runtime/README.md
+equal ./runtime/remote.js
+equal ./runtime/trace.js
+equal ./runtime/trusted-types.js
+equal ./runtime/openrouter-connect.js
+equal ./runtime/sandbox-worker.js
+equal ./runtime/runner.js
+equal ./runtime/ui.js
+equal ./runtime/web-crypto.js
+equal ./runtime/turn-status.js
+equal ./runtime/turn-control.js
+equal ./site-actions.js
+equal ./styles.css
+equal ./.well-known/nsdeploy-agent.json
+equal ./.well-known/nsdeploy.json
+equal ./vendor.html
+equal ./site.js
+200 /: content-security-policy
+307 /index.html -> /: content-security-policy
+200 /vendor: content-security-policy
+307 /vendor.html -> /vendor: content-security-policy
+200 /agent-manifest.json: access-control-allow-origin
+200 /oja_market.network.json: access-control-allow-origin
+200 /links.json: access-control-allow-origin
+200 /agent-mcp.json: access-control-allow-origin
+307 /bridge/action-bridge.html -> /bridge/action-bridge: content-security-policy
+200 /runtime/sandbox-worker.js: content-security-policy
+200 /bridge/action-bridge: content-security-policy
+404 /_headers: must be absent
+404 /.oja-build: must be absent
+404 /.assetsignore: must be absent
+404 /environments.json: must be absent
+404 /wrangler.toml: must be absent
+404 /tests/browser_check.py: must be absent
+check-headers: every rule is served
+Files dist/oja-staging/agent-manifest.json and dist/oja-production/agent-manifest.json differ
+Files dist/oja-staging/_headers and dist/oja-production/_headers differ
+Files dist/oja-staging/js/config.js and dist/oja-production/js/config.js differ
+Files dist/oja-staging/.oja-build and dist/oja-production/.oja-build differ
+exit: 1
