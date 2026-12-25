@@ -1,0 +1,1310 @@
+{
+  ts: '2026-12-25T00:21:54.731Z',
+  level: 'info',
+  request_id: '6df27303b3f916b5a670c77ad6bf2093',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 11
+}
+{
+  ts: '2026-12-25T00:21:54.736Z',
+  level: 'info',
+  request_id: '1ba876d302daa5da549542d1ccc10a52',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 4
+}
+{
+  ts: '2026-12-25T00:21:54.738Z',
+  level: 'info',
+  request_id: '0a469ea588d1479edb5980472998beb0',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-25T00:21:54.740Z',
+  level: 'info',
+  request_id: '1e181e1c713306d482977f2356776461',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.742Z',
+  level: 'info',
+  request_id: 'df5e236125d1d96cfb16bac8078b5d55',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.745Z',
+  level: 'info',
+  request_id: '2be7c8353151123cfe39143aa82aa0f9',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 2
+}
+{
+  ts: '2026-12-25T00:21:54.746Z',
+  level: 'info',
+  request_id: 'a87c99641f2e89f1cca3fcb9ac1dd939',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.747Z',
+  level: 'info',
+  request_id: 'be2d5dec25f7bdba6f533992d63c93bf',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.749Z',
+  level: 'info',
+  request_id: '3279ff0654f978d435ec7c026b2e42bd',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.751Z',
+  level: 'info',
+  request_id: '316f73f1807ae0d513140b0a5a3696b7',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 2
+}
+{
+  ts: '2026-12-25T00:21:54.752Z',
+  level: 'info',
+  request_id: '23bfabf0c0f2336a9ee3c9cf0a59e63e',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.753Z',
+  level: 'info',
+  request_id: '7a4aefa184c0a505018e8021cd3e2734',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.754Z',
+  level: 'info',
+  request_id: 'a749aac7282c9ebc8dd90a339f63c84d',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.755Z',
+  level: 'info',
+  request_id: 'a3480e82a009251f6b4da7a75933abad',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.756Z',
+  level: 'info',
+  request_id: '24ad3f089a772f40719e459d817b197f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.757Z',
+  level: 'info',
+  request_id: '25a7b7ac9ccaee97243e6541b38cf66a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.758Z',
+  level: 'info',
+  request_id: '4e0cbcbb812e65fc0e1db82f24d5662e',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.759Z',
+  level: 'info',
+  request_id: '798e1a658c0ae62660243848b9275733',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.760Z',
+  level: 'info',
+  request_id: 'e1f026bae593ed6a7ec47d3f6f5ea62e',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.761Z',
+  level: 'info',
+  request_id: '040901e3f48b1ddc611746408a5e5942',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.762Z',
+  level: 'info',
+  request_id: 'bd088a4b8426a7aac7b8d5dc9a30b676',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.762Z',
+  level: 'info',
+  request_id: 'c0a543b6b7500d51715d570f706e0f4a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.763Z',
+  level: 'info',
+  request_id: '3434aaedf6c0524a285dd16909d2ff67',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.764Z',
+  level: 'info',
+  request_id: '3e995910b60ebc3468f244495c2aa10a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.765Z',
+  level: 'info',
+  request_id: 'ea5026baa4b95b04198ede24bcbdf2be',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.766Z',
+  level: 'info',
+  request_id: 'a09839a0ca321db89b1b4b2a593b57a9',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.768Z',
+  level: 'info',
+  request_id: '1dcb7966626b1ea203fccc62bf149569',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 2
+}
+{
+  ts: '2026-12-25T00:21:54.769Z',
+  level: 'info',
+  request_id: '9e7d8599a3d3fc05fe104e2a1fee775c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.770Z',
+  level: 'info',
+  request_id: 'a80494d3c8cdcb917de1831c541af3a2',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.771Z',
+  level: 'info',
+  request_id: '016cad8eb7bec4c555f78781ca384085',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.771Z',
+  level: 'info',
+  request_id: '69a8f6ece42141b6f24cf2e975a0d3c1',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.772Z',
+  level: 'info',
+  request_id: '6eb9d41f46fa6408c1e8ea8d444f2fb0',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.774Z',
+  level: 'info',
+  request_id: '392e9ca73b62189f7b86e382f0c19476',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.774Z',
+  level: 'info',
+  request_id: '1d0d39f8cdc720c7260264d4c8e801f9',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+✔ a title with an invisible character, a line break or a link is refused, and nothing is written (114.671402ms)
+{
+  ts: '2026-12-25T00:21:54.783Z',
+  level: 'info',
+  request_id: '8a1fe3a53eb66ff4bd696b977588dd9d',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.785Z',
+  level: 'info',
+  request_id: '68a66a5d27420dc554df297db0101f02',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-25T00:21:54.785Z',
+  level: 'info',
+  request_id: '040b7e57ed1ea946393dc9ac2a6b8818',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.786Z',
+  level: 'info',
+  request_id: 'dcfd8cdea18c9eaa88c3a24f3a11be35',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.787Z',
+  level: 'info',
+  request_id: '7c2090512e8970c48f6662920441ea57',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.788Z',
+  level: 'info',
+  request_id: 'e388c7c089bdc23eba93aa09a36bb483',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.789Z',
+  level: 'info',
+  request_id: 'ae424028c3bba0a43dd5d9ec34da3650',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.790Z',
+  level: 'info',
+  request_id: '11a61a9b448c93c47d43b2b32d96a6b2',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.791Z',
+  level: 'info',
+  request_id: 'ad147a984f05aaaf6505bd47d2ef9b7b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.792Z',
+  level: 'info',
+  request_id: '157444f12573c5ca1e4bf4761daf6a14',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.793Z',
+  level: 'info',
+  request_id: '5a53f1eb13c837f5f591a5d2f5ac3c33',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.794Z',
+  level: 'info',
+  request_id: 'd24c57b5350c67ae6eda046020fd220d',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.795Z',
+  level: 'info',
+  request_id: 'c52b3284b223bd05720125e52752b866',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.796Z',
+  level: 'info',
+  request_id: '76b464dbe97a1107952ef93faa85f639',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.797Z',
+  level: 'info',
+  request_id: '51f42880b5fad1fcf353d2f21f5575c2',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.797Z',
+  level: 'info',
+  request_id: 'e150724b4fe5523126d98a36876787e2',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.798Z',
+  level: 'info',
+  request_id: 'cb909f60847d14224a0abe69200ce217',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.799Z',
+  level: 'info',
+  request_id: '4a0cb7b5ef7fe4187947fbb4bbdcc01c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.800Z',
+  level: 'info',
+  request_id: '80c08254e6057bf8b73f2c92495beb4d',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.801Z',
+  level: 'info',
+  request_id: '75447125cb7234d75c35fe47b35c9be9',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.802Z',
+  level: 'info',
+  request_id: '78d2bfc63e85f72662e4a63940bc7d77',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.803Z',
+  level: 'info',
+  request_id: '95f9e07dd22bbd5fedf9702b6c76ac6d',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.804Z',
+  level: 'info',
+  request_id: 'b255013cb0e862230c90b4b696f96224',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.806Z',
+  level: 'info',
+  request_id: 'a6bc3091bf9b3aa22d3aad4b8da147f7',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.807Z',
+  level: 'info',
+  request_id: '48485f8846ffda6034e10a21a8650c37',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.808Z',
+  level: 'info',
+  request_id: '005eca0903237ac8407b9b31bfdc0e64',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.808Z',
+  level: 'info',
+  request_id: 'd23df3798557d819a1b25561013374fc',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.809Z',
+  level: 'info',
+  request_id: '126afa115a5707efef34a2995a4d6b72',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.810Z',
+  level: 'info',
+  request_id: '0786d4d0a5615faf875af053af7871c8',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.811Z',
+  level: 'info',
+  request_id: '649859ec98bb3e49e3297b5d938ff01a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.813Z',
+  level: 'info',
+  request_id: 'a9cea1cffa63cfb95809e712e388f927',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.814Z',
+  level: 'info',
+  request_id: '90942bdf43246a55ea7eb696a3647b11',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.815Z',
+  level: 'info',
+  request_id: '37a33c0e59d7c0d0959df24b9838b0a0',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.816Z',
+  level: 'info',
+  request_id: '6ae7cf3a610e6455ce50afc67394e76e',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ a unit with an invisible character, a line break or a link is refused, and nothing is written (38.862651ms)
+{
+  ts: '2026-12-25T00:21:54.823Z',
+  level: 'info',
+  request_id: 'df2849db82a6ac232c7840120b15765f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-25T00:21:54.824Z',
+  level: 'info',
+  request_id: 'ded21d4638a97dabbed36811c2afc6f9',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+✔ a hidden character past the 120 kept ones is refused too: the seller sees the rule, not a cut title (8.21169ms)
+{
+  ts: '2026-12-25T00:21:54.831Z',
+  level: 'info',
+  request_id: '9a9116fdc2479e1c8a50da4b5b5887a1',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.833Z',
+  level: 'info',
+  request_id: '529757d77b768ab0fd409fe6d0c06a0b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-25T00:21:54.834Z',
+  level: 'info',
+  request_id: '6fcb1e9b1aaeed8339f3fba091c309ff',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.835Z',
+  level: 'info',
+  request_id: 'fcbdc529a6609823a058a528b82255e3',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.837Z',
+  level: 'info',
+  request_id: '31b399092c4c9f6826a7b0c0ddf99135',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-25T00:21:54.839Z',
+  level: 'info',
+  request_id: '28160fc6fc2254801d0146f8b9de9695',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.840Z',
+  level: 'info',
+  request_id: 'ffed3072dfb995eec17c885cb401f134',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.841Z',
+  level: 'info',
+  request_id: 'b76a75638cfd8e7326df4cb122c931ab',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.842Z',
+  level: 'info',
+  request_id: 'f37d95c1bdc3f9ee203821cb67c0e563',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.843Z',
+  level: 'info',
+  request_id: '7ac7f611de750a6931d54633767eb411',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.844Z',
+  level: 'info',
+  request_id: '9231634965ebe32cb9cb2268df987016',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.845Z',
+  level: 'info',
+  request_id: '8260e6cd71e43d2cd99d538aa2029e6f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.846Z',
+  level: 'info',
+  request_id: '4dc49a1d62fc6ce7b943b001e918b2bb',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.847Z',
+  level: 'info',
+  request_id: '8dcb6d3fdc1b20ee43d074941babac0a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.848Z',
+  level: 'info',
+  request_id: '5870c8994caa78e8c90f9409267205e8',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.849Z',
+  level: 'info',
+  request_id: '246be67fe37c5a834144b0f1abe6b372',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.850Z',
+  level: 'info',
+  request_id: 'a7d800f334d28f619097fc441f09c602',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.851Z',
+  level: 'info',
+  request_id: '25ed89e79cbddb71e5c005d3692d5f18',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.852Z',
+  level: 'info',
+  request_id: 'ff1919f62bb656774b5806aa8d47d1a7',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.853Z',
+  level: 'info',
+  request_id: 'a8e8a218a76bcdda51f1223130ef59f6',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.854Z',
+  level: 'info',
+  request_id: '485f516fce92df57dcfb84c1f4b9e7ce',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.855Z',
+  level: 'info',
+  request_id: '427d5313875653eeb5a1d168263a203a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.855Z',
+  level: 'info',
+  request_id: 'e16d10d2e2eba117a32b707e89528d67',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:21:54.857Z',
+  level: 'info',
+  request_id: '57de229f1cc86c8368c90583ec81d3d2',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.858Z',
+  level: 'info',
+  request_id: 'b059891b8c18e1620e185b9709bf3573',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ ordinary titles in any language are kept exactly (33.327369ms)
+{
+  ts: '2026-12-25T00:21:54.864Z',
+  level: 'info',
+  request_id: '6cf3b1910680905682bc2cd55f0a5a64',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.865Z',
+  level: 'info',
+  request_id: '966362953d92ac56dded8b4001d77abf',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.866Z',
+  level: 'info',
+  request_id: '3c5d94e0fc457554f1fc184f4d1aa81c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.867Z',
+  level: 'info',
+  request_id: '3deb9fef3521e7bd0c823ae2e5139615',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.868Z',
+  level: 'info',
+  request_id: 'd8a1de6ade9c4bbf98626458cc7693f0',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.869Z',
+  level: 'info',
+  request_id: 'ea43af47ce1756e705a1f73aa7c16ebc',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.870Z',
+  level: 'info',
+  request_id: '11d7a70ea42a95162a5f9f1d70ce8570',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.871Z',
+  level: 'info',
+  request_id: '33f099475c08852a03b502348ef6dbc9',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.872Z',
+  level: 'info',
+  request_id: 'e9e94c919e05c728156d44be815b34d7',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.873Z',
+  level: 'info',
+  request_id: 'a498b410c61244f5bcdfbc87862b1a3b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.874Z',
+  level: 'info',
+  request_id: '66e399ed09635827bc3b65a43dcbfb5a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.875Z',
+  level: 'info',
+  request_id: '1da587874bfede47d9e1f0f1c0bb2c93',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:21:54.875Z',
+  level: 'info',
+  request_id: '01f8520b4e908f179c9eecf787ae3ad5',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+✔ title-rule-check.mjs sees the rule, sees when it is missing, and never writes (17.589184ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 327.957828
+exit: 0

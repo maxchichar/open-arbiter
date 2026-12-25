@@ -4,6 +4,7 @@ import { MECHANISM, LIMITS, checkListing, checkMandate, termsKey, resolve, canon
 import { newId, newToken, sha256Hex, generateSigningKey, publicFromPrivate, keyId, RECEIPT_TYPE, signPayload, verifyPayload, retiredAtMs, issuedAtMs } from "./crypto.js";
 
 import { ArbiterError } from "./errors.js";
+import { plainTextProblem } from "./plain-text.js";
 
 export { ArbiterError };
 
@@ -319,6 +320,11 @@ export class Arbiter {
     };
     const problems = checkListing(l);
     if (!l.title) problems.push("title is required");
+    // The whole text the seller sent, not the part kept, so what is refused doesn't depend on where it is cut.
+    for (const field of ["title", "unit"]) {
+      const problem = typeof input[field] === "string" && plainTextProblem(field, input[field].trim());
+      if (problem) problems.push(problem);
+    }
     if (problems.length) throw new ArbiterError("invalid", problems.join("; "));
     // MC3 (ADR 0007): a floor is observed on one currency's grids only, so a listing keeps its currency
     // for life. The database refuses a change (0005 trigger listings_currency_fixed), also when two writes
