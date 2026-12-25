@@ -67,7 +67,8 @@ test("the page CSP is strict for scripts and locked down elsewhere", () => {
   assert.deepEqual(d["worker-src"], ["'self'"]);
   assert.deepEqual(d["style-src-elem"].sort(), ["'self'", runtimeStyleHash()].sort(), "stylesheets plus the runtime's <style> by hash");
   assert.deepEqual(d["style-src-attr"], ["'unsafe-inline'"]);
-  for (const name of ["script-src", "style-src-elem", "connect-src"]) {
+  assert.deepEqual(d["font-src"], ["'self'"], "the two fonts are this site's own files (owner, 2026-12-25)");
+  for (const name of ["script-src", "style-src-elem", "font-src", "connect-src"]) {
     for (const bad of ["'unsafe-eval'", "'unsafe-inline'", "*", "https:", "http:", "data:", "blob:"]) {
       assert.ok(!(d[name] || []).includes(bad), `${name} must not allow ${bad}`);
     }
@@ -106,6 +107,7 @@ test("the bridge keeps a script policy but can be framed (spec: callers load it 
   const d = directives(csp);
   assert.deepEqual(d["script-src"], ["'self'"]);
   assert.equal(d["frame-ancestors"], undefined);
+  for (const name of ["font-src", "style-src-elem", "style-src", "img-src"]) assert.equal(d[name], undefined, `the bridge shows nothing: ${name}`);
 });
 
 test("the bridge requires Trusted Types with only the runtime's policy (Sprint 1 slice 2, invariant 13)", () => {

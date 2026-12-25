@@ -6,6 +6,7 @@
   <title>Oja: fair-price market, settled by an open arbiter</title>
   <meta name="description" content="Buy foodstuff from Lagos market sellers at a fair price. You and the seller each seal a limit; a deterministic open arbiter finds a fair price on a fixed price step, or says no deal.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/Bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="assistant.css">
   <script type="module" src="js/app.js"></script>
@@ -14,8 +15,9 @@
 <body>
   <header class="top">
     <p class="demo-banner" role="note">Demo: no real payment</p>
+    <a class="skip" href="#main">Skip to the content</a>
     <div class="wrap bar">
-      <a class="brand" href="./"><span class="mark" aria-hidden="true">◆</span> Oja</a>
+      <a class="brand" href="./">Oja</a>
       <nav aria-label="Sections">
         <a href="#catalog">Market</a>
         <a href="#haggle">Haggle</a>
@@ -25,10 +27,14 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero wrap">
-      <h1>Haggle without the stress. <span>Get the fair price.</span></h1>
-      <p class="lead">You seal the most you will pay. Each seller has sealed the least they will take. An open arbiter, plain code rather than an AI, offers the midpoint of where you overlap, on a price step of 1.25–2.5% of the list price, or says no deal. Neither number is ever shown; an agreed price only tells each side which step the other's limit is in.</p>
+      <div>
+        <h1>Haggle without the stress. Get the fair price.</h1>
+        <p class="lead">You seal the most you will pay. Each seller has sealed the least they will take. An open arbiter, plain code rather than an AI, offers the midpoint of where you overlap, on a price step of 1.25–2.5% of the list price, or says no deal. Neither number is ever shown; an agreed price only tells each side which step the other's limit is in.</p>
+        <p class="cta"><a class="btn" href="#haggle">Name your maximum</a> <a class="btn btn-outline" href="#assistant">Ask the assistant</a></p>
+        <p class="settled-by"><a class="arbiter-badge" href="http://localhost:8787/"><img src="brand/openarbiter-seal.svg" alt="" width="48" height="48"><span>Prices by <strong>OpenArbiter</strong></span></a></p>
+      </div>
       <ol class="steps">
         <li><strong>Seal your maximum</strong><span>Pick an item, a quantity and how fast you need it.</span></li>
         <li><strong>The arbiter matches</strong><span>Every seller is checked at once. You see ranked offers and your saving.</span></li>

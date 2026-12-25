@@ -10,7 +10,8 @@ import { fileURLToPath } from "node:url";
 import { parseHeaders } from "./build-oja.mjs";
 
 export const PATHS = ["/", "/index.html", "/vendor", "/vendor.html", "/agent-manifest.json", "/oja_market.network.json",
-  "/links.json", "/agent-mcp.json", "/bridge/action-bridge.html", "/runtime/sandbox-worker.js"];
+  "/links.json", "/agent-mcp.json", "/bridge/action-bridge.html", "/runtime/sandbox-worker.js", "/styles.css", "/assistant.css", "/brand/openarbiter-seal.svg",
+  "/fonts/Bricolage.woff2", "/fonts/Bricolage-OFL.txt", "/fonts/Inter.woff2", "/fonts/Inter-OFL.txt"];
 export const ABSENT = ["/_headers", "/.oja-build", "/.assetsignore", "/environments.json", "/wrangler.toml", "/tests/browser_check.py"];
 
 /** The paths to check for each site (Sprint 1 slice 4: the Tundolari storefront on Pages). */

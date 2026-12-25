@@ -1,0 +1,20 @@
+/* Oja: the market page and the seller page. The class names are set by js/app.js and js/vendor.js. */
+@import "./site.css";
+@layer components {
+  #mine .scroll { @apply mt-6; } #mine td:first-child { @apply min-w-44; }
+  .hero { @apply grid items-center gap-12 pt-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:pt-20; } .hero .lead { @apply mt-6; } .hero.compact { @apply block; }
+  .settled-by { @apply mt-6 flex items-center gap-2 text-sm font-medium text-muted-foreground; }
+  .steps { @apply ml-4 grid; counter-reset: s; } .steps li { @apply relative border-l-2 border-border pb-8 pl-9 last:border-transparent last:pb-0; counter-increment: s; }
+  .steps li::before { @apply absolute -left-[17px] -top-0.5 grid size-8 place-items-center rounded-full bg-primary font-display text-sm font-bold text-primary-foreground; content: counter(s); }
+  .steps strong { @apply block font-display text-lg; } .steps span { @apply text-muted-foreground; }
+  #catalog, #haggle, #trust, #mine { @apply mt-24; } .two { @apply grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]; } #trust { @apply lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]; } #verify-form { @apply grid gap-4; } #verify-form button { @apply justify-self-start; } .hero + .two { @apply mt-12; }
+  .grid#catalog-body { @apply mt-8 grid grid-cols-[repeat(auto-fill,minmax(min(100%,19rem),1fr))] gap-5; }
+  .item-card { @apply flex flex-col rounded-lg border border-border bg-card p-5; } @media (max-width: 24rem) { .item-card { @apply p-4; } .item-card .num { @apply whitespace-normal; } } .item-card header { @apply mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1; } .item-card h3 { @apply text-xl; }
+  .sku { @apply order-last w-full text-xs text-muted-foreground; } .item-card table { @apply mb-5; } .item-card td.num:nth-child(2) { @apply font-semibold; } .item-card button.ghost { @apply mt-auto w-full; } tr.muted td { @apply text-muted-foreground; }
+  #haggle h2 + .card, #trust h2 + .card { @apply mt-6; } #haggle-form { @apply grid gap-5; } #haggle > div:last-child h2 { @apply text-2xl; } #haggle > div:last-child h2 + div { @apply mt-4 mb-12 grid grid-cols-[minmax(0,1fr)] gap-4; }
+  #login, #listing { @apply grid content-start gap-5; } #listing[hidden], #mine[hidden] { display: none; } .vendor-lead { @apply max-w-[72ch]; }
+  .deal, .receipt { @apply rounded-lg border border-border bg-card p-5; } .deal header, .receipt header { @apply flex flex-wrap items-center justify-between gap-3; } .receipt p { @apply mt-2; }
+  .offers { @apply mt-4 grid gap-2; } .offers li { @apply flex flex-wrap items-center justify-between gap-3 rounded-md border border-border p-4; } .offers li:first-child:not(.void, .expired) { @apply border-primary bg-accent; }
+  .offers li.accepted { @apply border-success! bg-success-tint!; } .offers li:is(.void, .expired) { @apply bg-sunken text-muted-foreground; }
+  .ticks { @apply mt-6 grid gap-4; } .ticks li { @apply border-l-2 border-mark pl-4 text-[.95rem] text-muted-foreground; } #checkpoint-status { @apply mt-4 rounded-md bg-sunken p-4 font-medium; } #trust h2 + p { @apply mt-4; }
+}

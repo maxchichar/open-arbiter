@@ -4,7 +4,8 @@
 // sites/oja/ stays the local-development site: a loopback arbiter and no pinned keys. Each deployed
 // environment's arbiter URL and pinned public keys live in sites/oja/environments.json. The build
 // copies the site, then sets that URL and those keys in js/config.js, agent-manifest.json
-// "open_arbiter" and every _headers connect-src (replacing the local arbiter origin), and finally
+// "open_arbiter", the "Prices by OpenArbiter" badge's link in index.html and every _headers
+// connect-src (replacing the local arbiter origin), and finally
 // runs the same tripwire on the output. It also sets js/config.js BRIDGE_CALLERS, the storefronts
 // that may call verify_receipt through the bridge, from the environment's bridge_callers, and
 // NEGOTIATIONS_PER_ITEM_PER_DAY, the daily cap the assistant is told, from the arbiter's own
@@ -28,6 +29,9 @@ const LOOPBACK = /^(localhost|127\.0\.0\.1|\[::1\])$/;
 
 /** Top-level entries of sites/oja/ that are not part of the published site. Dotfiles are left out too. */
 export const BUILD_EXCLUDES = ["tests", "environments.json", "wrangler.toml", ".wrangler", ".dev.vars"];
+
+/** The "Prices by OpenArbiter" badge's address: the arbiter's own public page. */
+const BADGE = /<a class="arbiter-badge" href="([^"]*)">/;
 
 const fail = (msg) => { throw new Error(msg); };
 
@@ -144,6 +148,8 @@ export function checkBuiltSite(dir, env, cap) {
   const manifest = JSON.parse(readFileSync(join(dir, "agent-manifest.json"), "utf8"));
   if (!isDeepStrictEqual(manifest.open_arbiter, { url: env.arbiter_url, keys: env.keys })) fail("agent-manifest.json: open_arbiter differs from config.js");
   const origin = new URL(env.arbiter_url).origin;
+  const badge = readFileSync(join(dir, "index.html"), "utf8").match(BADGE)?.[1];
+  if (badge !== `${origin}/`) fail(`index.html: the OpenArbiter badge leads to ${badge}, expected ${origin}/`);
   const rules = parseHeaders(readFileSync(join(dir, "_headers"), "utf8"));
   for (const r of PAGE_RULES) {
     const csp = rules[r]?.["content-security-policy"];
@@ -193,6 +199,9 @@ export async function buildOja(name, { environments, outDir, arbiterToml = ARBIT
     const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
     manifest.open_arbiter = { url: env.arbiter_url, keys: env.keys };
     writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+
+    const indexPath = join(tmp, "index.html");
+    writeFileSync(indexPath, replaceOnce(readFileSync(indexPath, "utf8"), BADGE, `<a class="arbiter-badge" href="${to}/">`, "index.html OpenArbiter badge"));
 
     const headersPath = join(tmp, "_headers");
     let swapped = 0;

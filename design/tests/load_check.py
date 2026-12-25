@@ -29,6 +29,8 @@ FAR_SLOWER = {"latency": 800, "downloadThroughput": 100_000 / 8, "uploadThroughp
 # budget: this site's own files, compressed. usable: what shows that the page's script has run and read its data.
 PAGES = {
     "arbiter": {"target": "http://127.0.0.1:8787", "pages": {"/": {"budget": 80, "usable": "#key-list table"}}},
+    "oja": {"target": os.path.join(REPO, "sites/oja"), "headers": "sites/oja/_headers", "pages": {
+        "/": {"budget": 95, "usable": ".item-card"}, "/vendor.html": {"budget": 70, "usable": "#arbiter-health:has-text('healthy')"}}},
 }
 PAINT = """window.__lcp = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true });"""
 
@@ -99,9 +101,10 @@ def main():
             with sync_playwright() as p:
                 browser = p.chromium.launch()
                 for path, page in site["pages"].items():
-                    # The middle one of three, so one hiccup of the computer doesn't decide.
-                    runs = sorted((measure(browser, base, path, page["usable"], network) for _ in range(3)), key=lambda r: r["ready"])
-                    got, found = runs[1], problems(runs[1], page["budget"])
+                    # The middle one of three, so one hiccup of the computer doesn't decide. A control needs only one.
+                    runs = sorted((measure(browser, base, path, page["usable"], network) for _ in range(1 if controls else 3)), key=lambda r: r["ready"])
+                    got = runs[len(runs) // 2]
+                    found = problems(got, page["budget"])
                     line = (f"{sys.argv[1]} {path}: {got['own']:.1f} of {page['budget']} KB own files" + (f", {got['runtime']:.1f} KB chat runtime" if got["runtime"] else "")
                             + f", {got['data']:.1f} KB data, {got['requests']} requests; main content {got['painted'] / 1000:.2f} s, usable {got['ready'] / 1000:.2f} s")
                     if controls:

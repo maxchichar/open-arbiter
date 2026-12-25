@@ -126,6 +126,10 @@ jobs:
   pages:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [arbiter, oja]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -144,6 +148,13 @@ jobs:
           python -m playwright install --with-deps chromium firefox webkit
       # Sprint 3 slice 2: the arbiter's own page as the Worker serves it, then the page broken on purpose.
       - name: the arbiter's public page (headers, keys, receipts, accessibility, slow network), and that each check can fail
+        if: matrix.site == 'arbiter'
         run: |
           PAGE_REHEARSE=1 node arbiter/scripts/worker-harness.mjs --port 8787 page
           PAGE_CONTROLS=1 node arbiter/scripts/worker-harness.mjs --port 8787 page
+      # Design overhaul: a whole deal, the chat and the seller page in light and dark, on a wide screen and a phone.
+      - name: Oja's pages (a deal, the chat, the seller page, accessibility, slow network), and that each check can fail
+        if: matrix.site == 'oja'
+        run: |
+          node arbiter/scripts/worker-harness.mjs --port 8787 oja
+          PAGE_CONTROLS=1 node arbiter/scripts/worker-harness.mjs --port 8787 oja

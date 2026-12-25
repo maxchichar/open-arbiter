@@ -48,6 +48,28 @@
         "tnum"
       ],
       "sha256": "9e4d8825f3a685722edd16ab86cea8772919a0bdee8891c3bdffe5fa712ffab6"
+    },
+    "Bricolage": {
+      "source": "ofl/bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf",
+      "source_sha256": "413e7357809ddd12fd80a96a8a396de0e401638d4acd3cb3e37532f0472ac682",
+      "licence": "OFL-1.1",
+      "licence_file": "Bricolage-OFL.txt",
+      "axes": {
+        "opsz": 48,
+        "wdth": 100,
+        "wght": 700
+      },
+      "features": [
+        "kern",
+        "liga",
+        "calt",
+        "ccmp",
+        "locl",
+        "mark",
+        "mkmk",
+        "tnum"
+      ],
+      "sha256": "cb93b84b91dc53655380aca5ff57e8c6c077dada905c2228479b26651c4d6a9c"
     }
   }
 }

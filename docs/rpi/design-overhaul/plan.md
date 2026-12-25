@@ -146,7 +146,7 @@ Each starts with tests that fail, and each merge needs the owner's approval.
 | --- | --- | --- | --- |
 | 1 | Design system | `design/`: tokens, component styles, the font files with their licences and the script that cuts them, one build command. Tailwind as a pinned development dependency. No page uses it yet | Every contrast pair; budgets; fonts have ₦; no outside address in the CSS; the built files match their sources |
 | 2 | Arbiter page | The new page on top of #56 and #57 | Page test's file list and exact CSP; new wording; accessibility checks |
-| 3 | Oja | Market page, seller page, chat panel, manifest colour | CSP test with `font-src`; accessibility checks through a full deal; chat replies, consent card and dialogs in dark mode |
+| 3 | Oja ([record](oja.md)) | Market page, seller page, chat panel, manifest colour | CSP test with `font-src`; accessibility checks through a full deal; chat replies, consent card and dialogs in dark mode |
 | 4 | Storefront | The same system | The same, in the cross-site check |
 | 5 | NumberFlow on offers (D3) | The best price counts from list price to offer, once. The plain price stays in the page for tests and screen readers | CSP hash recomputed from the package; reduced motion; the price's text is unchanged |
 | 6 | Lists | Staging, then production, for approval | |

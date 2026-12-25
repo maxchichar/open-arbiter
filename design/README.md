@@ -7,7 +7,8 @@ One set of tokens and component styles for the arbiter's page, Oja and the Tundo
 | `themes/<name>.css` | A theme's two fonts and the light and dark value of every token |
 | `theme.css` | The token structure: names, radii and font roles |
 | `components.css` | Shared styles: page frame, banner, buttons, fields, cards, tables, badges |
-| `pages/<name>.css` | One page's own styles |
+| `pages/<name>.css` | One page's own styles; `site.css` is shared by the two sites |
+| `chat.css` | The chat panel and the confirm boxes; built into each site as `assistant.css` |
 | `fonts/` | The font files, their licences, where they come from (`sources.json`) and the script that cuts them |
 | `tokens.mjs` | The token list and the colour pairs that must be readable |
 | `build.mjs` | Builds each page's stylesheet and copies its fonts and brand files |
@@ -24,11 +25,12 @@ Rules:
 - Use a token, never a colour value, in `components.css` and `pages/`.
 - Nothing may need a wider Content-Security-Policy: no inline style or script, nothing loaded from another address.
 - Movement goes inside `@media (prefers-reduced-motion: no-preference)`.
-- `sites/*/runtime/` is never edited. The chat panel is restyled in each site's own CSS, outside cascade layers.
+- `sites/*/runtime/` is never edited. The chat panel is restyled in `chat.css`, outside cascade layers.
 
 ## Licences
 
-- **Inter** and **Space Grotesk**: SIL Open Font License 1.1, in `fonts/`. The files are cut down from the originals named in `sources.json`.
+- **Inter**, **Space Grotesk** and **Bricolage Grotesque**: SIL Open Font License 1.1, in `fonts/`. The files are cut down from the originals named in `sources.json`.
+- **The agentify skill's `assistant.css`** (Apache 2.0) is where `chat.css` started; it is changed.
 - **Tailwind CSS** 4.3.5: MIT. Used only to build; its notice stays at the top of each built stylesheet.
 - **shadcn/ui**: the token names and the button, card, field, badge and table styles are adapted from it.
 

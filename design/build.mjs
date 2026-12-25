@@ -11,13 +11,18 @@ const DESIGN = fileURLToPath(new URL(".", import.meta.url));
 const REPO = join(DESIGN, "..");
 const CLI = join(REPO, "node_modules", "@tailwindcss", "cli", "dist", "index.mjs");
 
-/** The pages. Each: its theme, the files whose class names it uses, its own styles, and where the results go. */
+/** The pages. Each: its theme, the files whose class names it uses, its own styles, and where the results go (chat: chat.css, for a site with an assistant). */
 const at = (p) => join(REPO, p);
 export const TARGETS = [
   {
     theme: "arbiter", styles: "pages/arbiter.css", sources: [at("arbiter/public/ui/page.html"), at("arbiter/public/ui/page.js")],
     css: at("arbiter/public/ui/page.css"), fonts: at("arbiter/public/ui/fonts"),
     brand: Object.fromEntries(["favicon.svg", "openarbiter-seal.svg", "openarbiter-seal-dark.svg"].map((f) => [at(`arbiter/public/ui/${f}`), f])),
+  },
+  {
+    theme: "oja", styles: "pages/oja.css", sources: ["index.html", "vendor.html", "site.js", "js/app.js", "js/vendor.js"].map((f) => at(`sites/oja/${f}`)),
+    css: at("sites/oja/styles.css"), chat: at("sites/oja/assistant.css"), fonts: at("sites/oja/fonts"),
+    brand: { [at("sites/oja/brand/openarbiter-seal.svg")]: "openarbiter-seal.svg" },
   },
 ];
 
@@ -39,6 +44,7 @@ function outputs(target) {
   const faces = [...theme.matchAll(/url\("fonts\/([\w-]+)\.woff2"\)/g)].map((m) => m[1]);
   return [
     [target.css, Buffer.from(compile(target))],
+    ...(target.chat ? [[target.chat, readFileSync(join(DESIGN, "chat.css"))]] : []),
     ...faces.flatMap((f) => [`${f}.woff2`, fonts[f].licence_file]).map((f) => [join(target.fonts, f), readFileSync(join(DESIGN, "fonts", f))]),
     ...Object.entries(target.brand ?? {}).map(([to, from]) => [to, readFileSync(join(REPO, "brand", basename(from)))]),
   ];
