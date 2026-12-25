@@ -13,6 +13,7 @@ import { PRESENTATION_CSS } from "../runtime/cruse-render.js";
 import { API_KEY_PROVIDERS } from "../runtime/ui.js";
 import { OtariConnect } from "../runtime/otari-connect.js";
 import { OpenRouterConnect } from "../runtime/openrouter-connect.js";
+import { buildStyles } from "number-flow/csp";
 import { DEFAULT_ARBITER_URL } from "../js/config.js";
 
 const SITE = new URL("../", import.meta.url);
@@ -45,6 +46,9 @@ export function runtimeStyleHash() {
   return `'sha256-${createHash("sha256").update(css, "utf8").digest("base64")}'`;
 }
 
+/** The one stylesheet that NumberFlow's element puts in itself, from the pinned package (js/number-flow.js is built from it). */
+export const numberFlowStyleHash = () => `'sha256-${createHash("sha256").update(buildStyles("")[2], "utf8").digest("base64")}'`;
+
 const PAGES = ["/", "/index.html", "/vendor", "/vendor.html"];
 const rules = () => parseHeaders(read("_headers"));
 
@@ -65,7 +69,8 @@ test("the page CSP is strict for scripts and locked down elsewhere", () => {
   assert.deepEqual(d["frame-src"], ["'none'"], "no partner sites are linked (peer_policy closed)");
   assert.deepEqual(d["form-action"], ["'self'"]);
   assert.deepEqual(d["worker-src"], ["'self'"]);
-  assert.deepEqual(d["style-src-elem"].sort(), ["'self'", runtimeStyleHash()].sort(), "stylesheets plus the runtime's <style> by hash");
+  assert.deepEqual(d["style-src-elem"].sort(), ["'self'", runtimeStyleHash(), numberFlowStyleHash()].sort(), "stylesheets, plus the runtime's <style> and NumberFlow's by hash (owner, 2026-12-25)");
+  assert.equal(numberFlowStyleHash(), "'sha256-HR6/MuuYfB8aijiNP5MPm3YOR8WqVmL7UkE3Q8OslTs='", "not the hash that the owner approved");
   assert.deepEqual(d["style-src-attr"], ["'unsafe-inline'"]);
   assert.deepEqual(d["font-src"], ["'self'"], "the two fonts are this site's own files (owner, 2026-12-25)");
   for (const name of ["script-src", "style-src-elem", "font-src", "connect-src"]) {

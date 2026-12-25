@@ -1,0 +1,88 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-tncyG0
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_df9I1uUt3JeGCGi3 created (3 sealed listings)
+Okapemi Provisions: ven_kJW-1DHeN1V0KY56 created (4 sealed listings)
+Zuvaleko Grains: ven_clIAYgWo4aONedXT created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_df9I1uUt3JeGCGi3 unchanged (3 sealed listings)
+Okapemi Provisions: ven_kJW-1DHeN1V0KY56 unchanged (4 sealed listings)
+Zuvaleko Grains: ven_clIAYgWo4aONedXT unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== oja ===
+  NOTICED  chromium: the policy doesn't allow the page's own fonts: fonts: ['Bricolage Grotesque error', 'Inter error']
+  NOTICED  chromium: the demo banner scrolls out of view: market, 1280 px: the demo banner is out of view, scrolled to document.documentElement.scrollHeight / 2
+  NOTICED  chromium: secondary text is too pale in light mode: the market, light, 1280 px: ['color-contrast: a[href$="#catalog"],nav > a[href$="#haggle"],nav > a[href$="#assistant"]']
+  NOTICED  chromium: the chat keeps white bubbles in dark mode: the answer, dark, 1280 px: ['color-contrast: .bot.ns-msg:nth-child(1),.ns-table-scroll > table > tbody > tr:nth-child(1) > td:nth-child(1),.ns-table-scroll > table > tbody > tr:nth-child(1) > td:nth-child(2)']
+  NOTICED  chromium: the confirm box keeps a white background in dark mode: the confirm box, dark, 390 px: ['color-contrast: #confirm-title,form[method="dialog"] > p,dt:nth-child(1)']
+  NOTICED  chromium: the confirm box is wider than a phone: the confirm box, dark, 390 px: {'x': 0, 'y': 163, 'width': 640, 'height': 518} doesn't fit {'width': 390, 'height': 844}
+  NOTICED  chromium: a field has no label: the market, light, 1280 px: ['label: #v-id']
+  NOTICED  chromium: focus can't be seen: market, 1280 px: no visible focus on #main
+  NOTICED  chromium: the banner covers the skip link: market, 390 px: focus is on #main, which is out of view or covered (top 12, bottom 54 of 844, under it P.demo-banner, page at 0)
+  NOTICED  chromium: the keyboard can't reach a button: market, 1280 px: Tab reached 40 of 41, the last was vendor.html
+  NOTICED  chromium: the policy doesn't allow the counter's own style: the price counts: policy violations: ['style-src-elem inline']
+  NOTICED  chromium: the moving number is read out: a screen reader hears the moving number
+  NOTICED  chromium: the price counts again at every redraw: 3 counts for two negotiations
+  NOTICED  chromium: the plain price shows beside the moving one: both prices show at once
+  NOTICED  chromium: the price counts for a visitor who asked for less motion: a price counts for a visitor who asked for less motion
+  NOTICED  chromium: scrolling glides for everyone: the market: scrolling glides
+  NOTICED  chromium: the cards don't shrink on a small phone: market, 320 px, text at 100%: scrolls sideways by 4px
+  NOTICED  chromium: the seller's table can't scroll inside itself: the seller page, light, 390 px, signed in: scrolls sideways by 154px
+  NOTICED  chromium: the badge leads somewhere else: light: the badge leads to https://example.com/
+  NOTICED  chromium: the badge is dark in dark mode: dark: the badge isn't white
+OJA DESIGN CONTROLS OK, chromium: 20 of 20
+  NOTICED  webkit: the policy doesn't allow the page's own fonts: fonts: ['Bricolage Grotesque unloaded', 'Inter unloaded']
+  NOTICED  webkit: the demo banner scrolls out of view: market, 1280 px: the demo banner is out of view, scrolled to document.documentElement.scrollHeight / 2
+  NOTICED  webkit: secondary text is too pale in light mode: the market, light, 1280 px: ['color-contrast: a[href$="#catalog"],nav > a[href$="#haggle"],nav > a[href$="#assistant"]']
+  NOTICED  webkit: the chat keeps white bubbles in dark mode: the answer, dark, 1280 px: ['color-contrast: .bot.ns-msg:nth-child(1),.ns-table-scroll > table > tbody > tr:nth-child(1) > td:nth-child(1),.ns-table-scroll > table > tbody > tr:nth-child(1) > td:nth-child(2)']
+  NOTICED  webkit: the confirm box keeps a white background in dark mode: the confirm box, dark, 390 px: ['color-contrast: #confirm-title,form[method="dialog"] > p,dt:nth-child(1)']
+  NOTICED  webkit: the confirm box is wider than a phone: the confirm box, dark, 390 px: {'x': 0, 'y': 163, 'width': 640, 'height': 518} doesn't fit {'width': 390, 'height': 844}
+  NOTICED  webkit: a field has no label: the market, light, 1280 px: ['label: #v-id']
+  NOTICED  webkit: focus can't be seen: market, 1280 px: no visible focus on #main
+  NOTICED  webkit: the banner covers the skip link: market, 390 px: focus is on #main, which is out of view or covered (top 12, bottom 54 of 844, under it P.demo-banner, page at 0)
+  NOTICED  webkit: the keyboard can't reach a button: market, 1280 px: Tab reached 40 of 41, the last was vendor.html
+  NOTICED  webkit: the policy doesn't allow the counter's own style: the price counts: policy violations: ['style-src-elem inline']
+  NOTICED  webkit: the moving number is read out: a screen reader hears the moving number
+  NOTICED  webkit: the price counts again at every redraw: 3 counts for two negotiations
+  NOTICED  webkit: the plain price shows beside the moving one: both prices show at once
+  NOTICED  webkit: the price counts for a visitor who asked for less motion: a price counts for a visitor who asked for less motion
+  NOTICED  webkit: scrolling glides for everyone: the market: scrolling glides
+  NOTICED  webkit: the cards don't shrink on a small phone: market, 320 px, text at 100%: scrolls sideways by 4px
+  NOTICED  webkit: the seller's table can't scroll inside itself: the seller page, light, 390 px, signed in: scrolls sideways by 147px
+  NOTICED  webkit: the badge leads somewhere else: light: the badge leads to https://example.com/
+  NOTICED  webkit: the badge is dark in dark mode: dark: the badge isn't white
+OJA DESIGN CONTROLS OK, webkit: 20 of 20
+  NOTICED  firefox: the policy doesn't allow the page's own fonts: fonts: ['Bricolage Grotesque error', 'Inter error']
+  NOTICED  firefox: the demo banner scrolls out of view: market, 1280 px: the demo banner is out of view, scrolled to document.documentElement.scrollHeight / 2
+  NOTICED  firefox: secondary text is too pale in light mode: the market, light, 1280 px: ['color-contrast: a[href$="#catalog"],nav > a[href$="#haggle"],nav > a[href$="#assistant"]']
+  NOTICED  firefox: the chat keeps white bubbles in dark mode: the answer, dark, 1280 px: ['color-contrast: .bot.ns-msg:nth-child(1),.ns-table-scroll > table > tbody > tr:nth-child(1) > td:nth-child(1),.ns-table-scroll > table > tbody > tr:nth-child(1) > td:nth-child(2)']
+  NOTICED  firefox: the confirm box keeps a white background in dark mode: the confirm box, dark, 390 px: ['color-contrast: #confirm-title,form[method="dialog"] > p,dt:nth-child(1)']
+  NOTICED  firefox: the confirm box is wider than a phone: the confirm box, dark, 390 px: {'x': 0, 'y': 163, 'width': 640, 'height': 518} doesn't fit {'width': 390, 'height': 844}
+  NOTICED  firefox: a field has no label: the market, light, 1280 px: ['label: #v-id']
+  NOTICED  firefox: focus can't be seen: market, 1280 px: no visible focus on #main
+  NOTICED  firefox: the banner covers the skip link: market, 390 px: focus is on #main, which is out of view or covered (top 12, bottom 54 of 844, under it P.demo-banner, page at 0)
+  NOTICED  firefox: the keyboard can't reach a button: market, 1280 px: Tab reached 40 of 41, the last was vendor.html
+  NOTICED  firefox: the policy doesn't allow the counter's own style: the price counts: policy violations: ['style-src-elem inline']
+  NOTICED  firefox: the moving number is read out: a screen reader hears the moving number
+  NOTICED  firefox: the price counts again at every redraw: 3 counts for two negotiations
+  NOTICED  firefox: the plain price shows beside the moving one: both prices show at once
+  NOTICED  firefox: the price counts for a visitor who asked for less motion: a price counts for a visitor who asked for less motion
+  NOTICED  firefox: scrolling glides for everyone: the market: scrolling glides
+  NOTICED  firefox: the cards don't shrink on a small phone: market, 320 px, text at 100%: scrolls sideways by 4px
+  NOTICED  firefox: the seller's table can't scroll inside itself: the seller page, light, 390 px, signed in: scrolls sideways by 147px
+  NOTICED  firefox: the badge leads somewhere else: light: the badge leads to https://example.com/
+  NOTICED  firefox: the badge is dark in dark mode: dark: the badge isn't white
+OJA DESIGN CONTROLS OK, firefox: 20 of 20
+  NOTICED  nothing is compressed: oja /: 170.1 of 95 KB own files, 386.5 KB chat runtime, 0.7 KB data, 52 requests; main content 1.11 s, usable 2.18 s: 170.1 KB of own files, over the budget of 95 KB
+  NOTICED  nothing is compressed: oja /vendor.html: 85.4 of 70 KB own files, 0.3 KB data, 8 requests; main content 0.90 s, usable 1.65 s: 85.4 KB of own files, over the budget of 70 KB
+  NOTICED  a far slower network: oja /: 91.0 of 95 KB own files, 129.1 KB chat runtime, 0.7 KB data, 52 requests; main content 3.77 s, usable 9.30 s: largest content drawn after 3.8 s, over 2.5 s; usable after 9.3 s, over 5.0 s
+  NOTICED  a far slower network: oja /vendor.html: 61.1 of 70 KB own files, 0.3 KB data, 8 requests; main content 2.91 s, usable 5.20 s: largest content drawn after 2.9 s, over 2.5 s; usable after 5.2 s, over 5.0 s
+LOAD CONTROLS OK
+
+harness results: {"seed":true,"oja":true}
+exit: 0
