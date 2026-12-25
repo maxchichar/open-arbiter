@@ -1,0 +1,7 @@
+ok  plain title and unit: 400 invalid: floor_cents cannot exceed ask_cents
+ok  line break in the title: 400 invalid: floor_cents cannot exceed ask_cents; title must be plain text: no links, line breaks or invisible characters
+ok  zero-width space in the title: 400 invalid: floor_cents cannot exceed ask_cents; title must be plain text: no links, line breaks or invisible characters
+ok  link in the title: 400 invalid: floor_cents cannot exceed ask_cents; title must be plain text: no links, line breaks or invisible characters
+ok  line break in the unit: 400 invalid: floor_cents cannot exceed ask_cents; unit must be plain text: no links, line breaks or invisible characters
+TITLE RULE IN FORCE (nothing was written)
+exit: 0

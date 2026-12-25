@@ -1,4 +1,8 @@
-# Staging: the arbiter's plain-text rule for titles and units (NOT run; for the owner's approval)
+# Staging: the arbiter's plain-text rule for titles and units (run and passed, 25 Dec 2026)
+
+**Result:** approved by the owner and run 12:31 to 12:35 UTC from `C` = `eb4fec758dc35c2b33754c0843fe27db3c50a30e`. Every step as expected; no undo. Staging runs Worker `fe206787-ac19-4df0-a748-19d6402778f2`. `n` = 174, then 190. Before R0, every stored title and unit on staging and production was checked against the rule: all 20 pass.
+
+**One retry:** the first R5 stopped before uploading, because wrangler couldn't reach Cloudflare's sign-in server (`R5-attempt1.txt`). `/health` still showed the old Worker, so R5 was repeated as listed. Evidence: `evidence/title-rules-staging-2026-12-25/`.
 
 **What ships:** the arbiter (Worker `open-arbiter-staging`) only. **What doesn't:** no migration, seed, listing, secret, key or KV change; no Oja or storefront deploy; nothing on production.
 

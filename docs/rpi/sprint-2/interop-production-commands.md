@@ -1,6 +1,8 @@
 # Production: the spec §6 interoperability check, read-only (for approval)
 
-**Status: not run.** It needs the owner's approval (question I-3 allowed the check, from a short approved list).
+**Status: run and passed, 25 Dec 2026, 12:33 to 12:45 UTC**, approved by the owner. Chrome 13 of 13, Firefox 13 of 13. The same Worker (`4f4c8fb8…`, git `f4049b1`) before and after. A full verify afterwards, read with the admin token and not on this list, still counted 38 events, so nothing was written.
+
+**One retry:** the first I1 failed on this machine, before any request to the sites, because the fresh worktree had no installed packages (`I1-attempt1.txt`). Evidence: `evidence/interop-production-2026-12-25/`.
 
 **What it does:** opens the production storefront in Chrome, then Firefox, on this machine, 14 cases each. One file per case is altered **inside that browser**. The model is scripted, so there's no key, no model call and no cost.
 
