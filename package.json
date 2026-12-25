@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "prepare": "git config core.hooksPath .githooks || true",
-    "test": "node --no-warnings --test arbiter/test/*.test.mjs sites/oja/tests/*.test.mjs sites/tundolari/tests/*.test.mjs",
+    "test": "node --no-warnings --test arbiter/test/*.test.mjs sites/oja/tests/*.test.mjs sites/tundolari/tests/*.test.mjs design/tests/*.test.mjs",
     "dev:arbiter": "cd arbiter && wrangler dev --local",
     "seed": "node arbiter/scripts/seed.mjs",
     "e2e": "node arbiter/scripts/e2e.mjs",
@@ -13,6 +13,7 @@
     "deploy:arbiter": "node arbiter/scripts/deploy.mjs",
     "migrate:arbiter": "node arbiter/scripts/migrate.mjs",
     "deploy:oja": "node scripts/deploy-oja.mjs",
+    "design": "node design/build.mjs",
     "build:oja": "node scripts/build-oja.mjs",
     "build:tundolari": "node scripts/build-tundolari.mjs",
     "deploy:tundolari": "node scripts/deploy-tundolari.mjs",
@@ -23,6 +24,8 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5",
     "wrangler": "^4.166.0"
   },
   "type": "module",

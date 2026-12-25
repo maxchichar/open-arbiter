@@ -1,0 +1,173 @@
+// The design system (docs/rpi/design-overhaul/plan.md): tokens, component styles and fonts shared by the
+// arbiter's page and the two sites. These tests hold what the plan promised: every colour pair is readable
+// (WCAG AA) in light and dark, the fonts carry ₦ and Nigerian letters, the built CSS loads nothing from
+// elsewhere and stays in budget, and purple belongs to OpenArbiter alone.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { brotliCompressSync, brotliDecompressSync } from "node:zlib";
+import { TOKENS, MODES, readTheme, contrast, pairs } from "../tokens.mjs";
+import { compile, check, build, TARGETS } from "../build.mjs";
+
+const DESIGN = new URL("../", import.meta.url);
+const read = (p) => readFileSync(new URL(p, DESIGN), "utf8");
+const THEMES = readdirSync(new URL("themes/", DESIGN)).filter((f) => f.endsWith(".css")).map((f) => f.slice(0, -4));
+const BRAND = readFileSync(new URL("../../brand/README.md", import.meta.url), "utf8");
+const KB = 1024;
+
+test("the arbiter has a theme, and every theme gives every token a value in light and in dark", () => {
+  assert.ok(THEMES.includes("arbiter"));
+  for (const name of THEMES) for (const mode of MODES) {
+    const t = readTheme(name)[mode];
+    assert.deepEqual(Object.keys(t).sort(), [...TOKENS].sort(), `${name}, ${mode}`);
+    for (const [k, v] of Object.entries(t)) assert.match(v, /^#[0-9a-f]{6}$/, `${name}, ${mode}: ${k}`);
+  }
+});
+
+test("contrast: the formula gives the known values", () => {
+  assert.equal(contrast("#000000", "#ffffff").toFixed(1), "21.0");
+  assert.equal(contrast("#ffffff", "#ffffff").toFixed(1), "1.0");
+  assert.equal(contrast("#777777", "#ffffff").toFixed(2), "4.48"); // the usual example of a grey that just fails AA
+});
+
+test("every text pair has at least 4.5:1 and every edge at least 3:1, in every theme and mode", () => {
+  for (const name of THEMES) for (const mode of MODES) {
+    const t = readTheme(name)[mode];
+    for (const { front, back, min } of pairs()) {
+      const c = contrast(t[front], t[back]);
+      assert.ok(c >= min, `${name}, ${mode}: ${front} on ${back} is ${c.toFixed(2)}:1 and needs ${min}:1`);
+    }
+  }
+});
+
+test("the list of pairs is complete: every token but the decorative border is in it", () => {
+  assert.equal(pairs().length, 52, "a pair was added or dropped: change this number only on purpose");
+  assert.deepEqual(TOKENS.filter((t) => !pairs().some((p) => p.front === t || p.back === t)), ["border"]);
+});
+
+test("the arbiter's theme uses the brand's own purples, black and white", () => {
+  const { light, dark } = readTheme("arbiter");
+  const want = { "light primary": [light.primary, "#6D28D9"], "light primary-hover": [light["primary-hover"], "#5B21B6"], "light link": [light.link, "#5B21B6"], "light band": [light.band, "#4C1D95"], "light foreground": [light.foreground, "#0A0A0A"], "light background": [light.background, "#FFFFFF"], "dark background": [dark.background, "#0A0A0A"], "dark primary": [dark.primary, "#6D28D9"] };
+  for (const [what, [got, hex]] of Object.entries(want)) {
+    assert.equal(got, hex.toLowerCase(), what);
+    assert.ok(BRAND.includes(hex), `${hex} is not in brand/README.md`);
+  }
+});
+
+test("purple is OpenArbiter's alone: no other theme has a purple", () => {
+  const hue = (hex) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255), max = Math.max(r, g, b), d = max - Math.min(r, g, b);
+    if (d < 0.08) return null; // a grey
+    return 60 * (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4);
+  };
+  assert.ok(hue("#6d28d9") > 250 && hue("#6d28d9") < 300);
+  for (const name of THEMES.filter((n) => n !== "arbiter")) for (const mode of MODES) for (const [k, v] of Object.entries(readTheme(name)[mode])) {
+    const h = hue(v);
+    assert.ok(h === null || h < 240 || h > 320, `${name}, ${mode}: ${k} ${v} is a purple`);
+  }
+});
+
+/** The characters a WOFF2 file maps, read from its cmap table (formats 4 and 12). */
+function characters(file) {
+  const b = readFileSync(file);
+  assert.equal(b.toString("latin1", 0, 4), "wOF2");
+  const KNOWN = ["cmap", "head", "hhea", "hmtx", "maxp", "name", "OS/2", "post", "cvt ", "fpgm", "glyf", "loca", "prep"];
+  const count = b.readUInt16BE(12);
+  let at = 48, offset = 0, found = null;
+  const base128 = () => { let v = 0; for (;;) { const x = b[at++]; v = v * 128 + (x & 127); if (!(x & 128)) return v; } };
+  for (let i = 0; i < count; i++) {
+    const flags = b[at++], known = flags & 63;
+    let tag = KNOWN[known];
+    if (known === 63) { tag = b.toString("latin1", at, at + 4); at += 4; }
+    let length = base128();
+    const version = flags >> 6, transformed = tag === "glyf" || tag === "loca" ? version !== 3 : version !== 0;
+    if (transformed) length = base128();
+    if (tag === "cmap") found = [offset, length];
+    offset += length;
+  }
+  const data = brotliDecompressSync(b.subarray(at, at + b.readUInt32BE(20)));
+  const cmap = data.subarray(found[0], found[0] + found[1]), set = new Set();
+  for (let i = 0; i < cmap.readUInt16BE(2); i++) {
+    const t = cmap.subarray(cmap.readUInt32BE(4 + i * 8 + 4)), format = t.readUInt16BE(0);
+    if (format === 4) {
+      const n = t.readUInt16BE(6) / 2;
+      for (let s = 0; s < n; s++) for (let c = t.readUInt16BE(16 + n * 2 + s * 2); c <= t.readUInt16BE(14 + s * 2) && c !== 0xffff; c++) set.add(c);
+    } else if (format === 12) {
+      for (let g = 0; g < t.readUInt32BE(12); g++) for (let c = t.readUInt32BE(16 + g * 12); c <= t.readUInt32BE(20 + g * 12); c++) set.add(c);
+    }
+  }
+  return set;
+}
+
+const facesOf = (name) => [...read(`themes/${name}.css`).matchAll(/url\("fonts\/([\w-]+)\.woff2"\)/g)].map((m) => m[1]);
+
+test("each theme's fonts: two files, 52 KB at most, with a licence, ₦ and the letters of Nigerian names", () => {
+  const sources = JSON.parse(read("fonts/sources.json"));
+  for (const name of THEMES) {
+    const faces = facesOf(name);
+    assert.equal(faces.length, 2, `${name} loads ${faces.length} font files`);
+    const files = faces.map((f) => new URL(`fonts/${f}.woff2`, DESIGN));
+    const size = files.reduce((n, f) => n + readFileSync(f).length, 0);
+    assert.ok(size <= 52 * KB, `${name}: ${(size / KB).toFixed(1)} KB of fonts`);
+    const sets = files.map(characters);
+    for (const c of "0123456789AZaz₦€$.,-–’“”…→") assert.ok(sets.some((s) => s.has(c.codePointAt(0))), `${name}: no font has ${c}`);
+    for (const c of "₦0123456789,.") for (const [i, s] of sets.entries()) assert.ok(s.has(c.codePointAt(0)), `${faces[i]} has no ${c}: a price would mix two fonts`);
+    for (const c of "ẸẹỌọṢṣỊịỤụṄṅ") assert.ok(sets.some((s) => s.has(c.codePointAt(0))), `${name}: no font has ${c}`);
+    for (const f of faces) {
+      const s = sources.fonts[f];
+      assert.ok(s, `${f} is not in sources.json`);
+      assert.equal(s.licence, "OFL-1.1");
+      assert.match(read(`fonts/${s.licence_file}`), /SIL OPEN FONT LICENSE Version 1\.1/i);
+      assert.equal(createHash("sha256").update(readFileSync(new URL(`fonts/${f}.woff2`, DESIGN))).digest("hex"), s.sha256, `${f}.woff2 is not the file sources.json describes`);
+    }
+  }
+  assert.match(sources.repository, /^https:\/\/github\.com\/google\/fonts$/);
+  assert.match(sources.commit, /^[0-9a-f]{40}$/);
+});
+
+test("the built CSS loads only the theme's own font files, has dark mode, and is at most 8 KB compressed", async () => {
+  const work = mkdtempSync(join(tmpdir(), "design-"));
+  try {
+    writeFileSync(join(work, "page.html"), '<main class="wrap"><h1>Hello</h1><a class="btn btn-outline">Go</a><form class="card"><label>A <input></label></form><p class="lead mt-6">x</p></main>');
+    for (const name of THEMES) {
+      const css = compile({ theme: name, sources: [join(work, "page.html")] });
+      assert.ok(css === compile({ theme: name, sources: [join(work, "page.html")] }), "two builds differ");
+      assert.deepEqual([...css.matchAll(/url\(([^)]*)\)/g)].map((m) => m[1].replace(/["']/g, "")).sort(), facesOf(name).map((f) => `fonts/${f}.woff2`).sort());
+      assert.match(css, /^\/\*! tailwindcss v[\d.]+ \| MIT License/, "Tailwind's licence notice is gone");
+      const rules = css.replace(/\/\*[\s\S]*?\*\//g, "");
+      assert.deepEqual(rules.match(/@import|https?:|\/\/|@source|expression\(/g), null);
+      for (const want of [/prefers-color-scheme:\s*dark/, /\.btn-outline/, /font-display:\s*swap/]) assert.ok(want.test(rules), `${name}: no ${want}`);
+      const size = brotliCompressSync(css).length;
+      assert.ok(size <= 8 * KB, `${name}: ${(size / KB).toFixed(1)} KB of CSS`);
+    }
+  } finally { rmSync(work, { recursive: true }); }
+});
+
+test("motion: nothing scrolls smoothly or animates for a visitor who asked for less", () => {
+  for (const f of ["components.css", "theme.css"]) {
+    const css = read(f).replace(/\/\*[\s\S]*?\*\//g, "");
+    const outside = css.replace(/@media \(prefers-reduced-motion: no-preference\) \{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}/g, "");
+    assert.doesNotMatch(outside, /scroll-behavior|animation|@apply[^;]*animate-/, f);
+  }
+});
+
+test("the committed files are what the sources build, and check() notices when they aren't", () => {
+  assert.deepEqual(check(TARGETS), []);
+  const work = mkdtempSync(join(tmpdir(), "design-"));
+  try {
+    mkdirSync(join(work, "site"));
+    writeFileSync(join(work, "site", "index.html"), '<p class="wrap mt-6">x</p>');
+    const target = [{ theme: "arbiter", sources: [join(work, "site", "index.html")], css: join(work, "site", "page.css"), fonts: join(work, "site", "fonts"), brand: { [join(work, "site", "favicon.svg")]: "favicon.svg" } }];
+    assert.equal(check(target).length, 6, "css, two fonts, two licences and a brand file are missing");
+    build(target);
+    assert.deepEqual(check(target), []);
+    assert.ok(existsSync(join(work, "site", "fonts", "Inter.woff2")));
+    writeFileSync(join(work, "site", "index.html"), '<p class="wrap mt-12">x</p>');
+    assert.deepEqual(check(target), [join(work, "site", "page.css")]);
+    writeFileSync(join(work, "site", "favicon.svg"), "<svg/>");
+    assert.equal(check(target).length, 2);
+  } finally { rmSync(work, { recursive: true }); }
+});

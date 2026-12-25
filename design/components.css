@@ -1,0 +1,44 @@
+/* Shared by the arbiter's page and the two sites. Everything is in a cascade layer, so the chat runtime's own
+   stylesheet, which is in none, always wins over it. */
+@layer base {
+  html { scroll-padding-top: 3.5rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-background text-foreground font-sans text-base leading-relaxed antialiased; }
+  h1, h2, h3 { @apply font-display font-semibold tracking-(--tracking-heading) text-balance; }
+  h1 { @apply text-[clamp(2.25rem,6.2vw,4rem)] leading-[1.04] font-bold; }
+  h2 { @apply text-[clamp(1.6rem,3.4vw,2.25rem)] leading-tight; }
+  h3 { @apply text-lg leading-snug; }
+  a { @apply text-link underline underline-offset-4 decoration-1 hover:decoration-2; }
+  code, pre { @apply font-mono text-[.875em]; overflow-wrap: anywhere; }
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+  ::selection { background: var(--primary); color: var(--primary-foreground); }
+  @media (min-width: 40rem) { html { scroll-padding-top: 7.5rem; } }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+}
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1120px] px-5 sm:px-8; }
+  .skip { @apply absolute left-4 -top-24 z-50 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:top-3; }
+  .demo-banner { @apply bg-band max-sm:sticky max-sm:top-0 max-sm:z-50 px-4 py-1.5 text-center text-sm font-semibold text-band-foreground; }
+  .top { @apply max-sm:contents border-b border-border bg-background sm:sticky sm:top-0 sm:z-40; } /* on a phone only the banner stays in view */
+  .bar { @apply flex min-h-16 flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2; }
+  .brand { @apply inline-flex items-center gap-2.5 font-display text-xl font-bold tracking-(--tracking-heading) text-foreground no-underline; }
+  .top nav { @apply -mx-2 flex flex-wrap; }
+  .top nav a { @apply inline-flex min-h-9 items-center rounded-md px-2 sm:px-3 text-sm font-medium text-muted-foreground no-underline transition-colors hover:bg-sunken hover:text-foreground; }
+  .lead { @apply text-lg text-muted-foreground max-w-[60ch] text-pretty; }
+  .muted { @apply text-muted-foreground; } .small { @apply text-sm; }
+  /* From shadcn/ui (MIT): button, card, input, badge and table, on this system's tokens. */
+  .btn, .card button[type=submit], .card > button, .item-card button, .offers button, .assistant-review button, body > dialog button { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-5 text-[.95rem] font-semibold text-primary-foreground no-underline transition-colors hover:bg-primary-hover disabled:cursor-progress disabled:opacity-60; }
+  .btn-outline, .item-card button.ghost, .assistant-review button.assistant-decline { @apply border border-input bg-transparent text-foreground hover:bg-sunken; }
+  .card { @apply rounded-lg border border-border bg-card p-6; }
+  label { @apply block text-sm font-semibold; }
+  .wrap input, .wrap select, .wrap textarea { @apply mt-1.5 block w-full min-h-11 rounded-md border border-input bg-background px-3 py-2 text-base font-normal text-foreground placeholder:text-muted-foreground; }
+  .row { @apply grid grid-cols-2 gap-4; }
+  .badge { @apply inline-flex items-center rounded-full border border-border bg-sunken px-2.5 py-0.5 text-xs font-semibold text-foreground whitespace-nowrap; }
+  .badge.settled { @apply border-transparent bg-success-tint text-success; } .badge.no_agreement { @apply border-transparent bg-destructive-tint text-destructive; } .badge.offers_ready, .badge.agreement { @apply border-transparent bg-accent text-accent-foreground; }
+  table { @apply w-full border-collapse text-[.95rem]; }
+  thead th { @apply border-b border-border pb-2 pr-3 text-left align-bottom text-xs font-medium text-muted-foreground last:pr-0; }
+  td, tbody th { @apply border-b border-border py-2.5 pr-3 text-left align-top font-normal last:pr-0; } tbody tr:last-child > * { @apply border-b-0; }
+  .num { @apply text-right tabular-nums whitespace-nowrap; } thead th.num { @apply text-right; }
+  .error, .bad { @apply font-medium text-destructive; } .good, .save { @apply font-medium text-success; }
+  .flash { @apply mt-3 min-h-6 font-medium text-success; } .flash.error { @apply text-destructive; }
+  .foot { @apply mt-24 border-t border-border py-10 text-sm text-muted-foreground; }
+}

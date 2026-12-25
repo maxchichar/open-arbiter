@@ -1,0 +1,53 @@
+{
+  "repository": "https://github.com/google/fonts",
+  "commit": "ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9",
+  "fonttools": "4.69.1",
+  "fonts": {
+    "Inter": {
+      "source": "ofl/inter/Inter[opsz,wght].ttf",
+      "source_sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+      "licence": "OFL-1.1",
+      "licence_file": "Inter-OFL.txt",
+      "axes": {
+        "opsz": 14,
+        "wght": [
+          400,
+          700
+        ]
+      },
+      "features": [
+        "kern",
+        "liga",
+        "calt",
+        "ccmp",
+        "locl",
+        "mark",
+        "mkmk",
+        "tnum",
+        "case"
+      ],
+      "sha256": "9f562842287dc8caffec55239eb85836f1e7bcdc46f415c85e7fb16e145790fb"
+    },
+    "SpaceGrotesk": {
+      "source": "ofl/spacegrotesk/SpaceGrotesk[wght].ttf",
+      "source_sha256": "acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72",
+      "licence": "OFL-1.1",
+      "licence_file": "SpaceGrotesk-OFL.txt",
+      "axes": {
+        "wght": [
+          500,
+          700
+        ]
+      },
+      "features": [
+        "kern",
+        "ccmp",
+        "locl",
+        "mark",
+        "mkmk",
+        "tnum"
+      ],
+      "sha256": "9e4d8825f3a685722edd16ab86cea8772919a0bdee8891c3bdffe5fa712ffab6"
+    }
+  }
+}

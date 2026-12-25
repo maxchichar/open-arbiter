@@ -1,0 +1,62 @@
+/* OpenArbiter: the arbiter's public page. brand/README.md is the source of truth for the purples, black,
+   white and the two typefaces. Purple belongs to this theme alone. */
+@font-face { font-family: "Inter"; src: url("fonts/Inter.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("fonts/SpaceGrotesk.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --face-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --face-text: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tracking-heading: -.02em;
+  --background: #ffffff;
+  --surface: #fafafa;
+  --card: #ffffff;
+  --sunken: #f4f4f5;
+  --foreground: #0a0a0a;
+  --muted-foreground: #525252;
+  --border: #e4e4e7;
+  --input: #8a8a8f;
+  --primary: #6d28d9;
+  --primary-hover: #5b21b6;
+  --primary-foreground: #ffffff;
+  --link: #5b21b6;
+  --accent: #f5f3ff;
+  --accent-foreground: #4c1d95;
+  --ring: #6d28d9;
+  --mark: #6d28d9;
+  --success: #166534;
+  --success-tint: #f0fdf4;
+  --warning: #92400e;
+  --warning-tint: #fffbeb;
+  --destructive: #b91c1c;
+  --destructive-tint: #fef2f2;
+  --band: #4c1d95;
+  --band-foreground: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --surface: #111113;
+    --card: #18181b;
+    --sunken: #1f1f23;
+    --foreground: #fafafa;
+    --muted-foreground: #a8a8b0;
+    --border: #2c2c31;
+    --input: #75757d;
+    --primary: #6d28d9;
+    --primary-hover: #7c3aed;
+    --primary-foreground: #ffffff;
+    --link: #c4b5fd;
+    --accent: #1e1433;
+    --accent-foreground: #ddd6fe;
+    --ring: #a78bfa;
+    --mark: #a78bfa;
+    --success: #86efac;
+    --success-tint: #0c2417;
+    --warning: #fcd34d;
+    --warning-tint: #2a1e06;
+    --destructive: #fca5a5;
+    --destructive-tint: #2e1012;
+    --band: #4c1d95;
+    --band-foreground: #ffffff;
+  }
+}
