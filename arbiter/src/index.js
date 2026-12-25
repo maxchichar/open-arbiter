@@ -6,6 +6,7 @@ import { sha256Hex } from "./crypto.js";
 import { requestIdFor, routeOf, errorFingerprint, logLine } from "./log.js";
 import { adminVerify, publicCheckpoint, runAuditCron, acknowledgeRewind } from "./audit.js";
 import { invalidateHealth, health, verifyKeysOf, signingJwkOf } from "./health.js";
+import { page, wantsPage } from "./page.js";
 import { enforceIpLimit, ipHash, ipLimit, mandateCap, MCP_BATCH_MAX } from "./quota.js";
 const WRITE_TOOLS = new Set(["negotiate", "accept_offer"]);
 import { CATALOG_PAGE_MAX } from "./core.js";
@@ -103,6 +104,11 @@ async function route(req, env, rec) {
     const path = url.pathname.replace(/\/+$/, "") || "/";
     // Before the Arbiter is built: /health reports a bad key secret instead of failing on it.
     if (req.method === "GET" && path === "/health") return json(await health(env.DB, env), 200, { "cache-control": "no-store" });
+    // The public page, for browsers only; a program reads the JSON below, as always.
+    if ((req.method === "GET" || req.method === "HEAD") && path === "/" && wantsPage(req.headers.get("accept"))) {
+      const shown = await page(req, env);
+      if (shown) return shown;
+    }
     const arb = arbiterFor(env);
       // ---- discovery ----
       if (req.method === "GET" && path === "/") {
@@ -115,7 +121,7 @@ async function route(req, env, rec) {
           },
           tools: TOOLS.map((t) => t.name),
           limits: { negotiations_per_item_per_day: mandateCap(env), requests_per_ip_per_minute: ipLimit(env), catalog_page_max: CATALOG_PAGE_MAX },
-        });
+        }, 200, { vary: "Accept" });
       }
       if (req.method === "GET" && path === "/.well-known/jwks.json") return json(await arb.jwks());
 

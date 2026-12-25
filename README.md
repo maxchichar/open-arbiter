@@ -27,7 +27,8 @@ arbiter/                Cloudflare Worker + D1
   src/mcp.js            MCP server (tools: list_catalog, negotiate, accept_offer, get_receipt, verify_receipt)
   src/index.js          REST API + /mcp + /.well-known/jwks.json, CORS
   migrations/           numbered D1 migrations (ADR 0005); lock.json pins their hashes
-  public/ui/verify.js   the receipt verifier: one file for the browser and the offline command
+  src/page.js           the public page at the root (browsers only; programs get JSON)
+  public/ui/            that page's files; verify.js is the receipt verifier, shared with the offline command
   scripts/              seed.mjs (demo sellers), e2e.mjs, keygen.mjs, verify-receipt.mjs (offline)
   test/                 unit tests on node:sqlite
 sites/oja/              the agentic website (static)
@@ -66,6 +67,8 @@ Open `http://127.0.0.1:8080/?arbiter=http://127.0.0.1:8787` (the `?arbiter=` ove
 Linked site: the Tundolari Foodstuff storefront (`sites/tundolari/`, a demo seller) calls Oja's network, `http://127.0.0.1:8080/oja_market`. Serve it on another host name, so the runtime's loopback key cookie does not reach Oja: `node <agentic-web>/skills/agentify-website/scripts/serve_site.mjs sites/tundolari --port 8081 --open-as localhost`, and open `http://localhost:8081/`. Asked for prices, its assistant first shows a card with Oja's name, host and the first 140 characters of the request; nothing reaches Oja unless the visitor allows it, and **Always allow** skips the card for Oja's host until the page is reloaded. The request is told never to hold names, emails, phone numbers or a price limit, but the runtime does not filter it, so the visitor checks it on the card. Oja's network then runs in the storefront's page on the visitor's own key, with only what Oja's bridge shares with that page (the catalogue, and receipt checks for the listed storefront origins), and a call costs more than the card's token estimate. Buying stays on Oja's page. `node arbiter/scripts/worker-harness.mjs --port 8787 crosssite` runs the two-site check in Chrome and Firefox.
 
 CI: `.github/workflows/ci.yml` runs all of the checks below on every push and pull request, without any Cloudflare credential (P1.3). `node arbiter/scripts/worker-harness.mjs --port 8787 browser` runs the browser check the way CI does (needs `AGENTIC_WEB=<clone at the pin>` and `pip install --require-hashes -r sites/oja/tests/requirements.txt`).
+
+The arbiter's own page is at its root, `http://127.0.0.1:8787/` in a browser: what it is, what a deal reveals, a receipt check, the public keys and the latest checkpoint (ADR 0008). A program that reads the same address gets JSON. `node arbiter/scripts/worker-harness.mjs page` checks it in Chrome and Firefox.
 
 Tests: `npm test` (unit, property and page tests; no network). `npm run test:worker` runs seed, e2e and concurrency checks against an isolated `wrangler dev`. The browser check (`sites/oja/tests/browser_check.py`) drives the real page with a scripted LLM (`tests/fake-llm.mjs`), so it needs no key. It applies the page CSP from `_headers` and fails on any CSP violation.
 
@@ -108,7 +111,7 @@ node arbiter/scripts/verify-receipt.mjs receipt.json              # exit 0 valid
 
 `receipt.json` is what `GET /v1/receipts/<id>` or an accepted offer returns: `{ "receipt": …, "signature": …, "key_id": … }`. The command uses no network and has no dependency. By default it trusts the production keys pinned in this repository; `--env staging` uses staging's, and `--keys keys.json` a key set you saved from an arbiter's `/.well-known/jwks.json`. `--json` prints the verdict for a program.
 
-It verifies both receipt versions in all four currencies. "Valid" means that the holder of that key signed exactly this record while the key was in use. It doesn't mean that anyone paid or delivered. The code is one file, `arbiter/public/ui/verify.js`, which also runs in a browser.
+It verifies both receipt versions in all four currencies. "Valid" means that the holder of that key signed exactly this record while the key was in use. It doesn't mean that anyone paid or delivered. The code is one file, `arbiter/public/ui/verify.js`. The arbiter's page runs the same file in your browser, with the keys that the arbiter publishes.
 
 ## Error codes
 
