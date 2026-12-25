@@ -1,0 +1,19 @@
+✔ the arbiter has a theme, and every theme gives every token a value in light and in dark (5.511886ms)
+✔ contrast: the formula gives the known values (0.679699ms)
+✔ every text pair has at least 4.5:1 and every edge at least 3:1, in every theme and mode (2.212557ms)
+✔ the list of pairs is complete: every token but the decorative border is in it (2.093491ms)
+✔ the arbiter's theme uses the brand's own purples, black and white (0.979288ms)
+✔ purple is OpenArbiter's alone: no other theme has a purple (0.595419ms)
+✔ each theme's fonts: two files, 52 KB at most, with a licence, ₦ and the letters of Nigerian names (10.49616ms)
+✔ the built CSS loads only the theme's own font files, has dark mode, and is at most 8 KB compressed (881.166502ms)
+✔ motion: nothing scrolls smoothly or animates for a visitor who asked for less (1.384837ms)
+✔ the committed files are what the sources build, and check() notices when they aren't (2637.137558ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3770.329889
+exit: 0
