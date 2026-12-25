@@ -11,11 +11,15 @@ The arbiter had no page. Someone holding a receipt could check it only through O
 ## Decision
 
 1. **One address, two answers.** At `/`, a caller whose `Accept` names `text/html` and doesn't prefer `application/json` gets the page. Everyone else (`*/*`, no header, JSON) gets the same JSON as before. Both answers say `Vary: Accept`. If the page's file can't be read, the browser gets the JSON as well.
-2. **Static files, in the arbiter's own Worker.** They are in `arbiter/public/ui/` and Cloudflare serves them under `/ui/`, where no API address lives. There is no `index.html`, so the root always reaches the Worker. No second site, build step or dependency.
+2. **Static files, in the arbiter's own Worker.** They are in `arbiter/public/ui/` and Cloudflare serves them under `/ui/`, where no API address lives. There is no `index.html`, so the root always reaches the Worker. No second site, and nothing to build when deploying.
 3. **The check runs in the browser.** `verify.js` is the same file the offline command uses. A pasted receipt is sent nowhere. The page never calls `/v1/receipts/verify`.
 4. **It says what it proves.** The page uses the keys the arbiter publishes, so "valid" there means "matches what this arbiter publishes today". The page names the offline command, whose keys are pinned in this repository, as the independent check.
 5. **Read-only.** Four public addresses, `GET` only. No admin function, no seller key, no mandate or offer id, no cookie, no storage.
 6. **A stricter policy than Oja's.** Everything from its own origin, no frames in either direction, no inline style, and Trusted Types with no policy allowed at all, so any write of HTML fails. Cloudflare doesn't apply `_headers` to a Worker's answer, so `src/page.js` sets the same headers on the page; a test keeps both equal and `check-headers.mjs --site arbiter` compares what a deployment serves.
+
+## Changed on 25 Dec 2026: the design
+
+The page uses the shared design system (`design/`). Its stylesheet, fonts and marks are built with `npm run design` and committed; `npm test` checks that they match their sources. The policy gained one directive, `font-src 'self'`, approved by the owner, so the page can load its own two font files. Everything else in the policy is unchanged.
 
 ## Also changed
 

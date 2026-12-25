@@ -15,16 +15,19 @@ import { pair, iso } from "./signed-receipts.mjs";
 import { parseHeaders } from "../../scripts/build-oja.mjs";
 import { checkHeaders, sitePaths } from "../../scripts/check-headers.mjs";
 import { createServer } from "node:http";
+import { brotliCompressSync } from "node:zlib";
+import { resolve as resolvePrice } from "../src/mechanism.js";
 
 const PUBLIC = fileURLToPath(new URL("../public/", import.meta.url));
-const text = (f) => readFileSync(join(PUBLIC, f), "utf8");
-const FILES = ["_headers", "ui/favicon.svg", "ui/page.css", "ui/page.html", "ui/page.js", "ui/verify.js"];
+const bytes = (f) => readFileSync(join(PUBLIC, f)), text = (f) => bytes(f).toString("utf8");
+const FILES = ["_headers", "ui/favicon.svg", "ui/fonts/Inter-OFL.txt", "ui/fonts/Inter.woff2", "ui/fonts/SpaceGrotesk-OFL.txt", "ui/fonts/SpaceGrotesk.woff2",
+  "ui/openarbiter-seal-dark.svg", "ui/openarbiter-seal.svg", "ui/page.css", "ui/page.html", "ui/page.js", "ui/verify.js"];
 const BROWSER = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8";
 
 let ip = 0;
 const A = await pair(), OLD = await pair();
 /** Stands in for Cloudflare's static files: the real files, by exact path, with none of our headers. */
-const ASSETS = { fetch: async (req) => { const p = new URL(req.url ?? req).pathname.slice(1); return FILES.includes(p) && p !== "_headers" ? new Response(text(p), { headers: { "content-type": "text/plain", "x-from": "assets" } }) : new Response("no", { status: 404 }); } };
+const ASSETS = { fetch: async (req) => { const p = new URL(req.url ?? req).pathname.slice(1); return FILES.includes(p) && p !== "_headers" ? new Response(bytes(p), { headers: { "content-type": "text/plain", "x-from": "assets" } }) : new Response("no", { status: 404 }); } };
 const envWith = (over = {}) => ({ DB: memoryD1(), ADMIN_TOKEN: "admin", ARBITER_SIGNING_JWK: JSON.stringify(A.jwk), ASSETS, ...over });
 const get = (path, { accept, method = "GET", env = envWith() } = {}) => worker.fetch(new Request(`https://arb.test${path}`, { method, headers: { "cf-connecting-ip": `203.0.113.${++ip}`, ...(accept === undefined ? {} : { accept }) } }), env);
 
@@ -71,7 +74,7 @@ test("only GET and HEAD, only the root: no other address became a page", async (
 
 // ---------- P2 ----------
 test("the page's CSP: only its own origin, no framing, Trusted Types with no policy at all; set by the Worker itself", async () => {
-  const csp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'";
+  const csp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'";
   const r = await get("/", { accept: BROWSER });
   assert.equal(r.headers.get("content-security-policy"), csp);
   assert.equal(r.headers.get("x-content-type-options"), "nosniff");
@@ -90,7 +93,7 @@ test("check-headers --site arbiter passes on this Worker and notices a lost poli
       const path = req.url, file = path.slice(1);
       const accept = req.headers.accept;
       // As Cloudflare does it: a file with the _headers rules, anything else to the Worker.
-      let r = FILES.includes(file) && file !== "_headers" ? new Response(text(file), { headers: PAGE_HEADERS }) : await get(path, { accept });
+      let r = FILES.includes(file) && file !== "_headers" ? new Response(bytes(file), { headers: PAGE_HEADERS }) : await get(path, { accept });
       r = change(new Response(r.body, r), path, accept) ?? r;
       res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(await r.text());
     }).listen(0, "127.0.0.1");
@@ -108,7 +111,7 @@ test("the page has no inline script, style or handler, and no HTML, eval or work
   const html = text("ui/page.html"), js = text("ui/page.js").replace(/^[ \t]*\/\/.*$/gm, "");
   assert.doesNotMatch(html, /<style|\sstyle\s*=|\son[a-z]+\s*=|javascript:|<iframe|<object|<embed|<base/i);
   assert.deepEqual([...html.matchAll(/<script\b([^>]*)>([^<]*)<\/script>/g)].map((m) => [m[1].trim(), m[2]]), [['type="module" src="/ui/page.js"', ""]]);
-  for (const m of html.matchAll(/\s(?:src|href)="([^"]+)"/g)) assert.match(m[1], /^(\/ui\/[\w.]+|#[\w-]+|\/[\w./-]*|https:\/\/github\.com\/maxchichar\/open-arbiter[\w./#-]*)$/, m[1]);
+  for (const m of html.matchAll(/\s(?:src|href)="([^"]+)"/g)) assert.match(m[1], /^(\/ui\/[\w./-]+|#[\w-]+|\/[\w./-]*|https:\/\/github\.com\/maxchichar\/open-arbiter[\w./#-]*)$/, m[1]);
   assert.doesNotMatch(js, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|srcdoc|setHTMLUnsafe|parseFromString|createPolicy|new Worker|\beval\(|new Function|\.style\b|setAttribute\(\s*["'](?:style|on)/);
 });
 
@@ -126,6 +129,45 @@ test("exactly these files are published, all under /ui/, where no API address li
   const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [relative(PUBLIC, p)]; });
   assert.deepEqual(walk(PUBLIC).sort(), FILES);
   for (const f of FILES.slice(1)) assert.equal(routeOf(new Request(`https://arb.test/${f}`)), "unmatched");
+});
+
+test("every file that the page or its stylesheet names is published, and so is every published file named", () => {
+  const html = [...text("ui/page.html").matchAll(/\s(?:src|srcset|href)="\/(ui\/[^"]+)"/g)].map((m) => m[1]);
+  const css = [...text("ui/page.css").matchAll(/url\(["']?([^"')]+)/g)].map((m) => `ui/${m[1]}`);
+  const js = [...text("ui/page.js").matchAll(/from "\.\/([\w.]+)"/g)].map((m) => `ui/${m[1]}`);
+  const named = [...new Set([...html, ...css, ...js])].sort();
+  assert.deepEqual(named, FILES.filter((f) => !["_headers", "ui/page.html"].includes(f) && !f.endsWith("-OFL.txt")));
+});
+
+test("the mark is the owner's own files, byte for byte, so their content credentials still hold", () => {
+  for (const f of ["favicon.svg", "openarbiter-seal.svg", "openarbiter-seal-dark.svg"]) assert.ok(bytes(`ui/${f}`).equals(readFileSync(new URL(`../../brand/${f}`, import.meta.url))), f);
+});
+
+test("everything a first visit loads is at most 80 KB compressed", () => {
+  const size = FILES.filter((f) => f.startsWith("ui/") && !f.endsWith(".txt")).reduce((n, f) => n + (f.endsWith(".woff2") ? bytes(f).length : brotliCompressSync(bytes(f)).length), 0);
+  assert.ok(size <= 80 * 1024, `${(size / 1024).toFixed(1)} KB`);
+});
+
+test("the page says OpenArbiter, one word, starts with the demo banner, and says that no money moves", () => {
+  const html = text("ui/page.html"), said = html + text("ui/page.js");
+  assert.doesNotMatch(said, /Open Arbiter/);
+  assert.match(html, /<title>OpenArbiter: /);
+  assert.match(html, /<header class="top">\s*<p class="demo-banner" role="note">Demo: no real payment<\/p>/);
+  assert.match(html, /Settlement is simulated\.<\/strong> No money moves here/);
+});
+
+test("the drawing's price is what the mechanism gives for the drawing's limits", () => {
+  const html = text("ui/page.html"), [ask, floor, max] = [9_000_000, 8_000_000, 8_640_000];
+  const { offers: [o] } = resolvePrice({ sku: "x", quantity: 1, max_total_cents: max, deliver_within_hours: 24 }, [{ vendor_id: "v", sku: "x", ask_cents: ask, floor_cents: floor, stock: 1, delivery_hours: 1 }]);
+  const price = `₦${(o.total_cents / 100).toLocaleString("en-US")}`;
+  assert.match(html, new RegExp(`one agreed price of ${price}"`));
+  assert.match(html, new RegExp(`<text class="price"[^>]*>${price}<`));
+  assert.match(html, /listed at ₦90,000\. Each mark on the line is one price step of ₦1,600\./);
+  // The marks: both limits and the price sit on the step they stand for.
+  const marks = [...html.match(/class="ticks">(.*?)<\/g>/)[1].matchAll(/M(\d+) 286v/g)].map((m) => Number(m[1]));
+  const at = (kobo) => marks[(kobo - floor) / o.unit_step_cents];
+  const limits = [...html.matchAll(/class="limit" cx="(\d+)"/g)].map((m) => Number(m[1])), pin = Number(html.match(/class="pin-dot" cx="(\d+)"/)[1]);
+  assert.deepEqual([...limits, pin], [at(floor), at(max), at(o.total_cents)]);
 });
 
 // ---------- P5 ----------

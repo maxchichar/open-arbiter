@@ -1,0 +1,873 @@
+{
+  ts: '2026-12-25T14:46:03.443Z',
+  level: 'info',
+  request_id: 'b27969080840071764c75b27d2cbadde',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 32
+}
+{
+  ts: '2026-12-25T14:46:03.465Z',
+  level: 'info',
+  request_id: 'ba080269fecb53aabce3235bace9860d',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 8
+}
+{
+  ts: '2026-12-25T14:46:03.476Z',
+  level: 'info',
+  request_id: '972ef3795bfbf37519e0fd7f4f8b18c7',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T14:46:03.486Z',
+  level: 'info',
+  request_id: '3b2f9f6457d17ae711f423297a21710b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-25T14:46:03.497Z',
+  level: 'info',
+  request_id: '857b2da63d0eb97bce1330b204653a9f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T14:46:03.506Z',
+  level: 'info',
+  request_id: '1e7a104f191bb7cb60fdd6fa88218504',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T14:46:03.513Z',
+  level: 'info',
+  request_id: '4e13a76d105ad80be37f702675aba3a5',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-25T14:46:03.521Z',
+  level: 'info',
+  request_id: 'd18fd66efb7d308168e9665403e5ab8c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+✔ a browser gets the page at the root; every program still gets the same JSON (123.728099ms)
+{
+  ts: '2026-12-25T14:46:03.537Z',
+  level: 'info',
+  request_id: 'a8801562e21c5c93f9948c4fa6a2175c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 4
+}
+{
+  ts: '2026-12-25T14:46:03.545Z',
+  level: 'info',
+  request_id: '462f276821ded2dbb93b4400815854f7',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-25T14:46:03.554Z',
+  level: 'info',
+  request_id: '647522e26edabbbecfd1a2d7b0970ff4',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+✔ both answers say that they depend on Accept, so no cache mixes them up (30.148558ms)
+✔ which Accept headers want the page (4.529418ms)
+{
+  ts: '2026-12-25T14:46:03.574Z',
+  level: 'info',
+  request_id: 'f8247fd760ffd465bc4aa3f0a7f101c2',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 8
+}
+{
+  ts: '2026-12-25T14:46:03.585Z',
+  level: 'info',
+  request_id: '4868e990aacd0b978cec02f9680514e5',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-25T14:46:03.592Z',
+  level: 'info',
+  request_id: '206a7f2be76001c84424bb0ee02522da',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+✔ without its files, or when one can't be read, the root still answers with the JSON (34.318295ms)
+{
+  ts: '2026-12-25T14:46:03.601Z',
+  level: 'info',
+  request_id: '60f1119e1d838d9f51fb56db23c50780',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'HEAD',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-25T14:46:03.607Z',
+  level: 'info',
+  request_id: '5a01a3f26297bdf4c49dc7c0c0a2be2f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T14:46:03.615Z',
+  level: 'info',
+  request_id: 'b49f39dcbde15ad5ad94fc87bc0fbc3e',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-25T14:46:03.622Z',
+  level: 'info',
+  request_id: '9ba5d04df4754b8a4bfc5b8b62721775',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/.well-known/jwks.json',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-25T14:46:03.630Z',
+  level: 'info',
+  request_id: '8a6cbd2d192c7f955a89fda1cd287c78',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/audit/checkpoint',
+  status: 200,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-25T14:46:03.635Z',
+  level: 'info',
+  request_id: 'ca8bcbce73279602a73ede30860b7c45',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T14:46:03.640Z',
+  level: 'info',
+  request_id: '8446a7ab1fa21fe8e9f1d2aef3a909e1',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+✔ only GET and HEAD, only the root: no other address became a page (46.076687ms)
+{
+  ts: '2026-12-25T14:46:03.647Z',
+  level: 'info',
+  request_id: '38c0e106730c5328eb4faa75b9ccde7f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✖ the page's CSP: only its own origin, no framing, Trusted Types with no policy at all; set by the Worker itself (8.870229ms)
+{
+  ts: '2026-12-25T14:46:03.704Z',
+  level: 'info',
+  request_id: '030f0e06ad19cf753a191dde0561f26a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-25T14:46:03.733Z',
+  level: 'info',
+  request_id: 'd0dbd7e23297ba8fa09902b313b19495',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✖ check-headers --site arbiter passes on this Worker and notices a lost policy, a page for programs and a published source file (117.873866ms)
+✔ the page has no inline script, style or handler, and no HTML, eval or worker sink (6.060234ms)
+✔ the page only reads five public addresses, and knows nothing of keys that write (2.533181ms)
+✖ exactly these files are published, all under /ui/, where no API address lives (4.900239ms)
+✖ every file that the page or its stylesheet names is published, and so is every published file named (2.70148ms)
+✖ the mark is the owner's own files, byte for byte, so their content credentials still hold (0.945469ms)
+✖ everything a first visit loads is at most 80 KB compressed (8.941573ms)
+✖ the page says OpenArbiter, one word, starts with the demo banner, and says that no money moves (5.273836ms)
+✖ the drawing's price is what the mechanism gives for the drawing's limits (46.587623ms)
+✔ the page states ADR 0001's bound, with an example and a currency table that the mechanism confirms (2.191144ms)
+{
+  ts: '2026-12-25T14:46:03.899Z',
+  level: 'info',
+  request_id: 'db40bce8e542b818e1b7a6c28be2c1fd',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/.well-known/jwks.json',
+  status: 200,
+  code: null,
+  duration_ms: 38
+}
+{
+  ts: '2026-12-25T14:46:03.912Z',
+  level: 'info',
+  request_id: '0ffa8fc14afe61fec777e18431149da3',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/.well-known/jwks.json',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+✔ the published key set gives retired_at for every key that has one, the key signing today included (66.496692ms)
+✔ every environment serves the same files the same way, through wrangler's own reading of the config (2156.750658ms)
+✔ the arbiter has a theme, and every theme gives every token a value in light and in dark (7.610356ms)
+✔ contrast: the formula gives the known values (0.901775ms)
+✔ every text pair has at least 4.5:1 and every edge at least 3:1, in every theme and mode (4.210144ms)
+✔ the list of pairs is complete: every token but the decorative border is in it (2.567937ms)
+✔ the arbiter's theme uses the brand's own purples, black and white (1.666732ms)
+✔ purple is OpenArbiter's alone: no other theme has a purple (0.77192ms)
+✔ each theme's fonts: two files, 52 KB at most, with a licence, ₦ and the letters of Nigerian names (12.817566ms)
+✔ the built CSS loads only the theme's own font files, has dark mode, and is at most 8 KB compressed (1179.960128ms)
+✖ motion: nothing scrolls smoothly or animates for a visitor who asked for less (2.399709ms)
+✖ components and pages use tokens, never a colour of their own (22.989085ms)
+✖ the committed files are what the sources build, and check() notices when they aren't (1.572935ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 18
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15683.199169
+
+✖ failing tests:
+
+test at arbiter/test/page.test.mjs:76:1
+✖ the page's CSP: only its own origin, no framing, Trusted Types with no policy at all; set by the Worker itself (8.870229ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'"
+  - "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'"
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:79:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'",
+    expected: "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'",
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/page.test.mjs:89:1
+✖ check-headers --site arbiter passes on this Worker and notices a lost policy, a page for programs and a published source file (117.873866ms)
+  Error: ENOENT: no such file or directory, open '/home/maxchichar/open-arbiter/arbiter/public/ui/openarbiter-seal.svg'
+      at Object.openSync (node:fs:621:18)
+      at readFileSync (node:fs:487:35)
+      at bytes (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:22:22)
+      at Server.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:96:74)
+      at Server.emit (node:events:514:28)
+      at parserOnIncoming (node:_http_server:1293:12)
+      at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/maxchichar/open-arbiter/arbiter/public/ui/openarbiter-seal.svg'
+  }
+
+test at arbiter/test/page.test.mjs:128:1
+✖ exactly these files are published, all under /ui/, where no API address lives (4.900239ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      '_headers',
+      'ui/favicon.svg',
+  -   'ui/fonts/Inter-OFL.txt',
+  -   'ui/fonts/Inter.woff2',
+  -   'ui/fonts/SpaceGrotesk-OFL.txt',
+  -   'ui/fonts/SpaceGrotesk.woff2',
+  -   'ui/openarbiter-seal-dark.svg',
+  -   'ui/openarbiter-seal.svg',
+      'ui/page.css',
+      'ui/page.html',
+      'ui/page.js',
+      'ui/verify.js'
+    ]
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:130:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '_headers', 'ui/favicon.svg', 'ui/page.css', 'ui/page.html', 'ui/page.js', 'ui/verify.js' ],
+    expected: [ '_headers', 'ui/favicon.svg', 'ui/fonts/Inter-OFL.txt', 'ui/fonts/Inter.woff2', 'ui/fonts/SpaceGrotesk-OFL.txt', 'ui/fonts/SpaceGrotesk.woff2', 'ui/openarbiter-seal-dark.svg', 'ui/openarbiter-seal.svg', 'ui/page.css', 'ui/page.html', 'ui/page.js', 'ui/verify.js' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/page.test.mjs:134:1
+✖ every file that the page or its stylesheet names is published, and so is every published file named (2.70148ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'ui/favicon.svg',
+  -   'ui/fonts/Inter.woff2',
+  -   'ui/fonts/SpaceGrotesk.woff2',
+  -   'ui/openarbiter-seal-dark.svg',
+  -   'ui/openarbiter-seal.svg',
+      'ui/page.css',
+      'ui/page.js',
+      'ui/verify.js'
+    ]
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:139:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'ui/favicon.svg', 'ui/page.css', 'ui/page.js', 'ui/verify.js' ],
+    expected: [ 'ui/favicon.svg', 'ui/fonts/Inter.woff2', 'ui/fonts/SpaceGrotesk.woff2', 'ui/openarbiter-seal-dark.svg', 'ui/openarbiter-seal.svg', 'ui/page.css', 'ui/page.js', 'ui/verify.js' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/page.test.mjs:142:1
+✖ the mark is the owner's own files, byte for byte, so their content credentials still hold (0.945469ms)
+  AssertionError [ERR_ASSERTION]: favicon.svg
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:143:96)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at arbiter/test/page.test.mjs:146:1
+✖ everything a first visit loads is at most 80 KB compressed (8.941573ms)
+  Error: ENOENT: no such file or directory, open '/home/maxchichar/open-arbiter/arbiter/public/ui/fonts/Inter.woff2'
+      at Object.openSync (node:fs:621:18)
+      at readFileSync (node:fs:487:35)
+      at bytes (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:22:22)
+      at file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:147:125
+      at Array.reduce (<anonymous>)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:147:80)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/maxchichar/open-arbiter/arbiter/public/ui/fonts/Inter.woff2'
+  }
+
+test at arbiter/test/page.test.mjs:151:1
+✖ the page says OpenArbiter, one word, starts with the demo banner, and says that no money moves (5.273836ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /Open Arbiter/. Input:
+  
+  '<!DOCTYPE html>\n' +
+    '<html lang="en">\n' +
+    '<head>\n' +
+    '  <meta charset="utf-8">\n' +
+    '  <meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+    '  <title>Open Arbiter: sealed-bid negotiation with signed receipts</title>\n' +
+    '  <meta name="description" content="Shared infrastructure for agents that negotiate: sealed limits, one deterministic price rule, and receipts that anyone can check.">\n' +
+    '  <link rel="icon" href="/ui/favicon.svg" type="image/svg+xml">\n' +
+    '  <link rel="stylesheet" href="/ui/page.css">\n' +
+    '  <script type="module" src="/ui/page.js"></script>\n' +
+    '</head>\n' +
+    '<body>\n' +
+    '  <a class="skip" href="#main">Skip to the content</a>\n' +
+    '  <header class="top">\n' +
+    '    <div class="wrap bar">\n' +
+    '      <span class="brand">Open Arbiter</span>\n' +
+    '      <nav aria-label="On this page">\n' +
+    '        <a href="#check">Check a receipt</a>\n' +
+    '        <a href="#leak">What a deal reveals</a>\n' +
+    '        <a href="#keys">Keys</a>\n' +
+    '        <a href="#log">Log</a>\n' +
+    '        <a href="#use">Use it</a>\n' +
+    '      </nav>\n' +
+    '    </div>\n' +
+    '  </header>\n' +
+    '\n' +
+    '  <main id="main" class="wrap">\n' +
+    '    <section class="hero">\n' +
+    '      <h1>Two agents agree on a price without showing their limits.</h1>\n' +
+    '      <p class="lead">A seller seals the lowest price it accepts. A buyer seals the most it will pay. Open Arbiter works out one price by a fixed public rule and signs a receipt that anyone can check. No AI model decides a price.</p>\n' +
+    '      <p class="note"><strong>Settlement is simulated.</strong> No money moves here. A receipt shows what was agreed, not that anyone paid or delivered.</p>\n' +
+    '    </section>\n' +
+    '\n' +
+    '    <section id="check" aria-labelledby="check-h">\n' +
+    '      <h2 id="check-h">Check a receipt</h2>\n' +
+    "      <p>The check runs in your browser with the keys below. A receipt you paste isn't sent anywhere.</p>\n" +
+    '      <div class="two">\n' +
+    '        <form id="by-id" class="card">\n' +
+    '          <label for="rid">Receipt number</label>\n' +
+    '          <input id="rid" name="rid" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="rct_…" aria-describedby="rid-help">\n' +
+    '          <p id="rid-help" class="small">Fetches the signed receipt from this arbiter, then checks it.</p>\n' +
+    '          <button type="submit">Fetch and check</button>\n' +
+    '        </form>\n' +
+    '        <form id="by-text" class="card">\n' +
+    '          <label for="text">Or paste a signed receipt</label>\n' +
+    `          <textarea id="text" name="text" rows="5" autocomplete="off" spellcheck="false" placeholder='{ "receipt": …, "signature": …, "key_id": … }' aria-describedby="text-help"></textarea>\n` +
+    '          <p id="text-help" class="small">The whole JSON record, version 1 or 2, in any of the four currencies.</p>\n' +
+    '          <button type="submit">Check</button>\n' +
+    '        </form>\n' +
+    '      </div>\n' +
+    '      <div id="result" class="result" role="status" aria-live="polite" hidden></div>\n' +
+    '      <details>\n' +
+    "        <summary>What this check proves, and what it doesn't</summary>\n" +
+    '        <p>“Valid” means that the holder of the key signed exactly this record while the key was in use. This page takes the keys from the arbiter itself, so it shows that a receipt matches what the arbiter publishes today.</p>\n' +
+    "        <p>For an answer that doesn't rest on this server, use the offline command. It uses the keys pinned in the public source code, runs the same checking code as this page, and makes no network request:</p>\n" +
+    '        <pre><code>node arbiter/scripts/verify-receipt.mjs receipt.json</code></pre>\n' +
+    '      </details>\n' +
+    '    </section>\n' +
+    '\n' +
+    '    <section id="leak" aria-labelledby="leak-h">\n' +
+    '      <h2 id="leak-h">What a deal reveals</h2>\n' +
+    "      <p>Any agreed price says something about the limits behind it. Here that amount has a published bound: <strong>any number of deals narrows a seller's lowest price to no less than one price step.</strong> It also holds when the seller changes its list price; the smallest step used then counts.</p>\n" +
+    '      <p>A step is between 1.25% and 2.5% of the list price of one unit. For very cheap items it is the smallest step in the table, which can be a larger share.</p>\n' +
+    '      <div class="card">\n' +
+    '        <h3>Example</h3>\n' +
+    "        <p>A bag of rice is listed at ₦90,000, so one step is ₦1,600. The seller's sealed lowest price is ₦79,000. However many deals a buyer makes, all it can learn is that the lowest price is above ₦78,400 and at most ₦80,000.</p>\n" +
+    '        <p>This listing can’t seal a lowest price above ₦89,600, the last whole step at or below its list price.</p>\n' +
+    '      </div>\n' +
+    "      <h3>What the bound doesn't cover</h3>\n" +
+    '      <ul>\n' +
+    '        <li>One step can be reached. The bound says what is left, not that a deal reveals less.</li>\n' +
+    "        <li>One deal narrows a buyer's highest price to no less than one step times the quantity.</li>\n" +
+    '        <li>If a seller moves its lowest price to another step, later deals can show that it moved.</li>\n' +
+    "        <li>The arbiter's operator can see both limits. They are sealed from the other side, not from the operator.</li>\n" +
+    '      </ul>\n' +
+    '      <div class="scroll" role="region" aria-labelledby="cur-cap" tabindex="0">\n' +
+    '        <table>\n' +
+    '          <caption id="cur-cap">The four currencies. There is no conversion between them anywhere.</caption>\n' +
+    '          <thead><tr><th scope="col">Currency</th><th scope="col">Decimals</th><th scope="col">Smallest step</th><th scope="col">Id signed in each receipt</th></tr></thead>\n' +
+    '          <tbody>\n' +
+    '            <tr><th scope="row">NGN</th><td>2</td><td>₦100</td><td><code>iso4217:NGN</code></td></tr>\n' +
+    '            <tr><th scope="row">USD</th><td>2</td><td>$0.01</td><td><code>iso4217:USD</code></td></tr>\n' +
+    '            <tr><th scope="row">EUR</th><td>2</td><td>€0.01</td><td><code>iso4217:EUR</code></td></tr>\n' +
+    '            <tr><th scope="row">USDC</th><td>6</td><td>0.01 USDC</td><td><code>eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code></td></tr>\n' +
+    '          </tbody>\n' +
+    '        </table>\n' +
+    '      </div>\n' +
+    '      <p>The price rule running now: <strong id="mechanism">loading…</strong></p>\n' +
+    '    </section>\n' +
+    '\n' +
+    '    <section id="keys" aria-labelledby="keys-h">\n' +
+    '      <h2 id="keys-h">Public keys</h2>\n' +
+    '      <p>Every receipt names the key that signed it. A retired key signs nothing new, and still vouches for the receipts it signed before it retired. Your browser checks that each id is the hash of its key; one that isn’t is marked as unusable.</p>\n' +
+    '      <div id="key-list" class="scroll" role="region" aria-labelledby="keys-h" tabindex="0"><p>loading…</p></div>\n' +
+    '      <p class="small">As data: <a href="/.well-known/jwks.json">/.well-known/jwks.json</a></p>\n' +
+    '    </section>\n' +
+    '\n' +
+    '    <section id="log" aria-labelledby="log-h">\n' +
+    '      <h2 id="log-h">Latest checkpoint of the log</h2>\n' +
+    "      <p>Each step of a negotiation goes into a log in which every entry holds the hash of the one before it. A checkpoint is the arbiter's signature on the log's length and newest hash. Save one, and a later change to that part of the log can be noticed.</p>\n" +
+    '      <div id="checkpoint" class="card"><p>loading…</p></div>\n' +
+    '      <p class="small">One is made at 02:00 UTC after a day with new entries, so an older date is normal. As data: <a href="/v1/audit/checkpoint">/v1/audit/checkpoint</a></p>\n' +
+    '    </section>\n' +
+    '\n' +
+    '    <section id="use" aria-labelledby="use-h">\n' +
+    '      <h2 id="use-h">Use it from your site or agent</h2>\n' +
+    '      <p>Any website or agent can negotiate through this arbiter, by HTTP or by MCP. Reading and negotiating need no account. Sellers get a key from the operator.</p>\n' +
+    '      <ul>\n' +
+    '        <li>What is on offer: <a href="/v1/catalog">/v1/catalog</a></li>\n' +
+    '        <li>MCP address: <code>/mcp</code> on this host (POST only)</li>\n' +
+    '        <li>This address, read by a program, answers with JSON: the price rule, the tools and the limits</li>\n' +
+    '        <li><a href="https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md">Quickstart</a>: a first deal on your own machine, by JavaScript, HTTP or MCP</li>\n' +
+    '        <li><a href="https://github.com/maxchichar/open-arbiter">Source code</a></li>\n' +
+    '      </ul>\n' +
+    '    </section>\n' +
+    '    <noscript><p class="note">The receipt check, the keys and the checkpoint on this page need JavaScript. The same data is at the addresses named above.</p></noscript>\n' +
+    '  </main>\n' +
+    '\n' +
+    '  <footer class="wrap small">\n' +
+    '    <p>Open Arbiter is open source. This page only reads public data: it sets no cookie and stores nothing.</p>\n' +
+    '  </footer>\n' +
+    '</body>\n' +
+    '</html>\n' +
+    "// The arbiter's public page: reads the public addresses below and shows what verify.js makes of the answers.\n" +
+    "// Everything is written as text, never as HTML; the page's policy blocks HTML writes as well.\n" +
+    'import { verifyReceipt, verifyCheckpoint, checkKeys, parseRecord, visible } from "./verify.js";\n' +
+    '\n' +
+    'const $ = (id) => document.getElementById(id);\n' +
+    '/** An element with text or children. */\n' +
+    'function el(tag, content, className) {\n' +
+    '  const e = document.createElement(tag);\n' +
+    '  if (className) e.className = className;\n' +
+    '  e.append(...(Array.isArray(content) ? content : [content]));\n' +
+    '  return e;\n' +
+    '}\n' +
+    'const rows = (pairs) => el("dl", pairs.flatMap(([k, v]) => [el("dt", k), el("dd", v)]));\n' +
+    'const when = (iso) => `${iso.slice(0, 10)} ${iso.slice(11, 19)} UTC`;\n' +
+    'const count = (n) => n.toLocaleString("en-US");\n' +
+    '\n' +
+    '/** A problem that a visitor can read. */\n' +
+    'class Problem extends Error {}\n' +
+    '\n' +
+    "/** The JSON at one of this arbiter's public addresses. */\n" +
+    'async function read(path) {\n' +
+    '  let r;\n' +
+    '  try {\n' +
+    '    r = await fetch(path, { headers: { accept: "application/json" }, credentials: "omit", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(15_000) });\n' +
+    `  } catch { throw new Problem("The arbiter can't be reached. Check your connection and try again."); }\n` +
+    '  if (r.status === 404) throw new Problem("This arbiter has no such record.");\n' +
+    '  if (r.status === 429) throw new Problem("Too many requests from your address. Wait a minute and try again.");\n' +
+    '  if (!r.ok) throw new Problem(`The arbiter answered with an error (${r.status}). Try again later.`);\n' +
+    `  try { return await r.json(); } catch { throw new Problem("The arbiter's answer can't be read."); }\n` +
+    '}\n' +
+    'const why = (e) => (e instanceof Problem ? e.message : "Something went wrong on this page. Reload it and try again.");\n' +
+    '\n' +
+    '/** The published ke'... 5404 more characters
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:153:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Open Arbiter: sealed-bid negotiation with signed receipts</title>\n  <meta name="description" content="Shared infrastructure for agents that negotiate: sealed limits, one deterministic price rule, and receipts that anyone can check.">\n  <link rel="icon" href="/ui/favicon.svg" type="image/svg+xml">\n  <link rel="stylesheet" href="/ui/page.css">\n  <script type="module" src="/ui/page.js"></script>\n</head>\n<body>\n  <a class="skip" href="#main">Skip to the content</a>\n  <header class="top">\n    <div class="wrap bar">\n      <span class="brand">Open Arbiter</span>\n      <nav aria-label="On this page">\n        <a href="#check">Check a receipt</a>\n        <a href="#leak">What a deal reveals</a>\n        <a href="#keys">Keys</a>\n        <a href="#log">Log</a>\n        <a href="#use">Use it</a>\n      </nav>\n    </div>\n  </header>\n\n  <main id="main" class="wrap">\n    <section class="hero">\n      <h1>Two agents agree on a price without showing their limits.</h1>\n      <p class="lead">A seller seals the lowest price it accepts. A buyer seals the most it will pay. Open Arbiter works out one price by a fixed public rule and signs a receipt that anyone can check. No AI model decides a price.</p>\n      <p class="note"><strong>Settlement is simulated.</strong> No money moves here. A receipt shows what was agreed, not that anyone paid or delivered.</p>\n    </section>\n\n    <section id="check" aria-labelledby="check-h">\n      <h2 id="check-h">Check a receipt</h2>\n      <p>The check runs in your browser with the keys below. A receipt you paste isn\'t sent anywhere.</p>\n      <div class="two">\n        <form id="by-id" class="card">\n          <label for="rid">Receipt number</label>\n          <input id="rid" name="rid" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="rct_…" aria-describedby="rid-help">\n          <p id="rid-help" class="small">Fetches the signed receipt from this arbiter, then checks it.</p>\n          <button type="submit">Fetch and check</button>\n        </form>\n        <form id="by-text" class="card">\n          <label for="text">Or paste a signed receipt</label>\n          <textarea id="text" name="text" rows="5" autocomplete="off" spellcheck="false" placeholder=\'{ "receipt": …, "signature": …, "key_id": … }\' aria-describedby="text-help"></textarea>\n          <p id="text-help" class="small">The whole JSON record, version 1 or 2, in any of the four currencies.</p>\n          <button type="submit">Check</button>\n        </form>\n      </div>\n      <div id="result" class="result" role="status" aria-live="polite" hidden></div>\n      <details>\n        <summary>What this check proves, and what it doesn\'t</summary>\n        <p>“Valid” means that the holder of the key signed exactly this record while the key was in use. This page takes the keys from the arbiter itself, so it shows that a receipt matches what the arbiter publishes today.</p>\n        <p>For an answer that doesn\'t rest on this server, use the offline command. It uses the keys pinned in the public source code, runs the same checking code as this page, and makes no network request:</p>\n        <pre><code>node arbiter/scripts/verify-receipt.mjs receipt.json</code></pre>\n      </details>\n    </section>\n\n    <section id="leak" aria-labelledby="leak-h">\n      <h2 id="leak-h">What a deal reveals</h2>\n      <p>Any agreed price says something about the limits behind it. Here that amount has a published bound: <strong>any number of deals narrows a seller\'s lowest price to no less than one price step.</strong> It also holds when the seller changes its list price; the smallest step used then counts.</p>\n      <p>A step is between 1.25% and 2.5% of the list price of one unit. For very cheap items it is the smallest step in the table, which can be a larger share.</p>\n      <div class="card">\n        <h3>Example</h3>\n        <p>A bag of rice is listed at ₦90,000, so one step is ₦1,600. The seller\'s sealed lowest price is ₦79,000. However many deals a buyer makes, all it can learn is that the lowest price is above ₦78,400 and at most ₦80,000.</p>\n        <p>This listing can’t seal a lowest price above ₦89,600, the last whole step at or below its list price.</p>\n      </div>\n      <h3>What the bound doesn\'t cover</h3>\n      <ul>\n        <li>One step can be reached. The bound says what is left, not that a deal reveals less.</li>\n        <li>One deal narrows a buyer\'s highest price to no less than one step times the quantity.</li>\n        <li>If a seller moves its lowest price to another step, later deals can show that it moved.</li>\n        <li>The arbiter\'s operator can see both limits. They are sealed from the other side, not from the operator.</li>\n      </ul>\n      <div class="scroll" role="region" aria-labelledby="cur-cap" tabindex="0">\n        <table>\n          <caption id="cur-cap">The four currencies. There is no conversion between them anywhere.</caption>\n          <thead><tr><th scope="col">Currency</th><th scope="col">Decimals</th><th scope="col">Smallest step</th><th scope="col">Id signed in each receipt</th></tr></thead>\n          <tbody>\n            <tr><th scope="row">NGN</th><td>2</td><td>₦100</td><td><code>iso4217:NGN</code></td></tr>\n            <tr><th scope="row">USD</th><td>2</td><td>$0.01</td><td><code>iso4217:USD</code></td></tr>\n            <tr><th scope="row">EUR</th><td>2</td><td>€0.01</td><td><code>iso4217:EUR</code></td></tr>\n            <tr><th scope="row">USDC</th><td>6</td><td>0.01 USDC</td><td><code>eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code></td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>The price rule running now: <strong id="mechanism">loading…</strong></p>\n    </section>\n\n    <section id="keys" aria-labelledby="keys-h">\n      <h2 id="keys-h">Public keys</h2>\n      <p>Every receipt names the key that signed it. A retired key signs nothing new, and still vouches for the receipts it signed before it retired. Your browser checks that each id is the hash of its key; one that isn’t is marked as unusable.</p>\n      <div id="key-list" class="scroll" role="region" aria-labelledby="keys-h" tabindex="0"><p>loading…</p></div>\n      <p class="small">As data: <a href="/.well-known/jwks.json">/.well-known/jwks.json</a></p>\n    </section>\n\n    <section id="log" aria-labelledby="log-h">\n      <h2 id="log-h">Latest checkpoint of the log</h2>\n      <p>Each step of a negotiation goes into a log in which every entry holds the hash of the one before it. A checkpoint is the arbiter\'s signature on the log\'s length and newest hash. Save one, and a later change to that part of the log can be noticed.</p>\n      <div id="checkpoint" class="card"><p>loading…</p></div>\n      <p class="small">One is made at 02:00 UTC after a day with new entries, so an older date is normal. As data: <a href="/v1/audit/checkpoint">/v1/audit/checkpoint</a></p>\n    </section>\n\n    <section id="use" aria-labelledby="use-h">\n      <h2 id="use-h">Use it from your site or agent</h2>\n      <p>Any website or agent can negotiate through this arbiter, by HTTP or by MCP. Reading and negotiating need no account. Sellers get a key from the operator.</p>\n      <ul>\n        <li>What is on offer: <a href="/v1/catalog">/v1/catalog</a></li>\n        <li>MCP address: <code>/mcp</code> on this host (POST only)</li>\n        <li>This address, read by a program, answers with JSON: the price rule, the tools and the limits</li>\n        <li><a href="https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md">Quickstart</a>: a first deal on your own machine, by JavaScript, HTTP or MCP</li>\n        <li><a href="https://github.com/maxchichar/open-arbiter">Source code</a></li>\n      </ul>\n    </section>\n    <noscript><p class="note">The receipt check, the keys and the checkpoint on this page need JavaScript. The same data is at the addresses named above.</p></noscript>\n  </main>\n\n  <footer class="wrap small">\n    <p>Open Arbiter is open source. This page only reads public data: it sets no cookie and stores nothing.</p>\n  </footer>\n</body>\n</html>\n// The arbiter\'s public page: reads the public addresses below and shows what verify.js makes of the answers.\n// Everything is written as text, never as HTML; the page\'s policy blocks HTML writes as well.\nimport { verifyReceipt, verifyCheckpoint, checkKeys, parseRecord, visible } from "./verify.js";\n\nconst $ = (id) => document.getElementById(id);\n/** An element with text or children. */\nfunction el(tag, content, className) {\n  const e = document.createElement(tag);\n  if (className) e.className = className;\n  e.append(...(Array.isArray(content) ? content : [content]));\n  return e;\n}\nconst rows = (pairs) => el("dl", pairs.flatMap(([k, v]) => [el("dt", k), el("dd", v)]));\nconst when = (iso) => `${iso.slice(0, 10)} ${iso.slice(11, 19)} UTC`;\nconst count = (n) => n.toLocaleString("en-US");\n\n/** A problem that a visitor can read. */\nclass Problem extends Error {}\n\n/** The JSON at one of this arbiter\'s public addresses. */\nasync function read(path) {\n  let r;\n  try {\n    r = await fetch(path, { headers: { accept: "application/json" }, credentials: "omit", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(15_000) });\n  } catch { throw new Problem("The arbiter can\'t be reached. Check your connection and try again."); }\n  if (r.status === 404) throw new Problem("This arbiter has no such record.");\n  if (r.status === 429) throw new Problem("Too many requests from your address. Wait a minute and try again.");\n  if (!r.ok) throw new Problem(`The arbiter answered with an error (${r.status}). Try again later.`);\n  try { return await r.json(); } catch { throw new Problem("The arbiter\'s answer can\'t be read."); }\n}\nconst why = (e) => (e instanceof Problem ? e.message : "Something went wrong on this page. Reload it and try again.");\n\n/** The published ke'... 5404 more characters,
+    expected: /Open Arbiter/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at arbiter/test/page.test.mjs:159:1
+✖ the drawing's price is what the mechanism gives for the drawing's limits (46.587623ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /one agreed price of ₦83,200"/. Input:
+  
+  '<!DOCTYPE html>\n' +
+    '<html lang="en">\n' +
+    '<head>\n' +
+    '  <meta charset="utf-8">\n' +
+    '  <meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+    '  <title>Open Arbiter: sealed-bid negotiation with signed receipts</title>\n' +
+    '  <meta name="description" content="Shared infrastructure for agents that negotiate: sealed limits, one deterministic price rule, and receipts that anyone can check.">\n' +
+    '  <link rel="icon" href="/ui/favicon.svg" type="image/svg+xml">\n' +
+    '  <link rel="stylesheet" href="/ui/page.css">\n' +
+    '  <script type="module" src="/ui/page.js"></script>\n' +
+    '</head>\n' +
+    '<body>\n' +
+    '  <a class="skip" href="#main">Skip to the content</a>\n' +
+    '  <header class="top">\n' +
+    '    <div class="wrap bar">\n' +
+    '      <span class="brand">Open Arbiter</span>\n' +
+    '      <nav aria-label="On this page">\n' +
+    '        <a href="#check">Check a receipt</a>\n' +
+    '        <a href="#leak">What a deal reveals</a>\n' +
+    '        <a href="#keys">Keys</a>\n' +
+    '        <a href="#log">Log</a>\n' +
+    '        <a href="#use">Use it</a>\n' +
+    '      </nav>\n' +
+    '    </div>\n' +
+    '  </header>\n' +
+    '\n' +
+    '  <main id="main" class="wrap">\n' +
+    '    <section class="hero">\n' +
+    '      <h1>Two agents agree on a price without showing their limits.</h1>\n' +
+    '      <p class="lead">A seller seals the lowest price it accepts. A buyer seals the most it will pay. Open Arbiter works out one price by a fixed public rule and signs a receipt that anyone can check. No AI model decides a price.</p>\n' +
+    '      <p class="note"><strong>Settlement is simulated.</strong> No money moves here. A receipt shows what was agreed, not that anyone paid or delivered.</p>\n' +
+    '    </section>\n' +
+    '\n' +
+    '    <section id="check" aria-labelledby="check-h">\n' +
+    '      <h2 id="check-h">Check a receipt</h2>\n' +
+    "      <p>The check runs in your browser with the keys below. A receipt you paste isn't sent anywhere.</p>\n" +
+    '      <div class="two">\n' +
+    '        <form id="by-id" class="card">\n' +
+    '          <label for="rid">Receipt number</label>\n' +
+    '          <input id="rid" name="rid" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="rct_…" aria-describedby="rid-help">\n' +
+    '          <p id="rid-help" class="small">Fetches the signed receipt from this arbiter, then checks it.</p>\n' +
+    '          <button type="submit">Fetch and check</button>\n' +
+    '        </form>\n' +
+    '        <form id="by-text" class="card">\n' +
+    '          <label for="text">Or paste a signed receipt</label>\n' +
+    `          <textarea id="text" name="text" rows="5" autocomplete="off" spellcheck="false" placeholder='{ "receipt": …, "signature": …, "key_id": … }' aria-describedby="text-help"></textarea>\n` +
+    '          <p id="text-help" class="small">The whole JSON record, version 1 or 2, in any of the four currencies.</p>\n' +
+    '          <button type="submit">Check</button>\n' +
+    '        </form>\n' +
+    '      </div>\n' +
+    '      <div id="result" class="result" role="status" aria-live="polite" hidden></div>\n' +
+    '      <details>\n' +
+    "        <summary>What this check proves, and what it doesn't</summary>\n" +
+    '        <p>“Valid” means that the holder of the key signed exactly this record while the key was in use. This page takes the keys from the arbiter itself, so it shows that a receipt matches what the arbiter publishes today.</p>\n' +
+    "        <p>For an answer that doesn't rest on this server, use the offline command. It uses the keys pinned in the public source code, runs the same checking code as this page, and makes no network request:</p>\n" +
+    '        <pre><code>node arbiter/scripts/verify-receipt.mjs receipt.json</code></pre>\n' +
+    '      </details>\n' +
+    '    </section>\n' +
+    '\n' +
+    '    <section id="leak" aria-labelledby="leak-h">\n' +
+    '      <h2 id="leak-h">What a deal reveals</h2>\n' +
+    "      <p>Any agreed price says something about the limits behind it. Here that amount has a published bound: <strong>any number of deals narrows a seller's lowest price to no less than one price step.</strong> It also holds when the seller changes its list price; the smallest step used then counts.</p>\n" +
+    '      <p>A step is between 1.25% and 2.5% of the list price of one unit. For very cheap items it is the smallest step in the table, which can be a larger share.</p>\n' +
+    '      <div class="card">\n' +
+    '        <h3>Example</h3>\n' +
+    "        <p>A bag of rice is listed at ₦90,000, so one step is ₦1,600. The seller's sealed lowest price is ₦79,000. However many deals a buyer makes, all it can learn is that the lowest price is above ₦78,400 and at most ₦80,000.</p>\n" +
+    '        <p>This listing can’t seal a lowest price above ₦89,600, the last whole step at or below its list price.</p>\n' +
+    '      </div>\n' +
+    "      <h3>What the bound doesn't cover</h3>\n" +
+    '      <ul>\n' +
+    '        <li>One step can be reached. The bound says what is left, not that a deal reveals less.</li>\n' +
+    "        <li>One deal narrows a buyer's highest price to no less than one step times the quantity.</li>\n" +
+    '        <li>If a seller moves its lowest price to another step, later deals can show that it moved.</li>\n' +
+    "        <li>The arbiter's operator can see both limits. They are sealed from the other side, not from the operator.</li>\n" +
+    '      </ul>\n' +
+    '      <div class="scroll" role="region" aria-labelledby="cur-cap" tabindex="0">\n' +
+    '        <table>\n' +
+    '          <caption id="cur-cap">The four currencies. There is no conversion between them anywhere.</caption>\n' +
+    '          <thead><tr><th scope="col">Currency</th><th scope="col">Decimals</th><th scope="col">Smallest step</th><th scope="col">Id signed in each receipt</th></tr></thead>\n' +
+    '          <tbody>\n' +
+    '            <tr><th scope="row">NGN</th><td>2</td><td>₦100</td><td><code>iso4217:NGN</code></td></tr>\n' +
+    '            <tr><th scope="row">USD</th><td>2</td><td>$0.01</td><td><code>iso4217:USD</code></td></tr>\n' +
+    '            <tr><th scope="row">EUR</th><td>2</td><td>€0.01</td><td><code>iso4217:EUR</code></td></tr>\n' +
+    '            <tr><th scope="row">USDC</th><td>6</td><td>0.01 USDC</td><td><code>eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code></td></tr>\n' +
+    '          </tbody>\n' +
+    '        </table>\n' +
+    '      </div>\n' +
+    '      <p>The price rule running now: <strong id="mechanism">loading…</strong></p>\n' +
+    '    </section>\n' +
+    '\n' +
+    '    <section id="keys" aria-labelledby="keys-h">\n' +
+    '      <h2 id="keys-h">Public keys</h2>\n' +
+    '      <p>Every receipt names the key that signed it. A retired key signs nothing new, and still vouches for the receipts it signed before it retired. Your browser checks that each id is the hash of its key; one that isn’t is marked as unusable.</p>\n' +
+    '      <div id="key-list" class="scroll" role="region" aria-labelledby="keys-h" tabindex="0"><p>loading…</p></div>\n' +
+    '      <p class="small">As data: <a href="/.well-known/jwks.json">/.well-known/jwks.json</a></p>\n' +
+    '    </section>\n' +
+    '\n' +
+    '    <section id="log" aria-labelledby="log-h">\n' +
+    '      <h2 id="log-h">Latest checkpoint of the log</h2>\n' +
+    "      <p>Each step of a negotiation goes into a log in which every entry holds the hash of the one before it. A checkpoint is the arbiter's signature on the log's length and newest hash. Save one, and a later change to that part of the log can be noticed.</p>\n" +
+    '      <div id="checkpoint" class="card"><p>loading…</p></div>\n' +
+    '      <p class="small">One is made at 02:00 UTC after a day with new entries, so an older date is normal. As data: <a href="/v1/audit/checkpoint">/v1/audit/checkpoint</a></p>\n' +
+    '    </section>\n' +
+    '\n' +
+    '    <section id="use" aria-labelledby="use-h">\n' +
+    '      <h2 id="use-h">Use it from your site or agent</h2>\n' +
+    '      <p>Any website or agent can negotiate through this arbiter, by HTTP or by MCP. Reading and negotiating need no account. Sellers get a key from the operator.</p>\n' +
+    '      <ul>\n' +
+    '        <li>What is on offer: <a href="/v1/catalog">/v1/catalog</a></li>\n' +
+    '        <li>MCP address: <code>/mcp</code> on this host (POST only)</li>\n' +
+    '        <li>This address, read by a program, answers with JSON: the price rule, the tools and the limits</li>\n' +
+    '        <li><a href="https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md">Quickstart</a>: a first deal on your own machine, by JavaScript, HTTP or MCP</li>\n' +
+    '        <li><a href="https://github.com/maxchichar/open-arbiter">Source code</a></li>\n' +
+    '      </ul>\n' +
+    '    </section>\n' +
+    '    <noscript><p class="note">The receipt check, the keys and the checkpoint on this page need JavaScript. The same data is at the addresses named above.</p></noscript>\n' +
+    '  </main>\n' +
+    '\n' +
+    '  <footer class="wrap small">\n' +
+    '    <p>Open Arbiter is open source. This page only reads public data: it sets no cookie and stores nothing.</p>\n' +
+    '  </footer>\n' +
+    '</body>\n' +
+    '</html>\n'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:163:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Open Arbiter: sealed-bid negotiation with signed receipts</title>\n  <meta name="description" content="Shared infrastructure for agents that negotiate: sealed limits, one deterministic price rule, and receipts that anyone can check.">\n  <link rel="icon" href="/ui/favicon.svg" type="image/svg+xml">\n  <link rel="stylesheet" href="/ui/page.css">\n  <script type="module" src="/ui/page.js"></script>\n</head>\n<body>\n  <a class="skip" href="#main">Skip to the content</a>\n  <header class="top">\n    <div class="wrap bar">\n      <span class="brand">Open Arbiter</span>\n      <nav aria-label="On this page">\n        <a href="#check">Check a receipt</a>\n        <a href="#leak">What a deal reveals</a>\n        <a href="#keys">Keys</a>\n        <a href="#log">Log</a>\n        <a href="#use">Use it</a>\n      </nav>\n    </div>\n  </header>\n\n  <main id="main" class="wrap">\n    <section class="hero">\n      <h1>Two agents agree on a price without showing their limits.</h1>\n      <p class="lead">A seller seals the lowest price it accepts. A buyer seals the most it will pay. Open Arbiter works out one price by a fixed public rule and signs a receipt that anyone can check. No AI model decides a price.</p>\n      <p class="note"><strong>Settlement is simulated.</strong> No money moves here. A receipt shows what was agreed, not that anyone paid or delivered.</p>\n    </section>\n\n    <section id="check" aria-labelledby="check-h">\n      <h2 id="check-h">Check a receipt</h2>\n      <p>The check runs in your browser with the keys below. A receipt you paste isn't sent anywhere.</p>\n      <div class="two">\n        <form id="by-id" class="card">\n          <label for="rid">Receipt number</label>\n          <input id="rid" name="rid" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="rct_…" aria-describedby="rid-help">\n          <p id="rid-help" class="small">Fetches the signed receipt from this arbiter, then checks it.</p>\n          <button type="submit">Fetch and check</button>\n        </form>\n        <form id="by-text" class="card">\n          <label for="text">Or paste a signed receipt</label>\n          <textarea id="text" name="text" rows="5" autocomplete="off" spellcheck="false" placeholder='{ "receipt": …, "signature": …, "key_id": … }' aria-describedby="text-help"></textarea>\n          <p id="text-help" class="small">The whole JSON record, version 1 or 2, in any of the four currencies.</p>\n          <button type="submit">Check</button>\n        </form>\n      </div>\n      <div id="result" class="result" role="status" aria-live="polite" hidden></div>\n      <details>\n        <summary>What this check proves, and what it doesn't</summary>\n        <p>“Valid” means that the holder of the key signed exactly this record while the key was in use. This page takes the keys from the arbiter itself, so it shows that a receipt matches what the arbiter publishes today.</p>\n        <p>For an answer that doesn't rest on this server, use the offline command. It uses the keys pinned in the public source code, runs the same checking code as this page, and makes no network request:</p>\n        <pre><code>node arbiter/scripts/verify-receipt.mjs receipt.json</code></pre>\n      </details>\n    </section>\n\n    <section id="leak" aria-labelledby="leak-h">\n      <h2 id="leak-h">What a deal reveals</h2>\n      <p>Any agreed price says something about the limits behind it. Here that amount has a published bound: <strong>any number of deals narrows a seller's lowest price to no less than one price step.</strong> It also holds when the seller changes its list price; the smallest step used then counts.</p>\n      <p>A step is between 1.25% and 2.5% of the list price of one unit. For very cheap items it is the smallest step in the table, which can be a larger share.</p>\n      <div class="card">\n        <h3>Example</h3>\n        <p>A bag of rice is listed at ₦90,000, so one step is ₦1,600. The seller's sealed lowest price is ₦79,000. However many deals a buyer makes, all it can learn is that the lowest price is above ₦78,400 and at most ₦80,000.</p>\n        <p>This listing can’t seal a lowest price above ₦89,600, the last whole step at or below its list price.</p>\n      </div>\n      <h3>What the bound doesn't cover</h3>\n      <ul>\n        <li>One step can be reached. The bound says what is left, not that a deal reveals less.</li>\n        <li>One deal narrows a buyer's highest price to no less than one step times the quantity.</li>\n        <li>If a seller moves its lowest price to another step, later deals can show that it moved.</li>\n        <li>The arbiter's operator can see both limits. They are sealed from the other side, not from the operator.</li>\n      </ul>\n      <div class="scroll" role="region" aria-labelledby="cur-cap" tabindex="0">\n        <table>\n          <caption id="cur-cap">The four currencies. There is no conversion between them anywhere.</caption>\n          <thead><tr><th scope="col">Currency</th><th scope="col">Decimals</th><th scope="col">Smallest step</th><th scope="col">Id signed in each receipt</th></tr></thead>\n          <tbody>\n            <tr><th scope="row">NGN</th><td>2</td><td>₦100</td><td><code>iso4217:NGN</code></td></tr>\n            <tr><th scope="row">USD</th><td>2</td><td>$0.01</td><td><code>iso4217:USD</code></td></tr>\n            <tr><th scope="row">EUR</th><td>2</td><td>€0.01</td><td><code>iso4217:EUR</code></td></tr>\n            <tr><th scope="row">USDC</th><td>6</td><td>0.01 USDC</td><td><code>eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code></td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>The price rule running now: <strong id="mechanism">loading…</strong></p>\n    </section>\n\n    <section id="keys" aria-labelledby="keys-h">\n      <h2 id="keys-h">Public keys</h2>\n      <p>Every receipt names the key that signed it. A retired key signs nothing new, and still vouches for the receipts it signed before it retired. Your browser checks that each id is the hash of its key; one that isn’t is marked as unusable.</p>\n      <div id="key-list" class="scroll" role="region" aria-labelledby="keys-h" tabindex="0"><p>loading…</p></div>\n      <p class="small">As data: <a href="/.well-known/jwks.json">/.well-known/jwks.json</a></p>\n    </section>\n\n    <section id="log" aria-labelledby="log-h">\n      <h2 id="log-h">Latest checkpoint of the log</h2>\n      <p>Each step of a negotiation goes into a log in which every entry holds the hash of the one before it. A checkpoint is the arbiter's signature on the log's length and newest hash. Save one, and a later change to that part of the log can be noticed.</p>\n      <div id="checkpoint" class="card"><p>loading…</p></div>\n      <p class="small">One is made at 02:00 UTC after a day with new entries, so an older date is normal. As data: <a href="/v1/audit/checkpoint">/v1/audit/checkpoint</a></p>\n    </section>\n\n    <section id="use" aria-labelledby="use-h">\n      <h2 id="use-h">Use it from your site or agent</h2>\n      <p>Any website or agent can negotiate through this arbiter, by HTTP or by MCP. Reading and negotiating need no account. Sellers get a key from the operator.</p>\n      <ul>\n        <li>What is on offer: <a href="/v1/catalog">/v1/catalog</a></li>\n        <li>MCP address: <code>/mcp</code> on this host (POST only)</li>\n        <li>This address, read by a program, answers with JSON: the price rule, the tools and the limits</li>\n        <li><a href="https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md">Quickstart</a>: a first deal on your own machine, by JavaScript, HTTP or MCP</li>\n        <li><a href="https://github.com/maxchichar/open-arbiter">Source code</a></li>\n      </ul>\n    </section>\n    <noscript><p class="note">The receipt check, the keys and the checkpoint on this page need JavaScript. The same data is at the addresses named above.</p></noscript>\n  </main>\n\n  <footer class="wrap small">\n    <p>Open Arbiter is open source. This page only reads public data: it sets no cookie and stores nothing.</p>\n  </footer>\n</body>\n</html>\n`,
+    expected: /one agreed price of ₦83,200"/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at design/tests/design.test.mjs:149:1
+✖ motion: nothing scrolls smoothly or animates for a visitor who asked for less (2.399709ms)
+  Error: ENOENT: no such file or directory, scandir '/home/maxchichar/open-arbiter/design/pages/'
+      at readdirSync (node:fs:1630:26)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/design/tests/design.test.mjs:150:54)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'scandir',
+    path: '/home/maxchichar/open-arbiter/design/pages/'
+  }
+
+test at design/tests/design.test.mjs:157:1
+✖ components and pages use tokens, never a colour of their own (22.989085ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(files.length > 1)
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/design/tests/design.test.mjs:159:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at design/tests/design.test.mjs:163:1
+✖ the committed files are what the sources build, and check() notices when they aren't (1.572935ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(TARGETS.length >= 1)
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/design/tests/design.test.mjs:164:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit: 1

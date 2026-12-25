@@ -12,7 +12,14 @@ const REPO = join(DESIGN, "..");
 const CLI = join(REPO, "node_modules", "@tailwindcss", "cli", "dist", "index.mjs");
 
 /** The pages. Each: its theme, the files whose class names it uses, its own styles, and where the results go. */
-export const TARGETS = [];
+const at = (p) => join(REPO, p);
+export const TARGETS = [
+  {
+    theme: "arbiter", styles: "pages/arbiter.css", sources: [at("arbiter/public/ui/page.html"), at("arbiter/public/ui/page.js")],
+    css: at("arbiter/public/ui/page.css"), fonts: at("arbiter/public/ui/fonts"),
+    brand: Object.fromEntries(["favicon.svg", "openarbiter-seal.svg", "openarbiter-seal-dark.svg"].map((f) => [at(`arbiter/public/ui/${f}`), f])),
+  },
+];
 
 /** The stylesheet for a theme with the classes used in `sources`; `styles` is a page's own file in design/. */
 export function compile({ theme, sources, styles }) {

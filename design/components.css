@@ -16,7 +16,7 @@
 }
 @layer components {
   .wrap { @apply mx-auto w-full max-w-[1120px] px-5 sm:px-8; }
-  .skip { @apply absolute left-4 -top-24 z-50 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:top-3; }
+  .skip { @apply absolute left-4 -top-24 z-60 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:top-3; }
   .demo-banner { @apply bg-band max-sm:sticky max-sm:top-0 max-sm:z-50 px-4 py-1.5 text-center text-sm font-semibold text-band-foreground; }
   .top { @apply max-sm:contents border-b border-border bg-background sm:sticky sm:top-0 sm:z-40; } /* on a phone only the banner stays in view */
   .bar { @apply flex min-h-16 flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2; }
