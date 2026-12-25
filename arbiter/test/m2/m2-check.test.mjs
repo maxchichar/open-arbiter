@@ -4,6 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { msUntilRoom } from "../../scripts/m2-own-tree.mjs";
 
 const SCRIPT = new URL("../../scripts/m2-check.mjs", import.meta.url).pathname;
 const FIX = new URL("../fixtures/m2-incompatible/", import.meta.url).pathname;
@@ -49,4 +50,12 @@ test("a release whose tests read files outside arbiter/ and use git runs as a ch
 
 test("an unknown ref is a usage error, not a pass", () => {
   assert.equal(m2("--ref", "no-such-tag").status, 2);
+});
+
+test("a release's per-minute limit tests begin with room left in the clock minute", () => {
+  const at = (s) => Date.parse(`2026-12-25T15:25:${s}Z`);
+  assert.equal(msUntilRoom(at("00.000")), 0);
+  assert.equal(msUntilRoom(at("40.000")), 0, "exactly 20 s left");
+  assert.equal(msUntilRoom(at("55.500")), 4_500, "waits for the next minute");
+  assert.equal(msUntilRoom(at("59.999")), 1);
 });
