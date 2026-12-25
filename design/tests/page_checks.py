@@ -4,6 +4,7 @@ Used by arbiter/test/page_check.py and the sites' design checks, in Chromium, Fi
 takes an open Playwright page and raises AssertionError with the reason. Nothing here changes a page's policy.
 """
 import os
+import re
 import sys
 import threading
 import time
@@ -34,8 +35,8 @@ LABELLED_BY = """() => Object.defineProperty(Element.prototype, 'ariaLabelledByE
   const ids = this.getAttribute('aria-labelledby'); return ids === null ? null : ids.split(/\\s+/).map((id) => document.getElementById(id)).filter(Boolean); } })"""
 
 
-def axe(page, where):
-    """0 findings from axe. What it can't decide fails too."""
+def axe(page, where, unsure_about=None):
+    """0 findings from axe. What it can't decide fails too, unless it matches unsure_about (and is measured elsewhere)."""
     if page.context.browser.browser_type.name == "firefox":
         page.evaluate(LABELLED_BY)
     page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")  # else a sticky header covers what axe looks at
@@ -55,7 +56,8 @@ def axe(page, where):
         got["unsure"] = [u for u in got["unsure"] if u not in again["sure"]]
     assert got["bad"] == [], f"{where}: {got['bad']}"
     assert got["passed"] >= 15, f"{where}: axe looked at too little ({got['passed']} rules)"
-    assert got["unsure"] == [], f"{where}: axe can't decide {got['unsure']}"
+    left = [u for u in got["unsure"] if not (unsure_about and re.search(unsure_about, u))]
+    assert left == [], f"{where}: axe can't decide {left}"
 
 
 def long_chat_by_keyboard(page):
