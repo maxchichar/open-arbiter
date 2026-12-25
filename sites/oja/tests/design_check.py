@@ -1,0 +1,238 @@
+"""How Oja looks and works in Chromium, Firefox and WebKit, in light and dark (docs/rpi/design-overhaul/plan.md §8).
+
+    node arbiter/scripts/worker-harness.mjs --port 8787 oja       (the arbiter with demo sellers, the site with its real
+                                                                   _headers, the scripted LLM; then the slow-network check)
+    PAGE_CONTROLS=1 ...                                           (breaks the site on purpose; each must be noticed)
+    PAGE_ONLY="deal" ...                                          (one case)
+
+browser_check.py checks what the site does, in Chrome. This checks the restyled pages through the same steps.
+"""
+import itertools
+import json
+import os
+import sys
+from playwright.sync_api import expect
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../design/tests"))
+import page_checks as design  # noqa: E402
+
+BASE = os.environ["SITE_URL"].rstrip("/")
+ARBITER = "http://localhost:8787"  # js/config.js
+BROWSERS = os.environ.get("BROWSERS", "chromium firefox webkit").split()
+CONTROLS = os.environ.get("PAGE_CONTROLS") == "1"
+OUT = sys.argv[1] if len(sys.argv) > 1 else None
+SELLER_KEY = json.load(open(os.environ["SEED_KEYS"]))["tundolari-foodstuff"]["api_key"]  # of this throwaway arbiter
+KEY = {"version": 1, "selectedId": "t", "updatedAt": "", "profiles": [{"id": "t", "name": "Test LLM", "key": "test-key", "model": "fake-1", "router": "http://127.0.0.1:8799", "runner": False, "updatedAt": ""}]}
+WIDE, PHONE = (1280, 800), (390, 844)
+# The same terms can be negotiated once per address, 20 times a day per item: each browser has its own item, each deal its own deadline.
+ITEM = {"chromium": ("garri-ijebu-50kg", 54_000), "firefox": ("beans-oloyin-50kg", 118_000), "webkit": ("rice-50kg", 95_000)}
+CHAT_HOURS = {"chromium": 400, "firefox": 500, "webkit": 600}
+hours = itertools.count(72)
+
+
+def visit(browser, alter):
+    return design.Visit(browser, alter, BASE, OUT, [f"localStorage.setItem('nsweb-byok-profiles-v1', {json.dumps(json.dumps(KEY))});"])
+
+
+def market(v, assistant=False, **how):
+    page = v.open("/", **how)
+    expect(page.locator(".item-card").first).to_be_visible()
+    expect(page.locator("#checkpoint-status")).not_to_contain_text("Checking")
+    if assistant:
+        expect(page.locator("#assistant-status")).to_contain_text("connected")
+    return page
+
+
+def seller(v, **how):
+    page = v.open("/vendor.html", **how)
+    expect(page.locator("#arbiter-health")).to_contain_text("Arbiter healthy")
+    return page
+
+
+def ask(page, v):
+    sku, price = ITEM[v.name]
+    page.select_option("#h-sku", sku)
+    page.fill("#h-hours", str(next(hours)))
+    page.fill("#h-max", str(price))
+    page.click("#haggle-form button[type=submit]")
+    expect(page.locator(".offers button").first).to_be_visible()
+
+
+# ---------- the cases ----------
+def market_page(v):
+    for scheme in ("light", "dark"):
+        for size in (WIDE, PHONE):
+            where = f"the market, {scheme}, {size[0]} px"
+            page = market(v, assistant=True, scheme=scheme, size=size)
+            design.axe(page, where)
+            design.fits(page, where)
+            v.done(page, where, f"oja-{scheme}-{size[0]}")
+
+
+def a_deal(v, scheme, size):
+    where = f"{scheme}, {size[0]} px"
+    page = market(v, scheme=scheme, size=size)
+    ask(page, v)
+    design.axe(page, f"offers, {where}")
+    design.fits(page, f"offers, {where}")
+    dialog, accept = page.locator("#confirm"), page.locator(".offers button").first
+    accept.click()
+    expect(dialog).to_be_visible()
+    design.axe(page, f"the confirm box, {where}")
+    design.within_view(page, dialog, f"the confirm box, {where}")
+    dialog.get_by_role("button", name="Don't accept").click()
+    expect(dialog).to_be_hidden()
+    assert page.locator(".receipt").count() == 0, "declined, and there is a receipt"
+    accept.click()
+    dialog.get_by_role("button", name="Accept and settle").click()
+    expect(page.locator(".receipt .badge")).to_contain_text("Signature verified")
+    page.click("#haggle-form button[type=submit]")  # the same terms again: refused
+    expect(page.locator("#flash.error")).to_be_visible()
+    design.axe(page, f"a receipt and a refusal, {where}")
+    design.fits(page, f"a receipt and a refusal, {where}")
+    v.done(page, f"a deal, {where}", f"oja-deal-{scheme}-{size[0]}")
+
+
+def deal_in_light(v):
+    a_deal(v, "light", WIDE)
+
+
+def deal_in_dark_on_a_phone(v):
+    a_deal(v, "dark", PHONE)
+
+
+def a_chat(v, scheme, size, send):
+    where = f"{scheme}, {size[0]} px"
+    page = market(v, assistant=True, scheme=scheme, size=size)
+    page.fill("#ns-input", f"I need 2 bags of rice within {CHAT_HOURS[v.name] + next(hours)} hours and won't pay more than 170,000 naira in total.")
+    page.click("#ns-send")
+    dialog = page.locator("dialog.assistant-review[open]")
+    expect(dialog).to_contain_text("Send this sealed bid", timeout=15_000)
+    design.axe(page, f"the bid box, {where}")
+    design.within_view(page, dialog, f"the bid box, {where}")
+    dialog.get_by_role("button", name="Seal and negotiate" if send else "Don't send").click()
+    expect(page.locator("#ns-msgs .ns-msg.bot").last).to_contain_text("Which one" if send else "No agreement", timeout=15_000)
+    expect(page.locator("#ns-send")).to_be_enabled()
+    design.axe(page, f"the answer, {where}")
+    for part in (".ns-settings", ".ns-settings-advanced"):
+        page.locator(f"{part} > summary").first.click()
+    design.axe(page, f"the chat's settings, {where}")
+    design.fits(page, f"the chat's settings, {where}")
+    v.done(page, f"the chat, {where}", f"oja-chat-{scheme}-{size[0]}")
+
+
+def chat_in_light_on_a_phone(v):
+    a_chat(v, "light", PHONE, send=False)
+
+
+def chat_in_dark(v):
+    a_chat(v, "dark", WIDE, send=True)
+
+
+def seller_page(v):
+    for scheme, size in (("light", PHONE), ("dark", WIDE)):
+        where = f"the seller page, {scheme}, {size[0]} px"
+        page = seller(v, scheme=scheme, size=size)
+        design.axe(page, where)
+        page.fill("#key", SELLER_KEY)
+        page.click("#login button")
+        expect(page.locator("#rows tr").first).to_be_visible()
+        design.fits(page, f"{where}, signed in")
+        design.axe(page, f"{where}, signed in")
+        page.fill("#key", "")
+        v.done(page, where, f"oja-seller-{scheme}-{size[0]}")
+
+
+def keyboard_walk(v):
+    for opened, size in ((market, WIDE), (market, PHONE), (seller, WIDE)):
+        page = opened(v, size=size, **({"assistant": True} if opened is market else {}))
+        design.keyboard_walk(page, f"{opened.__name__}, {size[0]} px")
+        v.done(page, "the keyboard walk")
+
+
+def confirm_by_keyboard(v):
+    page = market(v)
+    ask(page, v)
+    page.locator(".offers button").first.focus()
+    page.keyboard.press("Enter")
+    dialog = page.locator("#confirm")
+    expect(dialog).to_be_visible()
+    inside = "document.activeElement.closest('dialog') !== null || document.activeElement === document.body"
+    for _ in range(4):
+        assert page.evaluate(inside), "focus left the open confirm box"
+        page.keyboard.press("Tab")
+    page.keyboard.press("Escape")
+    expect(dialog).to_be_hidden()
+    assert page.locator(".receipt").count() == 0, "Escape accepted the offer"
+    assert page.evaluate("document.activeElement.textContent") == "Accept", "focus isn't back on the button"
+    v.done(page, "the confirm box by keyboard")
+
+
+def fonts_and_banner(v):
+    for opened in (market, seller):
+        for size in (WIDE, PHONE):
+            where = f"{opened.__name__}, {size[0]} px"
+            page = opened(v, size=size)
+            design.fonts_loaded(page, ["Bricolage Grotesque", "Inter"])
+            assert page.evaluate("getComputedStyle(document.querySelector('h1')).fontFamily").replace('"', "").startswith("Bricolage Grotesque"), where
+            design.banner_in_view(page, where)
+            v.done(page, where)
+
+
+def arbiter_badge(v):
+    for scheme in ("light", "dark"):
+        page = market(v, scheme=scheme)
+        badge = page.get_by_role("link", name="Prices by OpenArbiter")
+        expect(badge).to_be_visible()
+        assert badge.get_attribute("href") == ARBITER + "/", f"the badge leads to {badge.get_attribute('href')}"
+        assert badge.locator("img").evaluate("(i) => i.complete && i.naturalWidth > 0 && i.getBoundingClientRect().width") == 48, "the seal isn't drawn at 48 px"
+        assert badge.evaluate("(e) => getComputedStyle(e).backgroundColor") == "rgb(255, 255, 255)", f"{scheme}: the badge isn't white"
+        v.done(page, "the badge")
+
+
+def reduced_motion(v):
+    page = market(v)
+    design.still(page, "the market")
+    v.done(page, "less motion")
+    page = market(v, motion="no-preference")
+    design.settles(page, "the market")
+    v.done(page, "with motion")
+
+
+def narrow_and_zoomed(v):
+    for opened in (market, seller):
+        for width, height, text in design.SIZES:
+            page = opened(v, size=(width, height))
+            design.set_text_size(page, text)
+            design.fits(page, f"{opened.__name__}, {width} px, text at {text}")
+            v.done(page, "zoomed")
+
+
+CASES = [market_page, deal_in_light, deal_in_dark_on_a_phone, chat_in_light_on_a_phone, chat_in_dark, seller_page, keyboard_walk, confirm_by_keyboard,
+         fonts_and_banner, arbiter_badge, reduced_motion, narrow_and_zoomed]
+
+
+def change(path, *edits, **options):
+    return design.change(BASE, path, *edits, **options)
+
+
+# What is broken, what the check must then say, the case, the change.
+CONTROL_CASES = [
+    ("the policy doesn't allow the page's own fonts", "fonts: ", fonts_and_banner, change("/", policy=("font-src 'self'; ", ""))),
+    ("the demo banner scrolls out of view", "demo banner is out of view", fonts_and_banner, change("/styles.css", (".top{z-index:40;position:sticky;top:0}", ""))),
+    ("secondary text is too pale in light mode", "color-contrast", market_page, change("/styles.css", ("--muted-foreground:#65574a", "--muted-foreground:#a89a8c"))),
+    ("the chat keeps white bubbles in dark mode", "color-contrast", chat_in_dark, change("/assistant.css", ("--ns-msgbg: var(--sunken)", "--ns-msgbg: #fff"))),
+    ("the confirm box keeps a white background in dark mode", "the confirm box, dark", deal_in_dark_on_a_phone, change("/assistant.css", ("body > dialog { margin: auto; background: var(--card);", "body > dialog { margin: auto; background: #fff !important;"))),
+    ("the confirm box is wider than a phone", "doesn't fit", deal_in_dark_on_a_phone, change("/assistant.css", (".assistant-review { max-width: 640px; width: 85%;", ".assistant-review { max-width: 640px; width: 640px;"))),
+    ("a field has no label", "label", market_page, change("/", ('<label>Receipt id <input id="v-id" required placeholder="rct_…"></label>', '<p>Receipt id</p><input id="v-id" required>'))),
+    ("focus can't be seen", "no visible focus", keyboard_walk, change("/styles.css", (":focus-visible{outline:3px solid var(--ring);outline-offset:2px}", ":focus-visible{outline:none}"))),
+    ("the banner covers the skip link", "focus is on #main, which is out of view or covered", keyboard_walk, change("/styles.css", ("z-index:60", "z-index:10"))),
+    ("the keyboard can't reach a button", "Tab reached", keyboard_walk, change("/", ('<a class="btn" href="#haggle">', '<a class="btn" tabindex="-1" href="#haggle">'))),
+    ("scrolling glides for everyone", "scrolling glides", reduced_motion, change("/styles.css", ("@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}", "@media all{html{scroll-behavior:smooth}"))),
+    ("the cards don't shrink on a small phone", "scrolls sideways", narrow_and_zoomed, change("/styles.css", ("minmax(min(100%,19rem),1fr)", "minmax(19rem,1fr)"))),
+    ("the seller's table can't scroll inside itself", "scrolls sideways", seller_page, change("/styles.css", (".scroll{overflow-x:auto}", ""))),
+    ("the badge leads somewhere else", "the badge leads to", arbiter_badge, change("/", ('<a class="arbiter-badge" href="http://localhost:8787/">', '<a class="arbiter-badge" href="https://example.com/">'))),
+    ("the badge is dark in dark mode", "the badge isn't white", arbiter_badge, change("/styles.css", ("background-color:#fff;border-radius:20px", "background-color:var(--card);border-radius:20px"))),
+]
+
+sys.exit(1 if design.run("OJA DESIGN", BROWSERS, CASES, visit, CONTROL_CASES if CONTROLS else None, os.environ.get("PAGE_ONLY", ""), limit=90) else 0)

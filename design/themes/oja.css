@@ -1,0 +1,62 @@
+/* Oja: the market. Terracotta on warm cream, approved by the owner on 2026-12-25
+   (docs/rpi/design-overhaul/palettes.md). */
+@font-face { font-family: "Inter"; src: url("fonts/Inter.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/Bricolage.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --face-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --face-text: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tracking-heading: -.015em;
+  --background: #fffaf3;
+  --surface: #fbf1e4;
+  --card: #ffffff;
+  --sunken: #f5e9da;
+  --foreground: #241a12;
+  --muted-foreground: #65574a;
+  --border: #e9dccb;
+  --input: #8e7c6a;
+  --primary: #9a3412;
+  --primary-hover: #7c2d12;
+  --primary-foreground: #ffffff;
+  --link: #9a3412;
+  --accent: #ffedd5;
+  --accent-foreground: #7c2d12;
+  --ring: #9a3412;
+  --mark: #b45309;
+  --success: #166534;
+  --success-tint: #f0fdf4;
+  --warning: #854d0e;
+  --warning-tint: #fef9c3;
+  --destructive: #9f1239;
+  --destructive-tint: #fff1f2;
+  --band: #7c2d12;
+  --band-foreground: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #17110c;
+    --surface: #1e1711;
+    --card: #261d16;
+    --sunken: #30251c;
+    --foreground: #faf3ea;
+    --muted-foreground: #c0ae9c;
+    --border: #3b2e23;
+    --input: #927e69;
+    --primary: #b0431a;
+    --primary-hover: #bf4c20;
+    --primary-foreground: #ffffff;
+    --link: #fdba74;
+    --accent: #3a2012;
+    --accent-foreground: #fed7aa;
+    --ring: #fb923c;
+    --mark: #f0a04b;
+    --success: #86efac;
+    --success-tint: #0f2718;
+    --warning: #fde047;
+    --warning-tint: #2c2406;
+    --destructive: #fda4af;
+    --destructive-tint: #35121b;
+    --band: #7c2d12;
+    --band-foreground: #ffffff;
+  }
+}

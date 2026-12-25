@@ -28,5 +28,8 @@
   --font-sans: var(--face-text);
   --font-display: var(--face-display);
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* The same everywhere: the white badge that carries OpenArbiter's purple seal, and what dims a page behind a dialog. */
+  --color-paper: #ffffff;
+  --color-ink: #0a0a0a;
   --radius-sm: 6px; --radius-md: 8px; --radius-lg: 12px; --radius-xl: 20px;
 }

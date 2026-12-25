@@ -19,6 +19,10 @@
 //       page (Sprint 3, slice 2): the arbiter's own public page. The Worker gets two throwaway keys, one of
 //       them retired; then scripts/check-headers.mjs and arbiter/test/page_check.py. PAGE_CONTROLS=1 breaks
 //       the page instead; PAGE_REHEARSE=1 also tries the read-only check for a deployed arbiter. Needs neither Oja nor AGENTIC_WEB.
+//   node arbiter/scripts/worker-harness.mjs --port 8787 oja
+//       oja (design overhaul): sites/oja on :8080 with its own _headers (design/tests/compress-proxy.mjs) and the
+//       scripted LLM on :8799; sites/oja/tests/design_check.py in every browser at once, then the slow-network check.
+//       PAGE_CONTROLS=1 breaks the site instead. Needs no AGENTIC_WEB.
 // Run one harness at a time: of two started together from this folder, one never answers (seen 2026-12-25).
 // Exits non-zero if any step fails. Every step runs even if an earlier one failed,
 // except that e2e and concurrency need seed.
@@ -38,7 +42,7 @@ const portArg = args.indexOf("--port");
 const fixedPort = portArg >= 0 ? Number(args[portArg + 1]) : 0;
 if (portArg >= 0 && !(Number.isInteger(fixedPort) && fixedPort > 0)) { console.error("--port needs a port number"); process.exit(2); }
 const steps = args.filter((a, i) => !a.startsWith("--") && !(portArg >= 0 && i === portArg + 1));
-const unknown = steps.filter((s) => !["seed", "e2e", "concurrency", "browser", "crosssite", "interop", "page"].includes(s));
+const unknown = steps.filter((s) => !["seed", "e2e", "concurrency", "browser", "crosssite", "interop", "page", "oja"].includes(s));
 if (unknown.length) { console.error(`unknown step(s): ${unknown.join(" ")}`); process.exit(2); }
 const want = steps.length ? steps : ["seed", "e2e", "concurrency"];
 
@@ -66,11 +70,13 @@ let serverLog = "";
 server.stdout.on("data", (d) => { serverLog += d; });
 server.stderr.on("data", (d) => { serverLog += d; });
 
+const helpers = []; // the servers that a step starts beside the Worker
 const stop = () => {
+  for (const k of helpers) { try { process.kill(-k.pid, "SIGTERM"); } catch { /* already gone */ } }
   try { process.kill(-server.pid, "SIGTERM"); } catch { /* already gone */ }
   rmSync(state, { recursive: true, force: true });
 };
-process.on("SIGINT", () => { stop(); process.exit(130); });
+for (const [signal, code] of [["SIGINT", 130], ["SIGTERM", 143]]) process.on(signal, () => { stop(); process.exit(code); });
 
 let up = false;
 for (const end = Date.now() + 60_000; !up && Date.now() < end;) {
@@ -105,6 +111,33 @@ if (want.includes("crosssite")) results.crosssite = results.seed && await crosss
 if (want.includes("interop")) results.interop = results.seed && await crosssite("interop", "sites/tundolari/tests/interop_check.py");
 
 if (want.includes("page")) results.page = results.seed && await page();
+if (want.includes("oja")) results.oja = results.seed && await site("oja", 8080);
+
+/** A site's design check in every browser at once, then a first visit on a slow network. */
+async function site(name, port) {
+  console.log(`\n=== ${name} ===`);
+  const repo = join(arbiterDir, ".."), out = process.env.BROWSER_OUT, dir = join(repo, "sites", name), llm = "http://127.0.0.1:8799";
+  const kids = [
+    spawn(process.execPath, [join(repo, "sites/oja/tests/fake-llm.mjs"), "8799"], { stdio: ["ignore", "ignore", "inherit"], detached: true }),
+    spawn(process.execPath, [join(repo, "design/tests/compress-proxy.mjs"), dir, String(port), "--headers", join(dir, "_headers"), "--connect", llm], { stdio: ["ignore", "ignore", "inherit"], detached: true }),
+  ];
+  helpers.push(...kids);
+  try {
+    for (const url of [`${llm}/`, `http://127.0.0.1:${port}/`]) if (!await answers(url)) { console.error(`${name}: ${url} did not start`); return false; }
+    const env = { ...process.env, SITE_URL: `http://127.0.0.1:${port}`, SEED_KEYS: join(state, "seed-keys.json") };
+    const browsers = (process.env.BROWSERS || "chromium firefox webkit").split(" ");
+    const seen = await Promise.all(browsers.map((b) => python([join(dir, "tests/design_check.py"), ...(out ? [out] : [])], { ...env, BROWSERS: b })));
+    const load = await python([join(repo, "design/tests/load_check.py"), name], { ...process.env, LOAD_CONTROLS: process.env.PAGE_CONTROLS ?? "" });
+    return seen.every(Boolean) && load;
+  } finally {
+    for (const k of kids) { try { process.kill(-k.pid, "SIGTERM"); } catch { /* gone */ } }
+  }
+}
+
+async function answers(url) {
+  for (let i = 0; i < 60; i++) { try { await fetch(url); return true; } catch { await new Promise((r) => setTimeout(r, 250)); } }
+  return false;
+}
 
 /** The arbiter's own page, as the Worker serves it: headers, then real browsers at the same time, then a slow network. */
 async function page() {
@@ -160,11 +193,10 @@ async function withSites(name, sites, check, env) {
     spawn(process.execPath, [join(repo, "sites/oja/tests/fake-llm.mjs"), "8799"], { stdio: "inherit", detached: true }),
     ...sites.map(([dir, port, log]) => spawn(process.execPath, [serve, join(repo, dir), "--host", "127.0.0.1", "--port", String(port), ...(log ? ["--log", log] : [])], { stdio: "inherit", detached: true })),
   ];
+  helpers.push(...kids);
   try {
     for (const url of ["http://127.0.0.1:8799/", ...sites.map(([, port]) => `http://127.0.0.1:${port}/`)]) {
-      let ok = false;
-      for (let i = 0; i < 60 && !ok; i++) { try { await fetch(url); ok = true; } catch { await new Promise((r) => setTimeout(r, 250)); } }
-      if (!ok) { console.error(`${name}: ${url} did not start`); return false; }
+      if (!await answers(url)) { console.error(`${name}: ${url} did not start`); return false; }
     }
     const out = process.env.BROWSER_OUT; // screenshots only when asked for; CI asks for none
     const r = spawnSync("python3", [join(repo, check), ...(out ? [out] : [])], { stdio: "inherit", env: { ...process.env, ...env } });

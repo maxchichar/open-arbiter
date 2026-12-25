@@ -5,7 +5,10 @@ takes an open Playwright page and raises AssertionError with the reason. Nothing
 """
 import os
 import re
+import sys
+import threading
 import time
+from playwright.sync_api import sync_playwright, expect
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 AXE = open(os.path.join(HERE, "../../node_modules/axe-core/axe.min.js")).read()  # a development dependency; never on a page
@@ -25,8 +28,17 @@ def picture(page, folder, name, full_page=True):
         page.screenshot(path=f"{folder}/{name}.png", full_page=full_page)
 
 
+# Firefox 159 (Playwright's build) ends a page with a segmentation fault when a script reads ariaLabelledByElements on some
+# pages, such as Oja after a deal, before its redesign too. axe reads it; no page of ours does. In the check only, Firefox gets
+# a replacement that answers from the attribute.
+LABELLED_BY = """() => Object.defineProperty(Element.prototype, 'ariaLabelledByElements', { configurable: true, get() {
+  const ids = this.getAttribute('aria-labelledby'); return ids === null ? null : ids.split(/\\s+/).map((id) => document.getElementById(id)).filter(Boolean); } })"""
+
+
 def axe(page, where, unsure_about=None):
     """0 findings from axe. What it can't decide fails too, unless it matches unsure_about (and is measured elsewhere)."""
+    if page.context.browser.browser_type.name == "firefox":
+        page.evaluate(LABELLED_BY)
     page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")  # else a sticky header covers what axe looks at
     page.wait_for_timeout(250)  # colours fade for 150 ms
     if not page.evaluate("'axe' in window"):
@@ -34,6 +46,14 @@ def axe(page, where, unsure_about=None):
     got = page.evaluate("""(rules) => axe.run(document, { runOnly: rules }).then((r) => ({
       bad: r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3)}`),
       unsure: r.incomplete.flatMap((v) => v.nodes.map((n) => `${v.id} ${n.target.join(' ')}`)), passed: r.passes.length }))""", RULES)
+    if any(".scroll" in u or "nth-child" in u for u in got["unsure"]) and page.locator(".scroll").count():
+        # Cells outside a sideways-scrolling table's view can't be judged from here: scroll to its end and ask about it again.
+        again = page.evaluate("""() => { for (const e of document.querySelectorAll('.scroll')) e.scrollLeft = e.scrollWidth;
+          return axe.run('.scroll', { runOnly: { type: 'rule', values: ['color-contrast'] } }).then((r) => {
+            const name = (v) => v.nodes.map((n) => `color-contrast ${n.target.join(' ')}`), out = { bad: r.violations.flatMap(name), sure: r.passes.flatMap(name) };
+            for (const e of document.querySelectorAll('.scroll')) e.scrollLeft = 0; return out; }); }""")
+        got["bad"] += again["bad"]
+        got["unsure"] = [u for u in got["unsure"] if u not in again["sure"]]
     assert got["bad"] == [], f"{where}: {got['bad']}"
     assert got["passed"] >= 15, f"{where}: axe looked at too little ({got['passed']} rules)"
     left = [u for u in got["unsure"] if not (unsure_about and re.search(unsure_about, u))]
@@ -119,3 +139,110 @@ def settles(page, where, within=1.5):
     while time.monotonic() < end and page.evaluate(MOVING):
         page.wait_for_timeout(50)
     assert page.evaluate(MOVING) == 0, f"{where}: still moving after {within} s"
+
+
+class Visit:
+    """One case's visits to a site: every page gets a context of its own; page errors and policy violations are collected."""
+
+    def __init__(self, browser, alter, base, out=None, scripts=()):
+        self.browser, self.alter, self.base, self.out, self.scripts = browser, alter, base, out, scripts
+        self.name, self.contexts = browser.browser_type.name, []
+
+    def open(self, path="/", scheme="light", size=(1280, 800), motion="reduce"):
+        context = self.browser.new_context(viewport={"width": size[0], "height": size[1]}, color_scheme=scheme, reduced_motion=motion)
+        self.contexts.append(context)
+        context.set_default_timeout(8_000)
+        if self.alter and self.name == "chromium":
+            # A page that Playwright answers for doesn't come from this machine in Chromium's eyes, which then blocks its calls to the local arbiter.
+            context.grant_permissions(["local-network-access"], origin=self.base)
+        for script in (LISTEN, *self.scripts):
+            context.add_init_script(script)
+        page = context.new_page()
+        page.problems = []
+        page.on("pageerror", lambda e: page.problems.append(f"page error: {e}"))
+        if self.alter:
+            self.alter(page)
+        page.goto(self.base + path)
+        return page
+
+    def done(self, page, where, name=None):
+        assert page.problems == [], f"{where}: {page.problems}"
+        no_violations(page, where)
+        if name:
+            picture(page, self.out, f"{name}-{self.name}")
+        page.context.close()
+        self.contexts.remove(page.context)
+
+    def close(self):
+        for context in self.contexts:
+            context.close()
+
+
+def within_view(page, locator, where):
+    """A dialog is whole on the screen, or scrolls inside itself."""
+    box, view = locator.bounding_box(), page.viewport_size
+    assert box["x"] >= 0 and box["y"] >= 0 and box["x"] + box["width"] <= view["width"] and box["y"] + box["height"] <= view["height"], f"{where}: {box} doesn't fit {view}"
+
+
+def change(base, path, *edits, csp=True, policy=None):
+    """Breaks one served file on purpose, for a control. Fails as stale if the text to replace is no longer there."""
+    def alter(page):
+        def go(route):
+            if path == "/" and "text/html" not in route.request.headers.get("accept", ""):
+                return route.continue_()  # the arbiter's JSON at the same address
+            got = route.fetch()
+            text = got.text()
+            for a, b in edits:
+                assert text.count(a) == 1, f"control is stale: {a!r}"
+                text = text.replace(a, b)
+            headers = {k: v for k, v in got.headers.items() if csp or k != "content-security-policy"}
+            if policy:
+                assert policy[0] in headers.get("content-security-policy", ""), f"control is stale: {policy[0]!r}"
+                headers["content-security-policy"] = headers["content-security-policy"].replace(*policy)
+            route.fulfill(status=got.status, headers=headers, body=text)
+        page.route(base + path, go)
+    return alter
+
+
+def run(label, browsers, cases, make, controls=None, only="", limit=40):
+    """Runs every case in every browser, prints a line for each and returns how many failed.
+
+    make(browser, alter) gives the object that each case gets; it has close(). controls, instead of the cases: (what is
+    broken, what the check must then say, the case, the change); one counts only if the check fails for that reason.
+    limit, in seconds, stops the whole run: some browser questions have no time limit of their own."""
+    def too_slow(what):
+        print(f"  FAIL {what}: no answer in {limit} s; stopping here", flush=True)
+        os._exit(1)
+
+    jobs = [j for j in (controls or [(c.__name__.replace("_", " "), None, c, None) for c in cases]) if only in j[0]]
+    assert jobs, f"no case is called {only!r}"
+    bad = 0
+    with sync_playwright() as p:
+        for name in browsers:
+            browser = getattr(p, name).launch()
+            for what, reason, case, alter in jobs:
+                expect.set_options(timeout=2_500 if controls else 8_000)
+                start, failed = time.monotonic(), None
+                watchdog = threading.Timer(limit, too_slow, [f"{name}: {what}"])
+                watchdog.daemon = True
+                watchdog.start()
+                r = make(browser, alter)
+                try:
+                    case(r)
+                except Exception as e:  # noqa: BLE001: any failure is reported, and counts
+                    failed = str(e).strip().splitlines()[0][:220]
+                finally:
+                    r.close()
+                    watchdog.cancel()
+                if not controls:
+                    bad += failed is not None
+                    print(f"  {'FAIL' if failed else 'ok  '} {name}: {what} ({time.monotonic() - start:.1f} s)" + (f": {failed}" if failed else ""))
+                    continue
+                stale, noticed = failed is not None and "control is stale" in failed, failed is not None and reason in failed
+                bad += stale or not noticed
+                print(f"  {'STALE   ' if stale else 'NOTICED ' if noticed else 'MISSED  '} {name}: {what}" + (f": {failed}" if failed else "") + (f" (expected: {reason})" if failed and not noticed else ""))
+            browser.close()
+    total = len(jobs) * len(browsers)
+    print(f"{label} {'CONTROLS' if controls else 'CHECK'} {'OK' if not bad else 'FAILED'}, {' '.join(browsers)}: {total - bad} of {total}")
+    sys.stdout.flush()
+    return bad

@@ -17,10 +17,8 @@ import json
 import os
 import re
 import sys
-import threading
-import time
 import urllib.request
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import expect
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../design/tests"))
 import page_checks as design  # noqa: E402
@@ -32,7 +30,6 @@ BROWSERS = os.environ.get("BROWSERS", "chromium firefox webkit").split()
 CONTROLS = os.environ.get("PAGE_CONTROLS") == "1"
 ONLY = os.environ.get("PAGE_ONLY", "")  # part of a case's name
 FILES = ["page.js", "verify.js", "page.css", "page.html", "favicon.svg", "openarbiter-seal.svg", "openarbiter-seal-dark.svg", "fonts/Inter.woff2", "fonts/SpaceGrotesk.woff2"]
-CASE_LIMIT = 40  # seconds; some browser questions have no time limit of their own
 OUT = sys.argv[1] if len(sys.argv) > 1 else None
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; "
        "object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'")
@@ -59,7 +56,12 @@ class Run:
     def __init__(self, browser, deal, alter=None):
         self.browser, self.deal, self.alter, self.extra = browser, deal, alter, []
         self.context = browser.new_context(viewport={"width": 1100, "height": 900}, reduced_motion="reduce")
+        self.context.set_default_timeout(8_000)
         self.context.add_init_script(LISTEN)
+
+    def close(self):
+        for context in [self.context, *self.extra]:
+            context.close()
 
     def open(self, routes=None, wait=True, **options):
         """A page in the shared context, or, with options such as color_scheme, in one of its own."""
@@ -472,23 +474,8 @@ def live_setup():
 
 
 # ---------- controls: break the page, and the case that guards it must fail ----------
-def change(path, *edits, csp=True, policy=None):
-    def alter(page):
-        def go(route):
-            if path == "/" and "text/html" not in route.request.headers.get("accept", ""):
-                return route.continue_()  # the JSON at the same address
-            got = route.fetch()
-            text = got.text()
-            for a, b in edits:
-                assert text.count(a) == 1, f"control is stale: {a!r}"
-                text = text.replace(a, b)
-            headers = {k: v for k, v in got.headers.items() if csp or k != "content-security-policy"}
-            if policy:
-                assert policy[0] in headers.get("content-security-policy", ""), f"control is stale: {policy[0]!r}"
-                headers["content-security-policy"] = headers["content-security-policy"].replace(*policy)
-            route.fulfill(status=got.status, headers=headers, body=text)
-        page.route(BASE + path, go)
-    return alter
+def change(path, *edits, **options):
+    return design.change(BASE, path, *edits, **options)
 
 
 # What is broken, what the check must then say, the case, the change.
@@ -515,11 +502,6 @@ CONTROL_CASES = [
 ]
 
 
-def too_slow(what):
-    print(f"  FAIL {what}: no answer in {CASE_LIMIT} s; stopping here", flush=True)
-    os._exit(1)
-
-
 def main():
     if LIVE:
         assert not CONTROLS, "controls are for a local arbiter"
@@ -536,45 +518,8 @@ def main():
         with open(os.environ["PAGE_DEAL"]) as f:
             deal = json.load(f)
     assert call("GET", "/v1/audit/checkpoint")["checkpoint"], "there is no checkpoint"
-    bad = total = 0
-    with sync_playwright() as p:
-        for name in BROWSERS:
-            browser = getattr(p, name).launch()
-            jobs = CONTROL_CASES if CONTROLS else [(c.__name__.replace("_", " "), None, c, None) for c in (LIVE_CASES if LIVE else CASES)]
-            jobs = [j for j in jobs if ONLY in j[0]]
-            assert jobs, f"no case is called {ONLY!r}"
-            total += len(jobs)
-            for what, reason, case, alter in jobs:
-                r = Run(browser, deal, alter)
-                r.context.set_default_timeout(8_000)
-                expect.set_options(timeout=2_500 if CONTROLS else 8_000)
-                start = time.monotonic()
-                watchdog = threading.Timer(CASE_LIMIT, too_slow, [f"{name}: {what}"])
-                watchdog.daemon = True
-                watchdog.start()
-                try:
-                    case(r)
-                    failed = None
-                except Exception as e:  # noqa: BLE001: any failure is reported, and counts
-                    failed = str(e).strip().splitlines()[0][:220]
-                finally:
-                    for c in [r.context, *r.extra]:
-                        c.close()
-                    watchdog.cancel()
-                if CONTROLS and failed and "control is stale" in failed:
-                    bad += 1
-                    print(f"  STALE    {name}: {what}: {failed}")
-                elif CONTROLS:
-                    noticed = failed is not None and reason in failed
-                    bad += not noticed
-                    print(f"  {'NOTICED ' if noticed else 'MISSED  '} {name}: {what}" + (f": {failed}" if failed else "") + (f" (expected: {reason})" if failed and not noticed else ""))
-                else:
-                    bad += failed is not None
-                    print(f"  {'FAIL' if failed else 'ok  '} {name}: {what} ({time.monotonic() - start:.1f} s)" + (f": {failed}" if failed else ""))
-            browser.close()
-    label = "PAGE CONTROLS" if CONTROLS else "LIVE PAGE CHECK" if LIVE else "PAGE CHECK"
-    print(f"{label} {'OK' if not bad else 'FAILED'}, {' '.join(BROWSERS)}: {total - bad} of {total}")
-    sys.exit(1 if bad else 0)
+    label = "LIVE PAGE" if LIVE else "PAGE"
+    sys.exit(1 if design.run(label, BROWSERS, LIVE_CASES if LIVE else CASES, lambda browser, alter: Run(browser, deal, alter), CONTROL_CASES if CONTROLS else None, ONLY) else 0)
 
 
 main()

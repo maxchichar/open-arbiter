@@ -18,8 +18,8 @@ const THEMES = readdirSync(new URL("themes/", DESIGN)).filter((f) => f.endsWith(
 const BRAND = readFileSync(new URL("../../brand/README.md", import.meta.url), "utf8");
 const KB = 1024;
 
-test("the arbiter has a theme, and every theme gives every token a value in light and in dark", () => {
-  assert.ok(THEMES.includes("arbiter"));
+test("the arbiter and Oja have a theme, and every theme gives every token a value in light and in dark", () => {
+  for (const name of ["arbiter", "oja"]) assert.ok(THEMES.includes(name), name);
   for (const name of THEMES) for (const mode of MODES) {
     const t = readTheme(name)[mode];
     assert.deepEqual(Object.keys(t).sort(), [...TOKENS].sort(), `${name}, ${mode}`);
@@ -68,6 +68,15 @@ test("purple is OpenArbiter's alone: no other theme has a purple", () => {
     const h = hue(v);
     assert.ok(h === null || h < 240 || h > 320, `${name}, ${mode}: ${k} ${v} is a purple`);
   }
+});
+
+test("the badge's paper and ink are the brand's white and black, the same in every theme and mode", () => {
+  const css = read("theme.css");
+  for (const [name, hex] of [["paper", "#FFFFFF"], ["ink", "#0A0A0A"]]) {
+    assert.deepEqual([...css.matchAll(new RegExp(`--color-${name}:\\s*([^;]+);`, "g"))].map((m) => m[1]), [hex.toLowerCase()]);
+    assert.ok(BRAND.includes(hex));
+  }
+  assert.ok(contrast("#6d28d9", "#ffffff") >= 3, "the purple seal on the badge");
 });
 
 /** The characters a WOFF2 file maps, read from its cmap table (formats 4 and 12). */
@@ -147,7 +156,7 @@ test("the built CSS loads only the theme's own font files, has dark mode, and is
 });
 
 test("motion: nothing scrolls smoothly or animates for a visitor who asked for less", () => {
-  for (const f of ["components.css", "theme.css", ...readdirSync(new URL("pages/", DESIGN)).map((f) => `pages/${f}`)]) {
+  for (const f of ["components.css", "theme.css", "chat.css", ...readdirSync(new URL("pages/", DESIGN)).map((f) => `pages/${f}`)]) {
     const css = read(f).replace(/\/\*[\s\S]*?\*\//g, "");
     const outside = css.replace(/@media \(prefers-reduced-motion: no-preference\) \{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}/g, "");
     assert.doesNotMatch(outside, /scroll-behavior|animation|@apply[^;]*animate-/, f);
@@ -155,9 +164,19 @@ test("motion: nothing scrolls smoothly or animates for a visitor who asked for l
 });
 
 test("components and pages use tokens, never a colour of their own", () => {
-  const files = ["components.css", ...(existsSync(new URL("pages/", DESIGN)) ? readdirSync(new URL("pages/", DESIGN)).map((f) => `pages/${f}`) : [])];
+  const files = ["components.css", "chat.css", ...(existsSync(new URL("pages/", DESIGN)) ? readdirSync(new URL("pages/", DESIGN)).map((f) => `pages/${f}`) : [])];
   assert.ok(files.length > 1);
   for (const f of files) assert.deepEqual(read(f).replace(/\/\*[\s\S]*?\*\//g, "").match(/#[0-9a-f]{3,8}\b|\b(?:rgb|hsl|oklch)a?\(|\b(?:bg|text|border|fill|stroke)-(?:white|black|[a-z]+-\d{2,3})\b/gi), null, f);
+});
+
+test("every variable that a page's styles or its chat styles use has a value", () => {
+  for (const t of TARGETS) {
+    const css = [t.css, ...(t.chat ? [t.chat] : [])].map((f) => readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "")).join("\n");
+    const set = new Set([...css.matchAll(/(--[\w-]+)\s*:/g), ...css.matchAll(/@property (--[\w-]+)/g)].map((m) => m[1]));
+    // var(--x, fallback) may stay without a value; Tailwind uses that form on purpose.
+    const missing = [...new Set([...css.matchAll(/var\((--[\w-]+)\)/g)].map((m) => m[1]))].filter((v) => !set.has(v));
+    assert.deepEqual(missing, [], t.theme);
+  }
 });
 
 test("the committed files are what the sources build, and check() notices when they aren't", () => {

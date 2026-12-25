@@ -78,6 +78,8 @@ export const CI_REQUIRED = [
   [/worker-harness\.mjs --port 8787 interop\b/, "runs the spec §6 interoperability check"],
   [/^ +PAGE_REHEARSE=1 node arbiter\/scripts\/worker-harness\.mjs --port 8787 page$/m, "runs the arbiter's page check"],
   [/PAGE_CONTROLS=1 node arbiter\/scripts\/worker-harness\.mjs --port 8787 page$/m, "shows that each protection of the arbiter's page matters"],
+  [/^ +node arbiter\/scripts\/worker-harness\.mjs --port 8787 oja$/m, "runs Oja's design check"],
+  [/PAGE_CONTROLS=1 node arbiter\/scripts\/worker-harness\.mjs --port 8787 oja$/m, "shows that each part of Oja's design check can fail"],
   [/playwright install --with-deps chromium firefox webkit$/m, "checks the pages in WebKit too"],
   [/INTEROP_CONTROLS=1 node arbiter\/scripts\/worker-harness\.mjs --port 8787 interop\b/, "shows that each interoperability case can fail"],
 ];

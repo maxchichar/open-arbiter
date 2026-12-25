@@ -5,16 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Oja for sellers: seal your prices</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/Bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="js/vendor.js"></script>
 </head>
 <body>
   <header class="top">
     <p class="demo-banner" role="note">Demo: no real payment</p>
-    <div class="wrap bar"><a class="brand" href="./"><span class="mark" aria-hidden="true">◆</span> Oja</a><nav><a href="./">Market</a></nav></div></header>
-  <main class="wrap">
+    <a class="skip" href="#main">Skip to the content</a>
+    <div class="wrap bar"><a class="brand" href="./">Oja</a><nav><a href="./">Market</a></nav></div></header>
+  <main id="main" class="wrap">
     <section class="hero compact">
-      <h1>Seal your prices. <span>Sell while you sleep.</span></h1>
+      <h1>Seal your prices. Sell while you sleep.</h1>
       <p class="lead">Set a public list price and a private lowest price for each item. Buyers' agents negotiate through the arbiter; your lowest price stays with the arbiter and is never shown to buyers or their assistants. An agreed price only shows which price step (₦100, ₦200, ₦400 … per unit, or 1, 2, 4 … cents for USD, EUR and USDC; between 1.25% and 2.5% of your list price) your lowest price falls in. Each item has one currency for life: to sell it in another, list it under a new item id. Your lowest price cannot fall inside the partial step just under your list price; if it does, the arbiter tells you the highest it accepts.</p>
     </section>
     <section class="two">
@@ -53,7 +55,7 @@
     </section>
     <section id="mine" hidden>
       <h2>Your sealed listings</h2>
-      <table><thead><tr><th>Item</th><th class="num">List</th><th class="num">Lowest (only you see this)</th><th class="num">Delivery</th><th class="num">Stock</th></tr></thead><tbody id="rows"></tbody></table>
+      <div class="scroll" role="region" aria-label="Your sealed listings" tabindex="0"><table><thead><tr><th>Item</th><th class="num">List</th><th class="num">Lowest (only you see this)</th><th class="num">Delivery</th><th class="num">Stock</th></tr></thead><tbody id="rows"></tbody></table></div>
     </section>
   </main>
 </body>
