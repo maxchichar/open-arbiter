@@ -35,7 +35,9 @@ X5e (a network with no agents) has no control of its own; it goes through the sa
 
 ## Known gap, not claimed as a pass
 
-**X5b: two agents with one name.** The pinned runtime runs such a network and the last definition wins. Spec §3.1 says to reject "duplicate or missing agent references". Upstream's `main` (`183e406`) does the same, its build script accepts the file, and only its conformance check refuses it. We don't edit `runtime/`. The check fails when this gap closes, so it can't be forgotten. On production only Firefox showed the gap itself ("the network ran"). Chrome got no answer in time, and the check prints "KNOWN GAP" for that too, so its Chrome line on production proves nothing about X5b. To fix in the check: only "the network ran" should count. This corrects the plan, which said the build script catches it.
+**X5b: two agents with one name.** The pinned runtime runs such a network and the last definition wins. Spec §3.1 says to reject "duplicate or missing agent references". Upstream's `main` (`183e406`) does the same, its build script accepts the file, and only its conformance check refuses it. This corrects the plan, which said the build script catches it. We don't edit `runtime/`. The check fails when this gap closes, so it can't be forgotten. On production only Firefox showed the gap itself ("the network ran"). Chrome got no answer in time, and the check then printed "KNOWN GAP" for any problem at all, so its Chrome line on production proves nothing about X5b. Every other recorded run says "the network ran".
+
+**Fixed after that run (25 Dec):** only Oja's network running counts as the gap, only a refusal closes it, and anything else fails the check, no answer and a leaked key included. Three controls keep it so (`x5b-red.txt`, `x5b-green.txt`; the whole check and its controls: `x5b-full-local.txt`, `x5b-controls.txt`).
 
 ## First tries that failed
 
@@ -44,5 +46,4 @@ X5e (a network with no agents) has no control of its own; it goes through the sa
 
 ## Next
 
-- X5b: count only "the network ran" as the known gap (see above).
 - Before the Otari journeys: the DNS fix in `p2-owner-machine.md`.

@@ -1,0 +1,103 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-5ZPPss
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_ntN9DnHXQjMyBvLr created (3 sealed listings)
+Okapemi Provisions: ven_ZXSUDtyRpDM4kfyT created (4 sealed listings)
+Zuvaleko Grains: ven_9Vbnzsp7Rd6zs7La created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_ntN9DnHXQjMyBvLr unchanged (3 sealed listings)
+Okapemi Provisions: ven_ZXSUDtyRpDM4kfyT unchanged (4 sealed listings)
+Zuvaleko Grains: ven_9Vbnzsp7Rd6zs7La unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== interop ===
+fake LLM on http://127.0.0.1:8799
+Open http://127.0.0.1:8080/
+Open http://127.0.0.1:8081/
+mode: local; storefront http://localhost:8081, Oja http://127.0.0.1:8080; browsers ['chromium', 'firefox']
+[chromium] X1 (§6 check 4) altered: the storefront asks for oja_market_v2, which Oja doesn't publish -> PASS (requests to Oja 1, model calls 3+0, cards 1, 0.2 s)
+           the visitor reads: Partner said: Error from tool 'oja_market_v2': No published network named 'oja_market_v2' at 127.0.0.1:8080; refusing to run a different network.
+           the trace shows: TOOL · 98ms · No published network named 'oja_market_v2' at 127.0.0.1:8080; refusing to run a different network.{ "args": { "request": "Rice today?" }, "error": "No published network named 'oja_market_v2' at 127.0.0.1:8080; refusi
+           the trace shows: FETCH127.0.0.1:8080 127.0.0.1:8080 · 12ms · No published network named 'oja_market_v2' at 127.0.0.1:8080; refusing to run a different network.{ "error": "No published network named 'oja_market_v2' at 127.0.0.1:8080; refusing to ru
+[chromium] X2 (§6 check 5) altered: Oja's manifest names another router, and its network another model -> PASS (requests to Oja 29, model calls 3+2, cards 1, 0.5 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"http://127.0.0.1:8080/oja_market#get_market_state\",\"requestId\":\"8eec06a0-02bb-4232-8757-4db1be7fb481:0\",\"status\":\"succeeded\",\"result\":{\"oja_page\":\"http://12
+[chromium] X2m (§6 check 5) altered: as X2, for the model alone -> PASS (requests to Oja 29, model calls 3+2, cards 1, 0.5 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"http://127.0.0.1:8080/oja_market#get_market_state\",\"requestId\":\"81a1a420-3eab-43be-b39d-f8aae504ff26:0\",\"status\":\"succeeded\",\"result\":{\"oja_page\":\"http://12
+[chromium] X3 (§6 check 5) altered: nothing -> PASS (requests to Oja 29, model calls 3+2, cards 1, 0.4 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"http://127.0.0.1:8080/oja_market#get_market_state\",\"requestId\":\"7a996b64-0d6e-447a-8689-209a3d96d261:0\",\"status\":\"succeeded\",\"result\":{\"oja_page\":\"http://12
+[chromium] X4 (§6 check 6) altered: the storefront holds two private fields and allows one; Oja's read asks for both -> PASS (requests to Oja 29, model calls 3+2, cards 1, 0.4 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"http://127.0.0.1:8080/oja_market#get_market_state\",\"requestId\":\"84c9b846-04ff-49f8-9378-e6e9ce56d818:0\",\"status\":\"succeeded\",\"result\":{\"got\":[\"order_ref\"],
+[chromium] X4n (§6 check 6) altered: the same, and the storefront allows none -> PASS (requests to Oja 29, model calls 3+2, cards 1, 0.4 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"http://127.0.0.1:8080/oja_market#get_market_state\",\"requestId\":\"4522fa4f-e8db-40e3-97a7-06f02a3bda81:0\",\"status\":\"succeeded\",\"result\":{\"got\":[],\"order_is_ri
+[chromium] X5 (§6 check 7) altered: Oja's network names an agent that doesn't exist -> PASS (requests to Oja 3, model calls 3+0, cards 1, 0.2 s)
+           the visitor reads: Partner said: Error from tool 'oja_market': Network 'oja_market' (127.0.0.1:8080) failed validation: Agent 'oja_steward' references missing tool 'no_such_agent'.
+           the trace shows: TOOL · 105ms · Network 'oja_market' (127.0.0.1:8080) failed validation: Agent 'oja_steward' references missing tool 'no_such_agent'.{ "args": { "request": "Rice today?" }, "error": "Network 'oja_market' (127.0.0.1:8080) failed val
+           the trace shows: FETCH127.0.0.1:8080 127.0.0.1:8080 · 30ms · Network 'oja_market' (127.0.0.1:8080) failed validation: Agent 'oja_steward' references missing tool 'no_such_agent'.{ "error": "Network 'oja_market' (127.0.0.1:8080) failed validation: 
+[chromium] X5e (§6 check 7) altered: Oja's network has no agents -> PASS (requests to Oja 3, model calls 3+0, cards 1, 0.2 s)
+           the visitor reads: Partner said: Error from tool 'oja_market': Network 'oja_market' (127.0.0.1:8080) failed validation: Network 'tools' array must not be empty.; No front-man agent found.
+           the trace shows: TOOL · 106ms · Network 'oja_market' (127.0.0.1:8080) failed validation: Network 'tools' array must not be empty.; No front-man agent found.{ "args": { "request": "Rice today?" }, "error": "Network 'oja_market' (127.0.0.1:8080) fai
+           the trace shows: FETCH127.0.0.1:8080 127.0.0.1:8080 · 31ms · Network 'oja_market' (127.0.0.1:8080) failed validation: Network 'tools' array must not be empty.; No front-man agent found.{ "error": "Network 'oja_market' (127.0.0.1:8080) failed valid
+[chromium] X6 (§6 check 7) altered: Oja's network lists the storefront's network as a partner -> PASS (requests to Oja 16, model calls 3+2, cards 1, 0.4 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED Error: unknown tool 'tundolari_shop'","presentation":null,"source":{"origin":"127.0.0.1:8080","network":"oja_market","agent":"oja_steward","invocation":"cruse-2"}}
+           the trace shows: COMPOSITION_SKIP
+[chromium] X7 (§6 check 7) altered: nothing; the model asks Oja twice in one message -> PASS (requests to Oja 29, model calls 2+2, cards 1, 0.4 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"http://127.0.0.1:8080/oja_market#get_market_state\",\"requestId\":\"f258a2f2-dea5-4a87-bbb2-b2edce360640:0\",\"status\":\"succeeded\",\"result\":{\"oja_pa || Skipped Oja 
+           the trace shows: COMPOSITION_LIMIT
+           the trace shows: RESULToja_market Skipped Oja market: that network was already consulted for this query. Continue { "preview": "Skipped Oja market: that network was already consulted for this query. Continue with available results and do not retry
+[chromium] X7f (§6 check 7) altered: the storefront lists five partner networks; the model asks all five -> PASS (requests to Oja 32, model calls 2+2, cards 4, 0.5 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"http://127.0.0.1:8080/oja_market#get_market_state\",\"requestId\":\"b4aaff10-35be-45dc-b3d3-02cc3a9e5b0a:0\",\"sta || Error from tool 'second': No published network named
+           the trace shows: TOOL · 174ms · No published network named 'second' at 127.0.0.1:8080; refusing to run a different network.{ "args": { "request": "Rice today?" }, "error": "No published network named 'second' at 127.0.0.1:8080; refusing to run a d
+           the trace shows: TOOL · 297ms · No published network named 'third' at 127.0.0.1:8080; refusing to run a different network.{ "args": { "request": "Rice today?" }, "error": "No published network named 'third' at 127.0.0.1:8080; refusing to run a dif
+[chromium] X8 (§6 check 7) altered: the storefront's allowed_peers is empty -> PASS (requests to Oja 0, model calls 3+0, cards 1, 0.2 s)
+           the visitor reads: Partner said: Error from tool 'oja_market': Policy: 127.0.0.1:8080 is not in tundolari_shop's allowed_peers; refusing to contact it.
+           the trace shows: TOOL · 72ms · Policy: 127.0.0.1:8080 is not in tundolari_shop's allowed_peers; refusing to contact it.{ "args": { "request": "Rice today?" }, "error": "Policy: 127.0.0.1:8080 is not in tundolari_shop's allowed_peers; refusing to c
+           the trace shows: RESULToja_market Error from tool 'oja_market': Policy: 127.0.0.1:8080 is not in tundolari_shop's { "preview": "Error from tool 'oja_market': Policy: 127.0.0.1:8080 is not in tundolari_shop's allowed_peers; refusing to contact it."
+[chromium] X9 (§6 check 7) altered: the storefront's own network names an agent that doesn't exist -> PASS (requests to Oja 0, model calls 0+0, cards 0, 0 s)
+[chromium] X5b (§6 check 7) altered: Oja's network has two agents with one name -> KNOWN GAP, not refused by the pinned runtime: two agents with one name: the network ran
+[firefox] X1 (§6 check 4) altered: the storefront asks for oja_market_v2, which Oja doesn't publish -> PASS (requests to Oja 1, model calls 3+0, cards 1, 0.3 s)
+           the visitor reads: Partner said: Error from tool 'oja_market_v2': No published network named 'oja_market_v2' at 127.0.0.1:8080; refusing to run a different network.
+           the trace shows: TOOL · 156ms · No published network named 'oja_market_v2' at 127.0.0.1:8080; refusing to run a different network.{ "args": { "request": "Rice today?" }, "error": "No published network named 'oja_market_v2' at 127.0.0.1:8080; refus
+           the trace shows: FETCH127.0.0.1:8080 127.0.0.1:8080 · 13ms · No published network named 'oja_market_v2' at 127.0.0.1:8080; refusing to run a different network.{ "error": "No published network named 'oja_market_v2' at 127.0.0.1:8080; refusing to ru
+[firefox] X2 (§6 check 5) altered: Oja's manifest names another router, and its network another model -> PASS (requests to Oja 29, model calls 3+2, cards 1, 0.5 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"http://127.0.0.1:8080/oja_market#get_market_state\",\"requestId\":\"a563eade-25c0-4b13-b6dc-84bafa2e32bb:0\",\"status\":\"succeeded\",\"result\":{\"oja_page\":\"http://12
+[firefox] X2m (§6 check 5) altered: as X2, for the model alone -> PASS (requests to Oja 29, model calls 3+2, cards 1, 0.4 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"http://127.0.0.1:8080/oja_market#get_market_state\",\"requestId\":\"62c2c39e-fa1f-4a6d-ba61-67b336a45f80:0\",\"status\":\"succeeded\",\"result\":{\"oja_page\":\"http://12
+[firefox] X3 (§6 check 5) altered: nothing -> PASS (requests to Oja 29, model calls 3+2, cards 1, 0.5 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"http://127.0.0.1:8080/oja_market#get_market_state\",\"requestId\":\"683f2c75-e3da-4cee-82ff-d178532203dc:0\",\"status\":\"succeeded\",\"result\":{\"oja_page\":\"http://12
+[firefox] X4 (§6 check 6) altered: the storefront holds two private fields and allows one; Oja's read asks for both -> PASS (requests to Oja 29, model calls 3+2, cards 1, 0.5 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"http://127.0.0.1:8080/oja_market#get_market_state\",\"requestId\":\"ccb29bac-8de8-4ba0-93f6-693842c0f0b0:0\",\"status\":\"succeeded\",\"result\":{\"got\":[\"order_ref\"],
+[firefox] X4n (§6 check 6) altered: the same, and the storefront allows none -> PASS (requests to Oja 29, model calls 3+2, cards 1, 0.5 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"http://127.0.0.1:8080/oja_market#get_market_state\",\"requestId\":\"718d4f0d-9a1a-4f33-987a-8d44ce38a0a1:0\",\"status\":\"succeeded\",\"result\":{\"got\":[],\"order_is_ri
+[firefox] X5 (§6 check 7) altered: Oja's network names an agent that doesn't exist -> PASS (requests to Oja 3, model calls 3+0, cards 1, 0.2 s)
+           the visitor reads: Partner said: Error from tool 'oja_market': Network 'oja_market' (127.0.0.1:8080) failed validation: Agent 'oja_steward' references missing tool 'no_such_agent'.
+           the trace shows: TOOL · 134ms · Network 'oja_market' (127.0.0.1:8080) failed validation: Agent 'oja_steward' references missing tool 'no_such_agent'.{ "args": { "request": "Rice today?" }, "error": "Network 'oja_market' (127.0.0.1:8080) failed val
+           the trace shows: FETCH127.0.0.1:8080 127.0.0.1:8080 · 38ms · Network 'oja_market' (127.0.0.1:8080) failed validation: Agent 'oja_steward' references missing tool 'no_such_agent'.{ "error": "Network 'oja_market' (127.0.0.1:8080) failed validation: 
+[firefox] X5e (§6 check 7) altered: Oja's network has no agents -> PASS (requests to Oja 3, model calls 3+0, cards 1, 0.2 s)
+           the visitor reads: Partner said: Error from tool 'oja_market': Network 'oja_market' (127.0.0.1:8080) failed validation: Network 'tools' array must not be empty.; No front-man agent found.
+           the trace shows: TOOL · 145ms · Network 'oja_market' (127.0.0.1:8080) failed validation: Network 'tools' array must not be empty.; No front-man agent found.{ "args": { "request": "Rice today?" }, "error": "Network 'oja_market' (127.0.0.1:8080) fai
+           the trace shows: FETCH127.0.0.1:8080 127.0.0.1:8080 · 35ms · Network 'oja_market' (127.0.0.1:8080) failed validation: Network 'tools' array must not be empty.; No front-man agent found.{ "error": "Network 'oja_market' (127.0.0.1:8080) failed valid
+[firefox] X6 (§6 check 7) altered: Oja's network lists the storefront's network as a partner -> PASS (requests to Oja 16, model calls 3+2, cards 1, 0.3 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED Error: unknown tool 'tundolari_shop'","presentation":null,"source":{"origin":"127.0.0.1:8080","network":"oja_market","agent":"oja_steward","invocation":"cruse-2"}}
+           the trace shows: COMPOSITION_SKIP
+[firefox] X7 (§6 check 7) altered: nothing; the model asks Oja twice in one message -> PASS (requests to Oja 29, model calls 2+2, cards 1, 0.5 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"http://127.0.0.1:8080/oja_market#get_market_state\",\"requestId\":\"22abcf4c-88aa-4f0b-bb4c-6a5ec48ce40a:0\",\"status\":\"succeeded\",\"result\":{\"oja_pa || Skipped Oja 
+           the trace shows: COMPOSITION_LIMIT
+           the trace shows: RESULToja_market Skipped Oja market: that network was already consulted for this query. Continue { "preview": "Skipped Oja market: that network was already consulted for this query. Continue with available results and do not retry
+[firefox] X7f (§6 check 7) altered: the storefront lists five partner networks; the model asks all five -> PASS (requests to Oja 32, model calls 2+2, cards 4, 0.6 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"http://127.0.0.1:8080/oja_market#get_market_state\",\"requestId\":\"f982f0a1-36c6-4595-b028-a6b04c8f1980:0\",\"sta || Error from tool 'second': No published network named
+           the trace shows: TOOL · 267ms · No published network named 'second' at 127.0.0.1:8080; refusing to run a different network.{ "args": { "request": "Rice today?" }, "error": "No published network named 'second' at 127.0.0.1:8080; refusing to run a d
+           the trace shows: TOOL · 391ms · No published network named 'third' at 127.0.0.1:8080; refusing to run a different network.{ "args": { "request": "Rice today?" }, "error": "No published network named 'third' at 127.0.0.1:8080; refusing to run a dif
+[firefox] X8 (§6 check 7) altered: the storefront's allowed_peers is empty -> PASS (requests to Oja 0, model calls 3+0, cards 1, 0.2 s)
+           the visitor reads: Partner said: Error from tool 'oja_market': Policy: 127.0.0.1:8080 is not in tundolari_shop's allowed_peers; refusing to contact it.
+           the trace shows: TOOL · 92ms · Policy: 127.0.0.1:8080 is not in tundolari_shop's allowed_peers; refusing to contact it.{ "args": { "request": "Rice today?" }, "error": "Policy: 127.0.0.1:8080 is not in tundolari_shop's allowed_peers; refusing to c
+           the trace shows: RESULToja_market Error from tool 'oja_market': Policy: 127.0.0.1:8080 is not in tundolari_shop's { "preview": "Error from tool 'oja_market': Policy: 127.0.0.1:8080 is not in tundolari_shop's allowed_peers; refusing to contact it."
+[firefox] X9 (§6 check 7) altered: the storefront's own network names an agent that doesn't exist -> PASS (requests to Oja 0, model calls 0+0, cards 0, 0 s)
+[firefox] X5b (§6 check 7) altered: Oja's network has two agents with one name -> KNOWN GAP, not refused by the pinned runtime: two agents with one name: the network ran
+INTEROP CHECK OK (X5b is a known gap)
+
+harness results: {"seed":true,"interop":true}
+exit: 0

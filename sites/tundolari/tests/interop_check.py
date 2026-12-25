@@ -10,7 +10,8 @@ really serve. The model is scripted here and asks for exactly what the case need
     X4  two private fields, one allowed                 X8  the storefront's manifest doesn't allow Oja
     X5  Oja's network is invalid                        X9  the storefront's own network is invalid
 X3, the visitor's key never reaching Oja, is checked in every case. X5b, two agents with one name, is a known
-gap in the pinned runtime: it is reported, not passed.
+gap in the pinned runtime: it is reported, not passed. Only the network running counts as that gap; no answer
+fails the check, like any other problem.
 
 "Visible" is checked twice: what the chat says, and the chat's developer trace, which shows a refusal
 whatever the model says.
@@ -141,6 +142,7 @@ class Run:
 
     def __init__(self, browser, name, alter, model):
         self.name, self.model = name, model
+        self.patience = 8 if None in alter.values() else 80  # the runtime gives a message 90 seconds
         self.to_oja, self.model_calls, self.outside, self.altered = [], [], [], set()
         ctx = self.ctx = browser.new_context(viewport={"width": 1280, "height": 900})
         ctx.on("request", self.seen)
@@ -165,7 +167,10 @@ class Run:
         page.goto(f"{SHOP}/")
 
     def serve(self, url, edit):
+        """The file as the site serves it, edited. `edit` None: the site never answers."""
         def handle(route):
+            if edit is None:
+                return self.altered.add(url)
             # Firefox offers zstd, which Cloudflare uses and Playwright can't unpack: ask for gzip instead.
             response = route.fetch(headers={**route.request.headers, "accept-encoding": "gzip"})
             assert response.status == 200, f"{url}: {response.status}"
@@ -208,7 +213,7 @@ class Run:
         page.click("#ns-send")
         answer = page.locator("#ns-msgs .ns-msg.bot").filter(has_text=re.compile("Partner said:|⚠️"))
         started = time.monotonic()
-        while time.monotonic() - started < 80:  # the runtime gives a message 90 seconds
+        while time.monotonic() - started < self.patience:
             allow = page.locator("#ns-msgs .ns-consent .ns-consent-actions button[data-d=allow]")
             if allow.count():
                 allow.first.click()
@@ -316,8 +321,11 @@ def x9(r):
 
 
 def x5b(r):
+    """The gap is shown only by Oja's network running, and closed only by a refusal. Anything else shows neither."""
     r.ask()
-    return check(r, (not r.by("oja"), "two agents with one name: the network ran"), *shown(r, "failed validation"))
+    refused = all(ok for ok, _ in shown(r, "failed validation"))
+    r.gap = "open" if r.by("oja") else "closed" if refused else "not shown"
+    return check(r, (r.gap != "not shown", f"the network neither ran nor was refused: {r.said[:200]}"))
 
 
 def missing(name):
@@ -351,7 +359,13 @@ CASES = [  # id, spec §6 check, what is altered (for the evidence), files, mode
     ("X8", 7, "the storefront's allowed_peers is empty", {SHOP_MANIFEST: edit_json(lambda d: d.update(allowed_peers=[]))}, ask_partner_once, x8, NO_POLICY),
     ("X9", 7, "the storefront's own network names an agent that doesn't exist", {SHOP_NET: missing("tundolari_assistant")}, ask_partner_once, x9, NO_VALIDATION),
 ]
-KNOWN_GAP = ("X5b", 7, "Oja's network has two agents with one name", {OJA_NET: edit_json(lambda d: d["tools"].append({**agent(d, "oja_dealer")}))}, ask_partner_once, x5b)
+TWO_DEALERS = {OJA_NET: edit_json(lambda d: d["tools"].append({**agent(d, "oja_dealer")}))}
+KNOWN_GAP = ("X5b", 7, "Oja's network has two agents with one name", TWO_DEALERS, ask_partner_once, x5b)
+GAP_CONTROLS = [  # what is altered, files, the only right outcome of X5b, and whether X5b must fail
+    ("Oja never sends its network", {OJA_NET: None}, "not shown", True),
+    ("Oja's network is refused, as it will be once the gap is closed", {OJA_NET: missing("oja_steward")}, "closed", False),
+    ("two agents with one name, and the storefront sends Oja the visitor's key", {**TWO_DEALERS, SEND_KEY[0]: SEND_KEY[1]}, "open", True),
+]
 
 
 def one(browser, name, case, broken=None):
@@ -399,10 +413,22 @@ def main():
                     for row in run.refusals[:2]:
                         print(f"           the trace shows: {row[:230]}")
                 failures += [f"{name} {case[0]}: {x}" for x in problems]
-            if not CONTROLS and not ONLY:
+            for what, alter, want, must_fail in GAP_CONTROLS if CONTROLS and (not ONLY or "X5b" in ONLY) else []:
+                run, problems = one(browser, name, ("X5b", 7, what, alter, ask_partner_once, x5b))
+                got = getattr(run, "gap", "not shown")
+                right = got == want and bool(problems) == must_fail and not any("never requested" in x for x in problems)
+                print(f"[{name}] X5b control: {what}: the gap is {got}, {'fails' if problems else 'no failure'}{'' if right else f' -> WRONG, must be {want}, ' + ('fails' if must_fail else 'no failure')}" + (f": {problems[0][:150]}" if problems else ""))
+                if not right:
+                    failures.append(f"X5b control ({what}): {got}, {problems[:2]}")
+            if not CONTROLS and (not ONLY or "X5b" in ONLY):
                 run, problems = one(browser, name, KNOWN_GAP)
-                print(f"[{name}] X5b (§6 check 7) altered: {KNOWN_GAP[2]} -> " + (f"KNOWN GAP, not refused by the pinned runtime: {problems[0]}" if problems else "refused: the gap is closed, make X5b a normal case"))
-                if not problems:
+                gap = getattr(run, "gap", "not shown")
+                print(f"[{name}] X5b (§6 check 7) altered: {KNOWN_GAP[2]} -> " + {
+                    "open": "KNOWN GAP, not refused by the pinned runtime: two agents with one name: the network ran",
+                    "closed": "refused: the gap is closed, make X5b a normal case",
+                    "not shown": "FAIL, the network neither ran nor was refused: this shows nothing"}[gap])
+                failures += [f"{name} X5b: {x}" for x in problems]
+                if gap == "closed":
                     failures.append("X5b passes now: move it into CASES")
             browser.close()
     failures += two.HEADER_ERRORS
