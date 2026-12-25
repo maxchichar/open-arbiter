@@ -47,6 +47,8 @@ After a deal, Playwright's Firefox 159 ends the page with a segmentation fault a
 
 I don't know whether the released Firefox does it too, or whether a screen reader there meets the same fault. **Please make a deal in Firefox with Orca on** when Oja is on staging.
 
+The chat's conversation can be reached and scrolled by keyboard in Safari too since the follow-up in [`storefront.md`](storefront.md#a-long-conversation-by-keyboard).
+
 ## Not checked
 
 A real screen reader, Safari on a real Apple device, and the assistant with a real model on the new page. The slow network is emulated. axe finds only some accessibility problems. The market page has about 5 KB of its budget left, and NumberFlow (4.6 KB) will use nearly all of it.

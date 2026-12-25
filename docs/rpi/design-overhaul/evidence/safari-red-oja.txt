@@ -1,0 +1,29 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-fsHgi1
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_fXfxUctIe7Lnq1pi created (3 sealed listings)
+Okapemi Provisions: ven_DgXWU1-CPJybe4Vv created (4 sealed listings)
+Zuvaleko Grains: ven_toBk59PLiT-C6Rwc created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_fXfxUctIe7Lnq1pi unchanged (3 sealed listings)
+Okapemi Provisions: ven_DgXWU1-CPJybe4Vv unchanged (4 sealed listings)
+Zuvaleko Grains: ven_toBk59PLiT-C6Rwc unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== oja ===
+  FAIL webkit: chat in light on a phone (2.6 s): the keyboard can't reach the conversation
+OJA DESIGN CHECK FAILED, webkit: 0 of 1
+  FAIL chromium: chat in light on a phone (2.7 s): a long conversation, light, 390 px: ['scrollable-region-focusable: #ns-msgs']
+OJA DESIGN CHECK FAILED, chromium: 0 of 1
+  FAIL firefox: chat in light on a phone (4.4 s): a long conversation, light, 390 px: ['scrollable-region-focusable: #ns-msgs']
+OJA DESIGN CHECK FAILED, firefox: 0 of 1
+  ok   3G: oja /: 91.0 of 95 KB own files, 129.1 KB chat runtime, 0.7 KB data, 52 requests; main content 0.87 s, usable 2.17 s
+  ok   3G: oja /vendor.html: 61.1 of 70 KB own files, 0.3 KB data, 8 requests; main content 0.80 s, usable 1.64 s
+LOAD CHECK OK
+
+harness results: {"seed":true,"oja":false}
+exit: 1

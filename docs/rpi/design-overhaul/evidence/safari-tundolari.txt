@@ -1,0 +1,55 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-JeWBLf
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_YNyLR-SX2bML7tI3 created (3 sealed listings)
+Okapemi Provisions: ven_spQ3qoPHYTfzcnDk created (4 sealed listings)
+Zuvaleko Grains: ven_mmgiXrkF7ShgrvhV created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_YNyLR-SX2bML7tI3 unchanged (3 sealed listings)
+Okapemi Provisions: ven_spQ3qoPHYTfzcnDk unchanged (4 sealed listings)
+Zuvaleko Grains: ven_mmgiXrkF7ShgrvhV unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== tundolari ===
+  ok   chromium: shop page (3.1 s)
+  ok   chromium: card in light on a phone (2.9 s)
+  ok   chromium: card in dark (2.2 s)
+  ok   chromium: card by keyboard (0.3 s)
+  ok   chromium: keyboard walk (1.4 s)
+  ok   chromium: fonts and banner (0.5 s)
+  ok   chromium: arbiter badge (0.5 s)
+  ok   chromium: reduced motion (0.5 s)
+  ok   chromium: narrow and zoomed (0.7 s)
+  ok   chromium: not found page (1.3 s)
+STOREFRONT DESIGN CHECK OK, chromium: 10 of 10
+  ok   webkit: shop page (5.1 s)
+  ok   webkit: card in light on a phone (3.6 s)
+  ok   webkit: card in dark (3.2 s)
+  ok   webkit: card by keyboard (1.0 s)
+  ok   webkit: keyboard walk (2.3 s)
+  ok   webkit: fonts and banner (1.2 s)
+  ok   webkit: arbiter badge (1.2 s)
+  ok   webkit: reduced motion (1.2 s)
+  ok   webkit: narrow and zoomed (1.8 s)
+  ok   webkit: not found page (1.7 s)
+STOREFRONT DESIGN CHECK OK, webkit: 10 of 10
+  ok   firefox: shop page (6.3 s)
+  ok   firefox: card in light on a phone (4.0 s)
+  ok   firefox: card in dark (3.5 s)
+  ok   firefox: card by keyboard (1.0 s)
+  ok   firefox: keyboard walk (2.3 s)
+  ok   firefox: fonts and banner (2.0 s)
+  ok   firefox: arbiter badge (1.2 s)
+  ok   firefox: reduced motion (1.1 s)
+  ok   firefox: narrow and zoomed (1.5 s)
+  ok   firefox: not found page (2.5 s)
+STOREFRONT DESIGN CHECK OK, firefox: 10 of 10
+  ok   3G: tundolari /: 65.1 of 75 KB own files, 129.1 KB chat runtime, 0.0 KB data, 45 requests; main content 0.84 s, usable 4.68 s
+LOAD CHECK OK
+
+harness results: {"seed":true,"tundolari":true}
+exit: 0

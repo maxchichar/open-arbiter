@@ -22,3 +22,12 @@ test("the runtime's rule is still the one needsKey mirrors (tripwire for runtime
   assert.ok(ui.includes('const needsByok = !engine.mockLLM && !engine.publisherFundedLLM && (!engine.byokKey || engine.byokKey === "demo");'),
     "runtime/ui.js needsByok changed: update AssistantMount.needsKey and this test");
 });
+
+test("a keyboard can reach the conversation: Safari needs tabindex, and the runtime doesn't set it", () => {
+  const set = [];
+  globalThis.document = { querySelector: (q) => ({ setAttribute: (...a) => set.push([q, ...a]) }) };
+  try { AssistantMount.letKeyboardScroll(); } finally { delete globalThis.document; }
+  assert.deepEqual(set, [["#ns-msgs", "tabindex", "0"]]);
+  const ui = readFileSync(new URL("../runtime/ui.js", import.meta.url), "utf8");
+  assert.ok(ui.includes('<div class="ns-msgs" id="ns-msgs">'), "runtime/ui.js changed the conversation: see whether site.js still has to do this");
+});

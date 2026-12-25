@@ -1,0 +1,40 @@
+✔ needsKey matches the runtime's needsByok rule (0.818437ms)
+✔ the runtime's rule is still the one needsKey mirrors (tripwire for runtime upgrades) (0.605544ms)
+✖ a keyboard can reach the conversation: Safari needs tabindex, and the runtime doesn't set it (0.280781ms)
+✔ config: Oja's page and network are the local Oja, on another site than the storefront (2.079489ms)
+✔ the network has one front agent that reads the shop and asks Oja, and nothing else (0.798949ms)
+✔ the manifest allows only Oja as a peer, keeps the policy closed and shares nothing over its bridge (0.387953ms)
+✔ the front agent keeps upstream's partner rules and adds: never a price limit (0.364579ms)
+✔ get_shop_facts returns the page's own facts and Oja's link, and changes nothing (1.348949ms)
+✔ the page links to Oja at the address the read returns (0.317179ms)
+✔ the storefront never reads the arbiter itself (S1-4): only the badge's link names it, and no file has an API path (2.748233ms)
+✖ a keyboard can reach the conversation: Safari needs tabindex, and the runtime doesn't set it (1.091583ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 9
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 73.895938
+
+✖ failing tests:
+
+test at sites/oja/tests/site-status.test.mjs:26:1
+✖ a keyboard can reach the conversation: Safari needs tabindex, and the runtime doesn't set it (0.280781ms)
+  TypeError: AssistantMount.letKeyboardScroll is not a function
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/704402349642/scratchpad/wt/sites/oja/tests/site-status.test.mjs:29:24)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at sites/tundolari/tests/storefront.test.mjs:119:1
+✖ a keyboard can reach the conversation: Safari needs tabindex, and the runtime doesn't set it (1.091583ms)
+  TypeError: AssistantMount.letKeyboardScroll is not a function
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/704402349642/scratchpad/wt/sites/tundolari/tests/storefront.test.mjs:123:24)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+exit: 1

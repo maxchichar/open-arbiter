@@ -4,7 +4,6 @@ Used by arbiter/test/page_check.py and the sites' design checks, in Chromium, Fi
 takes an open Playwright page and raises AssertionError with the reason. Nothing here changes a page's policy.
 """
 import os
-import re
 import sys
 import threading
 import time
@@ -35,8 +34,8 @@ LABELLED_BY = """() => Object.defineProperty(Element.prototype, 'ariaLabelledByE
   const ids = this.getAttribute('aria-labelledby'); return ids === null ? null : ids.split(/\\s+/).map((id) => document.getElementById(id)).filter(Boolean); } })"""
 
 
-def axe(page, where, unsure_about=None):
-    """0 findings from axe. What it can't decide fails too, unless it matches unsure_about (and is measured elsewhere)."""
+def axe(page, where):
+    """0 findings from axe. What it can't decide fails too."""
     if page.context.browser.browser_type.name == "firefox":
         page.evaluate(LABELLED_BY)
     page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")  # else a sticky header covers what axe looks at
@@ -56,29 +55,23 @@ def axe(page, where, unsure_about=None):
         got["unsure"] = [u for u in got["unsure"] if u not in again["sure"]]
     assert got["bad"] == [], f"{where}: {got['bad']}"
     assert got["passed"] >= 15, f"{where}: axe looked at too little ({got['passed']} rules)"
-    left = [u for u in got["unsure"] if not (unsure_about and re.search(unsure_about, u))]
-    assert left == [], f"{where}: axe can't decide {left}"
-
-
-# Once a conversation is long enough to scroll, axe asks whether a keyboard can scroll it. The list is the runtime's, which we
-# never edit. Pass this as unsure_about, and check it with long_chat_by_keyboard().
-CHAT_LIST = r"^scrollable-region-focusable #ns-msgs$"
+    assert got["unsure"] == [], f"{where}: axe can't decide {got['unsure']}"
 
 
 def long_chat_by_keyboard(page):
-    """From the box where the visitor types, Shift+Tab goes to the conversation and the arrow keys scroll it. Known gap: in
-    WebKit it doesn't, because Safari doesn't put scrolling areas in the Tab order by itself and the runtime doesn't ask for it."""
+    """From the box where the visitor types, Shift+Tab goes to the conversation and the arrow keys scroll it. Each site's site.js
+    asks for this, because Safari leaves a scrolling area out of the Tab order unless the page asks and the runtime doesn't."""
     top = "document.querySelector('#ns-msgs').scrollTop"
-    page.evaluate("(() => { const m = document.querySelector('#ns-msgs'); m.scrollTo({ top: m.scrollHeight, behavior: 'instant' }); })()")
+    page.evaluate("""() => { const m = document.querySelector('#ns-msgs'), last = [...m.querySelectorAll('.ns-msg')].at(-1);
+      for (let i = 0; i < 40 && m.scrollHeight < m.clientHeight + 200; i++) m.append(last.cloneNode(true));
+      m.scrollTo({ top: m.scrollHeight, behavior: 'instant' }); }""")
     before = page.evaluate(top)
     assert before > 0, "the conversation is too short to scroll: this checks nothing"
     page.focus("#ns-input")
     page.keyboard.press("Shift+Tab")
-    reached = page.evaluate("document.activeElement.id") == "ns-msgs"
-    if page.context.browser.browser_type.name == "webkit":
-        assert not reached, "WebKit reaches the conversation now: take this known gap out of the check and the records"
-        return
-    assert reached, "the keyboard can't reach the conversation"
+    page.wait_for_timeout(100)
+    assert page.evaluate("document.activeElement.id") == "ns-msgs", "the keyboard can't reach the conversation"
+    assert page.evaluate(FOCUSED)["outline"] >= 2, "the conversation doesn't show that it has the focus"
     for _ in range(3):
         page.keyboard.press("ArrowUp")
     page.wait_for_timeout(500)

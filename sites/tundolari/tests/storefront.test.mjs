@@ -115,3 +115,12 @@ test("the storefront never reads the arbiter itself (S1-4): only the badge's lin
     assert.doesNotMatch(text, /:8787|open-arbiter|\/v1\/(catalog|mandates|receipts|vendors)/, `${rel} names the arbiter`);
   }
 });
+
+test("a keyboard can reach the conversation: Safari needs tabindex, and the runtime doesn't set it", async () => {
+  const { AssistantMount } = await import("../site.js");
+  const set = [];
+  globalThis.document = { querySelector: (q) => ({ setAttribute: (...a) => set.push([q, ...a]) }) };
+  try { AssistantMount.letKeyboardScroll(); } finally { delete globalThis.document; }
+  assert.deepEqual(set, [["#ns-msgs", "tabindex", "0"]]);
+  assert.ok(read("runtime/ui.js").includes('<div class="ns-msgs" id="ns-msgs">'), "runtime/ui.js changed the conversation: see whether site.js still has to do this");
+});
