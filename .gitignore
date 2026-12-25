@@ -7,3 +7,4 @@ arbiter/.seed-keys.json
 *.pem
 dist/
 .agentic-web/
+__pycache__/

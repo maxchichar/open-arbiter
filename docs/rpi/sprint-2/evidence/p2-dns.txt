@@ -1,0 +1,5 @@
+this connection's DNS server 1: api.otari.ai: IPv4 answered in 0.02 s, 3 record(s); IPv6 no answer in 12 s
+this connection's DNS server 1: api.github.com: IPv4 answered in 0.02 s, 1 record(s); IPv6 no answer in 12 s
+1.1.1.1: api.otari.ai: IPv4 answered in 0.18 s, 3 record(s); IPv6 answered in 0.18 s, 0 record(s)
+1.1.1.1: api.github.com: IPv4 answered in 0.18 s, 1 record(s); IPv6 answered in 0.18 s, 0 record(s)
+exit: 0
