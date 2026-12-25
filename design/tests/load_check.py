@@ -1,0 +1,122 @@
+"""A first visit on a slow phone network, against the size budgets of docs/rpi/design-overhaul/plan.md §6.
+
+    python3 design/tests/load_check.py arbiter        (its server must be running; worker-harness.mjs does this)
+    LOAD_CONTROLS=1 ...                               (uncompressed, then a far slower network: both must be noticed)
+    LOAD_URL=https://… ...                            (a deployed page, GET only, without the proxy)
+
+Chromium only: the network is slowed through its debugging protocol, to 1.6 Mbit/s down, 768 kbit/s up and 300 ms per
+round trip ("3G" in WebPageTest). Cloudflare is stood in for by compress-proxy.mjs. This is an emulation: it has no
+packet loss, no radio wake-up, and the round trips of a new HTTPS connection aren't in it.
+
+The limits were set before the first measurement: the size budget; the largest thing on the first screen drawn
+within 2.5 s (the "good" mark for Largest Contentful Paint); the page usable within 5 s.
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.request
+from playwright.sync_api import sync_playwright, expect
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.join(HERE, "../..")
+KB = 1024
+LCP, USABLE = 2_500, 5_000  # milliseconds
+LIVE = os.environ.get("LOAD_URL", "").rstrip("/")
+G3 = {"latency": 300, "downloadThroughput": 1_600_000 / 8, "uploadThroughput": 768_000 / 8}
+FAR_SLOWER = {"latency": 800, "downloadThroughput": 100_000 / 8, "uploadThroughput": 100_000 / 8}  # for the control
+# budget: this site's own files, compressed. usable: what shows that the page's script has run and read its data.
+PAGES = {
+    "arbiter": {"target": "http://127.0.0.1:8787", "pages": {"/": {"budget": 80, "usable": "#key-list table"}}},
+}
+PAINT = """window.__lcp = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true });"""
+
+
+def kind(url, base):
+    if not url.startswith(base + "/"):
+        return "data"
+    path = url[len(base):].split("?")[0]
+    if path.startswith("/runtime/"):
+        return "runtime"
+    return "data" if path.startswith(("/v1/", "/.well-known/", "/health")) else "own"
+
+
+def measure(browser, base, path, usable, network):
+    context = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+    context.add_init_script(PAINT)
+    page = context.new_page()
+    cdp = context.new_cdp_session(page)
+    cdp.send("Network.enable")
+    cdp.send("Network.setCacheDisabled", {"cacheDisabled": True})
+    cdp.send("Network.emulateNetworkConditions", {"offline": False, **network})
+    urls, size, failed = {}, {}, []
+    cdp.on("Network.requestWillBeSent", lambda e: urls.__setitem__(e["requestId"], e["request"]["url"]))
+    cdp.on("Network.dataReceived", lambda e: size.__setitem__(e["requestId"], size.get(e["requestId"], 0) + e["encodedDataLength"]))
+    cdp.on("Network.loadingFailed", lambda e: failed.append(f"{urls.get(e['requestId'])}: {e['errorText']}"))
+    page.goto(base + path, wait_until="commit", timeout=30_000)
+    expect(page.locator(usable).first).to_be_visible(timeout=60_000)
+    ready = page.evaluate("performance.now()")
+    page.wait_for_load_state("networkidle", timeout=60_000)
+    painted = page.evaluate("window.__lcp")
+    total = {}
+    for rid, n in size.items():
+        k = kind(urls[rid], base)
+        total[k] = total.get(k, 0) + n
+    context.close()
+    assert not failed, failed
+    return {"own": total.get("own", 0) / KB, "runtime": total.get("runtime", 0) / KB, "data": total.get("data", 0) / KB, "requests": len(size), "painted": painted, "ready": ready}
+
+
+def problems(got, budget):
+    out = []
+    if got["own"] > budget:
+        out.append(f"{got['own']:.1f} KB of own files, over the budget of {budget} KB")
+    if not 0 < got["painted"] <= LCP:
+        out.append(f"largest content drawn after {got['painted'] / 1000:.1f} s, over {LCP / 1000} s")
+    if got["ready"] > USABLE:
+        out.append(f"usable after {got['ready'] / 1000:.1f} s, over {USABLE / 1000} s")
+    return out
+
+
+def main():
+    site = PAGES[sys.argv[1]]
+    controls = os.environ.get("LOAD_CONTROLS") == "1"
+    port = 8795
+    assert not (LIVE and controls), "controls are for a local page"
+    bad = 0
+    for what, network, extra in ([("nothing is compressed", G3, ["--plain"]), ("a far slower network", FAR_SLOWER, [])] if controls else [("3G", G3, [])]):
+        headers = ["--headers", os.path.join(REPO, site["headers"])] if "headers" in site else []
+        proxy = None if LIVE else subprocess.Popen(["node", os.path.join(HERE, "compress-proxy.mjs"), site["target"], str(port), *headers, *extra], stdout=subprocess.DEVNULL)
+        base = LIVE or f"http://127.0.0.1:{port}"
+        try:
+            for _ in range(60):
+                try:
+                    urllib.request.urlopen(base + "/", timeout=2).read()
+                    break
+                except OSError:
+                    time.sleep(0.1)
+            with sync_playwright() as p:
+                browser = p.chromium.launch()
+                for path, page in site["pages"].items():
+                    # The middle one of three, so one hiccup of the computer doesn't decide.
+                    runs = sorted((measure(browser, base, path, page["usable"], network) for _ in range(3)), key=lambda r: r["ready"])
+                    got, found = runs[1], problems(runs[1], page["budget"])
+                    line = (f"{sys.argv[1]} {path}: {got['own']:.1f} of {page['budget']} KB own files" + (f", {got['runtime']:.1f} KB chat runtime" if got["runtime"] else "")
+                            + f", {got['data']:.1f} KB data, {got['requests']} requests; main content {got['painted'] / 1000:.2f} s, usable {got['ready'] / 1000:.2f} s")
+                    if controls:
+                        bad += not found
+                        print(f"  {'NOTICED ' if found else 'MISSED  '} {what}: {line}: {'; '.join(found)}")
+                    else:
+                        bad += bool(found)
+                        print(f"  {'FAIL' if found else 'ok  '} {what}: {line}" + (f": {'; '.join(found)}" if found else ""))
+                browser.close()
+        finally:
+            if proxy:
+                proxy.terminate()
+                proxy.wait()
+    print(f"LOAD {'CONTROLS' if controls else 'CHECK'} {'OK' if not bad else 'FAILED'}")
+    sys.exit(1 if bad else 0)
+
+
+main()

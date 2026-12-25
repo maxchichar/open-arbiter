@@ -1,7 +1,7 @@
 // P1.7 AC-7.3: a per-IP rate limit on every public endpoint, checked before the Worker does any
 // real work. Two layers: a per-instance fixed window (always on, no quota cost) and, where it is
 // bound, the Workers rate-limiting binding (IP_RATE_LIMIT). Over the limit: 429 rate_limited_ip.
-import { test } from "node:test";
+import { mock, test } from "node:test";
 import assert from "node:assert/strict";
 import worker from "../src/index.js";
 import { ERRORS } from "../src/errors.js";
@@ -11,6 +11,10 @@ const IP_LIMIT_DEFAULT = quota.IP_LIMIT_DEFAULT ?? 100, IP_PERIOD_S = quota.IP_P
 import { generateSigningKey } from "../src/crypto.js";
 import { memoryD1 } from "./sqlite-d1.mjs";
 import { captureLogs } from "./log-capture.mjs";
+
+// The window is a clock minute. The clock stands still here, or a test that runs from one minute into the next sees
+// its count start again (CI, 25 Dec 2026).
+mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-01T09:00:00.000Z") });
 
 let ipSeq = 0;
 /** A fresh documentation-range IP per test, so tests never share a window. */
@@ -69,12 +73,11 @@ test("every public route counts, /health included; CORS preflight does not", asy
   for (const p of ["/health", "/v1/catalog", "/"]) assert.equal((await get(e, p, ip)).status, 429, p);
 });
 
-test("the window resets after 60 s", async (t) => {
-  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-11-27T12:00:00.000Z") });
+test("the window resets after 60 s", async () => {
   const e = await env({ IP_LIMIT_PER_60S: "3" }); const ip = freshIp();
   for (let i = 0; i < 3; i++) await get(e, "/", ip);
   assert.equal((await get(e, "/", ip)).status, 429);
-  t.mock.timers.tick(IP_PERIOD_S * 1000);
+  mock.timers.tick(IP_PERIOD_S * 1000);
   assert.equal((await get(e, "/", ip)).status, 200);
 });
 

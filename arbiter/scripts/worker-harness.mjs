@@ -104,21 +104,38 @@ if (want.includes("browser")) results.browser = results.seed && await browser();
 if (want.includes("crosssite")) results.crosssite = results.seed && await crosssite();
 if (want.includes("interop")) results.interop = results.seed && await crosssite("interop", "sites/tundolari/tests/interop_check.py");
 
-if (want.includes("page")) results.page = results.seed && page();
+if (want.includes("page")) results.page = results.seed && await page();
 
-/** The arbiter's own page, as the Worker serves it: headers, then real browsers. */
-function page() {
+/** The arbiter's own page, as the Worker serves it: headers, then real browsers at the same time, then a slow network. */
+async function page() {
   console.log("\n=== page ===");
   const repo = join(arbiterDir, ".."), file = join(state, "page-fixtures.json"), out = process.env.BROWSER_OUT;
   writeFileSync(file, JSON.stringify(fixtures.data));
-  const headers = spawnSync(process.execPath, [join(repo, "scripts/check-headers.mjs"), base, join(arbiterDir, "public/_headers"), "--site", "arbiter"], { stdio: "inherit" });
-  const browsers = spawnSync("python3", ["-u", join(arbiterDir, "test/page_check.py"), ...(out ? [out] : [])], { stdio: "inherit", env: { ...process.env, ARBITER_URL: base, PAGE_FIXTURES: file, RECEIPT_ID_OUT: join(state, "receipt-id") } });
-  if (process.env.PAGE_REHEARSE !== "1") return headers.status === 0 && browsers.status === 0;
-  // The read-only mode for a deployed arbiter, tried here on the receipt that the check above made.
-  const keys = join(state, "page-keys.json"), id = readFileSync(join(state, "receipt-id"), "utf8");
+  const check = join(arbiterDir, "test/page_check.py"), deal = join(state, "page-deal.json");
+  const env = { ...process.env, ARBITER_URL: base, PAGE_FIXTURES: file, PAGE_DEAL: deal };
+  const browsers = (process.env.BROWSERS || "chromium firefox webkit").split(" ");
+  const each = (vars) => Promise.all(browsers.map((b) => python([check, ...(out ? [out] : [])], { ...vars, BROWSERS: b })));
+  if (spawnSync(process.execPath, [join(repo, "scripts/check-headers.mjs"), base, join(arbiterDir, "public/_headers"), "--site", "arbiter"], { stdio: "inherit" }).status !== 0) return false;
+  if (spawnSync("python3", [check], { stdio: "inherit", env: { ...env, PAGE_SETUP: "1" } }).status !== 0) return false;
+  let good = (await each(env)).every(Boolean);
+  // A first visit on a slow phone network, against the size budget (docs/rpi/design-overhaul/plan.md §6).
+  good = await python([join(repo, "design/tests/load_check.py"), "arbiter"], { ...process.env, LOAD_CONTROLS: process.env.PAGE_CONTROLS ?? "" }) && good;
+  if (process.env.PAGE_REHEARSE !== "1") return good;
+  // The read-only mode for a deployed arbiter, tried here on the receipt that the setup made.
+  const keys = join(state, "page-keys.json"), id = JSON.parse(readFileSync(deal, "utf8")).receipt.receipt_id;
   writeFileSync(keys, fixtures.env.ARBITER_VERIFY_KEYS);
-  const live = spawnSync("python3", ["-u", join(arbiterDir, "test/page_check.py")], { stdio: "inherit", env: { ...process.env, ARBITER_URL: base, PAGE_LIVE: keys, RECEIPTS: id } });
-  return headers.status === 0 && browsers.status === 0 && live.status === 0;
+  return (await each({ ...process.env, ARBITER_URL: base, PAGE_LIVE: keys, RECEIPTS: id })).every(Boolean) && good;
+}
+
+/** Run a Python check; its output is printed whole when it ends, so checks at the same time don't mix lines. */
+function python(args, env) {
+  return new Promise((done) => {
+    const kid = spawn("python3", ["-u", ...args], { env, stdio: ["ignore", "pipe", "pipe"] });
+    let said = "";
+    kid.stdout.on("data", (d) => { said += d; });
+    kid.stderr.on("data", (d) => { said += d; });
+    kid.on("close", (code) => { process.stdout.write(said); done(code === 0); });
+  });
 }
 
 /** Site on :8080 and the scripted LLM on :8799, then browser_check.py. Both are stopped afterwards. */

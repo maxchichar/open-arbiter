@@ -11,6 +11,8 @@
 // A schema.sql-era release (v0.0) gets, as its schema.sql, the schema of an empty database migrated
 // to HEAD (migrate.mjs schemaScriptOf). A release with migrations/ gets HEAD's migrations in place
 // of its own, and its "[tree]" tests (which check its own files, not compatibility) are skipped.
+// A release's per-minute limit tests use the real clock, and a tag can't be edited: they run on their own, begun with
+// room left in the clock minute (m2-own-tree.mjs msUntilRoom).
 // Prints "<ref>: PASS" or "<ref>: FAIL" per ref; exits 1 if any failed, 2 on a usage error.
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, readFileSync, symlinkSync, rmSync, existsSync, readdirSync, copyFileSync } from "node:fs";
@@ -20,7 +22,7 @@ import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import { applyMigrations, migrationNames, schemaScriptOf, MIGRATIONS_DIR } from "../test/migrate.mjs";
-import { ownTreeTests, ROLLBACK_TARGETS } from "./m2-own-tree.mjs";
+import { msUntilRoom, ownTreeTests, PER_MINUTE_TESTS, ROLLBACK_TARGETS } from "./m2-own-tree.mjs";
 
 const REPO = fileURLToPath(new URL("../../", import.meta.url));
 
@@ -80,13 +82,19 @@ for (const ref of refs) {
     writeFileSync(join(tmp, "arbiter", "schema.sql"), schemaScriptOf(db));
   }
   const tests = readdirSync(join(tmp, "arbiter", "test")).filter((f) => f.endsWith(".test.mjs")).map((f) => join("arbiter", "test", f));
-  const r = spawnSync(process.execPath, ["--no-warnings", ...testArgs, ...tests], { cwd: tmp, env, encoding: "utf8", maxBuffer: 64 << 20 });
-  const log = `${r.stdout}${r.stderr}`;
+  const run = (files) => spawnSync(process.execPath, ["--no-warnings", ...testArgs, ...files], { cwd: tmp, env, encoding: "utf8", maxBuffer: 64 << 20 });
+  const perMinute = tests.filter((f) => PER_MINUTE_TESTS.includes(basename(f)));
+  const runs = [run(tests.filter((f) => !perMinute.includes(f)))];
+  if (perMinute.length) {
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, msUntilRoom(Date.now()));
+    runs.push(run(perMinute));
+  }
+  const log = runs.map((r) => `${r.stdout}${r.stderr}`).join("");
   const out = join(tmp, "..", "m2-test-output.txt");
   writeFileSync(out, log);
   git("worktree", "remove", "--force", tmp);
-  const summary = log.split("\n").filter((l) => /^ℹ (tests|pass|fail) /.test(l)).join(", ");
-  const ok = r.status === 0;
+  const summary = ["tests", "pass", "fail"].map((k) => `ℹ ${k} ${[...log.matchAll(new RegExp(`^ℹ ${k} (\\d+)$`, "gm"))].reduce((n, m) => n + Number(m[1]), 0)}`).join(", ");
+  const ok = runs.every((r) => r.status === 0);
   failed ||= !ok;
   process.stdout.write(`${ref}: ${ok ? "PASS" : "FAIL"} (${summary}; migrations: ${[...migrationNames(), ...extra.map((x) => x.name)].join(", ")})\n`);
   for (const t of ownTreeTests((r) => git("rev-parse", `${r}^{commit}`), ref)) process.stdout.write(`  skipped (own tree): ${t.name}: ${t.why}; instead: ${t.instead}\n`);

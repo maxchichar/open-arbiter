@@ -9,7 +9,7 @@ A deployed arbiter, read only (GET requests; no deal, key or token):
 compares the keys on the page with those pinned in sites/oja/environments.json and checks receipts that already
 exist. PAGE_LIVE=<file> takes the keys from a file; the harness rehearses this mode with PAGE_REHEARSE=1.
 
-BROWSERS="chromium firefox" by default. Nothing is injected: the page and its files come from the Worker with the
+BROWSERS="chromium firefox webkit" by default. Nothing is injected: the page and its files come from the Worker with the
 headers they really have. Playwright answers for the arbiter only where a case needs an answer it wouldn't give
 (unreachable, a rewound log, another receipt), and page_check says so in the case's name.
 """
@@ -22,19 +22,21 @@ import time
 import urllib.request
 from playwright.sync_api import sync_playwright, expect
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../design/tests"))
+import page_checks as design  # noqa: E402
+
 BASE = os.environ["ARBITER_URL"].rstrip("/")
 LIVE = os.environ.get("PAGE_LIVE")
 FX = {} if LIVE else json.load(open(os.environ["PAGE_FIXTURES"]))
-BROWSERS = os.environ.get("BROWSERS", "chromium firefox").split()
+BROWSERS = os.environ.get("BROWSERS", "chromium firefox webkit").split()
 CONTROLS = os.environ.get("PAGE_CONTROLS") == "1"
 ONLY = os.environ.get("PAGE_ONLY", "")  # part of a case's name
-AXE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../node_modules/axe-core/axe.min.js")).read()  # a development dependency; never on the page
 FILES = ["page.js", "verify.js", "page.css", "page.html", "favicon.svg", "openarbiter-seal.svg", "openarbiter-seal-dark.svg", "fonts/Inter.woff2", "fonts/SpaceGrotesk.woff2"]
 CASE_LIMIT = 40  # seconds; some browser questions have no time limit of their own
 OUT = sys.argv[1] if len(sys.argv) > 1 else None
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; "
        "object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'")
-LISTEN = """window.__csp = []; document.addEventListener('securitypolicyviolation', (e) => window.__csp.push(`${e.effectiveDirective} ${e.blockedURI}`));"""
+LISTEN = design.LISTEN
 
 
 def call(method, path, body=None, token=None):
@@ -86,10 +88,11 @@ class Run:
         page.get_by_role("button", name="Check", exact=True).click()
         return page.locator("#result")
 
-    def clean(self, page):
+    def clean(self, page, picture=None):
         assert page.problems == [], page.problems
-        found = page.evaluate("window.__csp")
-        assert found == [], f"CSP violations: {found}"
+        design.no_violations(page, "the page")
+        if picture:
+            design.picture(page, OUT, f"arbiter-page-{self.browser.browser_type.name}{picture}")
         page.close()
 
 
@@ -108,8 +111,6 @@ def served(r):
         got = page.request.get(f"{BASE}/ui/{f}")
         assert got.status == 200 and got.headers["content-security-policy"] == CSP, f
     expect(page.get_by_role("heading", level=1)).to_be_visible()
-    if OUT:
-        page.screenshot(path=f"{OUT}/arbiter-page-{r.browser.browser_type.name}.png", full_page=True)
     r.clean(page)
 
 
@@ -325,23 +326,15 @@ def small_screen_and_keyboard(r):
     unnamed = page.evaluate("[...document.querySelectorAll('input, textarea')].filter((e) => !e.labels.length).length")
     assert unnamed == 0
     assert page.locator("#result").get_attribute("role") == "status"
-    if OUT:
-        page.screenshot(path=f"{OUT}/arbiter-page-{r.browser.browser_type.name}-340.png", full_page=True)
-    r.clean(page)
+    r.clean(page, "-340")
 
 
 # ---------- the design (docs/rpi/design-overhaul/plan.md §8) ----------
 def fonts_and_banner(r):
     for size in ({"width": 1280, "height": 800}, {"width": 390, "height": 844}):
         page = r.open(viewport=size)
-        page.evaluate("document.fonts.ready.then(() => 0)")
-        got = page.evaluate("[...document.fonts].map((f) => `${f.family.replaceAll('\"', '')} ${f.status}`).sort()")
-        assert got == ["Inter loaded", "Space Grotesk loaded"], f"fonts: {got}"
-        for where in ("0", "document.documentElement.scrollHeight / 2", "document.documentElement.scrollHeight"):
-            page.evaluate(f"window.scrollTo(0, {where})")
-            shown = page.evaluate("""() => { const b = document.querySelector('.demo-banner'), q = b.getBoundingClientRect();
-              return b.textContent === 'Demo: no real payment' && q.top >= 0 && q.bottom <= innerHeight && document.elementFromPoint(innerWidth / 2, (q.top + q.bottom) / 2) === b; }""")
-            assert shown, f"the demo banner is out of view at {size['width']} px, scrolled to {where}"
+        design.fonts_loaded(page, ["Inter", "Space Grotesk"])
+        design.banner_in_view(page, f"{size['width']} px")
         r.clean(page)
 
 
@@ -358,21 +351,12 @@ def accessible(r, scheme):
         page = r.open(color_scheme=scheme, viewport={"width": width, "height": height})
         assert page.evaluate("getComputedStyle(document.body).backgroundColor") == ("rgb(10, 10, 10)" if scheme == "dark" else "rgb(255, 255, 255)")
         page.locator("details summary").click()
-        page.evaluate(AXE)
-        for state, record in (("a valid receipt", FX["valid"]["USDC"]["record"]), ("a refused one", FX["altered"])):
-            expect(r.paste(page, record)).to_have_attribute("data-verdict", "valid" if "valid" in state else "invalid")
-            page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")  # else the sticky header covers what axe looks at
-            page.wait_for_timeout(250)  # colours fade for 150 ms
-            got = page.evaluate("axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }).then((r) => ({ bad: r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3)}`), unsure: r.incomplete.flatMap((v) => v.nodes.map((n) => `${v.id} ${n.target.join(' ')}`)), passed: r.passes.length }))")
-            assert got["bad"] == [], f"{width} px, {state}: {got['bad']}"
-            assert got["passed"] > 25, got["passed"]
-            left = [u for u in got["unsure"] if not re.search(r"color-contrast.*(deal-figure|\.price|\.cap|\.who|text)", u)]
-            assert left == [], f"{width} px, {state}: axe can't decide {left}"
+        for state, record in (("valid", FX["valid"]["USDC"]["record"]), ("invalid", FX["altered"])):
+            expect(r.paste(page, record)).to_have_attribute("data-verdict", state)
+            design.axe(page, f"{width} px, a receipt that is {state}", r"color-contrast.*(deal-figure|\.price|\.cap|\.who|text)")
         for words, ratio in page.evaluate(DRAWING):
             assert ratio >= 4.5, f"{words} in the drawing has {ratio:.2f}:1"
-        if OUT:
-            page.screenshot(path=f"{OUT}/arbiter-page-{r.browser.browser_type.name}-{scheme}-{width}.png", full_page=True)
-        r.clean(page)
+        r.clean(page, f"-{scheme}-{width}")
 
 
 def accessible_in_light(r):
@@ -383,35 +367,10 @@ def accessible_in_dark(r):
     accessible(r, "dark")
 
 
-FOCUSED = """() => { const e = document.activeElement; if (!e || e === document.body) return null;
-  const q = e.getBoundingClientRect(), s = getComputedStyle(e), at = [q.left + Math.min(q.width / 2, 12), q.top + Math.min(q.height / 2, 12)], top = document.elementFromPoint(...at);
-  return { name: e.id || e.getAttribute('href') || e.textContent.trim().slice(0, 40), order: [...document.querySelectorAll('*')].indexOf(e), outline: s.outlineStyle !== 'none' ? parseFloat(s.outlineWidth) : 0,
-    box: `top ${Math.round(q.top)}, bottom ${Math.round(q.bottom)} of ${innerHeight}, under it ${top?.tagName}.${top?.className}, page at ${Math.round(scrollY)}`,
-    seen: q.top >= 0 && q.left >= 0 && top !== null && (e.contains(top) || top.contains(e)) }; }"""
-
-
 def keyboard_walk(r):
     for width, height in ((1280, 800), (390, 844)):
         page = r.open(viewport={"width": width, "height": height})
-        want = page.evaluate("[...document.querySelectorAll('a[href], button, input, textarea, summary, [tabindex=\"0\"]')].length")
-        steps = []
-        for _ in range(want + 3):
-            # Let the browser draw between presses, as it can for a real keyboard. With no gap at all, Firefox
-            # sometimes drops a scroll to the focused control (5 of 77 walks; 0 of 179 with a frame between).
-            page.evaluate("new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))")
-            page.keyboard.press("Tab")
-            f = page.evaluate(FOCUSED)
-            for _ in range(20):  # a browser may scroll to the control a moment after the key press
-                if f is None or f["seen"]:
-                    break
-                page.wait_for_timeout(50)
-                f = page.evaluate(FOCUSED)
-            if f is None or (steps and f["order"] <= steps[-1]["order"]):
-                break  # past the last one: the browser's own controls, or round to the start
-            assert f["outline"] >= 2, f"{width} px: no visible focus on {f['name']}"
-            assert f["seen"], f"{width} px: focus is on {f['name']}, which is out of view or covered ({f['box']})"
-            steps.append(f)
-        assert len(steps) == want, f"{width} px: Tab reached {len(steps)} of {want}, the last was {steps[-1]['name'] if steps else None}"
+        design.keyboard_walk(page, f"{width} px")
         page.locator("#text").focus()
         page.keyboard.insert_text(json.dumps(FX["valid"]["USD"]["record"]))
         page.keyboard.press("Tab")
@@ -421,31 +380,24 @@ def keyboard_walk(r):
 
 
 def reduced_motion(r):
-    MOVING = "document.getAnimations().filter((a) => a.playState === 'running').length"
+    price = "(e) => getComputedStyle(e).opacity"
     page = r.open(wait=False)
-    assert page.evaluate(MOVING) == 0, "something moves for a visitor who asked for less motion"
-    assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior") == "auto"
-    assert page.locator(".deal-figure .price").evaluate("(e) => getComputedStyle(e).opacity") == "1"
+    design.still(page, "the page")
+    assert page.locator(".deal-figure .price").evaluate(price) == "1"
     r.clean(page)
     page = r.open(reduced_motion="no-preference")
-    page.wait_for_timeout(1_500)
-    assert page.evaluate(MOVING) == 0, "the drawing is still moving after 1.5 s"
-    assert page.locator(".deal-figure .price").evaluate("(e) => getComputedStyle(e).opacity") == "1"
+    design.settles(page, "the drawing")
+    assert page.locator(".deal-figure .price").evaluate(price) == "1"
     r.clean(page)
 
 
 def narrow_and_zoomed(r):
-    # 320 px is also a 1280 px window at 400% zoom; 640 px is the same window at 200%.
-    for width, height, text in ((320, 640, "100%"), (640, 400, "100%"), (1280, 800, "200%")):
+    for width, height, text in design.SIZES:
         page = r.open(viewport={"width": width, "height": height})
-        page.evaluate(f"document.documentElement.style.fontSize = '{text}'")
-        for record in (FX["valid"]["USDC"]["record"], FX["altered"]):
-            r.paste(page, record)
-            expect(page.locator("#result")).to_have_attribute("data-verdict", "valid" if record is not FX["altered"] else "invalid")
-            wide = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
-            assert wide <= 0, f"scrolls sideways by {wide}px at {width} px, text at {text}"
-        cut = page.evaluate("[...document.querySelectorAll('h1, h2, h3, p, li, dt, dd, button, a.btn')].filter((e) => e.offsetParent && !e.closest('.scroll') && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.textContent.trim().slice(0, 40))")
-        assert cut == [], f"text is cut off or spills out at {width} px, text at {text}: {cut}"
+        design.set_text_size(page, text)
+        for state, record in (("valid", FX["valid"]["USDC"]["record"]), ("invalid", FX["altered"])):
+            expect(r.paste(page, record)).to_have_attribute("data-verdict", state)
+            design.fits(page, f"{width} px, text at {text}")
         r.clean(page)
 
 
@@ -539,25 +491,27 @@ def change(path, *edits, csp=True, policy=None):
     return alter
 
 
+# What is broken, what the check must then say, the case, the change.
 CONTROL_CASES = [
-    ("the signature result is ignored", refused, change("/ui/verify.js", ("if (good !== true) return", "if (false) return"))),
-    ("the page is served without its policy", policy_blocks, change("/", csp=False)),
-    ("another site may frame the page", not_framed, change("/", csp=False)),
-    ("a pasted receipt is sent to the server", nothing_sent, change("/ui/page.js", ("const text = $(\"text\").value;", "const text = $(\"text\").value; fetch('/v1/receipts/verify', { method: 'POST', body: text });"))),
-    ("the answer's receipt number isn't compared", another_receipt_mocked, change("/ui/page.js", ("if (id !== undefined && v.facts.receipt_id !== id)", "if (false)"))),
-    ("a rewound log isn't mentioned", checkpoint_states_mocked, change("/ui/page.js", ("if (status !== \"ok\")", "if (false)"))),
-    ("an old answer replaces a newer one", newest_check_wins, change("/ui/page.js", ("if (mine !== turn) return;", ""))),
-    ("the policy doesn't allow the page's own fonts", fonts_and_banner, change("/", policy=("font-src 'self'; ", ""))),
-    ("the demo banner scrolls out of view", fonts_and_banner, change("/ui/page.css", (".top{z-index:40;position:sticky;top:0}", ""))),
-    ("secondary text is too pale in light mode", accessible_in_light, change("/ui/page.css", ("--muted-foreground:#525252", "--muted-foreground:#949494"))),
-    ("links are the light mode's purple in dark mode", accessible_in_dark, change("/ui/page.css", ("--link:#c4b5fd", "--link:#5b21b6"))),
-    ("the words in the drawing are too pale", accessible_in_light, change("/ui/page.css", (".deal-figure text{fill:var(--muted-foreground)", ".deal-figure text{fill:#aaa"))),
-    ("a field has no label", accessible_in_light, change("/", ('<label for="rid">Receipt number</label>', '<p>Receipt number</p>'))),
-    ("focus can't be seen", keyboard_walk, change("/ui/page.css", (":focus-visible{outline:3px solid var(--ring);outline-offset:2px}", ":focus-visible{outline:none}"))),
-    ("the keyboard can't reach a button", keyboard_walk, change("/", ('<a class="btn" href="#check">', '<a class="btn" tabindex="-1" href="#check">'))),
-    ("the drawing moves for everyone", reduced_motion, change("/ui/page.css", ("@media (prefers-reduced-motion:no-preference){.rise", "@media all{.rise"))),
-    ("the page is wider than a small phone", narrow_and_zoomed, change("/ui/page.css", (".wrap{width:100%;", ".wrap{width:100%;min-width:400px;"))),
-    ("an unreachable arbiter reads as not valid", arbiter_down_mocked, change("/ui/page.js", ("show(\"unchecked\", \"Not checked\"", "show(\"invalid\", \"Not valid\""))),
+    ("the signature result is ignored", "signature doesn't match", refused, change("/ui/verify.js", ("if (good !== true) return", "if (false) return"))),
+    ("the page is served without its policy", "an inline script ran", policy_blocks, change("/", csp=False)),
+    ("another site may frame the page", "inside another site's frame", not_framed, change("/", csp=False)),
+    ("a pasted receipt is sent to the server", "made requests", nothing_sent, change("/ui/page.js", ("const text = $(\"text\").value;", "const text = $(\"text\").value; fetch('/v1/receipts/verify', { method: 'POST', body: text });"))),
+    ("the answer's receipt number isn't compared", "Not the receipt you asked for", another_receipt_mocked, change("/ui/page.js", ("if (id !== undefined && v.facts.receipt_id !== id)", "if (false)"))),
+    ("a rewound log isn't mentioned", "log went backwards", checkpoint_states_mocked, change("/ui/page.js", ("if (status !== \"ok\")", "if (false)"))),
+    ("an old answer replaces a newer one", "attribute 'invalid'", newest_check_wins, change("/ui/page.js", ("if (mine !== turn) return;", ""))),
+    ("the policy doesn't allow the page's own fonts", "fonts: ", fonts_and_banner, change("/", policy=("font-src 'self'; ", ""))),
+    ("the demo banner scrolls out of view", "demo banner is out of view", fonts_and_banner, change("/ui/page.css", (".top{z-index:40;position:sticky;top:0}", ""))),
+    ("secondary text is too pale in light mode", "color-contrast", accessible_in_light, change("/ui/page.css", ("--muted-foreground:#525252", "--muted-foreground:#949494"))),
+    ("links are the light mode's purple in dark mode", "color-contrast", accessible_in_dark, change("/ui/page.css", ("--link:#c4b5fd", "--link:#5b21b6"))),
+    ("the words in the drawing are too pale", "in the drawing has", accessible_in_light, change("/ui/page.css", (".deal-figure text{fill:var(--muted-foreground)", ".deal-figure text{fill:#aaa"))),
+    ("a field has no label", "label", accessible_in_light, change("/", ('<label for="rid">Receipt number</label>', '<p>Receipt number</p>'))),
+    ("focus can't be seen", "no visible focus", keyboard_walk, change("/ui/page.css", (":focus-visible{outline:3px solid var(--ring);outline-offset:2px}", ":focus-visible{outline:none}"))),
+    ("the banner covers the skip link", "focus is on #main, which is out of view or covered", keyboard_walk, change("/ui/page.css", ("z-index:60", "z-index:10"))),
+    ("the keyboard can't reach a button", "Tab reached", keyboard_walk, change("/", ('<a class="btn" href="#check">', '<a class="btn" tabindex="-1" href="#check">'))),
+    ("the drawing moves for everyone", "something moves", reduced_motion, change("/ui/page.css", ("@media (prefers-reduced-motion:no-preference){.rise", "@media all{.rise"))),
+    ("the page is wider than a small phone", "scrolls sideways", narrow_and_zoomed, change("/ui/page.css", (".wrap{width:100%;", ".wrap{width:100%;min-width:400px;"))),
+    ("an unreachable arbiter reads as not valid", "attribute 'unchecked'", arbiter_down_mocked, change("/ui/page.js", ("show(\"unchecked\", \"Not checked\"", "show(\"invalid\", \"Not valid\""))),
 ]
 
 
@@ -571,23 +525,26 @@ def main():
         assert not CONTROLS, "controls are for a local arbiter"
         deal = live_setup()
     else:
-        deal = real_deal()
-        if os.environ.get("RECEIPT_ID_OUT"):
-            with open(os.environ["RECEIPT_ID_OUT"], "w") as f:
-                f.write(deal["receipt"]["receipt_id"])
-        # The cron as Cloudflare would run it at 02:00 UTC, so the page has a real checkpoint to verify.
-        with urllib.request.urlopen(f"{BASE}/cdn-cgi/handler/scheduled", timeout=20) as x:
-            assert x.status == 200
+        # One deal and one checkpoint for all browsers, which the harness runs at the same time: PAGE_SETUP=1 makes them.
+        if os.environ.get("PAGE_SETUP") == "1":
+            with open(os.environ["PAGE_DEAL"], "w") as f:
+                json.dump(real_deal(), f)
+            # The cron as Cloudflare would run it at 02:00 UTC, so the page has a real checkpoint to verify.
+            with urllib.request.urlopen(f"{BASE}/cdn-cgi/handler/scheduled", timeout=20) as x:
+                assert x.status == 200
+            return
+        with open(os.environ["PAGE_DEAL"]) as f:
+            deal = json.load(f)
     assert call("GET", "/v1/audit/checkpoint")["checkpoint"], "there is no checkpoint"
     bad = total = 0
     with sync_playwright() as p:
         for name in BROWSERS:
             browser = getattr(p, name).launch()
-            jobs = [(what, case, alter) for what, case, alter in CONTROL_CASES] if CONTROLS else [(c.__name__.replace("_", " "), c, None) for c in (LIVE_CASES if LIVE else CASES)]
+            jobs = CONTROL_CASES if CONTROLS else [(c.__name__.replace("_", " "), None, c, None) for c in (LIVE_CASES if LIVE else CASES)]
             jobs = [j for j in jobs if ONLY in j[0]]
             assert jobs, f"no case is called {ONLY!r}"
             total += len(jobs)
-            for what, case, alter in jobs:
+            for what, reason, case, alter in jobs:
                 r = Run(browser, deal, alter)
                 r.context.set_default_timeout(8_000)
                 expect.set_options(timeout=2_500 if CONTROLS else 8_000)
@@ -608,14 +565,15 @@ def main():
                     bad += 1
                     print(f"  STALE    {name}: {what}: {failed}")
                 elif CONTROLS:
-                    bad += failed is None
-                    print(f"  {'NOTICED ' if failed else 'MISSED  '} {name}: {what}" + (f": {failed}" if failed else ""))
+                    noticed = failed is not None and reason in failed
+                    bad += not noticed
+                    print(f"  {'NOTICED ' if noticed else 'MISSED  '} {name}: {what}" + (f": {failed}" if failed else "") + (f" (expected: {reason})" if failed and not noticed else ""))
                 else:
                     bad += failed is not None
                     print(f"  {'FAIL' if failed else 'ok  '} {name}: {what} ({time.monotonic() - start:.1f} s)" + (f": {failed}" if failed else ""))
             browser.close()
     label = "PAGE CONTROLS" if CONTROLS else "LIVE PAGE CHECK" if LIVE else "PAGE CHECK"
-    print(f"{label} {'OK' if not bad else 'FAILED'}: {total - bad} of {total}")
+    print(f"{label} {'OK' if not bad else 'FAILED'}, {' '.join(BROWSERS)}: {total - bad} of {total}")
     sys.exit(1 if bad else 0)
 
 

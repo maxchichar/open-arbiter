@@ -109,11 +109,6 @@ jobs:
         env:
           AGENTIC_WEB: ${{ github.workspace }}/.agentic-web
         run: node arbiter/scripts/worker-harness.mjs --port 8787 browser
-      # Sprint 3 slice 2: the arbiter's own page as the Worker serves it, then the page broken on purpose.
-      - name: the arbiter's public page (headers, keys, receipts, 0 violations; Chrome and Firefox), and that each protection matters
-        run: |
-          PAGE_REHEARSE=1 node arbiter/scripts/worker-harness.mjs --port 8787 page
-          PAGE_CONTROLS=1 node arbiter/scripts/worker-harness.mjs --port 8787 page
       - name: two-site check, storefront calls Oja (card first, decline sends nothing, no key at Oja, 0 violations; Chrome and Firefox)
         env:
           AGENTIC_WEB: ${{ github.workspace }}/.agentic-web
@@ -125,3 +120,30 @@ jobs:
         run: |
           node arbiter/scripts/worker-harness.mjs --port 8787 interop
           INTEROP_CONTROLS=1 node arbiter/scripts/worker-harness.mjs --port 8787 interop
+
+  # Each page in Chromium, Firefox and WebKit (the engine of Safari and of every browser on an iPhone): what it does,
+  # accessibility, and a first visit on a slow phone network against its size budget (docs/rpi/design-overhaul/plan.md).
+  pages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - name: Playwright, Chromium, Firefox and WebKit
+        run: |
+          python -m pip install --require-hashes -r sites/oja/tests/requirements.txt
+          python -m playwright install --with-deps chromium firefox webkit
+      # Sprint 3 slice 2: the arbiter's own page as the Worker serves it, then the page broken on purpose.
+      - name: the arbiter's public page (headers, keys, receipts, accessibility, slow network), and that each check can fail
+        run: |
+          PAGE_REHEARSE=1 node arbiter/scripts/worker-harness.mjs --port 8787 page
+          PAGE_CONTROLS=1 node arbiter/scripts/worker-harness.mjs --port 8787 page

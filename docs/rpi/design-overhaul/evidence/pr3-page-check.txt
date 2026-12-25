@@ -1,0 +1,143 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-s4dV3B
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_Kg0XYzsD7bm4lcKQ created (3 sealed listings)
+Okapemi Provisions: ven_GSCrqukmtc-iN0D6 created (4 sealed listings)
+Zuvaleko Grains: ven_WJr5nbUJiPsqQ82m created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_Kg0XYzsD7bm4lcKQ unchanged (3 sealed listings)
+Okapemi Provisions: ven_GSCrqukmtc-iN0D6 unchanged (4 sealed listings)
+Zuvaleko Grains: ven_WJr5nbUJiPsqQ82m unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== page ===
+200 /: the page to a browser, application/json; charset=utf-8 to a program
+200 /ui/page.html: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/page.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/page.css: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/verify.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/favicon.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/openarbiter-seal.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/openarbiter-seal-dark.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/fonts/Inter.woff2: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/fonts/SpaceGrotesk.woff2: content-security-policy, x-content-type-options, referrer-policy
+404 /_headers: must be absent
+404 /ui/_headers: must be absent
+404 /ui/: must be absent
+404 /ui/page: must be absent
+404 /index.html: must be absent
+404 /wrangler.toml: must be absent
+404 /src/index.js: must be absent
+404 /public/ui/page.js: must be absent
+check-headers: every rule is served
+  ok   chromium: served (0.6 s)
+  ok   chromium: keys shown (0.2 s)
+  ok   chromium: receipt by number (0.3 s)
+  ok   chromium: four currencies and version 1 (0.6 s)
+  ok   chromium: refused (0.5 s)
+  ok   chromium: not checked (0.6 s)
+  ok   chromium: hostile title (0.3 s)
+  ok   chromium: nothing sent (0.5 s)
+  ok   chromium: checkpoint real (0.3 s)
+  ok   chromium: checkpoint states mocked (1.1 s)
+  ok   chromium: arbiter down mocked (1.1 s)
+  ok   chromium: another receipt mocked (0.3 s)
+  ok   chromium: newest check wins (0.4 s)
+  ok   chromium: policy blocks (0.3 s)
+  ok   chromium: not framed (0.8 s)
+  ok   chromium: small screen and keyboard (0.4 s)
+  ok   chromium: fonts and banner (0.7 s)
+  ok   chromium: accessible in light (3.1 s)
+  ok   chromium: accessible in dark (3.0 s)
+  ok   chromium: keyboard walk (2.0 s)
+  ok   chromium: reduced motion (1.8 s)
+  ok   chromium: narrow and zoomed (1.4 s)
+PAGE CHECK OK, chromium: 22 of 22
+  ok   firefox: served (2.3 s)
+  ok   firefox: keys shown (0.8 s)
+  ok   firefox: receipt by number (0.9 s)
+  ok   firefox: four currencies and version 1 (1.4 s)
+  ok   firefox: refused (1.2 s)
+  ok   firefox: not checked (1.5 s)
+  ok   firefox: hostile title (0.8 s)
+  ok   firefox: nothing sent (1.1 s)
+  ok   firefox: checkpoint real (0.7 s)
+  ok   firefox: checkpoint states mocked (4.3 s)
+  ok   firefox: arbiter down mocked (2.1 s)
+  ok   firefox: another receipt mocked (0.6 s)
+  ok   firefox: newest check wins (1.1 s)
+  ok   firefox: policy blocks (0.6 s)
+  ok   firefox: not framed (1.2 s)
+  ok   firefox: small screen and keyboard (0.7 s)
+  ok   firefox: fonts and banner (1.1 s)
+  ok   firefox: accessible in light (5.2 s)
+  ok   firefox: accessible in dark (3.6 s)
+  ok   firefox: keyboard walk (2.8 s)
+  ok   firefox: reduced motion (3.0 s)
+  ok   firefox: narrow and zoomed (2.0 s)
+PAGE CHECK OK, firefox: 22 of 22
+  ok   webkit: served (1.5 s)
+  ok   webkit: keys shown (1.0 s)
+  ok   webkit: receipt by number (1.2 s)
+  ok   webkit: four currencies and version 1 (1.8 s)
+  ok   webkit: refused (1.7 s)
+  ok   webkit: not checked (1.6 s)
+  ok   webkit: hostile title (1.4 s)
+  ok   webkit: nothing sent (1.5 s)
+  ok   webkit: checkpoint real (1.2 s)
+  ok   webkit: checkpoint states mocked (4.2 s)
+  ok   webkit: arbiter down mocked (3.4 s)
+  ok   webkit: another receipt mocked (1.0 s)
+  ok   webkit: newest check wins (0.9 s)
+  ok   webkit: policy blocks (1.0 s)
+  ok   webkit: not framed (0.9 s)
+  ok   webkit: small screen and keyboard (0.9 s)
+  ok   webkit: fonts and banner (2.0 s)
+  ok   webkit: accessible in light (4.4 s)
+  ok   webkit: accessible in dark (4.5 s)
+  ok   webkit: keyboard walk (3.2 s)
+  ok   webkit: reduced motion (2.5 s)
+  ok   webkit: narrow and zoomed (2.6 s)
+PAGE CHECK OK, webkit: 22 of 22
+  ok   3G: arbiter /: 67.9 of 80 KB own files, 0.7 KB data, 11 requests; main content 0.84 s, usable 1.69 s
+LOAD CHECK OK
+  ok   chromium: served (0.4 s)
+  ok   chromium: live keys (0.2 s)
+    rct_U-0b8zAx3jotHpwM: NGN 166,400.00, key d611ca05d2f4cee1
+  ok   chromium: live receipts (0.3 s)
+  ok   chromium: live altered (0.3 s)
+  ok   chromium: nothing sent (0.5 s)
+  ok   chromium: checkpoint real (0.2 s)
+  ok   chromium: policy blocks (0.2 s)
+  ok   chromium: not framed (0.8 s)
+  ok   chromium: small screen (0.3 s)
+LIVE PAGE CHECK OK, chromium: 9 of 9
+  ok   firefox: served (2.0 s)
+  ok   firefox: live keys (0.6 s)
+    rct_U-0b8zAx3jotHpwM: NGN 166,400.00, key d611ca05d2f4cee1
+  ok   firefox: live receipts (0.6 s)
+  ok   firefox: live altered (0.6 s)
+  ok   firefox: nothing sent (0.8 s)
+  ok   firefox: checkpoint real (0.6 s)
+  ok   firefox: policy blocks (0.5 s)
+  ok   firefox: not framed (1.2 s)
+  ok   firefox: small screen (0.4 s)
+LIVE PAGE CHECK OK, firefox: 9 of 9
+  ok   webkit: served (1.2 s)
+  ok   webkit: live keys (1.1 s)
+    rct_U-0b8zAx3jotHpwM: NGN 166,400.00, key d611ca05d2f4cee1
+  ok   webkit: live receipts (1.1 s)
+  ok   webkit: live altered (0.9 s)
+  ok   webkit: nothing sent (1.1 s)
+  ok   webkit: checkpoint real (1.0 s)
+  ok   webkit: policy blocks (0.8 s)
+  ok   webkit: not framed (0.9 s)
+  ok   webkit: small screen (0.7 s)
+LIVE PAGE CHECK OK, webkit: 9 of 9
+
+harness results: {"seed":true,"page":true}
+exit: 0

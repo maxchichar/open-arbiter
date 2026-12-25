@@ -28,3 +28,12 @@ export function ownTreeTests(commitOf, ref) {
   const c = commitOf(ref);
   return Object.keys(ROLLBACK_TARGETS).some((t) => commitOf(t) === c) ? PRE_0005_OWN_TREE_TESTS : [];
 }
+
+/** The test files, in any release, that count requests in the arbiter's per-minute limit with the real clock. */
+export const PER_MINUTE_TESTS = ["quota.test.mjs", "redaction.test.mjs"];
+
+/** How long to wait so that `need` ms are left before the clock minute (the limit's window) ends. The two files take about 2 s. */
+export const msUntilRoom = (now, need = 20_000) => {
+  const left = 60_000 - (now % 60_000);
+  return left >= need ? 0 : left;
+};

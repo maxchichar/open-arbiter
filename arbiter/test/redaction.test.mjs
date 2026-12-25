@@ -129,6 +129,7 @@ async function drive({ withKey = true, faults = false } = {}) {
     // P1.7: over the per-IP limit (this IP has made many requests this window).
     env.IP_LIMIT_PER_60S = "1";
     await f("/v1/catalog");
+    await f("/v1/catalog"); // if a new minute began just before the first, this is the one refused
     env.IP_LIMIT_PER_60S = "1000000";
     await worker.scheduled({ cron: "0 2 * * *", scheduledTime: Date.now() }, env, { waitUntil() {} });
   });
