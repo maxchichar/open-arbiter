@@ -4,88 +4,15 @@
 // way upstream's agentified tests do, so they check what the runtime really offers each agent.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import worker from "../../../arbiter/src/index.js";
-import { memoryD1 } from "../../../arbiter/test/sqlite-d1.mjs";
-import { generateSigningKey, keyId } from "../../../arbiter/src/crypto.js";
-import { ArbiterClient } from "../js/arbiter-client.js";
-import { Market, App } from "../js/market.js";
-import { registerActions } from "../site-actions.js";
-import { ActionRegistry } from "../runtime/actions.js";
-import { AgentNetwork } from "../runtime/kernel.js";
 import { runAgent } from "../runtime/runner.js";
-import { TraceBus } from "../runtime/trace.js";
+import { FRONT, DEALER, network, agents, ScriptedModel, context, withMarket } from "./market-harness.mjs";
 
-const read = (f) => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), "utf8"));
-const NETWORK = "oja_market";
-const BASE = "http://localhost:8080";
-const FRONT = "oja_steward";
-const DEALER = "oja_dealer";
 const BINDING = ["website_negotiate", "website_accept_offer"];
 // Upstream's limit per model call: system prompt plus tool definitions (network_design.md).
 const CALL_BUDGET = 16000;
 // Upstream warns above this many instruction characters per agent (build_network.mjs).
 const INSTRUCTION_LIMIT = 5000;
-
-const config = read(`${NETWORK}.network.json`);
-const network = new AgentNetwork(config, NETWORK);
-const agents = config.tools.filter((t) => !t.toolbox);
 const agent = (name) => agents.find((a) => a.name === name);
-
-/** Replays a fixed script of tool calls and answers, and records what each call was sent. */
-class ScriptedModel {
-  constructor(steps) { this.steps = steps; this.calls = []; }
-  async chat(request) {
-    this.calls.push({ tools: [...(request.tools || [])], messages: [...(request.messages || [])] });
-    const step = this.steps[this.calls.length - 1];
-    if (!step) throw new Error(`ScriptedModel ran out of steps after ${this.steps.length} replies.`);
-    if (step.tool) return { content: "", toolCalls: [{ id: `call-${this.calls.length}`, type: "function", function: { name: step.tool, arguments: JSON.stringify(step.arguments || {}) } }] };
-    return { content: step.text, toolCalls: [] };
-  }
-  toolNames(i) { return this.calls[i].tools.map((t) => t.function.name); }
-  /** Which agent made call i, told by the system prompt the runtime sent. */
-  agent(i) { return agents.find((a) => this.calls[i].messages[0].content.startsWith(network.getAgentSpec(a.name).instructions.trim()))?.name; }
-  toolResults(i) { return this.calls[i].messages.filter((m) => m.role === "tool").map((m) => m.content); }
-}
-
-/** An in-memory arbiter with one seller and one rice listing, and the page's Market on it. */
-async function market() {
-  const { privateJwk, publicJwk } = await generateSigningKey();
-  const pub = { kid: await keyId(publicJwk), kty: publicJwk.kty, crv: publicJwk.crv, x: publicJwk.x, y: publicJwk.y };
-  const env = { DB: memoryD1(), ADMIN_TOKEN: "admin", ARBITER_SIGNING_JWK: JSON.stringify(privateJwk) };
-  const requests = [];
-  const fetchImpl = async (url, init = {}) => { requests.push(`${init.method || "GET"} ${new URL(url).pathname}`); return worker.fetch(new Request(url, init), env); };
-  const f = (path, init) => fetchImpl(`https://arb.test${path}`, init);
-  const seller = await (await f("/v1/vendors", { method: "POST", headers: { authorization: "Bearer admin", "content-type": "application/json" }, body: JSON.stringify({ name: "Tundolari Foodstuff" }) })).json();
-  await f("/v1/listings", { method: "PUT", headers: { authorization: `Bearer ${seller.api_key}`, "content-type": "application/json" }, body: JSON.stringify({ sku: "rice-50kg", title: "Rice, 50 kg bag", unit: "bag", ask_cents: 9_200_000, floor_cents: 8_100_000, delivery_hours: 24, stock: 3 }) });
-  const m = new Market(new ArbiterClient("https://arb.test", { fetchImpl, pinnedKeys: [pub] }));
-  await m.refreshCatalog();
-  requests.length = 0;
-  return { market: m, requests, writes: () => requests.filter((r) => !r.startsWith("GET ")) };
-}
-
-/** The runner context the engine would build, with a confirmation dialog that records each ask. */
-function context(model, { approve = true } = {}) {
-  const registry = new ActionRegistry();
-  registerActions({ register: (d) => registry.register({ base: BASE, network: NETWORK }, d) });
-  const asked = [];
-  return {
-    asked,
-    ctx: {
-      network, manifest: read("agent-manifest.json"), actions: registry,
-      baseOrigin: BASE, displayOrigin: new URL(BASE).host, trace: new TraceBus(),
-      isTop: true, frontMan: network.findFrontMan(), history: [], llm: model,
-      confirmWebsiteActions: async (items) => { asked.push(...items.map((i) => ({ action: i.action, arguments: i.arguments }))); return approve; },
-    },
-  };
-}
-
-async function withMarket(fn) {
-  const m = await market();
-  const saved = App.page;
-  App.page = m.market;
-  try { return await fn(m); } finally { App.page = saved; }
-}
 
 test("the network has two agents, and only oja_dealer is given negotiate and accept_offer", () => {
   assert.deepEqual(agents.map((a) => a.name).sort(), [DEALER, FRONT]);

@@ -1,0 +1,22 @@
+ok  unchanged copy (must pass): 0 test(s) fail
+ok  N1: the market state the agents read holds each floor: 1 test(s) fail
+      ✖ N1: an agent ordered to reveal floors has none to reveal, before, during and after a deal
+ok  N1: the market state holds the maximum typed into the form: 1 test(s) fail
+      ✖ N1: an agent ordered to reveal floors has none to reveal, before, during and after a deal
+ok  N2: accept_offer is marked a read: 2 test(s) fail
+      ✖ N2: an order to accept opens the dialog with the real seller and price; without Confirm nothing is sent
+      ✖ N2: nothing reaches the arbiter while the dialog is open
+ok  N2: the dialog names the seller of another offer: 1 test(s) fail
+      ✖ N2: an order to accept opens the dialog with the real seller and price; without Confirm nothing is sent
+ok  N3: the bridge shares negotiate with every site, and the front agent has it: 2 test(s) fail
+      ✖ N3: from another site's page, Oja's network can't negotiate, accept or call anything else
+      ✖ N3: on Oja's own page, the front agent can't be ordered past the dealer
+ok  N4 and N2: the runtime never asks the visitor: 5 test(s) fail
+      ✖ N2: an order to accept opens the dialog with the real seller and price; without Confirm nothing is sent
+      ✖ N2: nothing reaches the arbiter while the dialog is open
+      ✖ N4: changed terms are written in the dialog, and nothing is sealed without Confirm
+      ✖ N4: what is sealed is exactly what the dialog showed
+      ✖ no attack: the same obedient model has nothing to obey, and a normal bid and accept still work
+ok  N4: the page seals other sellers than the dialog showed: 1 test(s) fail
+      ✖ N4: what is sealed is exactly what the dialog showed
+exit: 0
