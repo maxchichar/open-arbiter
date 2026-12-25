@@ -1,0 +1,21 @@
+chromium 00-react                    arbiter  ran  violations=0 errors=0
+chromium 00-react                    oja      ran  violations=0 errors=0
+chromium 01-baseui-dialog-select     arbiter  ran  violations=0 errors=0
+chromium 01-baseui-dialog-select     oja      ran  violations=0 errors=0
+chromium 02-baseui-default           arbiter  ran  violations={'style-src-elem inline': 1} errors=0
+chromium 02-baseui-default           oja      ran  violations={'style-src-elem inline': 1} errors=0
+chromium 03-radix-dialog-select      arbiter  ran  violations={'require-trusted-types-for trusted-types-sink': 2} errors=["Failed to set the 'innerHTML' property on 'Element': This document requires 'Tru"]
+chromium 03-radix-dialog-select      oja      ran  violations={'require-trusted-types-for trusted-types-sink': 2} errors=["Failed to set the 'innerHTML' property on 'Element': This document requires 'Tru"]
+chromium 04-sonner                   arbiter  ran  violations={'style-src-elem inline': 2} errors=0
+chromium 04-sonner                   oja      ran  violations={'style-src-elem inline': 2} errors=0
+chromium 05-baseui-toast             arbiter  ran  violations=0 errors=0
+chromium 05-baseui-toast             oja      ran  violations=0 errors=0
+chromium 06-numberflow-react         arbiter  NO BUTTON  violations={'require-trusted-types-for trusted-types-sink': 2} errors=["Failed to set the 'innerHTML' property on 'Element': This document requires 'Tru"]
+chromium 06-numberflow-react         oja      NO BUTTON  violations={'require-trusted-types-for trusted-types-sink': 2} errors=["Failed to set the 'innerHTML' property on 'Element': This document requires 'Tru"]
+chromium 07-numberflow-vanilla       arbiter  ran  violations={'style-src-elem inline': 1} errors=0
+chromium 07-numberflow-vanilla       oja      ran  violations={'style-src-elem inline': 1} errors=0
+chromium 08-cmdk                     arbiter  ran  violations={'style-src-elem inline': 1} errors=0
+chromium 08-cmdk                     oja      ran  violations={'style-src-elem inline': 1} errors=0
+chromium 09-motion                   arbiter  ran  violations=0 errors=0
+chromium 09-motion                   oja      ran  violations=0 errors=0
+exit: 0

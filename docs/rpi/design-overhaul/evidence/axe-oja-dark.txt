@@ -1,0 +1,9 @@
+  axe oja dark 1280 problems: 0 | checks passed 53 | can't decide []
+  axe oja confirm box dark 1280 problems: 0 | checks passed 21 | can't decide []
+  axe oja receipt dark 1280 problems: 0 | checks passed 53 | can't decide []
+dark 1280 overflow 0 violations [] | flash: Deal settled with Tundolari Foodstuff. Receipt rct_0oNYb5lOwftExFBe.
+  axe oja dark 390 problems: 0 | checks passed 53 | can't decide []
+  axe oja confirm box dark 390 problems: 0 | checks passed 21 | can't decide []
+  axe oja receipt dark 390 problems: 0 | checks passed 53 | can't decide []
+dark 390 overflow 0 violations [] | flash: Deal settled with Tundolari Foodstuff. Receipt rct_UvEmQUvc08jAab0P.
+exit: 0

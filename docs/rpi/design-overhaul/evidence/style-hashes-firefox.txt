@@ -1,0 +1,7 @@
+firefox 04-sonner no hash violations 2 | styles [14916] []
+firefox 04-sonner with hash violations 1 | styles [14916] ["'sha256-StEaX+se6YS7pqjzrzMIA0KaX9zF/8zAhvQXZAe5epY='"]
+firefox 04-sonner with hash + empty violations 0 | styles [14916] ["'sha256-StEaX+se6YS7pqjzrzMIA0KaX9zF/8zAhvQXZAe5epY='"]
+firefox 07-numberflow-vanilla no hash violations 1 | styles [3525] []
+firefox 07-numberflow-vanilla with hash violations 0 | styles [3525] ["'sha256-HR6/MuuYfB8aijiNP5MPm3YOR8WqVmL7UkE3Q8OslTs='"]
+firefox 07-numberflow-vanilla with hash + empty violations 0 | styles [3525] ["'sha256-HR6/MuuYfB8aijiNP5MPm3YOR8WqVmL7UkE3Q8OslTs='"]
+exit: 0
