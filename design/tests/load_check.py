@@ -31,6 +31,9 @@ PAGES = {
     "arbiter": {"target": "http://127.0.0.1:8787", "pages": {"/": {"budget": 80, "usable": "#key-list table"}}},
     "oja": {"target": os.path.join(REPO, "sites/oja"), "headers": "sites/oja/_headers", "pages": {
         "/": {"budget": 95, "usable": ".item-card"}, "/vendor.html": {"budget": 70, "usable": "#arbiter-health:has-text('healthy')"}}},
+    # The page's own text needs no script, so what counts as usable is the assistant, which comes last.
+    "tundolari": {"target": os.path.join(REPO, "sites/tundolari"), "headers": "sites/tundolari/_headers", "pages": {
+        "/": {"budget": 75, "usable": "#assistant-status:has-text('needs your AI provider key')"}}},
 }
 PAINT = """window.__lcp = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true });"""
 

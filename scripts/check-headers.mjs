@@ -20,7 +20,8 @@ export function sitePaths(site) {
   if (site === "tundolari") {
     return {
       paths: ["/", "/index.html", "/agent-manifest.json", "/tundolari_shop.network.json", "/links.json", "/agent-mcp.json",
-        "/.well-known/nsdeploy.json", "/bridge/action-bridge.html", "/runtime/sandbox-worker.js"],
+        "/.well-known/nsdeploy.json", "/bridge/action-bridge.html", "/runtime/sandbox-worker.js", "/styles.css", "/assistant.css", "/brand/openarbiter-seal.svg",
+        "/fonts/Fraunces.woff2", "/fonts/Fraunces-OFL.txt", "/fonts/WorkSans.woff2", "/fonts/WorkSans-OFL.txt"],
       absent: ["/_headers", "/environments.json", "/tests/cross_site_check.py", "/tests/storefront.test.mjs", "/no-such-page"],
     };
   }

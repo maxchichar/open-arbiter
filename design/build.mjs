@@ -24,6 +24,11 @@ export const TARGETS = [
     css: at("sites/oja/styles.css"), chat: at("sites/oja/assistant.css"), fonts: at("sites/oja/fonts"),
     brand: { [at("sites/oja/brand/openarbiter-seal.svg")]: "openarbiter-seal.svg" },
   },
+  {
+    theme: "tundolari", styles: "pages/tundolari.css", sources: ["index.html", "404.html", "site.js", "js/shop.js"].map((f) => at(`sites/tundolari/${f}`)),
+    css: at("sites/tundolari/styles.css"), chat: at("sites/tundolari/assistant.css"), fonts: at("sites/tundolari/fonts"),
+    brand: { [at("sites/tundolari/brand/openarbiter-seal.svg")]: "openarbiter-seal.svg" },
+  },
 ];
 
 /** The stylesheet for a theme with the classes used in `sources`; `styles` is a page's own file in design/. */

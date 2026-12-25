@@ -1,5 +1,6 @@
-/* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
-.assistant { margin-top: 48px; }
+/* The chat panel and the confirmation dialogs, on the page's own tokens. From the agentify skill's assistant.css
+   (Apache 2.0), changed. Built into each site as assistant.css: edit design/chat.css, not the copies. Nothing here is
+   in a cascade layer: the runtime's own <style> is in none, so rules in a layer would lose to it. */
 
 /* The runtime reads these variables for its chat, settings and agent panels.
    The chat background below also uses --ns-bg. White text sits on --ns-primary (the
@@ -7,15 +8,8 @@
    (Send while a turn is steered), so give both at least 4.5:1 contrast with white.
    --ns-accent also underlines the chat header. */
 #agent-app {
-  --ns-font: system-ui, sans-serif;
-  --ns-bg: #ffffff;
-  --ns-fg: #1f2328;
-  --ns-primary: #2563eb;
-  --ns-accent: #2563eb;
-  --ns-border: #d0d7de;
-  --ns-panelbg: #ffffff;
-  --ns-msgbg: #f6f8fa;
-  --ns-muted: #59636e;
+  --ns-font: var(--face-text); --ns-bg: var(--card); --ns-fg: var(--foreground); --ns-primary: var(--primary); --ns-accent: var(--primary);
+  --ns-border: var(--border); --ns-panelbg: var(--surface); --ns-msgbg: var(--sunken); --ns-muted: var(--muted-foreground);
 }
 
 .assistant-panels {
@@ -27,7 +21,7 @@
 
 /* Set the height once the runtime has mounted the chat, so a failed load leaves no
    empty box. */
-#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 720px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 600px; }
 /* The runtime gives the chat no background of its own. Keep --ns-msgbg different from
    --ns-bg, or bot replies lose their bubble. */
 #agent-app .ns-chat { background: var(--ns-bg); }
@@ -57,10 +51,10 @@
    their dark text. Keep the runtime's own backgrounds. */
 #agent-app .ns-devtoggle:not(.on):hover,
 #agent-app .ns-modal-close:hover { background: transparent; }
-#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+#agent-app .ns-w-choice:disabled:hover { background: var(--surface); }
 /* The runtime's message rule hides the partner consent card's own background, and its
    Decline label then has too little contrast. */
-#agent-app .ns-consent { background: #fffbeb; }
+#agent-app .ns-consent { background: var(--warning-tint); border-color: var(--warning); }
 /* While a consent card waits, the status line above it already says "Contacting", though
    nothing has been sent. Hide it until the visitor answers. */
 #agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
@@ -75,11 +69,12 @@
 /* site.js and the runtime add their confirmation dialogs to <body>, outside #agent-app.
    Site h2 rules reach the heading, and the two buttons touch. A right margin keeps
    wrapped buttons lined up on the left. */
-body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
-body > dialog button { margin-right: 8px; }
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em var(--face-display); }
+body > dialog button { margin: 12px 8px 0 0; }
+body > dialog { margin: auto; background: var(--card); color: var(--foreground); }
 /* site.js's dialog: the details in two columns, and a plain decline button, so the two
    choices do not look the same. */
-.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #888; border-radius: 12px; padding: 24px; font: 16px system-ui, sans-serif; }
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin: auto; background: var(--card); color: var(--foreground); }
 .assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
 .assistant-review dt { font-weight: 600; }
 .assistant-review dd { margin: 0; overflow-wrap: anywhere; }
@@ -93,3 +88,25 @@ body > dialog button { margin-right: 8px; }
   .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
   .assistant-review dd { margin-bottom: 8px; }
 }
+
+/* The runtime writes these light colours itself, so they need the page's tokens to follow light and dark. */
+:is(#agent-app, body) :is(.ns-anode, .ns-widget, .ns-tbox, .ns-modal-card) { background: var(--card); color: var(--foreground); }
+:is(#agent-app, body) :is(.ns-modal-card pre, .ns-mact, .ns-row, .ns-row pre, .ns-w-choice, .ns-pill) { background: var(--sunken); color: var(--foreground); border-color: var(--border); }
+:is(#agent-app, body) .ns-w-choice:hover:not(:disabled) { background: var(--accent); }
+:is(#agent-app, body) .ns-tbox.active { background: var(--accent); }
+:is(#agent-app, body) :is(input, select, textarea) { background: var(--background); color: var(--foreground); border-color: var(--input); }
+:is(#agent-app, body) :is(input, textarea)::placeholder { color: var(--muted-foreground); }
+:is(#agent-app, body) :is(.ns-w-cmeta, .ns-rich a, .ns-key-help > a, .ns-key-providers a, .ns-openrouter-key a, .ns-otari-key a) { color: var(--link); }
+:is(#agent-app, body) :is(.ns-consent-req, .ns-consent-sub, .ns-modal-close) { color: var(--muted-foreground); }
+:is(#agent-app, body) .ns-consent-actions button.ghost { color: var(--warning); border-color: var(--warning); }
+:is(#agent-app, body) .ns-consent-done { color: var(--success); }
+:is(#agent-app, body) .ns-linker { background: var(--accent); border-color: var(--ring); }
+:is(#agent-app, body) :is(.ns-llmbadge.mock, .ns-node.origin) { background: var(--warning-tint); color: var(--warning); border-color: var(--warning); }
+:is(#agent-app, body) .ns-llmbadge.real { background: var(--success-tint); color: var(--success); border-color: var(--success); }
+:is(#agent-app, body) .ns-llmbadge.pending { background: var(--accent); color: var(--accent-foreground); border-color: var(--ring); }
+:is(#agent-app, body) :is(.ns-llmbadge.error, .ns-row.status-error, .ns-row.k-error) { background: var(--destructive-tint); color: var(--destructive); border-color: var(--destructive); }
+:is(#agent-app, body) .ns-devtoggle.on { background: var(--foreground); color: var(--background); border-color: var(--foreground); }
+:is(#agent-app, body) .ns-hint.warn { color: var(--warning); }
+/* The page's reset removes list marks; replies need them. */
+#agent-app .ns-rich ul { list-style: disc; padding-left: 1.4em; } #agent-app .ns-rich ol { list-style: decimal; padding-left: 1.4em; }
+#agent-app :is(button, summary, a):focus-visible, #agent-app :is(input, select, textarea):focus-visible { outline: 3px solid var(--ring); outline-offset: 1px; }

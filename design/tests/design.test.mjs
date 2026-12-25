@@ -18,8 +18,8 @@ const THEMES = readdirSync(new URL("themes/", DESIGN)).filter((f) => f.endsWith(
 const BRAND = readFileSync(new URL("../../brand/README.md", import.meta.url), "utf8");
 const KB = 1024;
 
-test("the arbiter and Oja have a theme, and every theme gives every token a value in light and in dark", () => {
-  for (const name of ["arbiter", "oja"]) assert.ok(THEMES.includes(name), name);
+test("the arbiter, Oja and the storefront each have a theme, and every theme gives every token a value in light and in dark", () => {
+  for (const name of ["arbiter", "oja", "tundolari"]) assert.ok(THEMES.includes(name), name);
   for (const name of THEMES) for (const mode of MODES) {
     const t = readTheme(name)[mode];
     assert.deepEqual(Object.keys(t).sort(), [...TOKENS].sort(), `${name}, ${mode}`);
@@ -167,6 +167,14 @@ test("components and pages use tokens, never a colour of their own", () => {
   const files = ["components.css", "chat.css", ...(existsSync(new URL("pages/", DESIGN)) ? readdirSync(new URL("pages/", DESIGN)).map((f) => `pages/${f}`) : [])];
   assert.ok(files.length > 1);
   for (const f of files) assert.deepEqual(read(f).replace(/\/\*[\s\S]*?\*\//g, "").match(/#[0-9a-f]{3,8}\b|\b(?:rgb|hsl|oklch)a?\(|\b(?:bg|text|border|fill|stroke)-(?:white|black|[a-z]+-\d{2,3})\b/gi), null, f);
+});
+
+test("the assistant's main colour, which the runtime takes from the manifest, is the theme's", () => {
+  for (const name of ["oja", "tundolari"]) {
+    const { theme } = JSON.parse(readFileSync(new URL(`../../sites/${name}/agent-manifest.json`, import.meta.url), "utf8"));
+    assert.equal(theme.primary, readTheme(name).light.primary, name);
+    assert.ok(contrast(theme.primary, "#ffffff") >= 4.5, name); // the runtime writes white on it, in dark mode too
+  }
 });
 
 test("every variable that a page's styles or its chat styles use has a value", () => {

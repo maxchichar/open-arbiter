@@ -129,7 +129,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        site: [arbiter, oja]
+        site: [arbiter, oja, tundolari]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -158,3 +158,8 @@ jobs:
         run: |
           node arbiter/scripts/worker-harness.mjs --port 8787 oja
           PAGE_CONTROLS=1 node arbiter/scripts/worker-harness.mjs --port 8787 oja
+      - name: the storefront's page (the card that asks before Oja is contacted, accessibility, slow network), and that each check can fail
+        if: matrix.site == 'tundolari'
+        run: |
+          node arbiter/scripts/worker-harness.mjs --port 8787 tundolari
+          PAGE_CONTROLS=1 node arbiter/scripts/worker-harness.mjs --port 8787 tundolari

@@ -1,0 +1,10 @@
+/* The Tundolari Foodstuff storefront: one page and its not-found page. js/shop.js fills #shop-sells. */
+@import "./site.css";
+@layer components {
+  .hero { @apply pt-14 lg:pt-24; } .hero h1 { @apply max-w-[14ch]; } .hero h1::before { @apply mb-6 block h-1.5 w-16 bg-mark; content: ""; } .hero .lead { @apply mt-6; }
+  #shop, #buy { @apply mt-20; }
+  #shop-sells { @apply mt-6 grid divide-y divide-border border-y border-t-4 border-border border-t-mark; } #shop-sells li { @apply py-6 font-display text-[clamp(1.3rem,3vw,1.9rem)] leading-tight font-semibold; }
+  .notes { @apply mt-8 grid gap-6 text-muted-foreground sm:grid-cols-2; } .notes strong { @apply block text-foreground; }
+  #buy { @apply grid gap-5; } #buy > p { @apply max-w-[62ch] text-lg text-muted-foreground; }
+  .lost { @apply grid justify-items-start gap-6 py-24; }
+}

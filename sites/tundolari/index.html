@@ -6,6 +6,7 @@
   <title>Tundolari Foodstuff: rice, beans and garri in Lagos (demo storefront)</title>
   <meta name="description" content="Tundolari Foodstuff, a demo Lagos foodstuff seller. Live prices and buying are on Oja, the fair-price market it sells on.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="assistant.css">
   <script type="module" src="js/shop.js"></script>
@@ -14,6 +15,7 @@
 <body>
   <header class="top">
     <p class="demo-banner" role="note">Demo: no real payment</p>
+    <a class="skip" href="#main">Skip to the content</a>
     <div class="wrap bar">
       <a class="brand" href="./">Tundolari Foodstuff</a>
       <nav aria-label="Sections">
@@ -24,27 +26,30 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero wrap">
       <h1>Good rice, beans and garri, by the bag.</h1>
-      <p>A Lagos foodstuff seller. This is a demo storefront: no real goods, orders or payments.</p>
+      <p class="lead">A Lagos foodstuff seller. This is a demo storefront: no real goods, orders or payments.</p>
     </section>
 
-    <section id="shop" class="wrap card" aria-labelledby="shop-heading">
+    <section id="shop" class="wrap" aria-labelledby="shop-heading">
       <h2 id="shop-heading">What we sell</h2>
       <ul id="shop-sells">
         <li>Local parboiled rice, in 50 kg bags</li>
         <li>Oloyin honey beans, in 50 kg bags</li>
         <li>Ijebu garri, in 50 kg bags</li>
       </ul>
-      <p><strong>Delivery:</strong> <span id="shop-delivery">Within Lagos. The delivery time for each item is listed on Oja.</span></p>
-      <p><strong>Contact:</strong> <span id="shop-contact">This demo seller has no phone line or email. Deals and receipts are on Oja.</span></p>
+      <div class="notes">
+        <p><strong>Delivery:</strong> <span id="shop-delivery">Within Lagos. The delivery time for each item is listed on Oja.</span></p>
+        <p><strong>Contact:</strong> <span id="shop-contact">This demo seller has no phone line or email. Deals and receipts are on Oja.</span></p>
+      </div>
     </section>
 
-    <section id="buy" class="wrap card" aria-labelledby="buy-heading">
+    <section id="buy" class="wrap" aria-labelledby="buy-heading">
       <h2 id="buy-heading">How to buy</h2>
       <p>We sell on Oja, a fair-price market. Live prices and stock are on Oja, and you buy there: you seal your maximum on Oja's page and confirm the deal. This page takes no orders.</p>
-      <p><a id="oja-link" href="http://127.0.0.1:8080/" class="button">See our prices on Oja</a></p>
+      <p><a id="oja-link" href="http://127.0.0.1:8080/" class="btn">See our prices on Oja</a></p>
+      <p><a class="arbiter-badge" href="http://localhost:8787/"><img src="brand/openarbiter-seal.svg" alt="" width="48" height="48"><span>Prices by <strong>OpenArbiter</strong></span></a></p>
     </section>
 
     <section id="assistant" class="assistant wrap" aria-labelledby="assistant-heading">

@@ -70,6 +70,52 @@
         "tnum"
       ],
       "sha256": "cb93b84b91dc53655380aca5ff57e8c6c077dada905c2228479b26651c4d6a9c"
+    },
+    "Fraunces": {
+      "source": "ofl/fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf",
+      "source_sha256": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb",
+      "licence": "OFL-1.1",
+      "licence_file": "Fraunces-OFL.txt",
+      "axes": {
+        "opsz": 30,
+        "SOFT": 0,
+        "WONK": 0,
+        "wght": 600
+      },
+      "features": [
+        "kern",
+        "liga",
+        "calt",
+        "ccmp",
+        "locl",
+        "mark",
+        "mkmk",
+        "tnum"
+      ],
+      "sha256": "becc00af27734332487c3d03003dc72d51630c198f270dc414460adf1b391028"
+    },
+    "WorkSans": {
+      "source": "ofl/worksans/WorkSans[wght].ttf",
+      "source_sha256": "f50f61f2ba738e239442d40bf1069adb195c224b6a5a73a581fc2f3ed62a9f63",
+      "licence": "OFL-1.1",
+      "licence_file": "WorkSans-OFL.txt",
+      "axes": {
+        "wght": [
+          400,
+          700
+        ]
+      },
+      "features": [
+        "kern",
+        "liga",
+        "calt",
+        "ccmp",
+        "locl",
+        "mark",
+        "mkmk",
+        "tnum"
+      ],
+      "sha256": "b583148b263124ecae38c280d4c593dc930970344bff433100c990a34094d31f"
     }
   }
 }

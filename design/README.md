@@ -29,7 +29,7 @@ Rules:
 
 ## Licences
 
-- **Inter**, **Space Grotesk** and **Bricolage Grotesque**: SIL Open Font License 1.1, in `fonts/`. The files are cut down from the originals named in `sources.json`.
+- **Inter**, **Space Grotesk**, **Bricolage Grotesque**, **Fraunces** and **Work Sans**: SIL Open Font License 1.1, in `fonts/`. The files are cut down from the originals named in `sources.json`.
 - **The agentify skill's `assistant.css`** (Apache 2.0) is where `chat.css` started; it is changed.
 - **Tailwind CSS** 4.3.5: MIT. Used only to build; its notice stays at the top of each built stylesheet.
 - **shadcn/ui**: the token names and the button, card, field, badge and table styles are adapted from it.

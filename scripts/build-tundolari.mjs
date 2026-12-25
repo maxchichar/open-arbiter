@@ -10,6 +10,8 @@
 // name (oja_market, from the URL's path) and the instructions stay right. Then it checks the output: no
 // loopback address left, the runtime's validator accepts the network, and every place agrees.
 // Oja's bridge_callers for the environment must be exactly this storefront's address (S1-5).
+// The badge "Prices by OpenArbiter" links to the public page of the arbiter that Oja uses there
+// (sites/oja/environments.json). It is only a link: the page's policy names no arbiter (S1-4).
 import { readFileSync, writeFileSync, cpSync, existsSync, rmSync, mkdtempSync, renameSync, readdirSync, statSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve, relative, basename } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -20,6 +22,7 @@ const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = join(REPO, "sites", "tundolari");
 const ENVS = ["staging", "production"];
 const LOCAL_OJA = "http://127.0.0.1:8080";
+const BADGE = /(<a class="arbiter-badge" href=")([^"]*)(">)/g;
 const PAGE_RULES = ["/", "/index.html"];
 const NETWORK = "tundolari_shop";
 const FRONT = "tundolari_assistant";
@@ -59,7 +62,7 @@ const textFiles = (dir) => readdirSync(dir).flatMap((n) => {
 });
 
 /** The tripwire on a built storefront: Oja's origin is the environment's in every place, nothing local is left. */
-export async function checkBuiltStorefront(dir, env) {
+export async function checkBuiltStorefront(dir, env, arbiter) {
   const oja = new URL(env.oja_page).origin;
   for (const f of textFiles(dir)) {
     if (LOOPBACK.test(readFileSync(f, "utf8"))) fail(`${relative(dir, f)}: a loopback address is left`);
@@ -78,11 +81,14 @@ export async function checkBuiltStorefront(dir, env) {
   if (!isDeepStrictEqual(manifest.allowed_peers, [oja])) fail("agent-manifest.json: allowed_peers must be exactly Oja");
   if (manifest.peer_policy?.mode !== "closed") fail("agent-manifest.json: peer_policy must stay closed");
   if (!readFileSync(join(dir, "index.html"), "utf8").includes(`id="oja-link" href="${env.oja_page}"`)) fail("index.html: the Oja link differs from oja_page");
+  const badges = [...readFileSync(join(dir, "index.html"), "utf8").matchAll(BADGE)].map((m) => m[2]);
+  if (!isDeepStrictEqual(badges, [`${arbiter}/`])) fail(`index.html: the badge must lead to ${arbiter}/`);
   const rules = parseHeaders(readFileSync(join(dir, "_headers"), "utf8"));
   for (const r of PAGE_RULES) {
     const d = directives(rules[r]?.["content-security-policy"] ?? "");
     if (!isDeepStrictEqual(d["frame-src"], [oja])) fail(`_headers ${r}: frame-src must be exactly ${oja}`);
     if (!(d["connect-src"] ?? []).includes(oja)) fail(`_headers ${r}: connect-src lacks ${oja}`);
+    if (Object.values(d).flat().includes(arbiter)) fail(`_headers ${r}: names the arbiter (S1-4)`);
   }
   if (!existsSync(join(dir, "404.html"))) fail("404.html is missing: Pages would answer every unknown path with index.html");
 }
@@ -120,8 +126,11 @@ export async function buildTundolari(name, { environments, outDir } = {}) {
       swapped += text.split(LOCAL_OJA).length - 1;
       writeFileSync(f, text.split(LOCAL_OJA).join(oja));
     }
+    const arbiter = JSON.parse(readFileSync(join(REPO, "sites", "oja", "environments.json"), "utf8"))[name].arbiter_url;
+    const page = join(tmp, "index.html");
+    writeFileSync(page, readFileSync(page, "utf8").replace(BADGE, `$1${arbiter}/$3`));
     if (swapped < 8) fail(`only ${swapped} places named the local Oja; expected config, network, manifest, page and CSP`);
-    await checkBuiltStorefront(tmp, env);
+    await checkBuiltStorefront(tmp, env, arbiter);
     rmSync(out, { recursive: true, force: true });
     renameSync(tmp, out);
     writeFileSync(marker, `${name}\n`);
