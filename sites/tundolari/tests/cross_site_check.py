@@ -285,4 +285,5 @@ def main():
     print("CROSS-SITE CHECK OK")
 
 
-main()
+if __name__ == "__main__":  # interop_check.py imports the set-up above
+    main()

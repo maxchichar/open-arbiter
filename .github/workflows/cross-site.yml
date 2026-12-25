@@ -51,6 +51,15 @@ jobs:
           OJA_DIST: dist/oja-staging
           BROWSERS: ${{ matrix.browser }}
         run: python sites/tundolari/tests/cross_site_check.py
+      # Sprint 2: alters one file per case inside this browser only; the deployed sites are read, never changed.
+      - name: spec §6 interoperability cases on the deployed staging sites
+        env:
+          SHOP_URL: https://tundolari-foodstuff-staging.pages.dev
+          OJA_URL: https://oja-staging.openarbiter.workers.dev
+          SHOP_DIST: dist/tundolari-staging
+          OJA_DIST: dist/oja-staging
+          BROWSERS: ${{ matrix.browser }}
+        run: python sites/tundolari/tests/interop_check.py
 
   # Plan criterion 10: upstream's checker on the deployed staging storefront, P5 (it asks before it
   # contacts a partner) included. As conformance.yml: the checker at the pinned commit, no key, and its

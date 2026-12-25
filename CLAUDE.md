@@ -46,6 +46,8 @@ node <agentic-web>/skills/agentify-website/scripts/serve_site.mjs sites/oja --po
 python3 sites/oja/tests/browser_check.py /tmp/shots   # needs Playwright; applies the _headers CSP and fails on any violation
 # The storefront calling Oja, two sites, Chrome and Firefox (arbiter, both sites and the scripted LLM, as CI does):
 AGENTIC_WEB=<agentic-web> node arbiter/scripts/worker-harness.mjs --port 8787 crosssite
+# Spec §6 (Sprint 2): one served file altered per case; INTEROP_CONTROLS=1 breaks each protection and expects a failure:
+AGENTIC_WEB=<agentic-web> node arbiter/scripts/worker-harness.mjs --port 8787 interop
 ```
 
 Arbiter environments: `[env.staging]` and `[env.production]` in `arbiter/wrangler.toml`, each with its own D1, KV, secrets (`secrets.required`) and signing key; the top level is local dev only. Deploy with `npm run deploy:arbiter -- <staging|production>` (refuses without one). `keygen.mjs` never writes inside the repo.
