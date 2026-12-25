@@ -38,7 +38,7 @@ test("[tree] every workflow passes the guards, and ci.yml runs every required ch
     if (f === "ci.yml") assert.deepEqual(ciProblems(text), [], f);
   }
   const ci = readFileSync(join(WORKFLOW_DIR, "ci.yml"), "utf8");
-  assert.deepEqual(jobBlocks(ci).map(([n]) => n), ["unit", "worker", "network-and-browser"]);
+  assert.deepEqual(jobBlocks(ci).map(([n]) => n), ["unit", "worker", "network-and-browser", "pages"]);
   const pin = readFileSync(join(REPO, "CLAUDE.md"), "utf8").match(/pinned at commit `([0-9a-f]{40})`/)[1];
   assert.equal([...ci.matchAll(new RegExp(pin, "g"))].length, 2, "CI clones agentic-web at CLAUDE.md's pin (env + checkout ref)");
 });

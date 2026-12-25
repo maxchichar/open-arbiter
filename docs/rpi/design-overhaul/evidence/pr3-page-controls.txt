@@ -1,0 +1,102 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-mZybvd
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_ILPJNeBX0kiEFS12 created (3 sealed listings)
+Okapemi Provisions: ven_k26pJqtY5TFok0zR created (4 sealed listings)
+Zuvaleko Grains: ven_bY1ZPmgeWluV0Fd_ created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_ILPJNeBX0kiEFS12 unchanged (3 sealed listings)
+Okapemi Provisions: ven_k26pJqtY5TFok0zR unchanged (4 sealed listings)
+Zuvaleko Grains: ven_bY1ZPmgeWluV0Fd_ unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== page ===
+200 /: the page to a browser, application/json; charset=utf-8 to a program
+200 /ui/page.html: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/page.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/page.css: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/verify.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/favicon.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/openarbiter-seal.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/openarbiter-seal-dark.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/fonts/Inter.woff2: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/fonts/SpaceGrotesk.woff2: content-security-policy, x-content-type-options, referrer-policy
+404 /_headers: must be absent
+404 /ui/_headers: must be absent
+404 /ui/: must be absent
+404 /ui/page: must be absent
+404 /index.html: must be absent
+404 /wrangler.toml: must be absent
+404 /src/index.js: must be absent
+404 /public/ui/page.js: must be absent
+check-headers: every rule is served
+  NOTICED  chromium: the signature result is ignored: Locator expected to contain text 'signature doesn't match'
+  NOTICED  chromium: the page is served without its policy: an inline script ran
+  NOTICED  chromium: another site may frame the page: the page loaded inside another site's frame
+  NOTICED  chromium: a pasted receipt is sent to the server: checking a pasted receipt made requests: [('POST', 'http://127.0.0.1:8787/v1/receipts/verify', '{"receipt": {"type": "open-arbiter/receipt", "version": 2, "receipt_id": "rct_nMlk21zLGQ0oJzPn", "mandate_id": "man_QTu7EhUF
+  NOTICED  chromium: the answer's receipt number isn't compared: Locator expected to contain text 'Not the receipt you asked for'
+  NOTICED  chromium: a rewound log isn't mentioned: Locator expected to contain text 'log went backwards'
+  NOTICED  chromium: an old answer replaces a newer one: Locator expected to have attribute 'invalid'
+  NOTICED  chromium: the policy doesn't allow the page's own fonts: fonts: ['Inter error', 'Space Grotesk error']
+  NOTICED  chromium: the demo banner scrolls out of view: 1280 px: the demo banner is out of view, scrolled to document.documentElement.scrollHeight / 2
+  NOTICED  chromium: secondary text is too pale in light mode: 1280 px, a receipt that is valid: ['color-contrast: nav > a[href$="#check"],a[href$="#leak"],a[href$="#keys"]']
+  NOTICED  chromium: links are the light mode's purple in dark mode: 1280 px, a receipt that is valid: ['color-contrast: a[href$="jwks.json"],a[href$="checkpoint"],a[href$="catalog"]']
+  NOTICED  chromium: the words in the drawing are too pale: agreed and signed in the drawing has 2.23:1
+  NOTICED  chromium: a field has no label: 1280 px, a receipt that is valid: ['label-title-only: #rid']
+  NOTICED  chromium: focus can't be seen: 1280 px: no visible focus on #main
+  NOTICED  chromium: the banner covers the skip link: 1280 px: focus is on #main, which is out of view or covered (top 12, bottom 54 of 800, under it P.demo-banner, page at 0)
+  NOTICED  chromium: the keyboard can't reach a button: 1280 px: Tab reached 19 of 20, the last was https://github.com/maxchichar/open-arbiter
+  NOTICED  chromium: the drawing moves for everyone: the page: something moves for a visitor who asked for less motion
+  NOTICED  chromium: the page is wider than a small phone: 320 px, text at 100%: scrolls sideways by 80px
+  NOTICED  chromium: an unreachable arbiter reads as not valid: Locator expected to have attribute 'unchecked'
+PAGE CONTROLS OK, chromium: 19 of 19
+  NOTICED  firefox: the signature result is ignored: Locator expected to contain text 'signature doesn't match'
+  NOTICED  firefox: the page is served without its policy: an inline script ran
+  NOTICED  firefox: another site may frame the page: the page loaded inside another site's frame
+  NOTICED  firefox: a pasted receipt is sent to the server: checking a pasted receipt made requests: [('POST', 'http://127.0.0.1:8787/v1/receipts/verify', '{"receipt": {"type": "open-arbiter/receipt", "version": 2, "receipt_id": "rct_nMlk21zLGQ0oJzPn", "mandate_id": "man_QTu7EhUF
+  NOTICED  firefox: the answer's receipt number isn't compared: Locator expected to contain text 'Not the receipt you asked for'
+  NOTICED  firefox: a rewound log isn't mentioned: Locator expected to contain text 'log went backwards'
+  NOTICED  firefox: an old answer replaces a newer one: Locator expected to have attribute 'invalid'
+  NOTICED  firefox: the policy doesn't allow the page's own fonts: fonts: ['Inter error', 'Space Grotesk error']
+  NOTICED  firefox: the demo banner scrolls out of view: 1280 px: the demo banner is out of view, scrolled to document.documentElement.scrollHeight / 2
+  NOTICED  firefox: secondary text is too pale in light mode: 1280 px, a receipt that is valid: ['color-contrast: nav > a[href$="#check"],a[href$="#leak"],a[href$="#keys"]']
+  NOTICED  firefox: links are the light mode's purple in dark mode: 1280 px, a receipt that is valid: ['color-contrast: a[href$="jwks.json"],a[href$="checkpoint"],a[href$="catalog"]']
+  NOTICED  firefox: the words in the drawing are too pale: agreed and signed in the drawing has 2.23:1
+  NOTICED  firefox: a field has no label: 1280 px, a receipt that is valid: ['label-title-only: #rid']
+  NOTICED  firefox: focus can't be seen: 1280 px: no visible focus on #main
+  NOTICED  firefox: the banner covers the skip link: 1280 px: focus is on #main, which is out of view or covered (top 12, bottom 54 of 800, under it P.demo-banner, page at 0)
+  NOTICED  firefox: the keyboard can't reach a button: 1280 px: Tab reached 19 of 20, the last was https://github.com/maxchichar/open-arbiter
+  NOTICED  firefox: the drawing moves for everyone: the page: something moves for a visitor who asked for less motion
+  NOTICED  firefox: the page is wider than a small phone: 320 px, text at 100%: scrolls sideways by 80px
+  NOTICED  firefox: an unreachable arbiter reads as not valid: Locator expected to have attribute 'unchecked'
+PAGE CONTROLS OK, firefox: 19 of 19
+  NOTICED  webkit: the signature result is ignored: Locator expected to contain text 'signature doesn't match'
+  NOTICED  webkit: the page is served without its policy: an inline script ran
+  NOTICED  webkit: another site may frame the page: the page loaded inside another site's frame
+  NOTICED  webkit: a pasted receipt is sent to the server: checking a pasted receipt made requests: [('POST', 'http://127.0.0.1:8787/v1/receipts/verify', '{"receipt": {"type": "open-arbiter/receipt", "version": 2, "receipt_id": "rct_nMlk21zLGQ0oJzPn", "mandate_id": "man_QTu7EhUF
+  NOTICED  webkit: the answer's receipt number isn't compared: Locator expected to contain text 'Not the receipt you asked for'
+  NOTICED  webkit: a rewound log isn't mentioned: Locator expected to contain text 'log went backwards'
+  NOTICED  webkit: an old answer replaces a newer one: Locator expected to have attribute 'invalid'
+  NOTICED  webkit: the policy doesn't allow the page's own fonts: fonts: ['Inter unloaded', 'Space Grotesk unloaded']
+  NOTICED  webkit: the demo banner scrolls out of view: 1280 px: the demo banner is out of view, scrolled to document.documentElement.scrollHeight / 2
+  NOTICED  webkit: secondary text is too pale in light mode: 1280 px, a receipt that is valid: ['color-contrast: nav > a[href$="#check"],a[href$="#leak"],a[href$="#keys"]']
+  NOTICED  webkit: links are the light mode's purple in dark mode: 1280 px, a receipt that is valid: ['color-contrast: a[href$="jwks.json"],a[href$="checkpoint"],a[href$="catalog"]']
+  NOTICED  webkit: the words in the drawing are too pale: agreed and signed in the drawing has 2.23:1
+  NOTICED  webkit: a field has no label: 1280 px, a receipt that is valid: ['label-title-only: #rid']
+  NOTICED  webkit: focus can't be seen: 1280 px: no visible focus on #main
+  NOTICED  webkit: the banner covers the skip link: 1280 px: focus is on #main, which is out of view or covered (top 12, bottom 54 of 800, under it P.demo-banner, page at 0)
+  NOTICED  webkit: the keyboard can't reach a button: 1280 px: Tab reached 19 of 20, the last was https://github.com/maxchichar/open-arbiter
+  NOTICED  webkit: the drawing moves for everyone: the page: something moves for a visitor who asked for less motion
+  NOTICED  webkit: the page is wider than a small phone: 320 px, text at 100%: scrolls sideways by 80px
+  NOTICED  webkit: an unreachable arbiter reads as not valid: Locator expected to have attribute 'unchecked'
+PAGE CONTROLS OK, webkit: 19 of 19
+  NOTICED  nothing is compressed: arbiter /: 111.1 of 80 KB own files, 1.0 KB data, 11 requests; main content 1.02 s, usable 1.68 s: 111.1 KB of own files, over the budget of 80 KB
+  NOTICED  a far slower network: arbiter /: 67.9 of 80 KB own files, 0.6 KB data, 11 requests; main content 3.75 s, usable 6.26 s: largest content drawn after 3.8 s, over 2.5 s; usable after 6.3 s, over 5.0 s
+LOAD CONTROLS OK
+
+harness results: {"seed":true,"page":true}
+exit: 0
