@@ -25,6 +25,7 @@
   "license": "ISC",
   "devDependencies": {
     "@tailwindcss/cli": "4.3.5",
+    "axe-core": "4.14.1",
     "tailwindcss": "4.3.5",
     "wrangler": "^4.166.0"
   },

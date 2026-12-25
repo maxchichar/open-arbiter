@@ -26,7 +26,7 @@ export function sitePaths(site) {
   // The arbiter's public page (Sprint 3): the root is the Worker's answer to a browser and must carry the files' headers.
   if (site === "arbiter") {
     return {
-      paths: ["/ui/page.html", "/ui/page.js", "/ui/page.css", "/ui/verify.js", "/ui/favicon.svg"], page: { path: "/", as: "/ui/page.html" },
+      paths: ["/ui/page.html", "/ui/page.js", "/ui/page.css", "/ui/verify.js", "/ui/favicon.svg", "/ui/openarbiter-seal.svg", "/ui/openarbiter-seal-dark.svg", "/ui/fonts/Inter.woff2", "/ui/fonts/SpaceGrotesk.woff2"], page: { path: "/", as: "/ui/page.html" },
       absent: ["/_headers", "/ui/_headers", "/ui/", "/ui/page", "/index.html", "/wrangler.toml", "/src/index.js", "/public/ui/page.js"],
     };
   }

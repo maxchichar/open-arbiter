@@ -1,0 +1,105 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-JYqnqJ
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_g2vY9q_shd4aLwin created (3 sealed listings)
+Okapemi Provisions: ven_u2FpP3YwcRdFU0bu created (4 sealed listings)
+Zuvaleko Grains: ven_EcyYsPVZnlDNPLYx created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_g2vY9q_shd4aLwin unchanged (3 sealed listings)
+Okapemi Provisions: ven_u2FpP3YwcRdFU0bu unchanged (4 sealed listings)
+Zuvaleko Grains: ven_EcyYsPVZnlDNPLYx unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== page ===
+200 /: the page to a browser, application/json; charset=utf-8 to a program
+200 /ui/page.html: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/page.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/page.css: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/verify.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/favicon.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/openarbiter-seal.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/openarbiter-seal-dark.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/fonts/Inter.woff2: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/fonts/SpaceGrotesk.woff2: content-security-policy, x-content-type-options, referrer-policy
+404 /_headers: must be absent
+404 /ui/_headers: must be absent
+404 /ui/: must be absent
+404 /ui/page: must be absent
+404 /index.html: must be absent
+404 /wrangler.toml: must be absent
+404 /src/index.js: must be absent
+404 /public/ui/page.js: must be absent
+check-headers: every rule is served
+  ok   chromium: served (1.1 s)
+  ok   chromium: keys shown (0.5 s)
+  ok   chromium: receipt by number (0.8 s)
+  ok   chromium: four currencies and version 1 (1.3 s)
+  ok   chromium: refused (1.1 s)
+  ok   chromium: not checked (1.4 s)
+  ok   chromium: hostile title (0.8 s)
+  ok   chromium: nothing sent (0.9 s)
+  ok   chromium: checkpoint real (0.6 s)
+  ok   chromium: checkpoint states mocked (2.3 s)
+  ok   chromium: arbiter down mocked (2.1 s)
+  ok   chromium: another receipt mocked (0.7 s)
+  ok   chromium: newest check wins (0.8 s)
+  ok   chromium: policy blocks (0.5 s)
+  ok   chromium: not framed (0.9 s)
+  ok   chromium: small screen and keyboard (0.8 s)
+  ok   chromium: fonts and banner (1.3 s)
+  ok   chromium: accessible in light (4.7 s)
+  ok   chromium: accessible in dark (4.6 s)
+  ok   chromium: keyboard walk (1.8 s)
+  ok   chromium: reduced motion (2.5 s)
+  ok   chromium: narrow and zoomed (0.8 s)
+  ok   firefox: served (1.4 s)
+  ok   firefox: keys shown (0.4 s)
+  ok   firefox: receipt by number (0.5 s)
+  ok   firefox: four currencies and version 1 (0.8 s)
+  ok   firefox: refused (0.7 s)
+  ok   firefox: not checked (0.8 s)
+  ok   firefox: hostile title (0.5 s)
+  ok   firefox: nothing sent (0.7 s)
+  ok   firefox: checkpoint real (0.4 s)
+  ok   firefox: checkpoint states mocked (3.4 s)
+  ok   firefox: arbiter down mocked (1.5 s)
+  ok   firefox: another receipt mocked (0.5 s)
+  ok   firefox: newest check wins (0.6 s)
+  ok   firefox: policy blocks (0.5 s)
+  ok   firefox: not framed (1.1 s)
+  ok   firefox: small screen and keyboard (0.5 s)
+  ok   firefox: fonts and banner (1.4 s)
+  ok   firefox: accessible in light (3.8 s)
+  ok   firefox: accessible in dark (3.1 s)
+  ok   firefox: keyboard walk (1.1 s)
+  ok   firefox: reduced motion (2.9 s)
+  ok   firefox: narrow and zoomed (1.8 s)
+PAGE CHECK OK: 44 of 44
+  ok   chromium: served (0.3 s)
+  ok   chromium: live keys (0.2 s)
+    rct_6TN9eaffrbychjhq: NGN 166,400.00, key c3fa9910441e5e76
+  ok   chromium: live receipts (0.2 s)
+  ok   chromium: live altered (0.2 s)
+  ok   chromium: nothing sent (0.4 s)
+  ok   chromium: checkpoint real (0.2 s)
+  ok   chromium: policy blocks (0.1 s)
+  ok   chromium: not framed (0.8 s)
+  ok   chromium: small screen (0.2 s)
+  ok   firefox: served (1.3 s)
+  ok   firefox: live keys (0.4 s)
+    rct_6TN9eaffrbychjhq: NGN 166,400.00, key c3fa9910441e5e76
+  ok   firefox: live receipts (0.5 s)
+  ok   firefox: live altered (0.5 s)
+  ok   firefox: nothing sent (0.7 s)
+  ok   firefox: checkpoint real (0.4 s)
+  ok   firefox: policy blocks (0.4 s)
+  ok   firefox: not framed (1.1 s)
+  ok   firefox: small screen (0.4 s)
+LIVE PAGE CHECK OK: 18 of 18
+
+harness results: {"seed":true,"page":true}
+exit: 0

@@ -147,14 +147,21 @@ test("the built CSS loads only the theme's own font files, has dark mode, and is
 });
 
 test("motion: nothing scrolls smoothly or animates for a visitor who asked for less", () => {
-  for (const f of ["components.css", "theme.css"]) {
+  for (const f of ["components.css", "theme.css", ...readdirSync(new URL("pages/", DESIGN)).map((f) => `pages/${f}`)]) {
     const css = read(f).replace(/\/\*[\s\S]*?\*\//g, "");
     const outside = css.replace(/@media \(prefers-reduced-motion: no-preference\) \{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}/g, "");
     assert.doesNotMatch(outside, /scroll-behavior|animation|@apply[^;]*animate-/, f);
   }
 });
 
+test("components and pages use tokens, never a colour of their own", () => {
+  const files = ["components.css", ...(existsSync(new URL("pages/", DESIGN)) ? readdirSync(new URL("pages/", DESIGN)).map((f) => `pages/${f}`) : [])];
+  assert.ok(files.length > 1);
+  for (const f of files) assert.deepEqual(read(f).replace(/\/\*[\s\S]*?\*\//g, "").match(/#[0-9a-f]{3,8}\b|\b(?:rgb|hsl|oklch)a?\(|\b(?:bg|text|border|fill|stroke)-(?:white|black|[a-z]+-\d{2,3})\b/gi), null, f);
+});
+
 test("the committed files are what the sources build, and check() notices when they aren't", () => {
+  assert.ok(TARGETS.length >= 1);
   assert.deepEqual(check(TARGETS), []);
   const work = mkdtempSync(join(tmpdir(), "design-"));
   try {

@@ -28,9 +28,11 @@ FX = {} if LIVE else json.load(open(os.environ["PAGE_FIXTURES"]))
 BROWSERS = os.environ.get("BROWSERS", "chromium firefox").split()
 CONTROLS = os.environ.get("PAGE_CONTROLS") == "1"
 ONLY = os.environ.get("PAGE_ONLY", "")  # part of a case's name
+AXE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../node_modules/axe-core/axe.min.js")).read()  # a development dependency; never on the page
+FILES = ["page.js", "verify.js", "page.css", "page.html", "favicon.svg", "openarbiter-seal.svg", "openarbiter-seal-dark.svg", "fonts/Inter.woff2", "fonts/SpaceGrotesk.woff2"]
 CASE_LIMIT = 40  # seconds; some browser questions have no time limit of their own
 OUT = sys.argv[1] if len(sys.argv) > 1 else None
-CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; "
+CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; "
        "object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'")
 LISTEN = """window.__csp = []; document.addEventListener('securitypolicyviolation', (e) => window.__csp.push(`${e.effectiveDirective} ${e.blockedURI}`));"""
 
@@ -53,12 +55,19 @@ class Run:
     """One browser: every case gets a fresh page; requests, console errors and CSP violations are collected."""
 
     def __init__(self, browser, deal, alter=None):
-        self.browser, self.deal, self.alter = browser, deal, alter
+        self.browser, self.deal, self.alter, self.extra = browser, deal, alter, []
         self.context = browser.new_context(viewport={"width": 1100, "height": 900}, reduced_motion="reduce")
         self.context.add_init_script(LISTEN)
 
-    def open(self, routes=None, wait=True):
-        page = self.context.new_page()
+    def open(self, routes=None, wait=True, **options):
+        """A page in the shared context, or, with options such as color_scheme, in one of its own."""
+        context = self.context
+        if options:
+            context = self.browser.new_context(**{"viewport": {"width": 1100, "height": 900}, "reduced_motion": "reduce", **options})
+            context.set_default_timeout(8_000)
+            context.add_init_script(LISTEN)
+            self.extra.append(context)
+        page = context.new_page()
         page.seen, page.problems = [], []
         page.on("request", lambda r: page.seen.append((r.method, r.url, r.post_data or "")))
         page.on("pageerror", lambda e: page.problems.append(f"page error: {e}"))
@@ -95,7 +104,7 @@ def served(r):
     assert page.first.status == 200 and h["content-type"].startswith("text/html"), h
     assert h["content-security-policy"] == CSP, h["content-security-policy"]
     assert h["vary"].lower().find("accept") >= 0, h["vary"]
-    for f in ("page.js", "verify.js", "page.css", "page.html", "favicon.svg"):
+    for f in FILES:
         got = page.request.get(f"{BASE}/ui/{f}")
         assert got.status == 200 and got.headers["content-security-policy"] == CSP, f
     expect(page.get_by_role("heading", level=1)).to_be_visible()
@@ -193,7 +202,7 @@ def nothing_sent(r):
     page.wait_for_timeout(200)
     assert page.seen[before:] == [], f"checking a pasted receipt made requests: {page.seen[before:]}"
     paths = sorted({u.removeprefix(BASE) for _, u, _ in page.seen})
-    allowed = {"/", "/.well-known/jwks.json", "/v1/audit/checkpoint", "/ui/page.js", "/ui/page.css", "/ui/verify.js", "/ui/favicon.svg"}
+    allowed = {"/", "/.well-known/jwks.json", "/v1/audit/checkpoint", *(f"/ui/{f}" for f in FILES if f != "page.html")}
     assert set(paths) <= allowed, paths
     assert {m for m, _, _ in page.seen} == {"GET"}, page.seen
     assert page.context.cookies() == [] and page.evaluate("localStorage.length + sessionStorage.length") == 0
@@ -321,8 +330,128 @@ def small_screen_and_keyboard(r):
     r.clean(page)
 
 
+# ---------- the design (docs/rpi/design-overhaul/plan.md §8) ----------
+def fonts_and_banner(r):
+    for size in ({"width": 1280, "height": 800}, {"width": 390, "height": 844}):
+        page = r.open(viewport=size)
+        page.evaluate("document.fonts.ready.then(() => 0)")
+        got = page.evaluate("[...document.fonts].map((f) => `${f.family.replaceAll('\"', '')} ${f.status}`).sort()")
+        assert got == ["Inter loaded", "Space Grotesk loaded"], f"fonts: {got}"
+        for where in ("0", "document.documentElement.scrollHeight / 2", "document.documentElement.scrollHeight"):
+            page.evaluate(f"window.scrollTo(0, {where})")
+            shown = page.evaluate("""() => { const b = document.querySelector('.demo-banner'), q = b.getBoundingClientRect();
+              return b.textContent === 'Demo: no real payment' && q.top >= 0 && q.bottom <= innerHeight && document.elementFromPoint(innerWidth / 2, (q.top + q.bottom) / 2) === b; }""")
+            assert shown, f"the demo banner is out of view at {size['width']} px, scrolled to {where}"
+        r.clean(page)
+
+
+# The words in the drawing, which axe can't judge: their real colour on the drawing's real background.
+DRAWING = r"""() => {
+  const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const back = lum(getComputedStyle(document.querySelector('.deal-figure')).backgroundColor);
+  return [...document.querySelectorAll('.deal-figure text')].map((t) => { const l = lum(getComputedStyle(t).fill); return [t.textContent, (Math.max(l, back) + 0.05) / (Math.min(l, back) + 0.05)]; });
+}"""
+
+
+def accessible(r, scheme):
+    for width, height in ((1280, 800), (390, 844)):
+        page = r.open(color_scheme=scheme, viewport={"width": width, "height": height})
+        assert page.evaluate("getComputedStyle(document.body).backgroundColor") == ("rgb(10, 10, 10)" if scheme == "dark" else "rgb(255, 255, 255)")
+        page.locator("details summary").click()
+        page.evaluate(AXE)
+        for state, record in (("a valid receipt", FX["valid"]["USDC"]["record"]), ("a refused one", FX["altered"])):
+            expect(r.paste(page, record)).to_have_attribute("data-verdict", "valid" if "valid" in state else "invalid")
+            page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")  # else the sticky header covers what axe looks at
+            page.wait_for_timeout(250)  # colours fade for 150 ms
+            got = page.evaluate("axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }).then((r) => ({ bad: r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3)}`), unsure: r.incomplete.flatMap((v) => v.nodes.map((n) => `${v.id} ${n.target.join(' ')}`)), passed: r.passes.length }))")
+            assert got["bad"] == [], f"{width} px, {state}: {got['bad']}"
+            assert got["passed"] > 25, got["passed"]
+            left = [u for u in got["unsure"] if not re.search(r"color-contrast.*(deal-figure|\.price|\.cap|\.who|text)", u)]
+            assert left == [], f"{width} px, {state}: axe can't decide {left}"
+        for words, ratio in page.evaluate(DRAWING):
+            assert ratio >= 4.5, f"{words} in the drawing has {ratio:.2f}:1"
+        if OUT:
+            page.screenshot(path=f"{OUT}/arbiter-page-{r.browser.browser_type.name}-{scheme}-{width}.png", full_page=True)
+        r.clean(page)
+
+
+def accessible_in_light(r):
+    accessible(r, "light")
+
+
+def accessible_in_dark(r):
+    accessible(r, "dark")
+
+
+FOCUSED = """() => { const e = document.activeElement; if (!e || e === document.body) return null;
+  const q = e.getBoundingClientRect(), s = getComputedStyle(e), at = [q.left + Math.min(q.width / 2, 12), q.top + Math.min(q.height / 2, 12)], top = document.elementFromPoint(...at);
+  return { name: e.id || e.getAttribute('href') || e.textContent.trim().slice(0, 40), order: [...document.querySelectorAll('*')].indexOf(e), outline: s.outlineStyle !== 'none' ? parseFloat(s.outlineWidth) : 0,
+    box: `top ${Math.round(q.top)}, bottom ${Math.round(q.bottom)} of ${innerHeight}, under it ${top?.tagName}.${top?.className}, page at ${Math.round(scrollY)}`,
+    seen: q.top >= 0 && q.left >= 0 && top !== null && (e.contains(top) || top.contains(e)) }; }"""
+
+
+def keyboard_walk(r):
+    for width, height in ((1280, 800), (390, 844)):
+        page = r.open(viewport={"width": width, "height": height})
+        want = page.evaluate("[...document.querySelectorAll('a[href], button, input, textarea, summary, [tabindex=\"0\"]')].length")
+        steps = []
+        for _ in range(want + 3):
+            # Let the browser draw between presses, as it can for a real keyboard. With no gap at all, Firefox
+            # sometimes drops a scroll to the focused control (5 of 77 walks; 0 of 179 with a frame between).
+            page.evaluate("new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))")
+            page.keyboard.press("Tab")
+            f = page.evaluate(FOCUSED)
+            for _ in range(20):  # a browser may scroll to the control a moment after the key press
+                if f is None or f["seen"]:
+                    break
+                page.wait_for_timeout(50)
+                f = page.evaluate(FOCUSED)
+            if f is None or (steps and f["order"] <= steps[-1]["order"]):
+                break  # past the last one: the browser's own controls, or round to the start
+            assert f["outline"] >= 2, f"{width} px: no visible focus on {f['name']}"
+            assert f["seen"], f"{width} px: focus is on {f['name']}, which is out of view or covered ({f['box']})"
+            steps.append(f)
+        assert len(steps) == want, f"{width} px: Tab reached {len(steps)} of {want}, the last was {steps[-1]['name'] if steps else None}"
+        page.locator("#text").focus()
+        page.keyboard.insert_text(json.dumps(FX["valid"]["USD"]["record"]))
+        page.keyboard.press("Tab")
+        page.keyboard.press("Enter")
+        expect(page.locator("#result")).to_have_attribute("data-verdict", "valid")
+        r.clean(page)
+
+
+def reduced_motion(r):
+    MOVING = "document.getAnimations().filter((a) => a.playState === 'running').length"
+    page = r.open(wait=False)
+    assert page.evaluate(MOVING) == 0, "something moves for a visitor who asked for less motion"
+    assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior") == "auto"
+    assert page.locator(".deal-figure .price").evaluate("(e) => getComputedStyle(e).opacity") == "1"
+    r.clean(page)
+    page = r.open(reduced_motion="no-preference")
+    page.wait_for_timeout(1_500)
+    assert page.evaluate(MOVING) == 0, "the drawing is still moving after 1.5 s"
+    assert page.locator(".deal-figure .price").evaluate("(e) => getComputedStyle(e).opacity") == "1"
+    r.clean(page)
+
+
+def narrow_and_zoomed(r):
+    # 320 px is also a 1280 px window at 400% zoom; 640 px is the same window at 200%.
+    for width, height, text in ((320, 640, "100%"), (640, 400, "100%"), (1280, 800, "200%")):
+        page = r.open(viewport={"width": width, "height": height})
+        page.evaluate(f"document.documentElement.style.fontSize = '{text}'")
+        for record in (FX["valid"]["USDC"]["record"], FX["altered"]):
+            r.paste(page, record)
+            expect(page.locator("#result")).to_have_attribute("data-verdict", "valid" if record is not FX["altered"] else "invalid")
+            wide = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+            assert wide <= 0, f"scrolls sideways by {wide}px at {width} px, text at {text}"
+        cut = page.evaluate("[...document.querySelectorAll('h1, h2, h3, p, li, dt, dd, button, a.btn')].filter((e) => e.offsetParent && !e.closest('.scroll') && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.textContent.trim().slice(0, 40))")
+        assert cut == [], f"text is cut off or spills out at {width} px, text at {text}: {cut}"
+        r.clean(page)
+
+
 CASES = [served, keys_shown, receipt_by_number, four_currencies_and_version_1, refused, not_checked, hostile_title, nothing_sent, checkpoint_real,
-         checkpoint_states_mocked, arbiter_down_mocked, another_receipt_mocked, newest_check_wins, policy_blocks, not_framed, small_screen_and_keyboard]
+         checkpoint_states_mocked, arbiter_down_mocked, another_receipt_mocked, newest_check_wins, policy_blocks, not_framed, small_screen_and_keyboard,
+         fonts_and_banner, accessible_in_light, accessible_in_dark, keyboard_walk, reduced_motion, narrow_and_zoomed]
 
 
 # ---------- a deployed arbiter, read only ----------
@@ -391,15 +520,20 @@ def live_setup():
 
 
 # ---------- controls: break the page, and the case that guards it must fail ----------
-def change(path, *edits, csp=True):
+def change(path, *edits, csp=True, policy=None):
     def alter(page):
         def go(route):
+            if path == "/" and "text/html" not in route.request.headers.get("accept", ""):
+                return route.continue_()  # the JSON at the same address
             got = route.fetch()
             text = got.text()
             for a, b in edits:
                 assert text.count(a) == 1, f"control is stale: {a!r}"
                 text = text.replace(a, b)
             headers = {k: v for k, v in got.headers.items() if csp or k != "content-security-policy"}
+            if policy:
+                assert policy[0] in headers.get("content-security-policy", ""), f"control is stale: {policy[0]!r}"
+                headers["content-security-policy"] = headers["content-security-policy"].replace(*policy)
             route.fulfill(status=got.status, headers=headers, body=text)
         page.route(BASE + path, go)
     return alter
@@ -413,6 +547,16 @@ CONTROL_CASES = [
     ("the answer's receipt number isn't compared", another_receipt_mocked, change("/ui/page.js", ("if (id !== undefined && v.facts.receipt_id !== id)", "if (false)"))),
     ("a rewound log isn't mentioned", checkpoint_states_mocked, change("/ui/page.js", ("if (status !== \"ok\")", "if (false)"))),
     ("an old answer replaces a newer one", newest_check_wins, change("/ui/page.js", ("if (mine !== turn) return;", ""))),
+    ("the policy doesn't allow the page's own fonts", fonts_and_banner, change("/", policy=("font-src 'self'; ", ""))),
+    ("the demo banner scrolls out of view", fonts_and_banner, change("/ui/page.css", (".top{z-index:40;position:sticky;top:0}", ""))),
+    ("secondary text is too pale in light mode", accessible_in_light, change("/ui/page.css", ("--muted-foreground:#525252", "--muted-foreground:#949494"))),
+    ("links are the light mode's purple in dark mode", accessible_in_dark, change("/ui/page.css", ("--link:#c4b5fd", "--link:#5b21b6"))),
+    ("the words in the drawing are too pale", accessible_in_light, change("/ui/page.css", (".deal-figure text{fill:var(--muted-foreground)", ".deal-figure text{fill:#aaa"))),
+    ("a field has no label", accessible_in_light, change("/", ('<label for="rid">Receipt number</label>', '<p>Receipt number</p>'))),
+    ("focus can't be seen", keyboard_walk, change("/ui/page.css", (":focus-visible{outline:3px solid var(--ring);outline-offset:2px}", ":focus-visible{outline:none}"))),
+    ("the keyboard can't reach a button", keyboard_walk, change("/", ('<a class="btn" href="#check">', '<a class="btn" tabindex="-1" href="#check">'))),
+    ("the drawing moves for everyone", reduced_motion, change("/ui/page.css", ("@media (prefers-reduced-motion:no-preference){.rise", "@media all{.rise"))),
+    ("the page is wider than a small phone", narrow_and_zoomed, change("/ui/page.css", (".wrap{width:100%;", ".wrap{width:100%;min-width:400px;"))),
     ("an unreachable arbiter reads as not valid", arbiter_down_mocked, change("/ui/page.js", ("show(\"unchecked\", \"Not checked\"", "show(\"invalid\", \"Not valid\""))),
 ]
 
@@ -457,7 +601,8 @@ def main():
                 except Exception as e:  # noqa: BLE001: any failure is reported, and counts
                     failed = str(e).strip().splitlines()[0][:220]
                 finally:
-                    r.context.close()
+                    for c in [r.context, *r.extra]:
+                        c.close()
                     watchdog.cancel()
                 if CONTROLS and failed and "control is stale" in failed:
                     bad += 1

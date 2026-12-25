@@ -1,6 +1,6 @@
 # The arbiter's public page files (Sprint 3, ADR 0008). Cloudflare applies this to the files it serves itself;
 # the page at the root is the Worker's answer and gets the same headers from src/page.js (page.test.mjs compares them).
 /ui/*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer

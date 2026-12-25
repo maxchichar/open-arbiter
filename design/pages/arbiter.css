@@ -1,0 +1,32 @@
+/* The arbiter's public page. Its shared parts are in ../components.css; ids and data-verdict are set by page.js. */
+@layer components {
+  .deal-figure { @apply rounded-xl border border-border bg-surface p-5 sm:p-8; }
+  .deal-figure svg { @apply block h-auto w-full; }
+  .deal-figure figcaption { @apply mt-4 border-t border-border pt-4 text-sm text-muted-foreground; }
+  .deal-figure .ticks { fill: none; stroke: var(--input); stroke-width: 1.5; }
+  .rise { fill: none; stroke: var(--foreground); stroke-width: 12; stroke-linecap: round; }
+  .pin { stroke: var(--mark); stroke-width: 5; stroke-linecap: round; } .pin-dot { fill: var(--mark); }
+  .limit { fill: var(--surface); stroke: var(--foreground); stroke-width: 6; }
+  .deal-figure text { fill: var(--muted-foreground); font: 500 15px var(--face-text); }
+  .deal-figure .who { fill: var(--foreground); font-weight: 600; font-size: 16px; }
+  .deal-figure .price { fill: var(--foreground); font: 700 46px var(--face-display); letter-spacing: var(--tracking-heading); }
+  @media (prefers-reduced-motion: no-preference) {
+    .rise, .pin { stroke-dasharray: 1 1; animation: draw .7s cubic-bezier(.2, .7, .2, 1) both; } .pin { animation-delay: .55s; animation-duration: .4s; }
+    .pin-dot, .deal-figure .price, .deal-figure .price + .cap { animation: appear .4s cubic-bezier(.2, .7, .2, 1) .85s both; }
+  }
+  .leak { @apply bg-band text-band-foreground; }
+  .step-figure { @apply rounded-xl border border-band-foreground/25 p-6 sm:p-8; }
+  .step-scale { @apply my-6 grid grid-cols-[1fr_3fr_1fr] gap-x-1 gap-y-2 font-display font-bold tabular-nums; } .step-scale i { @apply h-14 rounded-sm bg-band-foreground/15; }
+  .step-scale b { @apply flex h-14 items-center justify-center rounded-sm bg-band-foreground px-2 text-center text-sm text-band; } .step-scale span { @apply text-lg; } .step-scale span:nth-of-type(1) { @apply col-start-1 col-end-3 pl-[13%]; } .step-scale span:nth-of-type(2) { @apply col-start-3 -ml-10; }
+  .note { @apply max-w-[60ch] border-l-4 border-mark pl-4 text-pretty; }
+  .facts { @apply space-y-3; } .facts li { @apply border-l-2 border-primary pl-4 text-[.95rem] text-muted-foreground; }
+  .scroll { @apply overflow-x-auto; } caption { @apply pb-3 text-left text-sm text-muted-foreground; }
+  summary { @apply cursor-pointer font-semibold; } details p, details pre { @apply mt-3; } details pre { @apply whitespace-pre-wrap rounded-md border border-border bg-background p-4; }
+  .uses { @apply divide-y divide-border border-y border-border; } .uses > div { @apply grid gap-1 py-4 sm:grid-cols-[12rem_minmax(0,1fr)]; } .uses dt { @apply font-semibold; } .uses dd { @apply text-muted-foreground; overflow-wrap: anywhere; }
+  .card dl, .result dl { @apply mt-3 grid grid-cols-1 gap-x-6 gap-y-1 text-[.95rem] sm:grid-cols-[max-content_minmax(0,1fr)] sm:gap-y-2; } .card dt, .result dt { @apply text-muted-foreground; } .card dd, .result dd { @apply font-medium; overflow-wrap: anywhere; }
+  .result { @apply mt-6 rounded-lg border-2 border-border bg-card p-6; } .result .verdict { @apply font-display text-2xl font-bold; }
+  .result[data-verdict=valid] { @apply border-success bg-success-tint; } .result[data-verdict=valid] .verdict { @apply text-success; }
+  .result[data-verdict=invalid] { @apply border-destructive bg-destructive-tint; } .result[data-verdict=invalid] .verdict { @apply text-destructive; }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes appear { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
