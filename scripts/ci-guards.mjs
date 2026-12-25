@@ -75,6 +75,8 @@ export const CI_REQUIRED = [
   [/node scripts\/ci-guards\.mjs m3\b/, "runs the M3 guard"],
   [/build_network\.mjs oja_market\.hocon --manifest agent-manifest\.json --check/, "checks the network build"],
   [/worker-harness\.mjs --port 8787 browser/, "runs the browser check"],
+  [/worker-harness\.mjs --port 8787 interop\b/, "runs the spec §6 interoperability check"],
+  [/INTEROP_CONTROLS=1 node arbiter\/scripts\/worker-harness\.mjs --port 8787 interop\b/, "shows that each interoperability case can fail"],
 ];
 export function ciProblems(text) {
   return CI_REQUIRED.filter(([re]) => !re.test(text)).map(([, why]) => `ci.yml must ${why}`);

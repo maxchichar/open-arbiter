@@ -98,9 +98,9 @@ jobs:
       # The upstream tests for what P1.3b and P1.3c took from upstream (Node only). The rest of upstream's runtime
       # suite starts a real Chrome, and panel.test.mjs races its profile cleanup on the runner (ENOTEMPTY,
       # run 46067045280); our own browser check below covers the page.
-      - name: upstream runtime tests at the pin (Trusted Types, forms, key removal, deadline, agent tools, consent, private context, consent answers, link policy)
+      - name: upstream runtime tests at the pin (Trusted Types, forms, key removal, deadline, agent tools, consent, private context, consent answers, link policy, cycles)
         working-directory: .agentic-web
-        run: node --test tests/skills/agentify-website/runtime/trusted-types.test.mjs tests/skills/agentify-website/runtime/enter-key.test.mjs tests/skills/agentify-website/runtime/discovered-actions.test.mjs tests/skills/agentify-website/runtime/provider-http-error.test.mjs tests/skills/agentify-website/runtime/deadline.test.mjs tests/skills/agentify-website/runtime/runner-toolbox.test.mjs tests/skills/agentify-website/runtime/consent-limits.test.mjs tests/skills/agentify-website/runtime/public-fetch.test.mjs tests/skills/agentify-website/runtime/sly-data.test.mjs tests/skills/agentify-website/runtime/consent-answer.test.mjs tests/skills/agentify-website/runtime/link-policy.test.mjs
+        run: node --test tests/skills/agentify-website/runtime/trusted-types.test.mjs tests/skills/agentify-website/runtime/enter-key.test.mjs tests/skills/agentify-website/runtime/discovered-actions.test.mjs tests/skills/agentify-website/runtime/provider-http-error.test.mjs tests/skills/agentify-website/runtime/deadline.test.mjs tests/skills/agentify-website/runtime/runner-toolbox.test.mjs tests/skills/agentify-website/runtime/consent-limits.test.mjs tests/skills/agentify-website/runtime/public-fetch.test.mjs tests/skills/agentify-website/runtime/sly-data.test.mjs tests/skills/agentify-website/runtime/consent-answer.test.mjs tests/skills/agentify-website/runtime/link-policy.test.mjs tests/skills/agentify-website/runtime/cycle-check.test.mjs
       - name: Playwright, Chromium and Firefox
         run: |
           python -m pip install --require-hashes -r sites/oja/tests/requirements.txt
@@ -113,3 +113,10 @@ jobs:
         env:
           AGENTIC_WEB: ${{ github.workspace }}/.agentic-web
         run: node arbiter/scripts/worker-harness.mjs --port 8787 crosssite
+      # docs/rpi/sprint-2/interop-proofs.md: one served file altered per case, then each protection broken in turn.
+      - name: spec §6 interoperability (another router, private fields, cycle, limits, denied origin, invalid networks), and that each case can fail
+        env:
+          AGENTIC_WEB: ${{ github.workspace }}/.agentic-web
+        run: |
+          node arbiter/scripts/worker-harness.mjs --port 8787 interop
+          INTEROP_CONTROLS=1 node arbiter/scripts/worker-harness.mjs --port 8787 interop

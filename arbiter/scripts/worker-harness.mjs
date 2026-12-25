@@ -10,6 +10,9 @@
 //       crosssite (Sprint 1 slice 3): seed, then Oja on :8080 (with a request log), the Tundolari
 //       storefront on :8081 and the scripted LLM on :8799, and run sites/tundolari/tests/cross_site_check.py
 //       (BROWSERS, default "chromium firefox"; screenshots into $BROWSER_OUT if set).
+//   node arbiter/scripts/worker-harness.mjs --port 8787 interop
+//       interop (Sprint 2, spec §6): the same two sites, and sites/tundolari/tests/interop_check.py, which
+//       alters one served file per case. INTEROP_CONTROLS=1 breaks each case's protection instead.
 // Exits non-zero if any step fails. Every step runs even if an earlier one failed,
 // except that e2e and concurrency need seed.
 import { spawn, spawnSync } from "node:child_process";
@@ -28,7 +31,7 @@ const portArg = args.indexOf("--port");
 const fixedPort = portArg >= 0 ? Number(args[portArg + 1]) : 0;
 if (portArg >= 0 && !(Number.isInteger(fixedPort) && fixedPort > 0)) { console.error("--port needs a port number"); process.exit(2); }
 const steps = args.filter((a, i) => !a.startsWith("--") && !(portArg >= 0 && i === portArg + 1));
-const unknown = steps.filter((s) => !["seed", "e2e", "concurrency", "browser", "crosssite"].includes(s));
+const unknown = steps.filter((s) => !["seed", "e2e", "concurrency", "browser", "crosssite", "interop"].includes(s));
 if (unknown.length) { console.error(`unknown step(s): ${unknown.join(" ")}`); process.exit(2); }
 const want = steps.length ? steps : ["seed", "e2e", "concurrency"];
 
@@ -87,6 +90,7 @@ if (want.includes("e2e")) results.e2e = results.seed && run("e2e", "e2e.mjs", [A
 if (want.includes("concurrency")) results.concurrency = results.seed && run("concurrency", "concurrency.mjs", [ADMIN]);
 if (want.includes("browser")) results.browser = results.seed && await browser();
 if (want.includes("crosssite")) results.crosssite = results.seed && await crosssite();
+if (want.includes("interop")) results.interop = results.seed && await crosssite("interop", "sites/tundolari/tests/interop_check.py");
 
 /** Site on :8080 and the scripted LLM on :8799, then browser_check.py. Both are stopped afterwards. */
 async function browser() {
@@ -94,9 +98,9 @@ async function browser() {
 }
 
 /** Oja on :8080 (logging its requests), the storefront on :8081 and the scripted LLM, then cross_site_check.py. */
-async function crosssite() {
+async function crosssite(name = "crosssite", check = "sites/tundolari/tests/cross_site_check.py") {
   const log = join(state, "oja-requests.jsonl");
-  return withSites("crosssite", [["sites/oja", 8080, log], ["sites/tundolari", 8081]], "sites/tundolari/tests/cross_site_check.py", { OJA_LOG: log });
+  return withSites(name, [["sites/oja", 8080, log], ["sites/tundolari", 8081]], check, { OJA_LOG: log });
 }
 
 /** Start the scripted LLM and each site with the skill's serve_site.mjs, run one Python check, stop them all. */
