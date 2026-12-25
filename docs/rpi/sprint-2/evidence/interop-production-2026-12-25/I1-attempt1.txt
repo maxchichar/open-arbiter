@@ -1,0 +1,6 @@
+
+> open-arbiter@1.0.0 build:oja
+> node scripts/build-oja.mjs production
+
+build:oja: Cannot find package 'wrangler' imported from /tmp/claude-1000/s/704402349642/scratchpad/wt-prod/scripts/build-oja.mjs
+exit: 2

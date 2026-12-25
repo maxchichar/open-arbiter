@@ -1,0 +1,13 @@
+controls: 3 bad values refused, 1 plain value accepted
+ok   Zuvaleko Grains | beans-oloyin-50kg | "Oloyin beans, 50 kg bag" | "bag" | in stock: true
+ok   Tundolari Foodstuff | beans-oloyin-50kg | "Oloyin honey beans, 50 kg bag" | "bag" | in stock: true
+ok   Zuvaleko Grains | garri-ijebu-50kg | "White garri, 50 kg bag" | "bag" | in stock: true
+ok   Tundolari Foodstuff | garri-ijebu-50kg | "Ijebu garri, 50 kg bag" | "bag" | in stock: true
+ok   Okapemi Provisions | palm-oil-25l | "Red palm oil, 25 L keg" | "keg" | in stock: true
+ok   Okapemi Provisions | rice-50kg | "Ofada rice, 50 kg bag" | "bag" | in stock: true
+ok   Tundolari Foodstuff | rice-50kg | "Local parboiled rice, 50 kg bag" | "bag" | in stock: true
+ok   Zuvaleko Grains | rice-50kg | "Long-grain rice, 50 kg bag" | "bag" | in stock: true
+ok   Okapemi Provisions | sesame-25kg | "Hulled sesame seed, 25 kg bag (export price)" | "bag" | in stock: true
+ok   Okapemi Provisions | shea-butter-1kg | "Unrefined shea butter, 1 kg tub (export price)" | "tub" | in stock: true
+10 listings, 1 page(s), 0 failing
+exit: 0

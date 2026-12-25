@@ -1,0 +1,38 @@
+page CSP (from _headers, as served): default-src 'none'; script-src 'self'; style-src-elem 'self' 'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo='; style-src-attr 'unsafe-inline'; img-src 'self'; connect-src 'self' https://open-arbiter-staging.openarbiter.workers.dev https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.openai.com https://api.anthropic.com; worker-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types agentify-website
+catalogue: 6 items; assistant: Assistant connected to this page.
+manual terms: garri-ijebu-50kg x2 within 793 h, maximum 100000
+manual offers: Zuvaleko Grains · ₦94,400 save ₦5,600 list ₦100,000 · delivers within 2 d · open until 1:48:48 PM Accept | Tundolari Foodstuff · ₦96,000 save ₦12,000 list ₦108,000 · delivers within 1 d · open until 1:48:48 PM Accept
+manual receipt: rct_0UZ27t_mPHK_0dyq | badge: Signature verified
+USD terms: sesame-25kg x1 within 576 h, maximum 45
+USD offer: Okapemi Provisions · $42.24 save $2.76 list $45.00 · delivers within 5 d · open until 1:48:51 PM Accept
+USD receipt: rct_ahw56-TEF3yQPAHk | Valid: signed by the arbiter. 1 × Hulled sesame seed, 25 kg bag (export price) from Okapemi Provisions for $42.24 (currency USD, iso4217:USD, 2 decimals).
+USDC terms: shea-butter-1kg x1 within 576 h, maximum 12.5
+USDC offer: Okapemi Provisions · 11.68 USDC save 0.82 USDC list 12.50 USDC · delivers within 5 d · open until 1:48:55 PM Accept
+USDC receipt: rct_xALHNSgBVOQabCeG | Valid: signed by the arbiter. 1 × Unrefined shea butter, 1 kg tub (export price) from Okapemi Provisions for 11.68 USDC (currency USDC, eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, 6 decimals).
+agent terms: rice-50kg x2 within 1332 h, maximum 170000
+agent offers: SELLER	TOTAL	SAVING Zuvaleko Grains	₦163,200	₦26,800 Tundolari Foodstuff	₦166,400	₦17,600 Okapemi Provisions	₦169,600	₦8,400  Which one would you like?
+agent: Done. Receipt rct_7lU5hUq6ohpb0pco; the arbiter's signature was checked in your browser.
+<style> elements: 1; all allowed by hash: True
+CSP violations on index (after the full flow): 0
+CSP violations on index (phone): 0
+vendor page health line: Arbiter healthy · signing key 07b28474641bdfb3 · database at 0005_currency.sql
+demo banner: visible on the market (desktop, phone) and seller pages, also after scrolling
+CSP violations on vendor: 0
+blocked provider, before sending: ⚠ This site's security policy blocks https://llm.blocked.example, so the assistant cannot use it. Use one of these providers instead: Otari, Otari EU, Google AI Studio, Groq, OpenRouter, OpenAI, Anthropic.
+blocked provider, violations (expected): ['connect-src blocked https://llm.blocked.example/agent-manifest.json at https://oja-staging.openarbiter.workers.dev/runtime/engine.js:44', 'connect-src blocked https://llm.blocked.example/v1/models at https://oja-staging.openarbiter.workers.dev/runtime/ui.js:1276', 'connect-src blocked https://llm.blocked.example/v1/chat/completions at https://oja-staging.openarbiter.workers.dev/runtime/llm.js:127']
+blocked provider, after sending: This site's security policy blocks https://llm.blocked.example, so the assistant cannot use it. Use one of these providers instead: Otari, Otari EU, Google AI Studio, Groq, OpenRouter, OpenAI, Anthropic.
+otari US: CSP violations so far: []
+otari US: authorize https://api.otari.ai/api/v1/oauth/apps/authorize?client_id=https%3A%2F%2Foja-staging.openarbiter.workers.dev&redirect_uri=https%3A%2F%2Foja-staging.openarbiter.workers.dev%2F&response_type=code&state=JnAPZycXyvLFlyqalmTPsQ&code_challenge=Z4i1lq4YOAa9fFfqY85maH7R_YNersUUdZwoFlTRJ6M&code_challenge_method=S256&limit=5&expiration=30-days
+otari US: token exchange {'grant_type': ['authorization_code'], 'client_id': ['https://oja-staging.openarbiter.workers.dev'], 'redirect_uri': ['https://oja-staging.openarbiter.workers.dev/'], 'code': ['test-code'], 'code_verifier': ['Ms9fHreKw4SlrOVeM2h0fo4L04OS_iE6LPRYvzf35MY']}
+otari US: returned with CSP: https://oja-staging.openarbiter.workers.dev/?code=test-code&state=JnAPZycXyvLFlyqalmTPsQ&iss=https%3A%2F%2Fapi.otari.ai
+otari US: in use: In use: Otari · alibaba/qwen3.8-flash · key ending …_key | refused: []
+CSP violations on index (Connect with Otari, US): 0
+otari EU: CSP violations so far: []
+otari EU: authorize https://eu.api.otari.ai/api/v1/oauth/apps/authorize?client_id=https%3A%2F%2Foja-staging.openarbiter.workers.dev&redirect_uri=https%3A%2F%2Foja-staging.openarbiter.workers.dev%2F&response_type=code&state=HuuOMiu5v0IG8YLHAqbX4w&code_challenge=HAWETQX2jHL_N20HkMeqSf_ozMk5HtQ33ehEawhqQ0M&code_challenge_method=S256&limit=5&expiration=30-days
+otari EU: token exchange {'grant_type': ['authorization_code'], 'client_id': ['https://oja-staging.openarbiter.workers.dev'], 'redirect_uri': ['https://oja-staging.openarbiter.workers.dev/'], 'code': ['test-code'], 'code_verifier': ['1eQepAbn2hioy6-3lRHBlSbIbEE7fl48MWYOXU58o-o']}
+otari EU: returned with CSP: https://oja-staging.openarbiter.workers.dev/?code=test-code&state=HuuOMiu5v0IG8YLHAqbX4w&iss=https%3A%2F%2Feu.api.otari.ai
+otari EU: in use: In use: Otari · alibaba/qwen3.8-flash · key ending …_key | refused: []
+CSP violations on index (Connect with Otari, EU): 0
+CSP violations in total: 0
+BROWSER CHECK OK
+exit: 0

@@ -1,0 +1,42 @@
+mode: deployed; storefront https://tundolari-foodstuff.pages.dev, Oja https://oja-production.openarbiter.workers.dev; browsers ['firefox']
+[firefox] X1 (§6 check 4) altered: the storefront asks for oja_market_v2, which Oja doesn't publish -> PASS (requests to Oja 1, model calls 3+0, cards 1, 0.9 s)
+           the visitor reads: Partner said: Error from tool 'oja_market_v2': No published network named 'oja_market_v2' at oja-production.openarbiter.workers.dev; refusing to run a different network.
+           the trace shows: TOOL · 825ms · No published network named 'oja_market_v2' at oja-production.openarbiter.workers.dev; refusing to run a different network.{ "args": { "request": "Rice today?" }, "error": "No published network named 'oja_market_v2' 
+           the trace shows: FETCHoja-production.openarbiter.workers.dev oja-production.openarbiter.workers.dev · 714ms · No published network named 'oja_market_v2' at oja-production.openarbiter.workers.dev; refusing to run a different network.{ "error": "No 
+[firefox] X2 (§6 check 5) altered: Oja's manifest names another router, and its network another model -> PASS (requests to Oja 31, model calls 3+2, cards 1, 9.2 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"https://oja-production.openarbiter.workers.dev/oja_market#get_market_state\",\"requestId\":\"7f6db167-791f-47ca-8f08-325c5aff2adb:0\",\"status\":\"succeeded\",\"result\":
+[firefox] X2m (§6 check 5) altered: as X2, for the model alone -> PASS (requests to Oja 31, model calls 3+2, cards 1, 7.9 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"https://oja-production.openarbiter.workers.dev/oja_market#get_market_state\",\"requestId\":\"cb5122d5-cce7-4db4-856e-52f639f4bc48:0\",\"status\":\"succeeded\",\"result\":
+[firefox] X3 (§6 check 5) altered: nothing -> PASS (requests to Oja 31, model calls 3+2, cards 1, 11.4 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"https://oja-production.openarbiter.workers.dev/oja_market#get_market_state\",\"requestId\":\"24e591cb-4d19-4319-aaa9-2e9f44199f98:0\",\"status\":\"succeeded\",\"result\":
+[firefox] X4 (§6 check 6) altered: the storefront holds two private fields and allows one; Oja's read asks for both -> PASS (requests to Oja 31, model calls 3+2, cards 1, 11.6 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"https://oja-production.openarbiter.workers.dev/oja_market#get_market_state\",\"requestId\":\"b87b990e-e920-45a2-b096-4390f71a11d3:0\",\"status\":\"succeeded\",\"result\":
+[firefox] X4n (§6 check 6) altered: the same, and the storefront allows none -> PASS (requests to Oja 31, model calls 3+2, cards 1, 8.7 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"https://oja-production.openarbiter.workers.dev/oja_market#get_market_state\",\"requestId\":\"0db3260e-2666-4c87-b730-bfe351069274:0\",\"status\":\"succeeded\",\"result\":
+[firefox] X5 (§6 check 7) altered: Oja's network names an agent that doesn't exist -> PASS (requests to Oja 3, model calls 3+0, cards 1, 35.3 s)
+           the visitor reads: Partner said: Error from tool 'oja_market': Network 'oja_market' (oja-production.openarbiter.workers.dev) failed validation: Agent 'oja_steward' references missing tool 'no_such_agent'.
+           the trace shows: TOOL · 35154ms · Network 'oja_market' (oja-production.openarbiter.workers.dev) failed validation: Agent 'oja_steward' references missing tool 'no_such_agent'.{ "args": { "request": "Rice today?" }, "error": "Network 'oja_market' (
+           the trace shows: FETCHoja-production.openarbiter.workers.dev oja-production.openarbiter.workers.dev · 35053ms · Network 'oja_market' (oja-production.openarbiter.workers.dev) failed validation: Agent 'oja_steward' references missing tool 'no_such_a
+[firefox] X5e (§6 check 7) altered: Oja's network has no agents -> PASS (requests to Oja 3, model calls 3+0, cards 1, 18.9 s)
+           the visitor reads: Partner said: Error from tool 'oja_market': Network 'oja_market' (oja-production.openarbiter.workers.dev) failed validation: Network 'tools' array must not be empty.; No front-man agent found.
+           the trace shows: TOOL · 18778ms · Network 'oja_market' (oja-production.openarbiter.workers.dev) failed validation: Network 'tools' array must not be empty.; No front-man agent found.{ "args": { "request": "Rice today?" }, "error": "Network 'oja_ma
+           the trace shows: FETCHoja-production.openarbiter.workers.dev oja-production.openarbiter.workers.dev · 18679ms · Network 'oja_market' (oja-production.openarbiter.workers.dev) failed validation: Network 'tools' array must not be empty.; No front-man
+[firefox] X6 (§6 check 7) altered: Oja's network lists the storefront's network as a partner -> PASS (requests to Oja 17, model calls 3+2, cards 1, 12.4 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED Error: unknown tool 'tundolari_shop'","presentation":null,"source":{"origin":"oja-production.openarbiter.workers.dev","network":"oja_market","agent":"oja_steward","invocation":"cruse-2
+           the trace shows: COMPOSITION_SKIP
+[firefox] X7 (§6 check 7) altered: nothing; the model asks Oja twice in one message -> PASS (requests to Oja 31, model calls 2+2, cards 1, 23.0 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"https://oja-production.openarbiter.workers.dev/oja_market#get_market_state\",\"requestId\":\"25103992-30a6-4f4d-ba01-bc8e61a7c2de:0\",\"status\":\"succeed || Skipped Oja 
+           the trace shows: COMPOSITION_LIMIT
+           the trace shows: RESULToja_market Skipped Oja market: that network was already consulted for this query. Continue { "preview": "Skipped Oja market: that network was already consulted for this query. Continue with available results and do not retry
+[firefox] X7f (§6 check 7) altered: the storefront lists five partner networks; the model asks all five -> PASS (requests to Oja 34, model calls 2+2, cards 4, 13.3 s)
+           the visitor reads: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"https://oja-production.openarbiter.workers.dev/oja_market#get_market_state\",\"requestId\":\"7bd8591b-f86c-42b4-a2 || Error from tool 'second': No published network named
+           the trace shows: TOOL · 745ms · No published network named 'second' at oja-production.openarbiter.workers.dev; refusing to run a different network.{ "args": { "request": "Rice today?" }, "error": "No published network named 'second' at oja-product
+           the trace shows: TOOL · 732ms · No published network named 'third' at oja-production.openarbiter.workers.dev; refusing to run a different network.{ "args": { "request": "Rice today?" }, "error": "No published network named 'third' at oja-productio
+[firefox] X8 (§6 check 7) altered: the storefront's allowed_peers is empty -> PASS (requests to Oja 0, model calls 3+0, cards 1, 0.2 s)
+           the visitor reads: Partner said: Error from tool 'oja_market': Policy: oja-production.openarbiter.workers.dev is not in tundolari_shop's allowed_peers; refusing to contact it.
+           the trace shows: TOOL · 108ms · Policy: oja-production.openarbiter.workers.dev is not in tundolari_shop's allowed_peers; refusing to contact it.{ "args": { "request": "Rice today?" }, "error": "Policy: oja-production.openarbiter.workers.dev is not
+           the trace shows: RESULToja_market Error from tool 'oja_market': Policy: oja-production.openarbiter.workers.dev is { "preview": "Error from tool 'oja_market': Policy: oja-production.openarbiter.workers.dev is not in tundolari_shop's allowed_peers; 
+[firefox] X9 (§6 check 7) altered: the storefront's own network names an agent that doesn't exist -> PASS (requests to Oja 0, model calls 0+0, cards 0, 0 s)
+[firefox] X5b (§6 check 7) altered: Oja's network has two agents with one name -> KNOWN GAP, not refused by the pinned runtime: two agents with one name: the network ran
+INTEROP CHECK OK (X5b is a known gap)
+exit: 0

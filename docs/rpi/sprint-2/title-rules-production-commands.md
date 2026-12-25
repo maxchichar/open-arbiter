@@ -1,23 +1,25 @@
 # Production: the arbiter's plain-text rule for titles and units (NOT run; needs the owner's separate approval)
 
-**Only after** the staging list passed and you approve this one. It is shown again with the final commit before it runs.
+**Staging passed** on 25 Dec 2026, from the same commit (`title-rules-staging-commands.md`, `evidence/title-rules-staging-2026-12-25/`).
 
-**What ships:** the arbiter (Worker `open-arbiter-production`) only. **What doesn't:** no migration, seed, listing, secret, key or KV change; no Oja or storefront deploy; **no deal on production**.
+**What ships:** the arbiter (Worker `open-arbiter-production`) only: 28 added lines in `arbiter/src` (`plain-text.js` and its call in `core.js`), nothing else since `v0.2`. **What doesn't:** no migration, seed, listing, secret, key or KV change; no Oja or storefront deploy; **no deal on production**.
 
-**From:** `C`, the commit staging runs and was checked with. **Names:** `A=https://open-arbiter-production.openarbiter.workers.dev`, `K=~/.config/open-arbiter/production`, `E=~/oa-evidence/production-titles`.
+**From:** `C` = `eb4fec758dc35c2b33754c0843fe27db3c50a30e`, the commit staging runs and was checked with. `main` stays at `C` (no merges) from W0 to W8.
+
+**Names:** `A=https://open-arbiter-production.openarbiter.workers.dev`, `K=~/.config/open-arbiter/production`, `E=~/oa-evidence/production-titles`. Each step is saved; `CLOUDFLARE_ACCOUNT_ID` is exported and never printed.
 
 | Step | Command | Effect | Expected; else |
 | --- | --- | --- | --- |
-| W0 | as R0; staging's `/health` | read | clean, CI success, staging runs `C`. Else stop |
+| W0 | `git rev-parse HEAD origin/main`; `git status --porcelain`; `gh run list --commit <C> --workflow ci`; staging's `/health` | read | HEAD = origin/main = `C`, clean, CI success; staging runs `C`. Else stop |
 | W1 | `curl -sS $A/health` | read | Worker `4f4c8fb8-6668-413b-8801-cb7d8581f61e`, git `f4049b1…`, 4.0.0, 0005/0005, kid `b737437804620e87` |
-| W2 | the catalogue; full verify; checkpoint | read | 10 items, all plain text; `ok`, `done`. Record the event count `n` |
+| W2 | the catalogue; full verify; checkpoint | read | 10 items, and every title and unit passes the rule (as on 25 Dec, `P-production.txt`); `ok`, `done`. Record the event count `n` (38 on 25 Dec) |
 | W3 | `node arbiter/scripts/title-rule-check.mjs $A $K/seed-keys.json` | sends 5 listings that every version refuses; writes nothing | exit **1**, "NOT IN FORCE" |
-| W4 | `npm run deploy:arbiter -- production --confirm-production --dry-run` | read | builds; the same bindings as before |
-| **W5** | `npm run deploy:arbiter -- production --confirm-production` | **changes state**: production arbiter | record the version |
+| W4 | `npm run deploy:arbiter -- production --dry-run` | read | builds; the same bindings as before |
+| **W5** | `npm run deploy:arbiter -- production --confirm-production` | **changes state**: production arbiter | record the version. If it fails on the network, repeat only after `/health` still shows W1's version |
 | W6 | `curl -sS $A/health` | read | git = `C`, 4.0.0, 0005/0005, the same kid, `schema: ok`. Else undo |
 | W7 | the W3 command again | as W3 | exit **0**, "TITLE RULE IN FORCE" |
-| W8 | the catalogue; full verify; `check-receipts.mjs production` on the six receipts of 24 Dec | read | the same 10 items; `ok`, `done`, still `n` events unless a visitor dealt meanwhile; six valid |
+| W8 | the catalogue; full verify; `node scripts/check-receipts.mjs production rct_VJXtQOeDgBoOXDVB=1:NGN:91200 rct_xmZns5fu-GWyczeM=1:NGN:160000 rct_VbApD2IV1acdoED_=2:NGN:91200 rct_teq9yHBcimqPq7mr=2:USD:42.24 rct_LkBAHAAlSPlyU8uZ=2:USDC:11.84 rct_KF7Qt8z4X2JKeTrT=2:NGN:160000` | read | the same 10 items; `ok`, `done`, still `n` events unless a visitor dealt meanwhile; six valid |
 
-**Stop** at the first unexpected result. Not between 01:55 and 02:10 UTC.
+**Stop** at the first unexpected result. A read that fails on the network may be repeated; both outputs are kept. Not between 01:55 and 02:10 UTC.
 
 **Undo** (only after a failed check, with your approval): `(cd arbiter && npx wrangler rollback 4f4c8fb8-6668-413b-8801-cb7d8581f61e --env production -m "undo title rule" -y)`, then W6 shows git `f4049b1…`.

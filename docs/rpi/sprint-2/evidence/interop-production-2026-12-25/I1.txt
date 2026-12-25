@@ -1,0 +1,11 @@
+
+> open-arbiter@1.0.0 build:oja
+> node scripts/build-oja.mjs production
+
+/tmp/claude-1000/s/704402349642/scratchpad/wt-prod/dist/oja-production
+
+> open-arbiter@1.0.0 build:tundolari
+> node scripts/build-tundolari.mjs production
+
+/tmp/claude-1000/s/704402349642/scratchpad/wt-prod/dist/tundolari-production
+exit: 0

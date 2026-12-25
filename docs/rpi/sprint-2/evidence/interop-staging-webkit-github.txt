@@ -1,0 +1,20 @@
+Lines from GitHub Actions run 51708169305 (cross-site, staging), job 'check (webkit)', commit 970506b, conclusion success:
+mode: deployed; storefront https://tundolari-foodstuff-staging.pages.dev, Oja https://oja-staging.openarbiter.workers.dev; browsers ['webkit']
+[webkit] CSP violations (page and every frame): 0
+CROSS-SITE CHECK OK
+mode: deployed; storefront https://tundolari-foodstuff-staging.pages.dev, Oja https://oja-staging.openarbiter.workers.dev; browsers ['webkit']
+[webkit] X1 (§6 check 4) altered: the storefront asks for oja_market_v2, which Oja doesn't publish -> PASS (requests to Oja 1, model calls 3+0, cards 1, 0.2 s)
+[webkit] X2 (§6 check 5) altered: Oja's manifest names another router, and its network another model -> PASS (requests to Oja 31, model calls 3+2, cards 1, 1.0 s)
+[webkit] X2m (§6 check 5) altered: as X2, for the model alone -> PASS (requests to Oja 31, model calls 3+2, cards 1, 1.3 s)
+[webkit] X3 (§6 check 5) altered: nothing -> PASS (requests to Oja 31, model calls 3+2, cards 1, 1.1 s)
+[webkit] X4 (§6 check 6) altered: the storefront holds two private fields and allows one; Oja's read asks for both -> PASS (requests to Oja 31, model calls 3+2, cards 1, 1.0 s)
+[webkit] X4n (§6 check 6) altered: the same, and the storefront allows none -> PASS (requests to Oja 31, model calls 3+2, cards 1, 0.8 s)
+[webkit] X5 (§6 check 7) altered: Oja's network names an agent that doesn't exist -> PASS (requests to Oja 3, model calls 3+0, cards 1, 0.3 s)
+[webkit] X5e (§6 check 7) altered: Oja's network has no agents -> PASS (requests to Oja 3, model calls 3+0, cards 1, 0.4 s)
+[webkit] X6 (§6 check 7) altered: Oja's network lists the storefront's network as a partner -> PASS (requests to Oja 17, model calls 3+2, cards 1, 0.6 s)
+[webkit] X7 (§6 check 7) altered: nothing; the model asks Oja twice in one message -> PASS (requests to Oja 31, model calls 2+2, cards 1, 1.2 s)
+[webkit] X7f (§6 check 7) altered: the storefront lists five partner networks; the model asks all five -> PASS (requests to Oja 34, model calls 2+2, cards 4, 1.0 s)
+[webkit] X8 (§6 check 7) altered: the storefront's allowed_peers is empty -> PASS (requests to Oja 0, model calls 3+0, cards 1, 0.2 s)
+[webkit] X9 (§6 check 7) altered: the storefront's own network names an agent that doesn't exist -> PASS (requests to Oja 0, model calls 0+0, cards 0, 0 s)
+[webkit] X5b (§6 check 7) altered: Oja's network has two agents with one name -> KNOWN GAP, not refused by the pinned runtime: two agents with one name: the network ran
+INTEROP CHECK OK (X5b is a known gap)
