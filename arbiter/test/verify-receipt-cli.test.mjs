@@ -19,13 +19,25 @@ const keys = file("keys.json", { keys: [A.pub] });
 const { record } = (await deals(A)).find((d) => d.currency === "EUR");
 const eur = file("eur.json", record);
 
-/** Node itself denies the network, child processes, workers and every write; it may read this repo and the test's files. */
-const LOCKED = ["--permission", `--allow-fs-read=${REPO}`, `--allow-fs-read=${dir}`];
+// (Port 45123: fetch refuses low ports such as 9 by itself, which would prove nothing.)
+/** Node denies child processes, workers and every write (and from Node 25 on the network); no-network.mjs ends the process on any use of the network. */
+const LOCKED = ["--permission", `--allow-fs-read=${REPO}`, `--allow-fs-read=${dir}`, "--import", new URL("./no-network.mjs", import.meta.url).href];
 const run = (args, { input, node = LOCKED, cwd = dir } = {}) => spawnSync(process.execPath, [...node, SCRIPT, ...args], { encoding: "utf8", input, cwd, env: { PATH: process.env.PATH } });
 
-test("the lock works: with these flags Node refuses a connection", () => {
-  const r = spawnSync(process.execPath, [...LOCKED, "--input-type=module", "-e", 'import net from "node:net"; net.connect(9, "127.0.0.1").on("error", (e) => console.log(e.code)); await fetch("http://127.0.0.1:9/").then(() => console.log("REACHED"), () => {})'], { encoding: "utf8", cwd: dir });
-  assert.equal(r.stdout.trim(), "ERR_ACCESS_DENIED", r.stderr);
+test("the lock works: any use of the network, even one whose error is caught, ends the process", () => {
+  const code = {
+    fetch: 'await fetch("http://127.0.0.1:45123/").catch(() => {});',
+    "node:net": 'import net from "node:net"; try { net.connect(45123, "127.0.0.1").on("error", () => {}); } catch {}',
+    "node:https": 'import https from "node:https"; https.get("https://127.0.0.1:45123/").on("error", () => {}); await new Promise((r) => setTimeout(r, 200));',
+    "a name lookup": 'import { lookup } from "node:dns/promises"; import dns from "node:dns"; await dns.promises.lookup("localhost").catch(() => {});',
+  };
+  for (const [what, js] of Object.entries(code)) {
+    const r = spawnSync(process.execPath, [...LOCKED, "--input-type=module", "-e", `${js} console.log("REACHED");`], { encoding: "utf8", cwd: dir });
+    assert.equal(r.status, 97, `${what}: ${r.stdout}${r.stderr}`);
+    assert.match(r.stderr, /NETWORK USED/, what);
+  }
+  const quiet = spawnSync(process.execPath, [...LOCKED, "--input-type=module", "-e", 'console.log("fine")'], { encoding: "utf8", cwd: dir });
+  assert.deepEqual([quiet.status, quiet.stdout], [0, "fine\n"], "and a program that stays offline isn't disturbed");
 });
 
 test("with the network denied: a valid receipt exits 0 and says who, what, how much and which key", () => {

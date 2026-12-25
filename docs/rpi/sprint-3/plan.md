@@ -50,7 +50,7 @@ Only slice 2 changes what a deploy ships. No migration, mechanism, price, receip
 - V6. The same verdicts as Oja's client on every case both support.
 
 **The CLI**
-- C1. Works with the network blocked by Node itself (`--permission`), and imports nothing but Node's file functions and `verify.js`.
+- C1. Works with the network blocked, so that any attempt ends the process (corrected 25 Dec: Node 24's `--permission` leaves the network open, which CI showed), and imports nothing but Node's file functions and `verify.js`.
 - C2. Exit 0 valid, 1 not valid, 2 it couldn't check (no file, not JSON, no keys).
 
 **The page**
