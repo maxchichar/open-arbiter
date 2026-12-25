@@ -1,0 +1,10 @@
+# plain title and unit: 400 invalid: floor_cents cannot exceed ask_cents
+# line break in the title: 400 invalid: floor_cents cannot exceed ask_cents
+# zero-width space in the title: 400 invalid: floor_cents cannot exceed ask_cents
+# link in the title: 400 invalid: floor_cents cannot exceed ask_cents
+# line break in the unit: 400 invalid: floor_cents cannot exceed ask_cents
+# SQL during the five probes:
+#   5x SELECT id, name, origin FROM vendors WHERE key_hash = ?
+# write statements: 0; events, listings, vendors identical: true
+# control, a valid listing: 200, INSERT statements seen: 2, database changed: true
+exit: 0

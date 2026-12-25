@@ -1,4 +1,8 @@
-# Production: the arbiter's plain-text rule for titles and units (NOT run; needs the owner's separate approval)
+# Production: the arbiter's plain-text rule for titles and units (run and passed, 25 Dec 2026)
+
+**Result:** approved by the owner and run 12:52 to 12:54 UTC. Every step as expected, no retry, no undo. Production runs Worker `af3841d8-5bea-4c60-a3e9-3661e69ae789`, git `eb4fec7`. `n` = 38 before and after, with the same chain head. Evidence: `evidence/title-rules-production-2026-12-25/`.
+
+**Why W3 could write nothing:** each probe has a floor above its ask, which `f4049b1` refuses in `checkListing`, before the write. All five were first run against that exact code on a local database: one read each (the seller's key), 0 writes, and a valid listing as a control did write (`pre-W3-local-f4049b1.txt`).
 
 **Staging passed** on 25 Dec 2026, from the same commit (`title-rules-staging-commands.md`, `evidence/title-rules-staging-2026-12-25/`).
 

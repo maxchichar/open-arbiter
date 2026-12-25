@@ -1,0 +1,29 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-afutmc
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_K7G1zd_R6oY0xmOi created (3 sealed listings)
+Okapemi Provisions: ven_3cDzd0WcAtam1LmD created (4 sealed listings)
+Zuvaleko Grains: ven_67cvQQd7VNSeUwns created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_K7G1zd_R6oY0xmOi unchanged (3 sealed listings)
+Okapemi Provisions: ven_3cDzd0WcAtam1LmD unchanged (4 sealed listings)
+Zuvaleko Grains: ven_67cvQQd7VNSeUwns unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== interop ===
+fake LLM on http://127.0.0.1:8799
+Open http://127.0.0.1:8080/
+Open http://127.0.0.1:8081/
+mode: local, controls: one protection broken per case; storefront http://localhost:8081, Oja http://127.0.0.1:8080; browsers ['chromium']
+[chromium] X5b control: Oja never sends its network: the gap is open, no failure -> WRONG, must be not shown, fails
+[chromium] X5b control: Oja's network is refused, as it will be once the gap is closed: the gap is closed, no failure
+[chromium] X5b control: two agents with one name, and the storefront sends Oja the visitor's key: the gap is open, no failure -> WRONG, must be open, fails
+FAIL: X5b control (Oja never sends its network): open, []
+FAIL: X5b control (two agents with one name, and the storefront sends Oja the visitor's key): open, []
+
+harness results: {"seed":true,"interop":false}
+exit: 1
