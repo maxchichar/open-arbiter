@@ -1,0 +1,52 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-RMM4n5
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_d-342A4jbiKgZuOD created (3 sealed listings)
+Okapemi Provisions: ven_NPwbWX9pdR3BzYgT created (4 sealed listings)
+Zuvaleko Grains: ven_dp2yRPjTkls3k5XO created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_d-342A4jbiKgZuOD unchanged (3 sealed listings)
+Okapemi Provisions: ven_NPwbWX9pdR3BzYgT unchanged (4 sealed listings)
+Zuvaleko Grains: ven_dp2yRPjTkls3k5XO unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== page ===
+200 /: the page to a browser, application/json; charset=utf-8 to a program
+200 /ui/page.html: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/page.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/page.css: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/verify.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/favicon.svg: content-security-policy, x-content-type-options, referrer-policy
+404 /_headers: must be absent
+404 /ui/_headers: must be absent
+404 /ui/: must be absent
+404 /ui/page: must be absent
+404 /index.html: must be absent
+404 /wrangler.toml: must be absent
+404 /src/index.js: must be absent
+404 /public/ui/page.js: must be absent
+check-headers: every rule is served
+  NOTICED  chromium: the signature result is ignored: Locator expected to contain text 'signature doesn't match'
+  NOTICED  chromium: the page is served without its policy: an inline script ran
+  NOTICED  chromium: another site may frame the page: the page loaded inside another site's frame
+  NOTICED  chromium: a pasted receipt is sent to the server: checking a pasted receipt made requests: [('POST', 'http://127.0.0.1:8787/v1/receipts/verify', '{"receipt": {"type": "open-arbiter/receipt", "version": 2, "receipt_id": "rct_Y9_TcOALOsIqSg3X", "mandate_id": "man_gIErXaX-
+  NOTICED  chromium: the answer's receipt number isn't compared: Locator expected to contain text 'Not the receipt you asked for'
+  NOTICED  chromium: a rewound log isn't mentioned: Locator expected to contain text 'log went backwards'
+  NOTICED  chromium: an old answer replaces a newer one: Locator expected to have attribute 'invalid'
+  NOTICED  chromium: an unreachable arbiter reads as not valid: Locator expected to have attribute 'unchecked'
+  NOTICED  firefox: the signature result is ignored: Locator expected to contain text 'signature doesn't match'
+  NOTICED  firefox: the page is served without its policy: an inline script ran
+  NOTICED  firefox: another site may frame the page: the page loaded inside another site's frame
+  NOTICED  firefox: a pasted receipt is sent to the server: checking a pasted receipt made requests: [('POST', 'http://127.0.0.1:8787/v1/receipts/verify', '{"receipt": {"type": "open-arbiter/receipt", "version": 2, "receipt_id": "rct_Y9_TcOALOsIqSg3X", "mandate_id": "man_gIErXaX-
+  NOTICED  firefox: the answer's receipt number isn't compared: Locator expected to contain text 'Not the receipt you asked for'
+  NOTICED  firefox: a rewound log isn't mentioned: Locator expected to contain text 'log went backwards'
+  NOTICED  firefox: an old answer replaces a newer one: Locator expected to have attribute 'invalid'
+  NOTICED  firefox: an unreachable arbiter reads as not valid: Locator expected to have attribute 'unchecked'
+PAGE CONTROLS OK: 16 of 16
+
+harness results: {"seed":true,"page":true}
+exit: 0

@@ -90,7 +90,7 @@
 
     <section id="keys" aria-labelledby="keys-h">
       <h2 id="keys-h">Public keys</h2>
-      <p>Every receipt names the key that signed it. A retired key signs nothing new, and still vouches for the receipts it signed before it retired. Your browser has checked that each id below is the hash of its key.</p>
+      <p>Every receipt names the key that signed it. A retired key signs nothing new, and still vouches for the receipts it signed before it retired. Your browser checks that each id is the hash of its key; one that isn’t is marked as unusable.</p>
       <div id="key-list" class="scroll" role="region" aria-labelledby="keys-h" tabindex="0"><p>loading…</p></div>
       <p class="small">As data: <a href="/.well-known/jwks.json">/.well-known/jwks.json</a></p>
     </section>
@@ -109,7 +109,8 @@
         <li>What is on offer: <a href="/v1/catalog">/v1/catalog</a></li>
         <li>MCP address: <code>/mcp</code> on this host (POST only)</li>
         <li>This address, read by a program, answers with JSON: the price rule, the tools and the limits</li>
-        <li>Guide and source code: <a href="https://github.com/maxchichar/open-arbiter">github.com/maxchichar/open-arbiter</a></li>
+        <li><a href="https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md">Quickstart</a>: a first deal on your own machine, by JavaScript, HTTP or MCP</li>
+        <li><a href="https://github.com/maxchichar/open-arbiter">Source code</a></li>
       </ul>
     </section>
     <noscript><p class="note">The receipt check, the keys and the checkpoint on this page need JavaScript. The same data is at the addresses named above.</p></noscript>

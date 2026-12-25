@@ -1,0 +1,22 @@
+harness: ready at http://127.0.0.1:8787 (admin token harness-admin-token). Ctrl-C to stop; the data is thrown away.
+--- run-deal
+Tundolari Foodstuff: NGN 169600 for 2 (list price 184000)
+rct_tdwLkbiTMaK1m7vV: valid
+--- run-deal again
+if (!asked.ok) throw new Error(asked.reason);
+--- catalog
+Oloyin beans, 50 kg bag NGN; Oloyin honey beans, 50 kg bag NGN; White garri, 50 kg bag NGN; Ijebu garri, 50 kg bag NGN; Red palm oil, 25 L keg NGN; Ofada rice, 50 kg bag NGN; Local parboiled rice, 50 kg bag NGN; Long-grain rice, 50 kg bag NGN; Hulled sesame seed, 25 kg bag (export price) USD; Unrefined shea butter, 1 kg tub (export price) USDC
+--- pin, offline
+VALID: signed by that key and unchanged since.
+  Receipt    rct_tdwLkbiTMaK1m7vV (version 2)
+  Issued     2026-12-25T13:41:50.000Z
+  Seller     Tundolari Foodstuff, http://127.0.0.1:8080
+  Item       2 × Local parboiled rice, 50 kg bag (rice-50kg, per bag)
+  Total      NGN 169,600.00 (list price 184,000.00)
+  Currency   iso4217:NGN
+  Mechanism  open-arbiter/nash-midpoint-grid 4.0.0
+--- page
+200 text/html; charset=utf-8
+server stopped with 130
+left over: 0 process(es), 0 folder(s)
+exit: 0
