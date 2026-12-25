@@ -1,0 +1,8 @@
+ok   W0 HEAD = origin/main = C, clean
+ok   W0 CI success
+ok   W0 staging runs C: fe206787-ac19-4df0-a748-19d6402778f2
+ok   W1 production as before: 4f4c8fb8-6668-413b-8801-cb7d8581f61e
+ok   W2 10 items, one page, every title and unit passes the rule: 10 items, 0 problems
+ok   W2 full verify ok and done: n = 38
+ok   W2 checkpoint ok: 2026-12-25T02:00:29.000Z
+exit: 0
