@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "version": {
+    "worker": "eb4b561f-48f9-4936-8cfd-f5c5967790ac",
+    "tag": "0f1219e629da",
+    "mechanism": "3.0.0",
+    "git": "0f1219e629da559a8788b86efdad8b45a5bd073c"
+  },
+  "db": "ok",
+  "key": {
+    "loaded": true,
+    "kid": "b737437804620e87",
+    "source": "secret"
+  },
+  "migrations": {
+    "latest": "0004_seller_keys.sql",
+    "applied": "0005_currency.sql"
+  },
+  "schema": "ok",
+  "rate_limit": "binding+instance",
+  "checked_at": "2026-12-24T22:27:55.709Z"
+}
+exit: 0

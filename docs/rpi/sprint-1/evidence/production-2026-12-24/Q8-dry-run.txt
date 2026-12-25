@@ -1,0 +1,8 @@
+
+> open-arbiter@1.0.0 migrate:arbiter
+> node arbiter/scripts/migrate.mjs production --confirm-production --dry-run
+
+bookmark: 00000028-00000000-0000514b-28292ffd01eb0a404217a986d24bab1e
+premigrate-check: no findings
+dry run: nothing applied
+exit: 0

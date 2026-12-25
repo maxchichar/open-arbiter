@@ -1,0 +1,12 @@
+ok   health ok, git f4049b1, 4.0.0, 0005: 4f4c8fb8-6668-413b-8801-cb7d8581f61e
+ok   checkpoint status ok: ok
+ok   made at 02:00 UTC on 25 Dec 2026: 2026-12-25T02:00:29.000Z
+ok   for production: production
+ok   signed by the pinned key: b737437804620e87
+ok   follows the checkpoint of 23 Dec: acb3a6efb46d375e
+ok   full verify ok and done: 38 events
+ok   at least the 38 events of the run: checkpoint 38, last_seq 38
+ok   KV anchor has the same last_seq and head: last_seq 38
+ok   KV anchor is the same signed payload
+Q28: as expected
+exit: 0

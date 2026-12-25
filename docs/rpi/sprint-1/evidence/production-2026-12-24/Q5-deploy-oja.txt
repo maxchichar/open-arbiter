@@ -1,0 +1,42 @@
+
+> open-arbiter@1.0.0 deploy:oja
+> node scripts/deploy-oja.mjs production --confirm-production
+
+built /home/maxchichar/open-arbiter/dist/oja-production
+
+ ⛅️ wrangler 4.166.0 (update available 4.177.0)
+───────────────────────────────────────────────
+🌀 Building list of assets...
+✨ Read 71 files from the assets directory /home/maxchichar/open-arbiter/dist/oja-production
+🌀 Starting asset upload...
+🌀 Found 19 new or modified static assets to upload. Proceeding with upload...
++ /js/config.js
++ /js/vendor.js
++ /site-actions.js
++ /oja_market.network.json
++ /site.js
++ /runtime/README.md
++ /runtime/ui.js
++ /vendor.html
++ /js/money.js
++ /index.html
++ /oja_market.hocon
++ /js/market.js
++ /runtime/engine.js
++ /bridge/bridge-actions.js
++ /js/provider-guard.js
++ /js/app.js
++ /js/arbiter-client.js
++ /runtime/otari-connect.js
++ /runtime/runner.js
+Uploaded 6 of 19 assets
+Uploaded 12 of 19 assets
+Uploaded 19 of 19 assets
+✨ Success! Uploaded 19 files (44 already uploaded) (4.63 sec)
+
+Total Upload: 0.31 KiB / gzip: 0.22 KiB
+Uploaded oja-production (11.45 sec)
+Deployed oja-production triggers (2.02 sec)
+  https://oja-production.openarbiter.workers.dev
+Current Version ID: 4e7f81ca-cd9b-4cdf-a7bf-f27977f2e0f3
+exit: 0

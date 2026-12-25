@@ -1,0 +1,18 @@
+
+> open-arbiter@1.0.0 deploy:tundolari
+> node scripts/deploy-tundolari.mjs production --confirm-production
+
+built /home/maxchichar/open-arbiter/dist/tundolari-production
+
+ ⛅️ wrangler 4.166.0 (update available 4.177.0)
+───────────────────────────────────────────────
+Uploading... (0/57)
+Uploading... (19/57)
+Uploading... (38/57)
+Uploading... (57/57)
+✨ Success! Uploaded 57 files (16.88 sec)
+
+✨ Uploading _headers
+🌎 Deploying...
+✨ Deployment complete! Take a peek over at https://[per-deploy].tundolari-foodstuff.pages.dev
+exit: 0

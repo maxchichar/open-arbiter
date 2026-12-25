@@ -1,0 +1,2 @@
+{"payload":{"type":"open-arbiter/checkpoint","v":1,"env":"production","head_hash":"9fff3a8b6f4a499e3c3b968316e0632c1aef92a085cae1e0c1894ebdfa0719c7","event_count":38,"last_seq":38,"at":"2026-12-25T02:00:29.000Z","prev_checkpoint_hash":"acb3a6efb46d375e0048dbca711a80c6bfb0b023a1414cb46aff4890b9a14393"},"signature":"RfV8uBZfag2bQGngp2n_osF58xu_lhVn3EbOTFhnWIdUPX1aEqLvTYRzhG_QJpVppXf8AXzL41HXEtiFPzVPxQ","key_id":"b737437804620e87"}
+exit: 0
