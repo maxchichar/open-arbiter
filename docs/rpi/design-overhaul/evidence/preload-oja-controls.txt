@@ -1,17 +1,17 @@
-harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-ZEk46M
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-mBId74
 
 === seed ===
 floors: committed fixtures (local or staging)
-Tundolari Foodstuff: ven_Ui-C4Ovmui0ZDlqJ created (3 sealed listings)
-Okapemi Provisions: ven_6MsENGe0f4v67IPQ created (4 sealed listings)
-Zuvaleko Grains: ven_MTYorznv2QUDKM7M created (3 sealed listings)
+Tundolari Foodstuff: ven_iVsefOB3s4XjOU-_ created (3 sealed listings)
+Okapemi Provisions: ven_bIk53TZrsv9ErHVJ created (4 sealed listings)
+Zuvaleko Grains: ven_D4y06RQHqlKkPY98 created (3 sealed listings)
 seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
 
 === seed again: nothing changes ===
 floors: committed fixtures (local or staging)
-Tundolari Foodstuff: ven_Ui-C4Ovmui0ZDlqJ unchanged (3 sealed listings)
-Okapemi Provisions: ven_6MsENGe0f4v67IPQ unchanged (4 sealed listings)
-Zuvaleko Grains: ven_MTYorznv2QUDKM7M unchanged (3 sealed listings)
+Tundolari Foodstuff: ven_iVsefOB3s4XjOU-_ unchanged (3 sealed listings)
+Okapemi Provisions: ven_bIk53TZrsv9ErHVJ unchanged (4 sealed listings)
+Zuvaleko Grains: ven_D4y06RQHqlKkPY98 unchanged (3 sealed listings)
 seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
 
 === oja ===
@@ -30,13 +30,14 @@ seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0
   NOTICED  chromium: the moving number is read out: a screen reader hears the moving number
   NOTICED  chromium: the price counts again at every redraw: 3 counts for two negotiations
   NOTICED  chromium: the plain price shows beside the moving one: both prices show at once
+  NOTICED  chromium: a price already shown jumps back up to count: 2 counts, one was expected: only the offer that came after the script
   NOTICED  chromium: the price counts for a visitor who asked for less motion: a price counts for a visitor who asked for less motion
   NOTICED  chromium: scrolling glides for everyone: the market: scrolling glides
   NOTICED  chromium: the cards don't shrink on a small phone: market, 320 px, text at 100%: scrolls sideways by 4px
   NOTICED  chromium: the seller's table can't scroll inside itself: the seller page, light, 390 px, signed in: scrolls sideways by 154px
   NOTICED  chromium: the badge leads somewhere else: light: the badge leads to https://example.com/
   NOTICED  chromium: the badge is dark in dark mode: dark: the badge isn't white
-OJA DESIGN CONTROLS OK, chromium: 21 of 21
+OJA DESIGN CONTROLS OK, chromium: 22 of 22
   NOTICED  webkit: the policy doesn't allow the page's own fonts: fonts: ['Bricolage Grotesque unloaded', 'Inter unloaded']
   NOTICED  webkit: the demo banner scrolls out of view: market, 1280 px: the demo banner is out of view, scrolled to document.documentElement.scrollHeight / 2
   NOTICED  webkit: secondary text is too pale in light mode: the market, light, 1280 px: ['color-contrast: a[href$="#catalog"],nav > a[href$="#haggle"],nav > a[href$="#assistant"]']
@@ -52,13 +53,14 @@ OJA DESIGN CONTROLS OK, chromium: 21 of 21
   NOTICED  webkit: the moving number is read out: a screen reader hears the moving number
   NOTICED  webkit: the price counts again at every redraw: 3 counts for two negotiations
   NOTICED  webkit: the plain price shows beside the moving one: both prices show at once
+  NOTICED  webkit: a price already shown jumps back up to count: 2 counts, one was expected: only the offer that came after the script
   NOTICED  webkit: the price counts for a visitor who asked for less motion: a price counts for a visitor who asked for less motion
   NOTICED  webkit: scrolling glides for everyone: the market: scrolling glides
   NOTICED  webkit: the cards don't shrink on a small phone: market, 320 px, text at 100%: scrolls sideways by 4px
   NOTICED  webkit: the seller's table can't scroll inside itself: the seller page, light, 390 px, signed in: scrolls sideways by 147px
   NOTICED  webkit: the badge leads somewhere else: light: the badge leads to https://example.com/
   NOTICED  webkit: the badge is dark in dark mode: dark: the badge isn't white
-OJA DESIGN CONTROLS OK, webkit: 21 of 21
+OJA DESIGN CONTROLS OK, webkit: 22 of 22
   NOTICED  firefox: the policy doesn't allow the page's own fonts: fonts: ['Bricolage Grotesque error', 'Inter error']
   NOTICED  firefox: the demo banner scrolls out of view: market, 1280 px: the demo banner is out of view, scrolled to document.documentElement.scrollHeight / 2
   NOTICED  firefox: secondary text is too pale in light mode: the market, light, 1280 px: ['color-contrast: a[href$="#catalog"],nav > a[href$="#haggle"],nav > a[href$="#assistant"]']
@@ -74,17 +76,18 @@ OJA DESIGN CONTROLS OK, webkit: 21 of 21
   NOTICED  firefox: the moving number is read out: a screen reader hears the moving number
   NOTICED  firefox: the price counts again at every redraw: 3 counts for two negotiations
   NOTICED  firefox: the plain price shows beside the moving one: both prices show at once
+  NOTICED  firefox: a price already shown jumps back up to count: 2 counts, one was expected: only the offer that came after the script
   NOTICED  firefox: the price counts for a visitor who asked for less motion: a price counts for a visitor who asked for less motion
   NOTICED  firefox: scrolling glides for everyone: the market: scrolling glides
   NOTICED  firefox: the cards don't shrink on a small phone: market, 320 px, text at 100%: scrolls sideways by 4px
   NOTICED  firefox: the seller's table can't scroll inside itself: the seller page, light, 390 px, signed in: scrolls sideways by 147px
   NOTICED  firefox: the badge leads somewhere else: light: the badge leads to https://example.com/
   NOTICED  firefox: the badge is dark in dark mode: dark: the badge isn't white
-OJA DESIGN CONTROLS OK, firefox: 21 of 21
-  NOTICED  nothing is compressed: oja /: 170.4 of 95 KB own files, 386.5 KB chat runtime, 0.7 KB data, 52 requests; main content 1.14 s, usable 2.19 s, assistant ready 5.58 s: 170.4 KB of own files, over the budget of 95 KB; assistant ready after 5.6 s, over 5.0 s
-  NOTICED  nothing is compressed: oja /vendor.html: 85.4 of 70 KB own files, 0.3 KB data, 8 requests; main content 0.89 s, usable 1.64 s: 85.4 KB of own files, over the budget of 70 KB
-  NOTICED  a far slower network: oja /: 91.1 of 95 KB own files, 129.1 KB chat runtime, 0.7 KB data, 52 requests; main content 3.78 s, usable 7.27 s, assistant ready 26.48 s: largest content drawn after 3.8 s, over 2.5 s; usable after 7.3 s, over 5.0 s
-  NOTICED  a far slower network: oja /vendor.html: 61.1 of 70 KB own files, 0.3 KB data, 8 requests; main content 2.90 s, usable 5.20 s: largest content drawn after 2.9 s, over 2.5 s; usable after 5.2 s, over 5.0 s
+OJA DESIGN CONTROLS OK, firefox: 22 of 22
+  NOTICED  nothing is compressed: oja /: 179.3 of 95 KB own files, 386.5 KB chat runtime, 0.7 KB data, 53 requests; main content 1.14 s, usable 2.19 s, assistant ready 5.58 s: 179.3 KB of own files, over the budget of 95 KB; assistant ready after 5.6 s, over 5.0 s
+  NOTICED  nothing is compressed: oja /vendor.html: 90.0 of 70 KB own files, 0.3 KB data, 8 requests; main content 0.89 s, usable 1.64 s: 90.0 KB of own files, over the budget of 70 KB
+  NOTICED  a far slower network: oja /: 94.3 of 95 KB own files, 129.1 KB chat runtime, 0.7 KB data, 53 requests; main content 3.78 s, usable 7.31 s, assistant ready 26.52 s: largest content drawn after 3.8 s, over 2.5 s; usable after 7.3 s, over 5.0 s
+  NOTICED  a far slower network: oja /vendor.html: 63.4 of 70 KB own files, 0.3 KB data, 8 requests; main content 2.91 s, usable 5.20 s: largest content drawn after 2.9 s, over 2.5 s; usable after 5.2 s, over 5.0 s
 LOAD CONTROLS OK
 
 harness results: {"seed":true,"oja":true}

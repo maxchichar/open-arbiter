@@ -7,13 +7,16 @@ const LIMIT_MS = 1500; // the count takes 900 ms
 
 export class PriceCount {
   #ready = false;
-  #counted = new Set();
+  #counted;
 
+  /** `shown`: the ids of offers whose price the page has already shown. They never count. */
   constructor({
+    shown = new Set(),
     load = () => import("./number-flow.js"),
     still = () => matchMedia("(prefers-reduced-motion: reduce)").matches,
     doc = document, frame = (f) => requestAnimationFrame(f), later = (f, ms) => setTimeout(f, ms),
   } = {}) {
+    this.#counted = shown;
     Object.assign(this, { load, still, doc, frame, later });
   }
 

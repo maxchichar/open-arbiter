@@ -243,6 +243,22 @@ def price_without_the_counter(v):
     expect(page.locator(".offers li .price").first).to_contain_text("₦")
     assert page.locator("number-flow").count() == 0
     v.done(page, "a price, the counter didn't load")
+    page = v.open("/", motion="no-preference")  # the scripts arrive after the offers: a price already shown never jumps back up
+    held = []
+    page.route("**/js/price-count.js", lambda route: held.append(route))
+    expect(page.locator(".item-card").first).to_be_visible()
+    page.evaluate(WATCH_PRICES)
+    ask(page, v)
+    expect(page.locator(".offers li").first).to_contain_text("₦")
+    assert len(held) == 1, f"price-count.js asked for {len(held)} times"
+    held[0].continue_()
+    page.wait_for_timeout(800)
+    ask(page, v)  # draws the first negotiation again, and a new one, which may count
+    expect(page.locator(".deal")).to_have_count(2)
+    page.wait_for_timeout(1_600)
+    made = page.evaluate("window.__made")
+    assert made == 1, f"{made} counts, one was expected: only the offer that came after the script"
+    v.done(page, "a price, the counter came late")
 
 
 def reduced_motion(v):
@@ -288,6 +304,7 @@ CONTROL_CASES = [
     ("the moving number is read out", "a screen reader hears the moving number", price_counts_once, change("/js/price-count.js", ('flow.setAttribute("aria-hidden", "true");', ""))),
     ("the price counts again at every redraw", "counts for two negotiations", price_counts_once, change("/js/price-count.js", ("this.#counted.add(offer.offer_id);", ""))),
     ("the plain price shows beside the moving one", "both prices show at once", price_counts_once, change("/js/price-count.js", ('price.classList.add("counting");', ""))),
+    ("a price already shown jumps back up to count", "only the offer that came after the script", price_without_the_counter, change("/js/app.js", ("shown.add(o.offer_id);", ""))),
     ("the price counts for a visitor who asked for less motion", "a price counts for a visitor who asked for less motion", price_without_the_counter, change("/js/price-count.js", ('matchMedia("(prefers-reduced-motion: reduce)").matches', "false"))),
     ("scrolling glides for everyone", "scrolling glides", reduced_motion, change("/styles.css", ("@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}", "@media all{html{scroll-behavior:smooth}"))),
     ("the cards don't shrink on a small phone", "scrolls sideways", narrow_and_zoomed, change("/styles.css", ("minmax(min(100%,19rem),1fr)", "minmax(19rem,1fr)"))),

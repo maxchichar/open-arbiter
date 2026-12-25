@@ -10,7 +10,7 @@ When offers arrive, the best one's price counts from the list price down to the 
 
 - **The plain price is in the page from the start** and is what a screen reader hears. The moving number is drawn over it and then removed. If anything goes wrong, the plain price is what stays.
 - It doesn't count for a visitor who asked for less motion, in a hidden tab, or a second time when the page redraws.
-- It is fetched when the visitor enters their first field. If it hasn't arrived when the offer does, the price doesn't count: a price already shown never jumps back up.
+- It is fetched when the visitor enters their first field, and since the preload PR so is the small script that manages it (`js/price-count.js`). If it hasn't arrived when the offer does, the price doesn't count, then or later: a price already shown never jumps back up.
 - **Policy:** one more hash in `style-src-elem` on Oja's four page rules, for exactly NumberFlow 0.6.2's stylesheet (owner, 25 Dec). A test recomputes it from the pinned package. Nothing else changed; the bridge and the storefront are the same as before.
 - `js/number-flow.js` is built by `node scripts/number-flow.mjs` from the npm package, because browsers can't load the package as published. A test compares the two. MIT, with both licence texts in the file.
 - `formatAmount` writes every amount as before. Its currency formats are now shared with the counter, and a test compares the two in every currency.
@@ -24,7 +24,7 @@ When offers arrive, the best one's price counts from the list price down to the 
 | Unit tests, written first ([red run](evidence/pr6-red.txt)) | All pass |
 | [Design check](evidence/pr6-design-check.txt): 14 cases each in Chromium, Firefox and WebKit, 2 of them new, 0 policy violations | 42 of 42 |
 | [The site broken on purpose](evidence/pr6-design-controls.txt), 20 ways in each browser, 5 of them new | 60 of 60 noticed |
-| First visit on an emulated 3G network | 91 KB of 95 KB; main content after 0.9 s, usable after 2.2 s |
+| First visit on an emulated 3G network | 91 KB (95.2 KB counted properly: [correction](oja.md#correction-the-sizes-in-these-records)) of 95 KB; main content after 0.9 s, usable after 2.2 s |
 | All of the page's own files, the counter included (unit test) | 92 KB of 95 KB |
 | Existing checks: `browser_check.py`, two sites, spec §6 | Pass |
 

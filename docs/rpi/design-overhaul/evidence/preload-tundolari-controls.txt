@@ -1,17 +1,17 @@
-harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-nycZyv
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-B9ZHpS
 
 === seed ===
 floors: committed fixtures (local or staging)
-Tundolari Foodstuff: ven_Bps7MpxxbC6mnlci created (3 sealed listings)
-Okapemi Provisions: ven_nY-yrYIqJRJuAKtU created (4 sealed listings)
-Zuvaleko Grains: ven_F9poeuilLE-SBGRg created (3 sealed listings)
+Tundolari Foodstuff: ven_3gtRdebSwSEsoIWE created (3 sealed listings)
+Okapemi Provisions: ven_0TeR3VsnqLiCMhHH created (4 sealed listings)
+Zuvaleko Grains: ven_CwBAf_pKDEwFPjtU created (3 sealed listings)
 seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
 
 === seed again: nothing changes ===
 floors: committed fixtures (local or staging)
-Tundolari Foodstuff: ven_Bps7MpxxbC6mnlci unchanged (3 sealed listings)
-Okapemi Provisions: ven_nY-yrYIqJRJuAKtU unchanged (4 sealed listings)
-Zuvaleko Grains: ven_F9poeuilLE-SBGRg unchanged (3 sealed listings)
+Tundolari Foodstuff: ven_3gtRdebSwSEsoIWE unchanged (3 sealed listings)
+Okapemi Provisions: ven_0TeR3VsnqLiCMhHH unchanged (4 sealed listings)
+Zuvaleko Grains: ven_CwBAf_pKDEwFPjtU unchanged (3 sealed listings)
 seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
 
 === tundolari ===
@@ -63,8 +63,8 @@ STOREFRONT DESIGN CONTROLS OK, webkit: 15 of 15
   NOTICED  firefox: the badge is dark in dark mode: dark: the badge isn't white
   NOTICED  firefox: the not-found page has no banner: the not-found page, light, 390 px: the demo banner is out of view, scrolled to 0
 STOREFRONT DESIGN CONTROLS OK, firefox: 15 of 15
-  NOTICED  nothing is compressed: tundolari /: 105.9 of 75 KB own files, 386.5 KB chat runtime, 0.0 KB data, 45 requests; main content 0.98 s, usable 5.20 s: 105.9 KB of own files, over the budget of 75 KB; usable after 5.2 s, over 5.0 s
-  NOTICED  a far slower network: tundolari /: 65.1 of 75 KB own files, 129.1 KB chat runtime, 0.0 KB data, 45 requests; main content 3.65 s, usable 23.90 s: largest content drawn after 3.7 s, over 2.5 s; usable after 23.9 s, over 5.0 s
+  NOTICED  nothing is compressed: tundolari /: 112.4 of 75 KB own files, 386.5 KB chat runtime, 0.0 KB data, 45 requests; main content 0.98 s, usable 5.20 s: 112.4 KB of own files, over the budget of 75 KB; usable after 5.2 s, over 5.0 s
+  NOTICED  a far slower network: tundolari /: 67.6 of 75 KB own files, 129.1 KB chat runtime, 0.0 KB data, 45 requests; main content 3.64 s, usable 23.92 s: largest content drawn after 3.6 s, over 2.5 s; usable after 23.9 s, over 5.0 s
 LOAD CONTROLS OK
 
 harness results: {"seed":true,"tundolari":true}

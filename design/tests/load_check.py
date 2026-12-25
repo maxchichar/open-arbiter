@@ -57,9 +57,10 @@ def measure(browser, base, path, usable, assistant, network):
     cdp.send("Network.enable")
     cdp.send("Network.setCacheDisabled", {"cacheDisabled": True})
     cdp.send("Network.emulateNetworkConditions", {"offline": False, **network})
-    urls, size, failed = {}, {}, []
+    urls, size, whole, failed = {}, {}, {}, []
     cdp.on("Network.requestWillBeSent", lambda e: urls.__setitem__(e["requestId"], e["request"]["url"]))
     cdp.on("Network.dataReceived", lambda e: size.__setitem__(e["requestId"], size.get(e["requestId"], 0) + e["encodedDataLength"]))
+    cdp.on("Network.loadingFinished", lambda e: whole.__setitem__(e["requestId"], e["encodedDataLength"]))
     cdp.on("Network.loadingFailed", lambda e: failed.append(f"{urls.get(e['requestId'])}: {e['errorText']}"))
     page.goto(base + path, wait_until="commit", timeout=30_000)
     expect(page.locator(usable).first).to_be_visible(timeout=60_000)
@@ -70,12 +71,13 @@ def measure(browser, base, path, usable, assistant, network):
     page.wait_for_load_state("networkidle", timeout=60_000)
     painted = page.evaluate("window.__lcp")
     total = {}
-    for rid, n in size.items():
+    for rid in {**size, **whole}:
+        # On a deployed page Chromium sometimes reports no bytes while a file arrives, only its size at the end (with the headers).
         k = kind(urls[rid], base)
-        total[k] = total.get(k, 0) + n
+        total[k] = total.get(k, 0) + (size.get(rid) or whole.get(rid, 0))
     context.close()
     assert not failed, failed
-    return {"own": total.get("own", 0) / KB, "runtime": total.get("runtime", 0) / KB, "data": total.get("data", 0) / KB, "requests": len(size), "painted": painted, "ready": ready, "chat": chat}
+    return {"own": total.get("own", 0) / KB, "runtime": total.get("runtime", 0) / KB, "data": total.get("data", 0) / KB, "requests": len({**size, **whole}), "painted": painted, "ready": ready, "chat": chat}
 
 
 def problems(got, budget):

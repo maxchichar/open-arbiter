@@ -1,34 +1,34 @@
-harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-VjaGxd
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-tgDodg
 
 === seed ===
 floors: committed fixtures (local or staging)
-Tundolari Foodstuff: ven_q68PXMvXaVZn-202 created (3 sealed listings)
-Okapemi Provisions: ven_1HyjO5W3zEjK5MGZ created (4 sealed listings)
-Zuvaleko Grains: ven_YxJJGvjNIom789oe created (3 sealed listings)
+Tundolari Foodstuff: ven_Qhl1PchwSZFBwXhU created (3 sealed listings)
+Okapemi Provisions: ven_B19teEI3gX8O7nwZ created (4 sealed listings)
+Zuvaleko Grains: ven_Mo80Mg1-pAeSTA-k created (3 sealed listings)
 seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
 
 === seed again: nothing changes ===
 floors: committed fixtures (local or staging)
-Tundolari Foodstuff: ven_q68PXMvXaVZn-202 unchanged (3 sealed listings)
-Okapemi Provisions: ven_1HyjO5W3zEjK5MGZ unchanged (4 sealed listings)
-Zuvaleko Grains: ven_YxJJGvjNIom789oe unchanged (3 sealed listings)
+Tundolari Foodstuff: ven_Qhl1PchwSZFBwXhU unchanged (3 sealed listings)
+Okapemi Provisions: ven_B19teEI3gX8O7nwZ unchanged (4 sealed listings)
+Zuvaleko Grains: ven_Mo80Mg1-pAeSTA-k unchanged (3 sealed listings)
 seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
 
 === tundolari ===
   ok   chromium: shop page (3.0 s)
   ok   chromium: card in light on a phone (2.8 s)
   ok   chromium: card in dark (2.0 s)
-  ok   chromium: card by keyboard (0.4 s)
+  ok   chromium: card by keyboard (0.3 s)
   ok   chromium: keyboard walk (1.4 s)
   ok   chromium: fonts and banner (0.4 s)
-  ok   chromium: arbiter badge (0.6 s)
+  ok   chromium: arbiter badge (0.5 s)
   ok   chromium: reduced motion (0.4 s)
   ok   chromium: narrow and zoomed (0.6 s)
   ok   chromium: not found page (1.3 s)
 STOREFRONT DESIGN CHECK OK, chromium: 10 of 10
-  ok   webkit: shop page (5.0 s)
-  ok   webkit: card in light on a phone (3.6 s)
-  ok   webkit: card in dark (3.1 s)
+  ok   webkit: shop page (4.8 s)
+  ok   webkit: card in light on a phone (3.4 s)
+  ok   webkit: card in dark (3.0 s)
   ok   webkit: card by keyboard (1.0 s)
   ok   webkit: keyboard walk (2.2 s)
   ok   webkit: fonts and banner (1.1 s)
@@ -37,18 +37,18 @@ STOREFRONT DESIGN CHECK OK, chromium: 10 of 10
   ok   webkit: narrow and zoomed (1.8 s)
   ok   webkit: not found page (1.6 s)
 STOREFRONT DESIGN CHECK OK, webkit: 10 of 10
-  ok   firefox: shop page (5.9 s)
+  ok   firefox: shop page (5.7 s)
   ok   firefox: card in light on a phone (3.8 s)
-  ok   firefox: card in dark (3.6 s)
+  ok   firefox: card in dark (3.4 s)
   ok   firefox: card by keyboard (0.7 s)
   ok   firefox: keyboard walk (2.1 s)
-  ok   firefox: fonts and banner (1.9 s)
-  ok   firefox: arbiter badge (1.2 s)
-  ok   firefox: reduced motion (1.0 s)
-  ok   firefox: narrow and zoomed (1.5 s)
-  ok   firefox: not found page (2.1 s)
+  ok   firefox: fonts and banner (1.8 s)
+  ok   firefox: arbiter badge (1.1 s)
+  ok   firefox: reduced motion (0.9 s)
+  ok   firefox: narrow and zoomed (1.4 s)
+  ok   firefox: not found page (2.4 s)
 STOREFRONT DESIGN CHECK OK, firefox: 10 of 10
-  ok   3G: tundolari /: 65.1 of 75 KB own files, 129.1 KB chat runtime, 0.0 KB data, 45 requests; main content 0.81 s, usable 4.18 s
+  ok   3G: tundolari /: 67.6 of 75 KB own files, 129.1 KB chat runtime, 0.0 KB data, 45 requests; main content 0.82 s, usable 4.18 s
 LOAD CHECK OK
 
 harness results: {"seed":true,"tundolari":true}
