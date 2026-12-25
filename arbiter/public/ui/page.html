@@ -90,7 +90,7 @@
 
     <section id="keys" aria-labelledby="keys-h">
       <h2 id="keys-h">Public keys</h2>
-      <p>Every receipt names the key that signed it. A retired key signs nothing new, and still vouches for the receipts it signed before it retired. Your browser has checked that each id below is the hash of its key.</p>
+      <p>Every receipt names the key that signed it. A retired key signs nothing new, and still vouches for the receipts it signed before it retired. Your browser checks that each id is the hash of its key; one that isn’t is marked as unusable.</p>
       <div id="key-list" class="scroll" role="region" aria-labelledby="keys-h" tabindex="0"><p>loading…</p></div>
       <p class="small">As data: <a href="/.well-known/jwks.json">/.well-known/jwks.json</a></p>
     </section>
