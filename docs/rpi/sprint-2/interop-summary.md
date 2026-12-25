@@ -36,7 +36,7 @@ X5e (a network with no agents) has no control of its own; it goes through the sa
 
 ## First tries that failed
 
-- `interop-staging-try1.txt`: X4 failed because the test cut Oja's answer at 200 characters; fixed. X2 got no answer in 30 seconds. It passed in each of the five staging runs in Chrome after that. The cause is not known; this machine drops connections now and then.
+- `interop-staging-try1.txt`: X4 failed because the test cut Oja's answer at 200 characters; fixed. X2 got no answer in 30 seconds. It passed in all six later staging runs in Chrome. The cause is not known; this machine drops connections now and then.
 - `interop-staging-firefox-try1.txt`: the test tool couldn't unpack a `zstd` response. A fault in the test, fixed.
 
 ## Next
