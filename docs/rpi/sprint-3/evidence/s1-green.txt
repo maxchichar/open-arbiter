@@ -1,0 +1,37 @@
+✔ the lock works: with these flags Node refuses a connection (182.735854ms)
+✔ with the network denied: a valid receipt exits 0 and says who, what, how much and which key (114.734517ms)
+✔ with the network denied: real staging receipts verify against the keys pinned in this repository (617.228183ms)
+✔ a receipt on standard input (101.683865ms)
+✔ an altered receipt exits 1, gives the reason and shows none of its contents (178.83621ms)
+✔ --json prints one JSON object with the same verdict (170.807331ms)
+✔ exit 2, never 0 or 1, when it could not check at all (825.187503ms)
+✔ a title can't drive the terminal, in a valid receipt or in a reason (217.856457ms)
+✔ it imports only Node's file functions and the shared verifier (0.938843ms)
+✔ deals made by the arbiter in all four currencies verify, with exact amounts (23.226806ms)
+✔ a version 1 receipt verifies: naira, amounts named *_cents (3.444123ms)
+✔ real staging receipts verify with staging's pinned keys: version 1 (one by the retired key), early and current version 2 (14.251178ms)
+✔ changing any one value of a signed receipt is caught (217.023505ms)
+✔ another key, an unknown key id, and a key id that points at the wrong key (2.384232ms)
+✔ a retired key counts only for receipts issued before it retired (6.387661ms)
+✔ something else the arbiter signed is not a receipt (2.554453ms)
+✔ a well-signed receipt that this verifier can't read is refused, not guessed at (40.440378ms)
+✔ things that are not a signed receipt at all (16.066005ms)
+✔ a key is used only if its id is the hash of that key, once, with a readable retirement time (5.273798ms)
+✔ checkKeys says for each key what it is good for; the pinned keys of both environments are sound (3.283901ms)
+✔ amounts are written from their digits, never through floating point (0.542464ms)
+✔ what a person can't see is shown as a code, and nothing about the mandate or the caller is shown (4.171396ms)
+✔ parseRecord reads a pasted record and says plainly what is wrong with anything else (2.002781ms)
+✔ a checkpoint verifies, and an altered one, a retired key's late one or a receipt doesn't (17.823603ms)
+✔ the same verdict as Oja's own client on every receipt and tampering both can judge (79.053725ms)
+✔ it writes canonical JSON exactly as the arbiter signs it (15.310319ms)
+✔ its currency table is the arbiter's (0.393673ms)
+✔ the module needs nothing: no import, no network, no page, no storage, no clock hidden in a verdict (0.960855ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2629.958713
+exit: 0
