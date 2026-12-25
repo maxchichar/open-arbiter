@@ -1,0 +1,486 @@
+{
+  ts: '2026-12-25T00:17:49.505Z',
+  level: 'info',
+  request_id: '994ca00e94c5e5ed7a9bf510ad65f4e6',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 10
+}
+{
+  ts: '2026-12-25T00:17:49.510Z',
+  level: 'info',
+  request_id: 'c307ef95d1e9017139e6c7841c3d9172',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-25T00:17:49.512Z',
+  level: 'info',
+  request_id: 'fa32e38a2b886e175b02782c728e0964',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-25T00:17:49.514Z',
+  level: 'info',
+  request_id: '6e5b81c463936a657f5e93a7ef732093',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+✖ a title with an invisible character, a line break or a link is refused, and nothing is written (80.350324ms)
+{
+  ts: '2026-12-25T00:17:49.527Z',
+  level: 'info',
+  request_id: '2bc49e24bfed596ace6c1bdaedfcbf44',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-25T00:17:49.530Z',
+  level: 'info',
+  request_id: '8437d72e9e0bde5f048867a0062fe252',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-25T00:17:49.531Z',
+  level: 'info',
+  request_id: '0fea761f6406371d1d1261a024d3ae65',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.532Z',
+  level: 'info',
+  request_id: '087b84c0e5a0e87fe110b0a15962b958',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✖ a unit with an invisible character, a line break or a link is refused, and nothing is written (14.720065ms)
+{
+  ts: '2026-12-25T00:17:49.540Z',
+  level: 'info',
+  request_id: '9aabad990c86eda10d957e07b6e4e6a8',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.542Z',
+  level: 'info',
+  request_id: 'a7248b5e0d5f2f87c50519dfa6b2329c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✖ a hidden character past the 120 kept ones is refused too: the seller sees the rule, not a cut title (9.68104ms)
+{
+  ts: '2026-12-25T00:17:49.549Z',
+  level: 'info',
+  request_id: '504de949667046a69906b48b958274e1',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.551Z',
+  level: 'info',
+  request_id: '7394d89fa0a4afface001eee39dda7f0',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.552Z',
+  level: 'info',
+  request_id: '030d778eccc84c670dc6c2ca76429545',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.553Z',
+  level: 'info',
+  request_id: 'ed7a1720bd4e5d86245c8526fca98f78',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.554Z',
+  level: 'info',
+  request_id: '6c54cb735237e9430e2363d62098d93f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.556Z',
+  level: 'info',
+  request_id: 'f62cb4208bed1a94745e250ccb3e562b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-25T00:17:49.556Z',
+  level: 'info',
+  request_id: 'b3b798ff2c3d4235a15b60ce8e65d949',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T00:17:49.558Z',
+  level: 'info',
+  request_id: '91036f60bcdc17652b5cf00a0fbf0fa1',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.559Z',
+  level: 'info',
+  request_id: '4104784d07bf509237e748b44fe233b3',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.561Z',
+  level: 'info',
+  request_id: 'c7ae102b0f30261cdee87d07ab3f59d9',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-25T00:17:49.562Z',
+  level: 'info',
+  request_id: '7b5708e29e717c693504d0f5f183f342',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.563Z',
+  level: 'info',
+  request_id: '7b6eb9a56bfa1a530c2bcf463511df1a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.564Z',
+  level: 'info',
+  request_id: 'd63b45e718d853344938ec2c92aaa470',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.565Z',
+  level: 'info',
+  request_id: 'c81e3bb63c726594636a1684f86064d3',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.566Z',
+  level: 'info',
+  request_id: 'a062787e43f148d1f42470807b88008f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.567Z',
+  level: 'info',
+  request_id: '49c4f00c3cc1c94a6ca578a5d87dd8da',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.568Z',
+  level: 'info',
+  request_id: 'ed5ad322e3496c2863432e32e9496565',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.569Z',
+  level: 'info',
+  request_id: '2b1acb92229da9680cf5229032e60e55',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.570Z',
+  level: 'info',
+  request_id: '397906845b265ed3c155b8baa60b949b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.571Z',
+  level: 'info',
+  request_id: 'ccdabbb8a3fc0f613b2990e0b8a18ba0',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.572Z',
+  level: 'info',
+  request_id: '27eaaa9a09a1251e598a838c852d593b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.573Z',
+  level: 'info',
+  request_id: '5019bc0e883bbadb01fa71d0e025f6df',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.574Z',
+  level: 'info',
+  request_id: 'd7c32b7fc89ca81898ca7dd9e6ba892a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.575Z',
+  level: 'info',
+  request_id: '33fe8061b3f67df925990bab36c1ed32',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-25T00:17:49.576Z',
+  level: 'info',
+  request_id: 'a265354f46765700afc3efec8dda337c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ ordinary titles in any language are kept exactly (33.56125ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 254.96737
+
+✖ failing tests:
+
+test at arbiter/test/listing-text.test.mjs:39:3
+✖ a title with an invisible character, a line break or a link is refused, and nothing is written (80.350324ms)
+  AssertionError [ERR_ASSERTION]: title, line break: 200
+  
+  200 !== 400
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/listing-text.test.mjs:46:14)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/listing-text.test.mjs:39:3
+✖ a unit with an invisible character, a line break or a link is refused, and nothing is written (14.720065ms)
+  AssertionError [ERR_ASSERTION]: unit, line break: 200
+  
+  200 !== 400
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/listing-text.test.mjs:46:14)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/listing-text.test.mjs:56:1
+✖ a hidden character past the 120 kept ones is refused too: the seller sees the rule, not a cut title (9.68104ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 400
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/listing-text.test.mjs:58:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit: 1
