@@ -2,6 +2,8 @@
 // a free port and fixed test variables, so a developer's local data is never touched.
 //   node arbiter/scripts/worker-harness.mjs [step ...]      (steps: seed e2e concurrency browser; default all but browser)
 //   node arbiter/scripts/worker-harness.mjs --serve         (start, print the URL, wait for Ctrl-C)
+//   node arbiter/scripts/worker-harness.mjs --port 8787 --serve seed
+//       the same with the demo sellers in it: the local arbiter of docs/quickstart.md
 //   node arbiter/scripts/worker-harness.mjs --port 8787 browser
 //       browser (P1.3 CI): seed, then serve sites/oja on :8080 with the agentify skill's serve_site.mjs
 //       from $AGENTIC_WEB (a clone at the pinned commit), tests/fake-llm.mjs on :8799, and run
@@ -78,20 +80,22 @@ for (const end = Date.now() + 60_000; !up && Date.now() < end;) {
 if (!up) { console.error("Worker did not start.\n" + serverLog); stop(); process.exit(2); }
 console.log(`harness: worker at ${base}, state in ${state}`);
 
-if (serveOnly) {
-  console.log(`harness: admin token ${ADMIN}. Ctrl-C to stop.`);
-  await new Promise(() => {});
-}
-
 const run = (name, script, extra = [], env = {}) => {
   console.log(`\n=== ${name} ===`);
   const r = spawnSync(process.execPath, [join(arbiterDir, "scripts", script), base, ...extra], { stdio: "inherit", env: { ...process.env, ...env } });
   return r.status === 0;
 };
 
+const seed = () => run("seed", "seed.mjs", [ADMIN, "http://127.0.0.1:8080"], { SEED_KEYS_OUT: join(state, "seed-keys.json") });
+if (serveOnly) {
+  if (steps.includes("seed") && !seed()) { stop(); process.exit(1); }
+  console.log(`\nharness: ready at ${base} (admin token ${ADMIN}). Ctrl-C to stop; the data is thrown away.`);
+  await new Promise(() => {});
+}
+
 const results = {};
 if (want.length) {
-  results.seed = run("seed", "seed.mjs", [ADMIN, "http://127.0.0.1:8080"], { SEED_KEYS_OUT: join(state, "seed-keys.json") })
+  results.seed = seed()
     && run("seed again: nothing changes", "seed.mjs", [ADMIN, "http://127.0.0.1:8080", "--expect-unchanged"], { SEED_KEYS_OUT: join(state, "seed-keys.json") });
 }
 if (want.includes("e2e")) results.e2e = results.seed && run("e2e", "e2e.mjs", [ADMIN]);
