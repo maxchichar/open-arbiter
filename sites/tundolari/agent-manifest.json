@@ -40,7 +40,7 @@
     "reason": "This site is static; a public MCP facade requires an application host."
   },
   "theme": {
-    "primary": "#166534"
+    "primary": "#14532d"
   },
   "linking": {
     "protocol": "nsdeploy-link/v1",

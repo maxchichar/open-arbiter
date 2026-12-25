@@ -1,0 +1,62 @@
+/* Tundolari Foodstuff: the storefront. Deep green and earth, approved by the owner on 2026-12-25
+   (docs/rpi/design-overhaul/palettes.md). */
+@font-face { font-family: "Work Sans"; src: url("fonts/WorkSans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("fonts/Fraunces.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --face-display: "Fraunces", Georgia, serif;
+  --face-text: "Work Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tracking-heading: 0em;
+  --background: #f7f8f2;
+  --surface: #eef2e6;
+  --card: #ffffff;
+  --sunken: #e6ecdc;
+  --foreground: #16201a;
+  --muted-foreground: #4b5a4f;
+  --border: #d5ddcb;
+  --input: #728070;
+  --primary: #14532d;
+  --primary-hover: #0f3f22;
+  --primary-foreground: #ffffff;
+  --link: #14532d;
+  --accent: #e3efd9;
+  --accent-foreground: #0f3f22;
+  --ring: #14532d;
+  --mark: #8a4b12;
+  --success: #166534;
+  --success-tint: #eaf7ec;
+  --warning: #7a4a0b;
+  --warning-tint: #fbf0d5;
+  --destructive: #a8201a;
+  --destructive-tint: #fdf0ee;
+  --band: #0f3f22;
+  --band-foreground: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0e1410;
+    --surface: #131b15;
+    --card: #1a241c;
+    --sunken: #223026;
+    --foreground: #f2f5ec;
+    --muted-foreground: #a9b8ab;
+    --border: #2a382d;
+    --input: #738676;
+    --primary: #1f7040;
+    --primary-hover: #267c49;
+    --primary-foreground: #ffffff;
+    --link: #9bd8a8;
+    --accent: #16301f;
+    --accent-foreground: #c4eacb;
+    --ring: #86d39a;
+    --mark: #e0a96d;
+    --success: #8fe0a2;
+    --success-tint: #102a18;
+    --warning: #f5ce7a;
+    --warning-tint: #2b2109;
+    --destructive: #f9a8a0;
+    --destructive-tint: #34130f;
+    --band: #0f3f22;
+    --band-foreground: #ffffff;
+  }
+}

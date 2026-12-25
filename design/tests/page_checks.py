@@ -60,6 +60,31 @@ def axe(page, where, unsure_about=None):
     assert left == [], f"{where}: axe can't decide {left}"
 
 
+# Once a conversation is long enough to scroll, axe asks whether a keyboard can scroll it. The list is the runtime's, which we
+# never edit. Pass this as unsure_about, and check it with long_chat_by_keyboard().
+CHAT_LIST = r"^scrollable-region-focusable #ns-msgs$"
+
+
+def long_chat_by_keyboard(page):
+    """From the box where the visitor types, Shift+Tab goes to the conversation and the arrow keys scroll it. Known gap: in
+    WebKit it doesn't, because Safari doesn't put scrolling areas in the Tab order by itself and the runtime doesn't ask for it."""
+    top = "document.querySelector('#ns-msgs').scrollTop"
+    page.evaluate("(() => { const m = document.querySelector('#ns-msgs'); m.scrollTo({ top: m.scrollHeight, behavior: 'instant' }); })()")
+    before = page.evaluate(top)
+    assert before > 0, "the conversation is too short to scroll: this checks nothing"
+    page.focus("#ns-input")
+    page.keyboard.press("Shift+Tab")
+    reached = page.evaluate("document.activeElement.id") == "ns-msgs"
+    if page.context.browser.browser_type.name == "webkit":
+        assert not reached, "WebKit reaches the conversation now: take this known gap out of the check and the records"
+        return
+    assert reached, "the keyboard can't reach the conversation"
+    for _ in range(3):
+        page.keyboard.press("ArrowUp")
+    page.wait_for_timeout(500)
+    assert page.evaluate(top) < before, "the arrow keys don't scroll the conversation"
+
+
 FOCUSED = """() => { let e = document.activeElement; if (!e || e === document.body) return null;
   const q = e.getBoundingClientRect(), s = getComputedStyle(e), at = [q.left + Math.min(q.width / 2, 12), q.top + Math.min(q.height / 2, 12)], top = document.elementFromPoint(...at);
   return { name: e.id || e.getAttribute('href') || e.textContent.trim().slice(0, 40), order: [...document.querySelectorAll('*')].indexOf(e), outline: s.outlineStyle !== 'none' ? parseFloat(s.outlineWidth) : 0,
@@ -122,6 +147,15 @@ def fonts_loaded(page, families):
     page.evaluate("document.fonts.ready.then(() => 0)")
     got = page.evaluate("[...document.fonts].map((f) => `${f.family.replaceAll('\"', '')} ${f.status}`).sort()")
     assert got == sorted(f"{f} loaded" for f in families), f"fonts: {got}"
+
+
+def badge(page, arbiter, where):
+    """The two sites' badge: white in light and dark, with the seal, leading to the arbiter's page."""
+    link = page.get_by_role("link", name="Prices by OpenArbiter")
+    expect(link).to_be_visible()
+    assert link.get_attribute("href") == arbiter + "/", f"{where}: the badge leads to {link.get_attribute('href')}"
+    assert link.locator("img").evaluate("(i) => i.complete && i.naturalWidth > 0 && i.getBoundingClientRect().width") == 48, f"{where}: the seal isn't drawn at 48 px"
+    assert link.evaluate("(e) => getComputedStyle(e).backgroundColor") == "rgb(255, 255, 255)", f"{where}: the badge isn't white"
 
 
 MOVING = "document.getAnimations().filter((a) => a.playState === 'running').length"

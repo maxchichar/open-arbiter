@@ -182,11 +182,7 @@ def fonts_and_banner(v):
 def arbiter_badge(v):
     for scheme in ("light", "dark"):
         page = market(v, scheme=scheme)
-        badge = page.get_by_role("link", name="Prices by OpenArbiter")
-        expect(badge).to_be_visible()
-        assert badge.get_attribute("href") == ARBITER + "/", f"the badge leads to {badge.get_attribute('href')}"
-        assert badge.locator("img").evaluate("(i) => i.complete && i.naturalWidth > 0 && i.getBoundingClientRect().width") == 48, "the seal isn't drawn at 48 px"
-        assert badge.evaluate("(e) => getComputedStyle(e).backgroundColor") == "rgb(255, 255, 255)", f"{scheme}: the badge isn't white"
+        design.badge(page, ARBITER, scheme)
         v.done(page, "the badge")
 
 

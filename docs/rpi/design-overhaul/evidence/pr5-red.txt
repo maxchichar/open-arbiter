@@ -1,0 +1,229 @@
+✖ the arbiter, Oja and the storefront each have a theme, and every theme gives every token a value in light and in dark (2.856319ms)
+✔ contrast: the formula gives the known values (0.633097ms)
+✔ every text pair has at least 4.5:1 and every edge at least 3:1, in every theme and mode (4.296361ms)
+✔ the list of pairs is complete: every token but the decorative border is in it (3.545542ms)
+✔ the arbiter's theme uses the brand's own purples, black and white (0.797728ms)
+✔ purple is OpenArbiter's alone: no other theme has a purple (1.167267ms)
+✔ the badge's paper and ink are the brand's white and black, the same in every theme and mode (0.654828ms)
+✔ each theme's fonts: two files, 52 KB at most, with a licence, ₦ and the letters of Nigerian names (18.397033ms)
+✔ the built CSS loads only the theme's own font files, has dark mode, and is at most 8 KB compressed (965.969425ms)
+✔ motion: nothing scrolls smoothly or animates for a visitor who asked for less (1.678893ms)
+✔ components and pages use tokens, never a colour of their own (0.95231ms)
+✔ every variable that a page's styles or its chat styles use has a value (1.276222ms)
+✔ the committed files are what the sources build, and check() notices when they aren't (1503.029032ms)
+✔ network is valid, has no demo mode and keeps its grounding and partner rules (18.105041ms)
+✔ agentTools are local-only page actions or shared bridge actions, with no TODO left (11.587331ms)
+✔ a shared write lists exact callers, never "*" (3.201551ms)
+✔ front agent reads page state through a website tool (22.962512ms)
+ℹ Each model call sends 6515 characters of system prompt and 1377 of tool definitions.
+✔ the page has no template text left (3.480448ms)
+✔ the consent card gets focus, and focus then returns to the chat (1.170954ms)
+✔ a visitor typing in the page's form keeps focus when a consent card appears (0.470198ms)
+✔ the chat asks for a key only when the site needs one from the visitor (0.293805ms)
+✔ environments.json: each environment is its own Pages project, address and Oja page (2.089169ms)
+✔ Oja's bridge_callers name exactly the same environment's storefront (S1-5) (0.377333ms)
+✔ validation refuses anything but a project's own production-branch https address, and an Oja page that is not an origin (1.025628ms)
+✔ the staging build puts Oja's staging address everywhere the local one was, and nothing local is left (18.805895ms)
+✔ the production build names only production's Oja; an environment with no Oja page is still refused (12.670519ms)
+✔ deploy:tundolari deploys to the project's production branch only, with an explicit account and a production guard (0.778041ms)
+✔ check-headers follows Pages' 308 redirects and knows each site's paths (36.37279ms)
+✔ cross-site.yml passes the workflow guards (8.894161ms)
+✔ it runs only on workflow_dispatch, read-only, in Chrome, Firefox and WebKit (1.102544ms)
+✔ it checks exactly the staging storefront and staging Oja, never production (1.086013ms)
+✔ its conformance job runs upstream's checker at the pinned commit on the staging storefront only (0.976385ms)
+✖ every page gets the same CSP, strict for scripts and locked down elsewhere (8.410858ms)
+✔ frame-src is exactly Oja (its bridge frame); connect-src is Oja's page CSP set with Oja in place of the arbiter (44.639455ms)
+✔ the bridge can be framed but runs only this site's scripts, with Trusted Types (0.546102ms)
+✔ the public agent files send CORS *, and the coded-tool worker keeps the skill's CSP (0.419924ms)
+✔ the storefront's HTML has no inline script, event handler or style attribute (1.176434ms)
+✖ the storefront has the badge: OpenArbiter's own seal, leading to the arbiter that Oja uses (3.44433ms)
+✖ a built storefront's badge leads to its own environment's arbiter; the build refuses any other (40.235901ms)
+✖ the page starts with the banner, then a skip link to its main part; the not-found page has the banner too (1.176664ms)
+✖ the page loads its heading font early, from this site; the not-found page finds its styles from any address (0.585226ms)
+✖ the header check covers the new files, and the fonts' licences are published with them (0.519813ms)
+✖ a first visit's own files stay within 75 KB, compressed (0.442737ms)
+✔ runtime/ is exactly the locked upstream copy Oja uses: same files, same bytes (20.981869ms)
+✔ config: Oja's page and network are the local Oja, on another site than the storefront (6.803148ms)
+✔ the network has one front agent that reads the shop and asks Oja, and nothing else (2.442927ms)
+✔ the manifest allows only Oja as a peer, keeps the policy closed and shares nothing over its bridge (1.472924ms)
+✔ the front agent keeps upstream's partner rules and adds: never a price limit (0.998207ms)
+✔ get_shop_facts returns the page's own facts and Oja's link, and changes nothing (4.960787ms)
+✔ the page links to Oja at the address the read returns (1.372034ms)
+✖ the storefront never reads the arbiter itself (S1-4): only the badge's link names it, and no file has an API path (2.668544ms)
+✔ the storefront's own code has no HTML, eval or worker sink (10.846382ms)
+ℹ tests 52
+ℹ suites 0
+ℹ pass 43
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2634.40548
+
+✖ failing tests:
+
+test at design/tests/design.test.mjs:21:1
+✖ the arbiter, Oja and the storefront each have a theme, and every theme gives every token a value in light and in dark (2.856319ms)
+  AssertionError [ERR_ASSERTION]: tundolari
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/design/tests/design.test.mjs:22:62)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at sites/tundolari/tests/csp.test.mjs:40:1
+✖ every page gets the same CSP, strict for scripts and locked down elsewhere (8.410858ms)
+  AssertionError [ERR_ASSERTION]: the page's own two font files (owner, 2026-12-25), from nowhere else
+  + actual - expected
+  
+  + undefined
+  - [
+  -   "'self'"
+  - ]
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/csp.test.mjs:54:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ "'self'" ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at sites/tundolari/tests/design.test.mjs:18:1
+✖ the storefront has the badge: OpenArbiter's own seal, leading to the arbiter that Oja uses (3.44433ms)
+  AssertionError [ERR_ASSERTION]: no badge, or it says something else
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/design.test.mjs:20:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at sites/tundolari/tests/design.test.mjs:25:1
+✖ a built storefront's badge leads to its own environment's arbiter; the build refuses any other (40.235901ms)
+  AssertionError [ERR_ASSERTION]: staging
+  + actual - expected
+  
+  + undefined
+  - 'https://open-arbiter-staging.openarbiter.workers.dev/'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/design.test.mjs:32:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'https://open-arbiter-staging.openarbiter.workers.dev/',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/tundolari/tests/design.test.mjs:42:1
+✖ the page starts with the banner, then a skip link to its main part; the not-found page has the banner too (1.176664ms)
+  AssertionError [ERR_ASSERTION]: 404.html
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/design.test.mjs:43:54)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Not found: Tundolari Foodstuff</title>\n  <link rel="stylesheet" href="/styles.css">\n</head>\n<body>\n  <main class="wrap">\n    <h1>Page not found</h1>\n    <p><a href="/">Back to Tundolari Foodstuff</a></p>\n  </main>\n</body>\n</html>\n',
+    expected: /<body>\s*<header class="top">\s*<p class="demo-banner" role="note">Demo: no real payment<\/p>/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at sites/tundolari/tests/design.test.mjs:53:1
+✖ the page loads its heading font early, from this site; the not-found page finds its styles from any address (0.585226ms)
+  AssertionError [ERR_ASSERTION]: no preload
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/design.test.mjs:55:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at sites/tundolari/tests/design.test.mjs:61:1
+✖ the header check covers the new files, and the fonts' licences are published with them (0.519813ms)
+  Error: ENOENT: no such file or directory, scandir '/home/maxchichar/open-arbiter/sites/tundolari/fonts/'
+      at readdirSync (node:fs:1630:26)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/design.test.mjs:63:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'scandir',
+    path: '/home/maxchichar/open-arbiter/sites/tundolari/fonts/'
+  }
+
+test at sites/tundolari/tests/design.test.mjs:68:1
+✖ a first visit's own files stay within 75 KB, compressed (0.442737ms)
+  Error: ENOENT: no such file or directory, scandir '/home/maxchichar/open-arbiter/sites/tundolari/fonts/'
+      at readdirSync (node:fs:1630:26)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/design.test.mjs:71:8)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'scandir',
+    path: '/home/maxchichar/open-arbiter/sites/tundolari/fonts/'
+  }
+
+test at sites/tundolari/tests/storefront.test.mjs:110:1
+✖ the storefront never reads the arbiter itself (S1-4): only the badge's link names it, and no file has an API path (2.668544ms)
+  AssertionError [ERR_ASSERTION]: index.html must have the badge once
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/storefront.test.mjs:111:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit: 1

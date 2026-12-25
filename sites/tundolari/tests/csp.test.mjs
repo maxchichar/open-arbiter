@@ -51,6 +51,7 @@ test("every page gets the same CSP, strict for scripts and locked down elsewhere
   assert.deepEqual(d["form-action"], ["'self'"]);
   assert.deepEqual(d["worker-src"], ["'self'"]);
   assert.deepEqual(d["img-src"], ["'self'"]);
+  assert.deepEqual(d["font-src"], ["'self'"], "the page's own two font files (owner, 2026-12-25), from nowhere else");
   assert.deepEqual(d["style-src-elem"].sort(), ["'self'", await runtimeStyleHash()].sort());
   assert.deepEqual(d["style-src-attr"], ["'unsafe-inline'"]);
   assert.deepEqual(d["require-trusted-types-for"], ["'script'"]);
@@ -81,6 +82,7 @@ test("the bridge can be framed but runs only this site's scripts, with Trusted T
   const d = directives(rules()["/bridge/*"]?.["content-security-policy"] || "");
   assert.deepEqual(d["script-src"], ["'self'"]);
   assert.equal(d["frame-ancestors"], undefined);
+  assert.equal(d["font-src"], undefined, "the bridge shows no text");
   assert.deepEqual(d["require-trusted-types-for"], ["'script'"]);
   assert.deepEqual(d["trusted-types"], ["agentify-website"]);
 });

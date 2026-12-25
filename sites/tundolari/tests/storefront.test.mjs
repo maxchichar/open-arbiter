@@ -103,10 +103,15 @@ function files(dir) {
   });
 }
 
-test("the storefront never reads the arbiter itself (S1-4): no arbiter address or API path in its files", () => {
+// The owner asked for the badge on 2026-12-25. It is a link for the visitor to follow: the page itself still can't
+// reach the arbiter, since connect-src and frame-src don't name it (csp.test.mjs).
+const BADGE = '<a class="arbiter-badge" href="http://localhost:8787/">';
+
+test("the storefront never reads the arbiter itself (S1-4): only the badge's link names it, and no file has an API path", () => {
+  assert.equal(read("index.html").split(BADGE).length, 2, "index.html must have the badge once");
   for (const f of files(SITE)) {
-    const text = readFileSync(f, "utf8");
     const rel = relative(SITE, f);
+    const text = rel === "index.html" ? readFileSync(f, "utf8").replace(BADGE, "") : readFileSync(f, "utf8");
     assert.doesNotMatch(text, /:8787|open-arbiter|\/v1\/(catalog|mandates|receipts|vendors)/, `${rel} names the arbiter`);
   }
 });
