@@ -1,0 +1,7 @@
+dark 1280 height 3753 overflow 0 violations [] fonts Inter loaded,Space Grotesk loaded
+  axe arbiter dark 1280 problems: 0 | checks passed 56 | can't decide [('color-contrast', 6)]
+dark 390 height 6279 overflow 0 violations [] fonts Inter loaded,Space Grotesk loaded
+  axe arbiter dark 390 problems: 0 | checks passed 56 | can't decide [('color-contrast', 6)]
+dark 320 height 6930 overflow 0 violations [] fonts Inter loaded,Space Grotesk loaded
+  axe arbiter dark 320 problems: 0 | checks passed 56 | can't decide [('color-contrast', 6)]
+exit: 0
