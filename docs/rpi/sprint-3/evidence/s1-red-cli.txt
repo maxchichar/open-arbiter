@@ -1,0 +1,282 @@
+✖ the lock works: with these flags Node refuses a connection (151.676348ms)
+✖ with the network denied: a valid receipt exits 0 and says who, what, how much and which key (68.589898ms)
+✖ with the network denied: real staging receipts verify against the keys pinned in this repository (69.89386ms)
+✖ a receipt on standard input (73.027227ms)
+✖ an altered receipt exits 1, gives the reason and shows none of its contents (74.956279ms)
+✖ --json prints one JSON object with the same verdict (77.26076ms)
+✖ exit 2, never 0 or 1, when it could not check at all (73.179343ms)
+✖ a title can't drive the terminal, in a valid receipt or in a reason (93.888345ms)
+✖ it imports only Node's file functions and the shared verifier (0.638916ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 0
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 908.675405
+
+✖ failing tests:
+
+test at arbiter/test/verify-receipt-cli.test.mjs:26:1
+✖ the lock works: with these flags Node refuses a connection (151.676348ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'undefined'
+  - 'ERR_ACCESS_DENIED'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/verify-receipt-cli.test.mjs:28:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'ERR_ACCESS_DENIED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/verify-receipt-cli.test.mjs:31:1
+✖ with the network denied: a valid receipt exits 0 and says who, what, how much and which key (68.589898ms)
+  AssertionError [ERR_ASSERTION]: node:internal/modules/cjs/loader:1607
+    throw err;
+    ^
+  
+  Error: Cannot find module '/home/maxchichar/open-arbiter/arbiter/scripts/verify-receipt.mjs'
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1603:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)
+      at Module._load (node:internal/modules/cjs/loader:1370:5)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+      at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+      at node:internal/main/run_main_module:33:47 {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: []
+  }
+  
+  Node.js v26.15.1
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/verify-receipt-cli.test.mjs:33:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/verify-receipt-cli.test.mjs:40:1
+✖ with the network denied: real staging receipts verify against the keys pinned in this repository (69.89386ms)
+  AssertionError [ERR_ASSERTION]: node:internal/modules/cjs/loader:1607
+    throw err;
+    ^
+  
+  Error: Cannot find module '/home/maxchichar/open-arbiter/arbiter/scripts/verify-receipt.mjs'
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1603:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)
+      at Module._load (node:internal/modules/cjs/loader:1370:5)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+      at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+      at node:internal/main/run_main_module:33:47 {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: []
+  }
+  
+  Node.js v26.15.1
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/verify-receipt-cli.test.mjs:43:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/verify-receipt-cli.test.mjs:51:1
+✖ a receipt on standard input (73.027227ms)
+  AssertionError [ERR_ASSERTION]: node:internal/modules/cjs/loader:1607
+    throw err;
+    ^
+  
+  Error: Cannot find module '/home/maxchichar/open-arbiter/arbiter/scripts/verify-receipt.mjs'
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1603:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)
+      at Module._load (node:internal/modules/cjs/loader:1370:5)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+      at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+      at node:internal/main/run_main_module:33:47 {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: []
+  }
+  
+  Node.js v26.15.1
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/verify-receipt-cli.test.mjs:53:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/verify-receipt-cli.test.mjs:57:1
+✖ an altered receipt exits 1, gives the reason and shows none of its contents (74.956279ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^NOT VALID \(bad_signature\)/. Input:
+  
+  ''
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/verify-receipt-cli.test.mjs:61:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /^NOT VALID \(bad_signature\)/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at arbiter/test/verify-receipt-cli.test.mjs:66:1
+✖ --json prints one JSON object with the same verdict (77.26076ms)
+  SyntaxError [Error]: Unexpected end of JSON input
+      at JSON.parse (<anonymous>)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/verify-receipt-cli.test.mjs:67:19)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+
+test at arbiter/test/verify-receipt-cli.test.mjs:74:1
+✖ exit 2, never 0 or 1, when it could not check at all (73.179343ms)
+  AssertionError [ERR_ASSERTION]: : node:internal/modules/cjs/loader:1607
+    throw err;
+    ^
+  
+  Error: Cannot find module '/home/maxchichar/open-arbiter/arbiter/scripts/verify-receipt.mjs'
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1603:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)
+      at Module._load (node:internal/modules/cjs/loader:1370:5)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+      at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+      at node:internal/main/run_main_module:33:47 {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: []
+  }
+  
+  Node.js v26.15.1
+  
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/verify-receipt-cli.test.mjs:82:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/verify-receipt-cli.test.mjs:89:1
+✖ a title can't drive the terminal, in a valid receipt or in a reason (93.888345ms)
+  AssertionError [ERR_ASSERTION]: node:internal/modules/cjs/loader:1607
+    throw err;
+    ^
+  
+  Error: Cannot find module '/home/maxchichar/open-arbiter/arbiter/scripts/verify-receipt.mjs'
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1603:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)
+      at Module._load (node:internal/modules/cjs/loader:1370:5)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+      at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+      at node:internal/main/run_main_module:33:47 {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: []
+  }
+  
+  Node.js v26.15.1
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/verify-receipt-cli.test.mjs:92:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/verify-receipt-cli.test.mjs:99:1
+✖ it imports only Node's file functions and the shared verifier (0.638916ms)
+  Error: ENOENT: no such file or directory, open '/home/maxchichar/open-arbiter/arbiter/scripts/verify-receipt.mjs'
+      at readFileSync (node:fs:627:20)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/verify-receipt-cli.test.mjs:100:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/maxchichar/open-arbiter/arbiter/scripts/verify-receipt.mjs'
+  }
+exit: 1

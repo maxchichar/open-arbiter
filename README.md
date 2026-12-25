@@ -27,7 +27,8 @@ arbiter/                Cloudflare Worker + D1
   src/mcp.js            MCP server (tools: list_catalog, negotiate, accept_offer, get_receipt, verify_receipt)
   src/index.js          REST API + /mcp + /.well-known/jwks.json, CORS
   migrations/           numbered D1 migrations (ADR 0005); lock.json pins their hashes
-  scripts/              seed.mjs (demo sellers), e2e.mjs, keygen.mjs
+  public/ui/verify.js   the receipt verifier: one file for the browser and the offline command
+  scripts/              seed.mjs (demo sellers), e2e.mjs, keygen.mjs, verify-receipt.mjs (offline)
   test/                 unit tests on node:sqlite
 sites/oja/              the agentic website (static)
   agent-manifest.json, oja_market.hocon -> oja_market.network.json, links.json
@@ -98,6 +99,16 @@ Then pin the environment in `sites/oja/environments.json`: its arbiter origin as
   - REST and MCP amounts are in major units of the item's currency, with `currency_decimals` (2, or 6 for USDC). Fields ending in `_cents` (REST input and outcomes) are minor units of that currency, whatever it is.
   - Receipts are `version: 2`. They add `currency_id` (ISO 4217, or CAIP-19 for USDC) and `currency_decimals`, and their amounts are `total_minor`, `list_total_minor`, `unit_step_minor` and `grid_step_minor`: minor units of that currency (kobo, cents, or micro-units for USDC), so divide by 10^`currency_decimals`. A version 1 receipt has `currency: "NGN"`, names its amounts `total_cents` and so on, and verifies as before. Read the amounts by `version`.
 - **Peer network:** call `https://<oja-site>/oja_market` from your network; Oja's bridge shares `get_market_state` with every origin, and `verify_receipt` only with the storefronts listed in `sites/oja/environments.json` (`bridge_callers`, exact origins).
+
+## Check a receipt yourself, offline
+
+```shell
+node arbiter/scripts/verify-receipt.mjs receipt.json              # exit 0 valid, 1 not valid, 2 couldn't check
+```
+
+`receipt.json` is what `GET /v1/receipts/<id>` or an accepted offer returns: `{ "receipt": …, "signature": …, "key_id": … }`. The command uses no network and has no dependency. By default it trusts the production keys pinned in this repository; `--env staging` uses staging's, and `--keys keys.json` a key set you saved from an arbiter's `/.well-known/jwks.json`. `--json` prints the verdict for a program.
+
+It verifies both receipt versions in all four currencies. "Valid" means that the holder of that key signed exactly this record while the key was in use. It doesn't mean that anyone paid or delivered. The code is one file, `arbiter/public/ui/verify.js`, which also runs in a browser.
 
 ## Error codes
 
