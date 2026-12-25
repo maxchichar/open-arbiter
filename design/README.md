@@ -31,6 +31,7 @@ Rules:
 
 - **Inter**, **Space Grotesk**, **Bricolage Grotesque**, **Fraunces** and **Work Sans**: SIL Open Font License 1.1, in `fonts/`. The files are cut down from the originals named in `sources.json`.
 - **The agentify skill's `assistant.css`** (Apache 2.0) is where `chat.css` started; it is changed.
+- **NumberFlow** 0.6.2 and **esm-env** 1.2.2: MIT. Built into `sites/oja/js/number-flow.js` by `scripts/number-flow.mjs`, with both licences in the file.
 - **Tailwind CSS** 4.3.5: MIT. Used only to build; its notice stays at the top of each built stylesheet.
 - **shadcn/ui**: the token names and the button, card, field, badge and table styles are adapted from it.
 

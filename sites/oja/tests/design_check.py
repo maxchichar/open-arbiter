@@ -186,6 +186,62 @@ def arbiter_badge(v):
         v.done(page, "the badge")
 
 
+WATCH_PRICES = """() => { window.__counts = []; window.__made = 0; const known = new WeakSet();
+  new MutationObserver(() => { for (const f of document.querySelectorAll('number-flow')) if (!known.has(f)) { known.add(f); window.__made += 1; }
+  }).observe(document.querySelector('#negotiations'), { childList: true, subtree: true });
+  (function look() { const f = document.querySelector('number-flow'); if (f) { const li = f.closest('li'), b = li.querySelector('button').getBoundingClientRect(), p = li.querySelector('.plain');
+    window.__counts.push({ hidden: f.getAttribute('aria-hidden'), plain: p.textContent, height: li.getBoundingClientRect().height, button: b.top - li.getBoundingClientRect().top, value: f.value, width: p.getBoundingClientRect().width }); }
+    requestAnimationFrame(look); })(); }"""
+
+
+def price_counts_once(v):
+    page = market(v, motion="no-preference")
+    fetched = []
+    page.on("request", lambda r: fetched.append(r.url) if r.url.endswith("/js/number-flow.js") else None)
+    assert fetched == [], "the counter is fetched before it is needed"
+    page.evaluate(WATCH_PRICES)
+    page.focus("#h-qty")
+    expect(page.locator("#h-qty")).to_be_focused()
+    page.wait_for_timeout(400)  # the counter arrives; if it came later, the price would not count
+    ask(page, v)
+    first = page.locator(".offers li").first
+    expect(page.locator("number-flow")).to_have_count(0, timeout=3_000)
+    design.no_violations(page, "the price counts")  # first: without its stylesheet the counter also makes the offer jump
+    seen, shown = page.evaluate("window.__counts"), first.locator(".price").inner_text()
+    assert len(seen) >= 5, f"the price didn't count: seen in {len(seen)} frames"
+    assert {s["hidden"] for s in seen} == {"true"}, "a screen reader hears the moving number"
+    assert {s["plain"] for s in seen} == {shown}, f"the plain price wasn't the offer's all along: {shown}"
+    assert max(s["width"] for s in seen) <= 1, "both prices show at once"
+    final = first.evaluate("(li) => [li.getBoundingClientRect().height, li.querySelector('button').getBoundingClientRect().top - li.getBoundingClientRect().top]")
+    jump = max(max(abs(s["height"] - final[0]), abs(s["button"] - final[1])) for s in seen)
+    assert jump <= 1, f"the offer jumps by {jump:.1f} px while its price counts"
+    assert page.evaluate(design.MOVING) == 0, "still moving after the count"
+    ask(page, v)  # a second negotiation draws the first one again
+    expect(page.locator(".deal")).to_have_count(2)
+    page.wait_for_timeout(1_600)
+    made = page.evaluate("window.__made")
+    assert made == 2, f"{made} counts for two negotiations"
+    v.done(page, "the price counts once")
+
+
+def price_without_the_counter(v):
+    page = market(v)  # asked for less motion
+    fetched = []
+    page.on("request", lambda r: fetched.append(r.url) if r.url.endswith("/js/number-flow.js") else None)
+    page.evaluate(WATCH_PRICES)
+    ask(page, v)
+    page.wait_for_timeout(600)
+    assert page.evaluate("window.__made") == 0 and fetched == [], "a price counts for a visitor who asked for less motion"
+    v.done(page, "a price, less motion")
+    page = v.open("/", motion="no-preference")
+    page.route("**/js/number-flow.js", lambda route: route.abort())
+    expect(page.locator(".item-card").first).to_be_visible()
+    ask(page, v)
+    expect(page.locator(".offers li .price").first).to_contain_text("₦")
+    assert page.locator("number-flow").count() == 0
+    v.done(page, "a price, the counter didn't load")
+
+
 def reduced_motion(v):
     page = market(v)
     design.still(page, "the market")
@@ -205,7 +261,7 @@ def narrow_and_zoomed(v):
 
 
 CASES = [market_page, deal_in_light, deal_in_dark_on_a_phone, chat_in_light_on_a_phone, chat_in_dark, seller_page, keyboard_walk, confirm_by_keyboard,
-         fonts_and_banner, arbiter_badge, reduced_motion, narrow_and_zoomed]
+         fonts_and_banner, arbiter_badge, price_counts_once, price_without_the_counter, reduced_motion, narrow_and_zoomed]
 
 
 def change(path, *edits, **options):
@@ -224,6 +280,11 @@ CONTROL_CASES = [
     ("focus can't be seen", "no visible focus", keyboard_walk, change("/styles.css", (":focus-visible{outline:3px solid var(--ring);outline-offset:2px}", ":focus-visible{outline:none}"))),
     ("the banner covers the skip link", "focus is on #main, which is out of view or covered", keyboard_walk, change("/styles.css", ("z-index:60", "z-index:10"))),
     ("the keyboard can't reach a button", "Tab reached", keyboard_walk, change("/", ('<a class="btn" href="#haggle">', '<a class="btn" tabindex="-1" href="#haggle">'))),
+    ("the policy doesn't allow the counter's own style", "policy violations", price_counts_once, change("/", policy=(" 'sha256-HR6/MuuYfB8aijiNP5MPm3YOR8WqVmL7UkE3Q8OslTs='", ""))),
+    ("the moving number is read out", "a screen reader hears the moving number", price_counts_once, change("/js/price-count.js", ('flow.setAttribute("aria-hidden", "true");', ""))),
+    ("the price counts again at every redraw", "counts for two negotiations", price_counts_once, change("/js/price-count.js", ("this.#counted.add(offer.offer_id);", ""))),
+    ("the plain price shows beside the moving one", "both prices show at once", price_counts_once, change("/js/price-count.js", ('price.classList.add("counting");', ""))),
+    ("the price counts for a visitor who asked for less motion", "a price counts for a visitor who asked for less motion", price_without_the_counter, change("/js/price-count.js", ('matchMedia("(prefers-reduced-motion: reduce)").matches', "false"))),
     ("scrolling glides for everyone", "scrolling glides", reduced_motion, change("/styles.css", ("@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}", "@media all{html{scroll-behavior:smooth}"))),
     ("the cards don't shrink on a small phone", "scrolls sideways", narrow_and_zoomed, change("/styles.css", ("minmax(min(100%,19rem),1fr)", "minmax(19rem,1fr)"))),
     ("the seller's table can't scroll inside itself", "scrolls sideways", seller_page, change("/styles.css", (".scroll{overflow-x:auto}", ""))),

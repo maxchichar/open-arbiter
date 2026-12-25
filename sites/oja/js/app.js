@@ -1,6 +1,7 @@
 // Renders the Oja page and wires its own forms. The assistant uses the same App.page.
 import { App, formatAmount } from "./market.js";
 import { CURRENCY_DECIMALS } from "./money.js";
+import { PriceCount } from "./price-count.js";
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => {
@@ -13,6 +14,7 @@ const el = (tag, attrs = {}, ...kids) => {
   for (const k of kids.flat()) if (k !== null && k !== undefined) e.append(k);
   return e;
 };
+const prices = new PriceCount();
 const dur = (h) => (h < 24 ? `${h} h` : `${Math.round(h / 24)} d`);
 
 function renderCatalog(m) {
@@ -81,9 +83,9 @@ function renderNegotiations(m) {
         el("strong", {}, `${n.terms.quantity} × ${n.terms.sku}`),
         el("span", { class: `badge ${n.state.toLowerCase()}` }, n.state === "NO_AGREEMENT" ? "No agreement" : n.state === "SETTLED" ? "Settled" : "Offers ready")),
       n.agreement ? null : el("p", { class: "muted" }, n.message || ""),
-      n.offers.length ? el("ol", { class: "offers" }, n.offers.map((o) => el("li", { class: o.state.toLowerCase() },
+      n.offers.length ? el("ol", { class: "offers" }, n.offers.map((o, i) => el("li", { class: o.state.toLowerCase() },
         el("div", {},
-          el("strong", {}, o.seller), " · ", formatAmount(o.total, o.currency),
+          el("strong", {}, o.seller), " · ", prices.show(o, i === 0 && o.state === "OPEN" && n.state !== "SETTLED"),
           el("span", { class: "save" }, ` save ${formatAmount(o.saving, o.currency)}`),
           el("div", { class: "muted small" }, `list ${formatAmount(o.list_total, o.currency)} · delivers within ${dur(o.delivery_hours)} · ${o.state === "OPEN" ? `open until ${new Date(o.expires_at).toLocaleTimeString()}` : o.state.toLowerCase()}`)),
         o.state === "OPEN" && n.state !== "SETTLED"
@@ -165,6 +167,7 @@ export function start() {
   $("#jwks-link").href = `${m.client.baseUrl}/.well-known/jwks.json`;
   $("#mcp-url").textContent = `${m.client.baseUrl}/mcp`;
   renderNegotiations(m);
+  document.addEventListener("focusin", () => prices.prepare(), { once: true }); // the first field, in the form or the chat
   m.client.verifyCheckpoint().then((r) => {
     const status = $("#checkpoint-status");
     if (r.status === "rewound") status.textContent = "The arbiter reports that the audit log was rewound.";

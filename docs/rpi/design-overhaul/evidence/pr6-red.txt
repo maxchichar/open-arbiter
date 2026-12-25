@@ -1,0 +1,70 @@
+✔ every HTML page gets the same page CSP from _headers (1.212789ms)
+✖ the page CSP is strict for scripts and locked down elsewhere (2.763076ms)
+✔ the page CSP turns on Trusted Types, allowing only the runtime's one policy (P1.3b) (0.538847ms)
+✔ connect-src allows exactly Oja, the arbiter, the runtime's LLM providers and its key sign-ins (0.988065ms)
+✔ the bridge keeps a script policy but can be framed (spec: callers load it in a hidden frame) (0.230976ms)
+✔ the bridge requires Trusted Types with only the runtime's policy (Sprint 1 slice 2, invariant 13) (0.203213ms)
+✔ the coded-tool worker keeps the skill's own CSP (0.177235ms)
+✔ Oja's own HTML has no inline script, event handler or style attribute (0.601435ms)
+node:internal/modules/esm/resolve:272
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/maxchichar/open-arbiter/sites/oja/js/price-count.js' imported from /home/maxchichar/open-arbiter/sites/oja/tests/price-count.test.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+    at moduleResolve (node:internal/modules/esm/resolve:879:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at #resolve (node:internal/modules/esm/loader:687:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:381:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///home/maxchichar/open-arbiter/sites/oja/js/price-count.js'
+}
+
+Node.js v24.21.0
+✖ sites/oja/tests/price-count.test.mjs (44.211424ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 7
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 88.382743
+
+✖ failing tests:
+
+test at sites/oja/tests/csp.test.mjs:62:1
+✖ the page CSP is strict for scripts and locked down elsewhere (2.763076ms)
+  AssertionError [ERR_ASSERTION]: stylesheets, plus the runtime's <style> and NumberFlow's by hash (owner, 2026-12-25)
+  + actual - expected
+  
+    [
+      "'self'",
+      "'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo='",
+  -   "'sha256-HR6/MuuYfB8aijiNP5MPm3YOR8WqVmL7UkE3Q8OslTs='"
+    ]
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/oja/tests/csp.test.mjs:72:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ "'self'", "'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo='" ],
+    expected: [ "'self'", "'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo='", "'sha256-HR6/MuuYfB8aijiNP5MPm3YOR8WqVmL7UkE3Q8OslTs='" ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/price-count.test.mjs:1:1
+✖ sites/oja/tests/price-count.test.mjs (44.211424ms)
+  'test failed'
+exit: 1

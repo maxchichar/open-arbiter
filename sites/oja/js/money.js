@@ -13,12 +13,16 @@ const CURRENCY_IDS = Object.freeze({
 const codeOf = (currency) => (currency === undefined || currency === null ? "NGN" : currency);
 export const isCurrency = (c) => Object.prototype.hasOwnProperty.call(CURRENCY_DECIMALS, c);
 
-const NGN_FORMAT = new Intl.NumberFormat("en-NG", { maximumFractionDigits: 2 });
-const SIGNED = {
-  USD: new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }),
-  EUR: new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }),
+const FORMATS = {
+  NGN: { locales: "en-NG", format: { maximumFractionDigits: 2 }, numberPrefix: "₦" },
+  USD: { locales: "en-US", format: { style: "currency", currency: "USD" } },
+  EUR: { locales: "en-IE", format: { style: "currency", currency: "EUR" } },
+  USDC: { locales: "en-US", format: { minimumFractionDigits: 2, maximumFractionDigits: 6 }, numberSuffix: " USDC" },
 };
-const USDC_FORMAT = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 6 });
+const FORMATTERS = Object.fromEntries(Object.entries(FORMATS).map(([c, f]) => [c, new Intl.NumberFormat(f.locales, f.format)]));
+
+/** How formatAmount writes a currency, for the counting number (price-count.js), which must write the same. */
+export const amountFormat = (currency) => ({ numberPrefix: undefined, numberSuffix: undefined, ...FORMATS[codeOf(currency)] });
 
 /**
  * Show an amount given in major units. NGN as Oja always has ("₦94,400", kobo only when there are
@@ -28,10 +32,8 @@ const USDC_FORMAT = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, m
 export function formatAmount(major, currency) {
   const c = codeOf(currency);
   const n = Number(major);
-  if (c === "NGN") return `₦${NGN_FORMAT.format(n)}`;
-  if (SIGNED[c]) return SIGNED[c].format(n);
-  if (c === "USDC") return `${USDC_FORMAT.format(n)} USDC`;
-  return `${n} ${c}`;
+  if (!isCurrency(c)) return `${n} ${c}`;
+  return `${FORMATS[c].numberPrefix ?? ""}${FORMATTERS[c].format(n)}${FORMATS[c].numberSuffix ?? ""}`;
 }
 
 /**

@@ -148,7 +148,7 @@ Each starts with tests that fail, and each merge needs the owner's approval.
 | 2 | Arbiter page | The new page on top of #56 and #57 | Page test's file list and exact CSP; new wording; accessibility checks |
 | 3 | Oja ([record](oja.md)) | Market page, seller page, chat panel, manifest colour | CSP test with `font-src`; accessibility checks through a full deal; chat replies, consent card and dialogs in dark mode |
 | 4 | Storefront ([record](storefront.md)) | The same system | The same, in the cross-site check |
-| 5 | NumberFlow on offers (D3) | The best price counts from list price to offer, once. The plain price stays in the page for tests and screen readers | CSP hash recomputed from the package; reduced motion; the price's text is unchanged |
+| 5 | NumberFlow on offers (D3; [record](numberflow.md)) | The best price counts from list price to offer, once. The plain price stays in the page for tests and screen readers | CSP hash recomputed from the package; reduced motion; the price's text is unchanged |
 | 6 | Lists | Staging, then production, for approval | |
 
 **Accessibility checks added in 2 to 4,** in Chrome and Firefox: axe in light and dark; a keyboard walk through each page (order, visible focus, nothing trapped, dialogs give focus back); reduced motion; no sideways scrolling at 320 px and at 200% zoom; touch targets.
