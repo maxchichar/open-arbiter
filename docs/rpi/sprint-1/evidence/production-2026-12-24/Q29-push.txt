@@ -1,0 +1,6 @@
+secret scan (history): 188 commit(s), 1449 file version(s), no findings
+pre-push: running npm test on f4049b1ea6b6…
+pre-push: npm test passed on f4049b1ea6b6
+To https://github.com/maxchichar/open-arbiter.git
+ * [new tag]         v0.2 -> v0.2
+exit: 0

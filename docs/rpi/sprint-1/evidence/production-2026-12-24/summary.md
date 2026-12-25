@@ -1,6 +1,6 @@
 # Production, end of Sprint 1: run of 24 Dec 2026 (from `f4049b1`)
 
-List: `docs/rpi/sprint-1/production-end-of-sprint-commands.md`, approved by the owner on 24 Dec (A4) with one addition, Q21b. Started on the owner's word at 22:16 UTC, held after Q8, continued on a second go at 22:26 UTC, finished at 22:43 UTC. Q27 ran at 23:02 UTC. **Every step gave the result the list expects. Nothing was rolled back, and every state change ran once.**
+List: `docs/rpi/sprint-1/production-end-of-sprint-commands.md`, approved by the owner on 24 Dec (A4) with one addition, Q21b. Started on the owner's word at 22:16 UTC, held after Q8, continued on a second go at 22:26 UTC, finished at 22:43 UTC. Q27 ran at 23:02 UTC, and Q28 and Q29 at 02:12 UTC on 25 Dec. **Every step gave the result the list expects. Nothing was rolled back, and every state change ran once.**
 
 | Step | Result |
 | --- | --- |
@@ -21,8 +21,10 @@ List: `docs/rpi/sprint-1/production-end-of-sprint-commands.md`, approved by the 
 | Q25 | all six receipts pass the field check |
 | Q26 | the chain verifies with 38 events (19 + 3 from the seed + 16 from the deals); health as in Q13 |
 | Q27 | run 51682987784 on GitHub: production Oja PASS, "2 agents: oja_steward, oja_dealer" |
+| Q28 | the night's checkpoint, made at 02:00:29 UTC on 25 Dec: 38 events, signed by `b737437804620e87`, linked to the checkpoint before it. The full verify passes, and the KV anchor is the same signed payload. Health as in Q13 |
+| **Q29** | tag `v0.2` pushed, on `f4049b1`, the commit `/health` reports |
 
-Q28 (the night's checkpoint) and Q29 (tag `v0.2`) follow after 02:10 UTC on 25 Dec. The tag was rehearsed first: `f4049b1`'s own 329 tests pass on the current migrations (`Q29-rehearsal-release-tests.txt`), which is what `test:m2` will run in CI once the tag exists and `main` has moved on.
+The tag was rehearsed first: `f4049b1`'s own 329 tests pass on the current migrations (`Q29-rehearsal-release-tests.txt`), which is what `test:m2` runs in CI now that the tag exists.
 
 ## The new receipts (Q25)
 
@@ -41,9 +43,9 @@ This machine's connection dropped several times. Only reads were affected, each 
 
 Q27's log was first saved empty (`Q27-conformance-try1-empty.txt`), and then from the workflow's staging job (`Q27-conformance-staging-job.txt`). `Q27-conformance.txt` is the production job.
 
-## Open: a conformance warning seen only from the owner's machine
+## A conformance warning seen only from the owner's machine
 
-Q21's conformance gives WARN on P2: "The page sent no model request in the real-request visit, after 3 visits." The second production run (`Q21-conformance-try2.txt`) and staging's storefront (`Q21-conformance-control-staging.txt`), checked from the same machine, give the same warning. On GitHub's runner, staging's storefront gave INFO on 24 Dec ("skipped", no key set), and so does production Oja in Q27. So the warning isn't specific to production. The cause isn't known; the machine has Chrome 159 and the runner Chrome 158.
+Q21's conformance gives WARN on P2: "The page sent no model request in the real-request visit, after 3 visits." The second production run (`Q21-conformance-try2.txt`) and staging's storefront (`Q21-conformance-control-staging.txt`), checked from the same machine, give the same warning. On GitHub's runner, staging's storefront gave INFO on 24 Dec ("skipped", no key set), and so does production Oja in Q27. So the warning isn't specific to production. **Cause, found on 25 Dec:** that internet connection's DNS server never answers IPv6 questions for names without an IPv6 address, so the page's first request to Otari waits 10 seconds and the checker stops waiting. With IPv4-only lookups, staging's storefront gives INFO from the same machine (`docs/rpi/sprint-2/p2-owner-machine.md`, PR #52).
 
 ## What isn't here
 

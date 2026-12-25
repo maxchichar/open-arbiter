@@ -1,6 +1,6 @@
-# Production, end of Sprint 1 (approved as A4 and run on 24 Dec 2026)
+# Production, end of Sprint 1 (approved as A4, run on 24 and 25 Dec 2026)
 
-**Run from `f4049b1`: Q0 to Q27 done, every step as expected, nothing rolled back.** Results: `evidence/production-2026-12-24/summary.md`. Q28 and Q29 follow after the 02:00 UTC checkpoint of 25 Dec. The text below is the list as approved, plus the owner's Q21b and two corrections found in the run (Q21, Q27).
+**Run from `f4049b1`: Q0 to Q29 done, every step as expected, nothing rolled back.** Results: `evidence/production-2026-12-24/summary.md`. The text below is the list as approved, plus the owner's Q21b and two corrections found in the run (Q21, Q27).
 
 This list brings production to what staging runs now. It replaces `production-oja-redeploy-commands.md` (R0 to R10) and this file's earlier version, which shipped no arbiter.
 
