@@ -35,6 +35,12 @@ It found these, now fixed:
 1. With text at 200%, or on a 320 px phone, the item cards were wider than the page. The number of columns now follows the text size.
 2. The chat styles used two variables that the new build doesn't define, so the chat would have fallen back to a system font. A test now checks that every variable used has a value.
 
+## On a slow network the assistant comes later than the market
+
+"Usable" above means that the market's items are there and the form works. The assistant is ready after **5.2 s**, a little over the 5 s set for a page. It took the same 5.2 s before the redesign: the runtime's files load one after another, each found only when the one before has arrived. CI times the market, not the assistant.
+
+A list of those files in the page's head (`modulepreload`), so that the browser asks for them at once, brought it to 4.7 s on a copy of the site. It needs no policy change. It isn't in this PR.
+
 ## A crash in Firefox, not caused by this page
 
 After a deal, Playwright's Firefox 159 ends the page with a segmentation fault as soon as a script reads the property `ariaLabelledByElements`. The page before the redesign does the same. Nothing we serve reads it, so a visitor's deal isn't affected; axe does read it. In the check only, Firefox gets a stand-in for that property, and all of axe's rules still run.
