@@ -4,7 +4,14 @@
 
 The "after" pictures below are screenshots of working prototypes: copies of the real pages running their real scripts and chat panel against a local arbiter, under today's policies plus the one font line of section 5.
 
-## 1. Decisions that need the owner
+## 0. Decided by the owner on 25 Dec 2026
+
+- D1: the stack without React in the browser. D2: `font-src 'self'` on all three sites, fonts self-hosted. D3: NumberFlow's plain version, last, in its own PR, with its style hash on Oja's pages. D4: #55, #56, #57 and #59 are merged.
+- **Purple is OpenArbiter's alone.** The token sheet in section 4 is the arbiter page's. Oja and the storefront get their own palettes and type, proposed in [`palettes.md`](palettes.md), on the same token structure and components. Each shows a "Prices by OpenArbiter" badge that links to the arbiter's public page.
+- The pictures of Oja and the storefront in section 7 show the layout. Their purple is out of date: see `palettes.md`.
+- The dark apex mark and the dark-mode purples go into `brand/` in their own PR.
+
+## 1. Decisions that were needed
 
 | # | Decision | Recommended | Otherwise |
 | --- | --- | --- | --- |
