@@ -4,6 +4,11 @@
     PAGE_CONTROLS=1 ...                                           (breaks the page on purpose; each must be noticed)
     PAGE_ONLY="not framed" ...                                    (one case)
 
+A deployed arbiter, read only (GET requests; no deal, key or token):
+    PAGE_LIVE=staging ARBITER_URL=https://… RECEIPTS="rct_… rct_…" python3 arbiter/test/page_check.py
+compares the keys on the page with those pinned in sites/oja/environments.json and checks receipts that already
+exist. PAGE_LIVE=<file> takes the keys from a file; the harness rehearses this mode with PAGE_REHEARSE=1.
+
 BROWSERS="chromium firefox" by default. Nothing is injected: the page and its files come from the Worker with the
 headers they really have. Playwright answers for the arbiter only where a case needs an answer it wouldn't give
 (unreachable, a rewound log, another receipt), and page_check says so in the case's name.
@@ -18,7 +23,8 @@ import urllib.request
 from playwright.sync_api import sync_playwright, expect
 
 BASE = os.environ["ARBITER_URL"].rstrip("/")
-FX = json.load(open(os.environ["PAGE_FIXTURES"]))
+LIVE = os.environ.get("PAGE_LIVE")
+FX = {} if LIVE else json.load(open(os.environ["PAGE_FIXTURES"]))
 BROWSERS = os.environ.get("BROWSERS", "chromium firefox").split()
 CONTROLS = os.environ.get("PAGE_CONTROLS") == "1"
 ONLY = os.environ.get("PAGE_ONLY", "")  # part of a case's name
@@ -31,7 +37,7 @@ LISTEN = """window.__csp = []; document.addEventListener('securitypolicyviolatio
 
 def call(method, path, body=None, token=None):
     req = urllib.request.Request(BASE + path, method=method, data=None if body is None else json.dumps(body).encode(),
-                                 headers={"content-type": "application/json", **({"authorization": f"Bearer {token}"} if token else {})})
+                                 headers={"content-type": "application/json", "user-agent": "open-arbiter-page-check", **({"authorization": f"Bearer {token}"} if token else {})})
     with urllib.request.urlopen(req, timeout=20) as r:
         return json.loads(r.read())
 
@@ -183,7 +189,7 @@ def hostile_title(r):
 def nothing_sent(r):
     page = r.open()
     before = len(page.seen)
-    expect(r.paste(page, FX["valid"]["EUR"]["record"])).to_have_attribute("data-verdict", "valid")
+    expect(r.paste(page, r.deal)).to_have_attribute("data-verdict", "valid")
     page.wait_for_timeout(200)
     assert page.seen[before:] == [], f"checking a pasted receipt made requests: {page.seen[before:]}"
     paths = sorted({u.removeprefix(BASE) for _, u, _ in page.seen})
@@ -197,10 +203,11 @@ def nothing_sent(r):
 def checkpoint_real(r):
     page = r.open()
     box = page.locator("#checkpoint")
-    now = call("GET", "/v1/audit/checkpoint")["checkpoint"]["payload"]
+    now = call("GET", "/v1/audit/checkpoint")["checkpoint"]
     expect(box).to_contain_text("✓ Signature checked in your browser.")
-    expect(box).to_contain_text(now["head_hash"])
-    expect(box).to_contain_text(FX["kids"]["now"])
+    expect(box).to_contain_text(now["payload"]["head_hash"])
+    expect(box).to_contain_text(now["key_id"])
+    expect(box).not_to_contain_text("went backwards")
     r.clean(page)
 
 
@@ -285,7 +292,7 @@ def not_framed(r):
     if r.alter:
         r.alter(page)
     # Another origin on this machine (localhost, not 127.0.0.1), so no name has to be looked up.
-    framer = BASE.replace("127.0.0.1", "localhost") + "/framer"
+    framer = "http://localhost:" + (BASE.rsplit(":", 1)[1] if "127.0.0.1" in BASE else "8080") + "/framer"
     page.route(framer, lambda route: route.fulfill(content_type="text/html", body=f"<iframe src='{BASE}/' id=f></iframe>"))
     # A refused frame can't be asked anything (Firefox never answers), but a page that loaded fetches its script.
     seen = []
@@ -316,6 +323,71 @@ def small_screen_and_keyboard(r):
 
 CASES = [served, keys_shown, receipt_by_number, four_currencies_and_version_1, refused, not_checked, hostile_title, nothing_sent, checkpoint_real,
          checkpoint_states_mocked, arbiter_down_mocked, another_receipt_mocked, newest_check_wins, policy_blocks, not_framed, small_screen_and_keyboard]
+
+
+# ---------- a deployed arbiter, read only ----------
+def live_keys(r):
+    page = r.open()
+    rows = page.locator("#key-list tbody tr")
+    expect(rows).to_have_count(len(FX["pinned"]))
+    for k in FX["pinned"]:
+        row = rows.filter(has_text=k["kid"])
+        expect(row).to_contain_text(k["x"])
+        expect(row).to_contain_text(f"Retired {k['retired_at'][:10]}" if "retired_at" in k else "In use")
+    expect(page.locator("#mechanism")).to_have_text(re.compile(r"^open-arbiter/nash-midpoint-grid \d+\.\d+\.\d+$"))
+    r.clean(page)
+
+
+def live_receipts(r):
+    page = r.open()
+    for record in FX["records"]:
+        got = record["receipt"]
+        page.locator("#rid").fill(got["receipt_id"])
+        page.locator("#rid").press("Enter")
+        box = page.locator("#result")
+        expect(box).to_contain_text(f"{got['receipt_id']} (version {got['version']})")
+        expect(box).to_have_attribute("data-verdict", "valid")
+        expect(box).to_contain_text(record["key_id"])
+        shown = page.locator("body").inner_text()
+        assert got["mandate_id"] not in shown and got["offer_id"] not in shown
+        print(f"    {got['receipt_id']}: {box.locator('dd').nth(4).inner_text()}, key {record['key_id']}")
+    r.clean(page)
+
+
+def live_altered(r):
+    page = r.open()
+    for record in FX["records"]:
+        copy = json.loads(json.dumps(record))
+        copy["receipt"]["item"]["quantity"] += 1
+        box = r.paste(page, copy)
+        expect(box).to_contain_text("signature doesn't match")
+        expect(box).to_have_attribute("data-verdict", "invalid")
+    r.clean(page)
+
+
+def small_screen(r):
+    page = r.open()
+    page.set_viewport_size({"width": 340, "height": 700})
+    wide = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+    assert wide <= 0, f"the page scrolls sideways by {wide}px at 340px"
+    r.clean(page)
+
+
+LIVE_CASES = [served, live_keys, live_receipts, live_altered, nothing_sent, checkpoint_real, policy_blocks, not_framed, small_screen]
+
+
+def live_setup():
+    """The pinned keys and the receipts to look at. Reads only."""
+    if os.path.sep in LIVE:
+        pinned = json.load(open(LIVE))
+    else:
+        envs = json.load(open(os.path.join(os.path.dirname(__file__), "../../sites/oja/environments.json")))
+        assert BASE == envs[LIVE]["arbiter_url"].rstrip("/"), f"{BASE} is not {LIVE}'s arbiter"
+        pinned = envs[LIVE]["keys"]
+    ids = os.environ["RECEIPTS"].split()
+    assert ids, "RECEIPTS names no receipt"
+    FX.update(pinned=pinned, records=[call("GET", f"/v1/receipts/{i}") for i in ids])
+    return FX["records"][0]
 
 
 # ---------- controls: break the page, and the case that guards it must fail ----------
@@ -351,16 +423,23 @@ def too_slow(what):
 
 
 def main():
-    deal = real_deal()
-    # The cron as Cloudflare would run it at 02:00 UTC, so the page has a real checkpoint to verify.
-    with urllib.request.urlopen(f"{BASE}/cdn-cgi/handler/scheduled", timeout=20) as x:
-        assert x.status == 200
-    assert call("GET", "/v1/audit/checkpoint")["checkpoint"], "the scheduled run made no checkpoint"
+    if LIVE:
+        assert not CONTROLS, "controls are for a local arbiter"
+        deal = live_setup()
+    else:
+        deal = real_deal()
+        if os.environ.get("RECEIPT_ID_OUT"):
+            with open(os.environ["RECEIPT_ID_OUT"], "w") as f:
+                f.write(deal["receipt"]["receipt_id"])
+        # The cron as Cloudflare would run it at 02:00 UTC, so the page has a real checkpoint to verify.
+        with urllib.request.urlopen(f"{BASE}/cdn-cgi/handler/scheduled", timeout=20) as x:
+            assert x.status == 200
+    assert call("GET", "/v1/audit/checkpoint")["checkpoint"], "there is no checkpoint"
     bad = total = 0
     with sync_playwright() as p:
         for name in BROWSERS:
             browser = getattr(p, name).launch()
-            jobs = [(what, case, alter) for what, case, alter in CONTROL_CASES] if CONTROLS else [(c.__name__.replace("_", " "), c, None) for c in CASES]
+            jobs = [(what, case, alter) for what, case, alter in CONTROL_CASES] if CONTROLS else [(c.__name__.replace("_", " "), c, None) for c in (LIVE_CASES if LIVE else CASES)]
             jobs = [j for j in jobs if ONLY in j[0]]
             assert jobs, f"no case is called {ONLY!r}"
             total += len(jobs)
@@ -390,7 +469,7 @@ def main():
                     bad += failed is not None
                     print(f"  {'FAIL' if failed else 'ok  '} {name}: {what} ({time.monotonic() - start:.1f} s)" + (f": {failed}" if failed else ""))
             browser.close()
-    label = "PAGE CONTROLS" if CONTROLS else "PAGE CHECK"
+    label = "PAGE CONTROLS" if CONTROLS else "LIVE PAGE CHECK" if LIVE else "PAGE CHECK"
     print(f"{label} {'OK' if not bad else 'FAILED'}: {total - bad} of {total}")
     sys.exit(1 if bad else 0)
 
