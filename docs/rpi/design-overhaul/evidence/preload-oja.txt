@@ -1,0 +1,68 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-t4oA4I
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_7-ige1o32KJnvchv created (3 sealed listings)
+Okapemi Provisions: ven_VsSMelj9lKkG_x8O created (4 sealed listings)
+Zuvaleko Grains: ven_YprboJpNrcmZWZ2q created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_7-ige1o32KJnvchv unchanged (3 sealed listings)
+Okapemi Provisions: ven_VsSMelj9lKkG_x8O unchanged (4 sealed listings)
+Zuvaleko Grains: ven_YprboJpNrcmZWZ2q unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== oja ===
+  ok   chromium: market page (3.8 s)
+  ok   chromium: deal in light (2.4 s)
+  ok   chromium: deal in dark on a phone (2.6 s)
+  ok   chromium: chat in light on a phone (3.2 s)
+  ok   chromium: chat in dark (2.3 s)
+  ok   chromium: seller page (2.2 s)
+  ok   chromium: keyboard walk (3.6 s)
+  ok   chromium: confirm by keyboard (0.6 s)
+  ok   chromium: fonts and banner (0.8 s)
+  ok   chromium: arbiter badge (0.6 s)
+  ok   chromium: price counts once (4.4 s)
+  ok   chromium: price without the counter (2.3 s)
+  ok   chromium: reduced motion (0.6 s)
+  ok   chromium: narrow and zoomed (1.3 s)
+OJA DESIGN CHECK OK, chromium: 14 of 14
+  ok   webkit: market page (6.9 s)
+  ok   webkit: deal in light (3.3 s)
+  ok   webkit: deal in dark on a phone (3.0 s)
+  ok   webkit: chat in light on a phone (4.0 s)
+  ok   webkit: chat in dark (3.2 s)
+  ok   webkit: seller page (3.2 s)
+  ok   webkit: keyboard walk (4.9 s)
+  ok   webkit: confirm by keyboard (1.5 s)
+  ok   webkit: fonts and banner (2.3 s)
+  ok   webkit: arbiter badge (1.6 s)
+  ok   webkit: price counts once (4.5 s)
+  ok   webkit: price without the counter (2.2 s)
+  ok   webkit: reduced motion (1.1 s)
+  ok   webkit: narrow and zoomed (3.4 s)
+OJA DESIGN CHECK OK, webkit: 14 of 14
+  ok   firefox: market page (7.4 s)
+  ok   firefox: deal in light (3.5 s)
+  ok   firefox: deal in dark on a phone (3.6 s)
+  ok   firefox: chat in light on a phone (4.1 s)
+  ok   firefox: chat in dark (3.7 s)
+  ok   firefox: seller page (3.6 s)
+  ok   firefox: keyboard walk (5.1 s)
+  ok   firefox: confirm by keyboard (1.0 s)
+  ok   firefox: fonts and banner (2.1 s)
+  ok   firefox: arbiter badge (2.4 s)
+  ok   firefox: price counts once (4.5 s)
+  ok   firefox: price without the counter (2.4 s)
+  ok   firefox: reduced motion (1.1 s)
+  ok   firefox: narrow and zoomed (3.4 s)
+OJA DESIGN CHECK OK, firefox: 14 of 14
+  ok   3G: oja /: 91.1 of 95 KB own files, 129.1 KB chat runtime, 0.7 KB data, 52 requests; main content 0.87 s, usable 1.67 s, assistant ready 4.55 s
+  ok   3G: oja /vendor.html: 61.1 of 70 KB own files, 0.3 KB data, 8 requests; main content 0.80 s, usable 1.64 s
+LOAD CHECK OK
+
+harness results: {"seed":true,"oja":true}
+exit: 0
