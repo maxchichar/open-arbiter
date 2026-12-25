@@ -13,6 +13,11 @@
 //   node arbiter/scripts/worker-harness.mjs --port 8787 interop
 //       interop (Sprint 2, spec §6): the same two sites, and sites/tundolari/tests/interop_check.py, which
 //       alters one served file per case. INTEROP_CONTROLS=1 breaks each case's protection instead.
+//   node arbiter/scripts/worker-harness.mjs [--port 8787] page
+//       page (Sprint 3, slice 2): the arbiter's own public page. The Worker gets two throwaway keys, one of
+//       them retired; then scripts/check-headers.mjs and arbiter/test/page_check.py. PAGE_CONTROLS=1 breaks
+//       the page instead. Needs neither Oja nor AGENTIC_WEB.
+// Run one harness at a time: of two started together from this folder, one never answers (seen 2026-12-25).
 // Exits non-zero if any step fails. Every step runs even if an earlier one failed,
 // except that e2e and concurrency need seed.
 import { spawn, spawnSync } from "node:child_process";
@@ -31,7 +36,7 @@ const portArg = args.indexOf("--port");
 const fixedPort = portArg >= 0 ? Number(args[portArg + 1]) : 0;
 if (portArg >= 0 && !(Number.isInteger(fixedPort) && fixedPort > 0)) { console.error("--port needs a port number"); process.exit(2); }
 const steps = args.filter((a, i) => !a.startsWith("--") && !(portArg >= 0 && i === portArg + 1));
-const unknown = steps.filter((s) => !["seed", "e2e", "concurrency", "browser", "crosssite", "interop"].includes(s));
+const unknown = steps.filter((s) => !["seed", "e2e", "concurrency", "browser", "crosssite", "interop", "page"].includes(s));
 if (unknown.length) { console.error(`unknown step(s): ${unknown.join(" ")}`); process.exit(2); }
 const want = steps.length ? steps : ["seed", "e2e", "concurrency"];
 
@@ -42,7 +47,9 @@ const freePort = () => new Promise((res) => {
 const state = mkdtempSync(join(tmpdir(), "open-arbiter-harness-"));
 // An explicit env file, so the developer's .dev.vars (other admin token, maybe no DEV) is not used.
 const envFile = join(state, "harness.env");
-writeFileSync(envFile, `ADMIN_TOKEN=${ADMIN}\nBUYER_SALT=harness\nDEV=1\n`);
+// The page check needs a published key set with a retired key: throwaway keys, only in this temp file.
+const fixtures = want.includes("page") ? await (await import("../test/page-fixtures.mjs")).pageFixtures() : null;
+writeFileSync(envFile, `ADMIN_TOKEN=${ADMIN}\nBUYER_SALT=harness\nDEV=1\n${Object.entries(fixtures?.env ?? {}).map(([k, v]) => `${k}='${v}'\n`).join("")}`, { mode: 0o600 });
 const port = fixedPort || await freePort();
 const base = `http://127.0.0.1:${port}`;
 
@@ -64,8 +71,9 @@ const stop = () => {
 process.on("SIGINT", () => { stop(); process.exit(130); });
 
 let up = false;
-for (let i = 0; i < 120 && !up; i++) {
-  try { up = (await fetch(base + "/")).ok; } catch { await new Promise((r) => setTimeout(r, 500)); }
+for (const end = Date.now() + 60_000; !up && Date.now() < end;) {
+  // With a time limit, so a server that never answers fails here instead of hanging the run.
+  try { up = (await fetch(base + "/", { signal: AbortSignal.timeout(5000) })).ok; } catch { await new Promise((r) => setTimeout(r, 500)); }
 }
 if (!up) { console.error("Worker did not start.\n" + serverLog); stop(); process.exit(2); }
 console.log(`harness: worker at ${base}, state in ${state}`);
@@ -91,6 +99,18 @@ if (want.includes("concurrency")) results.concurrency = results.seed && run("con
 if (want.includes("browser")) results.browser = results.seed && await browser();
 if (want.includes("crosssite")) results.crosssite = results.seed && await crosssite();
 if (want.includes("interop")) results.interop = results.seed && await crosssite("interop", "sites/tundolari/tests/interop_check.py");
+
+if (want.includes("page")) results.page = results.seed && page();
+
+/** The arbiter's own page, as the Worker serves it: headers, then real browsers. */
+function page() {
+  console.log("\n=== page ===");
+  const repo = join(arbiterDir, ".."), file = join(state, "page-fixtures.json"), out = process.env.BROWSER_OUT;
+  writeFileSync(file, JSON.stringify(fixtures.data));
+  const headers = spawnSync(process.execPath, [join(repo, "scripts/check-headers.mjs"), base, join(arbiterDir, "public/_headers"), "--site", "arbiter"], { stdio: "inherit" });
+  const browsers = spawnSync("python3", ["-u", join(arbiterDir, "test/page_check.py"), ...(out ? [out] : [])], { stdio: "inherit", env: { ...process.env, ARBITER_URL: base, PAGE_FIXTURES: file } });
+  return headers.status === 0 && browsers.status === 0;
+}
 
 /** Site on :8080 and the scripted LLM on :8799, then browser_check.py. Both are stopped afterwards. */
 async function browser() {

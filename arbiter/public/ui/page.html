@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Arbiter: sealed-bid negotiation with signed receipts</title>
+  <meta name="description" content="Shared infrastructure for agents that negotiate: sealed limits, one deterministic price rule, and receipts that anyone can check.">
+  <link rel="icon" href="/ui/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/ui/page.css">
+  <script type="module" src="/ui/page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="top">
+    <div class="wrap bar">
+      <span class="brand">Open Arbiter</span>
+      <nav aria-label="On this page">
+        <a href="#check">Check a receipt</a>
+        <a href="#leak">What a deal reveals</a>
+        <a href="#keys">Keys</a>
+        <a href="#log">Log</a>
+        <a href="#use">Use it</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <h1>Two agents agree on a price without showing their limits.</h1>
+      <p class="lead">A seller seals the lowest price it accepts. A buyer seals the most it will pay. Open Arbiter works out one price by a fixed public rule and signs a receipt that anyone can check. No AI model decides a price.</p>
+      <p class="note"><strong>Settlement is simulated.</strong> No money moves here. A receipt shows what was agreed, not that anyone paid or delivered.</p>
+    </section>
+
+    <section id="check" aria-labelledby="check-h">
+      <h2 id="check-h">Check a receipt</h2>
+      <p>The check runs in your browser with the keys below. A receipt you paste isn't sent anywhere.</p>
+      <div class="two">
+        <form id="by-id" class="card">
+          <label for="rid">Receipt number</label>
+          <input id="rid" name="rid" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="rct_…" aria-describedby="rid-help">
+          <p id="rid-help" class="small">Fetches the signed receipt from this arbiter, then checks it.</p>
+          <button type="submit">Fetch and check</button>
+        </form>
+        <form id="by-text" class="card">
+          <label for="text">Or paste a signed receipt</label>
+          <textarea id="text" name="text" rows="5" autocomplete="off" spellcheck="false" placeholder='{ "receipt": …, "signature": …, "key_id": … }' aria-describedby="text-help"></textarea>
+          <p id="text-help" class="small">The whole JSON record, version 1 or 2, in any of the four currencies.</p>
+          <button type="submit">Check</button>
+        </form>
+      </div>
+      <div id="result" class="result" role="status" aria-live="polite" hidden></div>
+      <details>
+        <summary>What this check proves, and what it doesn't</summary>
+        <p>“Valid” means that the holder of the key signed exactly this record while the key was in use. This page takes the keys from the arbiter itself, so it shows that a receipt matches what the arbiter publishes today.</p>
+        <p>For an answer that doesn't rest on this server, use the offline command. It uses the keys pinned in the public source code, runs the same checking code as this page, and makes no network request:</p>
+        <pre><code>node arbiter/scripts/verify-receipt.mjs receipt.json</code></pre>
+      </details>
+    </section>
+
+    <section id="leak" aria-labelledby="leak-h">
+      <h2 id="leak-h">What a deal reveals</h2>
+      <p>Any agreed price says something about the limits behind it. Here that amount has a published bound: <strong>any number of deals narrows a seller's lowest price to no less than one price step.</strong> It also holds when the seller changes its list price; the smallest step used then counts.</p>
+      <p>A step is between 1.25% and 2.5% of the list price of one unit. For very cheap items it is the smallest step in the table, which can be a larger share.</p>
+      <div class="card">
+        <h3>Example</h3>
+        <p>A bag of rice is listed at ₦90,000, so one step is ₦1,600. The seller's sealed lowest price is ₦79,000. However many deals a buyer makes, all it can learn is that the lowest price is above ₦78,400 and at most ₦80,000.</p>
+        <p>This listing can’t seal a lowest price above ₦89,600, the last whole step at or below its list price.</p>
+      </div>
+      <h3>What the bound doesn't cover</h3>
+      <ul>
+        <li>One step can be reached. The bound says what is left, not that a deal reveals less.</li>
+        <li>One deal narrows a buyer's highest price to no less than one step times the quantity.</li>
+        <li>If a seller moves its lowest price to another step, later deals can show that it moved.</li>
+        <li>The arbiter's operator can see both limits. They are sealed from the other side, not from the operator.</li>
+      </ul>
+      <div class="scroll" role="region" aria-labelledby="cur-cap" tabindex="0">
+        <table>
+          <caption id="cur-cap">The four currencies. There is no conversion between them anywhere.</caption>
+          <thead><tr><th scope="col">Currency</th><th scope="col">Decimals</th><th scope="col">Smallest step</th><th scope="col">Id signed in each receipt</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">NGN</th><td>2</td><td>₦100</td><td><code>iso4217:NGN</code></td></tr>
+            <tr><th scope="row">USD</th><td>2</td><td>$0.01</td><td><code>iso4217:USD</code></td></tr>
+            <tr><th scope="row">EUR</th><td>2</td><td>€0.01</td><td><code>iso4217:EUR</code></td></tr>
+            <tr><th scope="row">USDC</th><td>6</td><td>0.01 USDC</td><td><code>eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The price rule running now: <strong id="mechanism">loading…</strong></p>
+    </section>
+
+    <section id="keys" aria-labelledby="keys-h">
+      <h2 id="keys-h">Public keys</h2>
+      <p>Every receipt names the key that signed it. A retired key signs nothing new, and still vouches for the receipts it signed before it retired. Your browser has checked that each id below is the hash of its key.</p>
+      <div id="key-list" class="scroll" role="region" aria-labelledby="keys-h" tabindex="0"><p>loading…</p></div>
+      <p class="small">As data: <a href="/.well-known/jwks.json">/.well-known/jwks.json</a></p>
+    </section>
+
+    <section id="log" aria-labelledby="log-h">
+      <h2 id="log-h">Latest checkpoint of the log</h2>
+      <p>Each step of a negotiation goes into a log in which every entry holds the hash of the one before it. A checkpoint is the arbiter's signature on the log's length and newest hash. Save one, and a later change to that part of the log can be noticed.</p>
+      <div id="checkpoint" class="card"><p>loading…</p></div>
+      <p class="small">One is made at 02:00 UTC after a day with new entries, so an older date is normal. As data: <a href="/v1/audit/checkpoint">/v1/audit/checkpoint</a></p>
+    </section>
+
+    <section id="use" aria-labelledby="use-h">
+      <h2 id="use-h">Use it from your site or agent</h2>
+      <p>Any website or agent can negotiate through this arbiter, by HTTP or by MCP. Reading and negotiating need no account. Sellers get a key from the operator.</p>
+      <ul>
+        <li>What is on offer: <a href="/v1/catalog">/v1/catalog</a></li>
+        <li>MCP address: <code>/mcp</code> on this host (POST only)</li>
+        <li>This address, read by a program, answers with JSON: the price rule, the tools and the limits</li>
+        <li>Guide and source code: <a href="https://github.com/maxchichar/open-arbiter">github.com/maxchichar/open-arbiter</a></li>
+      </ul>
+    </section>
+    <noscript><p class="note">The receipt check, the keys and the checkpoint on this page need JavaScript. The same data is at the addresses named above.</p></noscript>
+  </main>
+
+  <footer class="wrap small">
+    <p>Open Arbiter is open source. This page only reads public data: it sets no cookie and stores nothing.</p>
+  </footer>
+</body>
+</html>

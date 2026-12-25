@@ -1,0 +1,341 @@
+{
+  ts: '2026-12-25T13:09:01.777Z',
+  level: 'info',
+  request_id: 'ae1f93189b15927bb693f151a701636a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 15
+}
+✖ a browser gets the page at the root; every program still gets the same JSON (80.240309ms)
+{
+  ts: '2026-12-25T13:09:01.794Z',
+  level: 'info',
+  request_id: 'c85f177abca41fb2ee862208fb6020b4',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 4
+}
+✖ both answers say that they depend on Accept, so no cache mixes them up (11.479753ms)
+✖ which Accept headers want the page (0.689099ms)
+{
+  ts: '2026-12-25T13:09:01.805Z',
+  level: 'info',
+  request_id: 'e8ca933665bb694d542017ad27f579ba',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-25T13:09:01.815Z',
+  level: 'info',
+  request_id: 'de287979f4a418d16108e60240e5882b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-25T13:09:01.822Z',
+  level: 'info',
+  request_id: '5d994857291d84c0f98d8f02ff1b94ce',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+✔ without its files, or when one can't be read, the root still answers with the JSON (27.830334ms)
+{
+  ts: '2026-12-25T13:09:01.831Z',
+  level: 'info',
+  request_id: '44735d1a9deeee349760758dec9390f4',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'HEAD',
+  route: '/',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 2
+}
+✖ only GET and HEAD, only the root: no other address became a page (7.761069ms)
+{
+  ts: '2026-12-25T13:09:01.840Z',
+  level: 'info',
+  request_id: 'a662dfce75eb3b6537ef000ba2d7de2c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+✖ the page's CSP: only its own origin, no framing, Trusted Types with no policy at all; set by the Worker itself (8.579894ms)
+✖ the page has no inline script, style or handler, and no HTML, eval or worker sink (1.002762ms)
+✖ the page only reads five public addresses, and knows nothing of keys that write (0.946104ms)
+✖ exactly these files are published, all under /ui/, where no API address lives (3.740074ms)
+✖ the page states ADR 0001's bound, with an example and a currency table that the mechanism confirms (0.995037ms)
+{
+  ts: '2026-12-25T13:09:01.863Z',
+  level: 'info',
+  request_id: '2318bf9e4b91e8600219c18cbdcaf77a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/.well-known/jwks.json',
+  status: 200,
+  code: null,
+  duration_ms: 8
+}
+✖ the published key set gives retired_at for every key that has one, the key signing today included (17.07639ms)
+✖ every environment serves the same files the same way, through wrangler's own reading of the config (1741.1996ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 1
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2166.431793
+
+✖ failing tests:
+
+test at arbiter/test/page.test.mjs:30:1
+✖ a browser gets the page at the root; every program still gets the same JSON (80.240309ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'application/json; charset=utf-8'
+  - 'text/html; charset=utf-8'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:33:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'application/json; charset=utf-8',
+    expected: 'text/html; charset=utf-8',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/page.test.mjs:46:1
+✖ both answers say that they depend on Accept, so no cache mixes them up (11.479753ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 'Accept'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:47:62)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'Accept',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/page.test.mjs:51:1
+✖ which Accept headers want the page (0.689099ms)
+  AssertionError [ERR_ASSERTION]: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:52:139)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/page.test.mjs:64:1
+✖ only GET and HEAD, only the root: no other address became a page (7.761069ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 200
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:65:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/page.test.mjs:71:1
+✖ the page's CSP: only its own origin, no framing, Trusted Types with no policy at all; set by the Worker itself (8.579894ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'"
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:74:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'",
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/page.test.mjs:84:1
+✖ the page has no inline script, style or handler, and no HTML, eval or worker sink (1.002762ms)
+  Error: ENOENT: no such file or directory, open '/home/maxchichar/open-arbiter/arbiter/public/ui/page.html'
+      at readFileSync (node:fs:627:20)
+      at text (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:18:21)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:85:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/maxchichar/open-arbiter/arbiter/public/ui/page.html'
+  }
+
+test at arbiter/test/page.test.mjs:93:1
+✖ the page only reads five public addresses, and knows nothing of keys that write (0.946104ms)
+  Error: ENOENT: no such file or directory, open '/home/maxchichar/open-arbiter/arbiter/public/ui/page.js'
+      at readFileSync (node:fs:627:20)
+      at text (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:18:21)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:94:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/maxchichar/open-arbiter/arbiter/public/ui/page.js'
+  }
+
+test at arbiter/test/page.test.mjs:102:1
+✖ exactly these files are published, all under /ui/, where no API address lives (3.740074ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   '_headers',
+  -   'ui/favicon.svg',
+  -   'ui/page.css',
+  -   'ui/page.html',
+  -   'ui/page.js',
+      'ui/verify.js'
+    ]
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:104:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'ui/verify.js' ],
+    expected: [ '_headers', 'ui/favicon.svg', 'ui/page.css', 'ui/page.html', 'ui/page.js', 'ui/verify.js' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/page.test.mjs:109:1
+✖ the page states ADR 0001's bound, with an example and a currency table that the mechanism confirms (0.995037ms)
+  Error: ENOENT: no such file or directory, open '/home/maxchichar/open-arbiter/arbiter/public/ui/page.html'
+      at readFileSync (node:fs:627:20)
+      at text (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:18:21)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:110:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/home/maxchichar/open-arbiter/arbiter/public/ui/page.html'
+  }
+
+test at arbiter/test/page.test.mjs:127:1
+✖ the published key set gives retired_at for every key that has one, the key signing today included (17.07639ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+        'aac80814fc631af1',
+  +     undefined
+  -     '2099-01-01T00:00:00Z'
+      ],
+      [
+        '9c212b831286a237',
+        '2023-11-14T22:13:20Z'
+      ]
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:130:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'aac80814fc631af1', undefined ], [ '9c212b831286a237', '2023-11-14T22:13:20Z' ] ],
+    expected: [ [ 'aac80814fc631af1', '2099-01-01T00:00:00Z' ], [ '9c212b831286a237', '2023-11-14T22:13:20Z' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/page.test.mjs:136:1
+✖ every environment serves the same files the same way, through wrangler's own reading of the config (1741.1996ms)
+  AssertionError [ERR_ASSERTION]: undefined
+  + actual - expected
+  
+  + undefined
+  - 'ASSETS'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/arbiter/test/page.test.mjs:140:12)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'ASSETS',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit: 1

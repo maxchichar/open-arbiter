@@ -150,7 +150,9 @@ export class Arbiter {
   async jwks() {
     const { publicJwk } = await this.key();
     const others = this._verifyKeys.filter((k) => k.kid !== publicJwk.kid).map((k) => ({ ...k, alg: "ES256", use: "sig" }));
-    return { keys: [publicJwk, ...others] };
+    // A key that signs today can already have a retirement date (runbook R5); its readers need that date too.
+    const retired_at = this._verifyKeys.find((k) => k.kid === publicJwk.kid)?.retired_at;
+    return { keys: [{ ...publicJwk, ...(retired_at === undefined ? {} : { retired_at }) }, ...others] };
   }
 
   /**

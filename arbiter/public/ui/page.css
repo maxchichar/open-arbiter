@@ -1,0 +1,72 @@
+/* The arbiter's public page. Colours are Oja's, each at least 4.5:1 on its background. */
+:root { --bg: #fffaf3; --card: #fff; --ink: #241a12; --muted: #6b5d50; --line: #e9dccb; --clay: #9a3412; --leaf: #166534; --red: #991b1b; color-scheme: light; color: var(--ink); background: var(--bg); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 76px; }
+body { margin: 0; line-height: 1.55; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--clay); }
+code, pre, textarea, #rid { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9rem; }
+code { overflow-wrap: anywhere; }
+pre { margin: 0; padding: 12px; overflow-x: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+.small { font-size: .875rem; color: var(--muted); }
+:focus-visible { outline: 3px solid var(--clay); outline-offset: 2px; }
+[hidden] { display: none; }
+
+.skip { position: absolute; left: -999px; top: 0; padding: 10px 16px; background: #fff; z-index: 9; }
+.skip:focus { left: 8px; top: 8px; }
+.top { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; padding-top: 14px; padding-bottom: 14px; }
+.brand { font-weight: 800; font-size: 1.2rem; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+nav a { color: var(--ink); text-decoration: none; padding: 4px 0; }
+nav a:hover { color: var(--clay); text-decoration: underline; }
+
+.hero { margin-top: 48px; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 16px; max-width: 22ch; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 0 0 8px; }
+h3 { font-size: 1.05rem; margin: 0 0 6px; }
+.lead { font-size: 1.15rem; max-width: 62ch; }
+section { margin-top: 56px; }
+section > p, section > ul, details p { max-width: 70ch; }
+section > h3 { margin-top: 24px; }
+.note { border-left: 4px solid var(--clay); padding: 8px 14px; background: var(--card); max-width: 70ch; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.card > :last-child { margin-bottom: 0; }
+.card > p:first-child { margin-top: 0; }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+form { display: flex; flex-direction: column; gap: 8px; }
+form p { margin: 0; }
+label { font-weight: 650; }
+input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #8a7a6a; border-radius: 8px; background: #fff; color: var(--ink); }
+textarea { resize: vertical; }
+form button { margin-top: auto; }
+button { align-self: flex-start; font: inherit; font-weight: 650; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 8px; background: var(--clay); color: #fff; cursor: pointer; }
+button:hover { background: #7c2d12; }
+button[disabled] { background: var(--muted); cursor: progress; }
+
+.result { margin-top: 16px; padding: 18px; background: var(--card); border: 2px solid var(--line); border-radius: 12px; }
+.result[data-verdict="valid"] { border-color: var(--leaf); }
+.result[data-verdict="invalid"], .result[data-verdict="unchecked"] { border-color: var(--red); }
+.verdict { margin: 0 0 6px; font-size: 1.2rem; font-weight: 750; }
+[data-verdict="valid"] .verdict, .good { color: var(--leaf); }
+[data-verdict="invalid"] .verdict, [data-verdict="unchecked"] .verdict, .bad { color: var(--red); }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 14px 0; }
+dt { color: var(--muted); }
+dd { margin: 0; overflow-wrap: anywhere; }
+details { margin-top: 16px; }
+summary { cursor: pointer; font-weight: 650; padding: 6px 0; }
+
+.scroll { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; background: var(--card); }
+caption { text-align: left; color: var(--muted); font-size: .875rem; padding-bottom: 6px; }
+th, td { text-align: left; padding: 9px 12px; border: 1px solid var(--line); vertical-align: top; }
+footer { margin-top: 64px; padding-top: 16px; padding-bottom: 40px; border-top: 1px solid var(--line); }
+
+@media (max-width: 560px) {
+  .top { position: static; }
+  html { scroll-padding-top: 12px; }
+  .hero { margin-top: 32px; }
+  dl { grid-template-columns: 1fr; gap: 0; }
+  dd { margin-bottom: 10px; }
+}

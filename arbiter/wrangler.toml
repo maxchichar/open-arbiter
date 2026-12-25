@@ -24,6 +24,15 @@ workers_dev = false
 # environment's database. Inherited by both environments.
 preview_urls = false
 
+# The public page's files (Sprint 3, ADR 0008), served by Cloudflare under /ui/ and by the Worker at the root
+# (src/page.js). Inherited by both environments. "none" twice: no redirects and no index.html, so the root and
+# every address without a file reach the Worker as before.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+html_handling = "none"
+not_found_handling = "none"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "open-arbiter"

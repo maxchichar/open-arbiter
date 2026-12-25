@@ -76,6 +76,8 @@ export const CI_REQUIRED = [
   [/build_network\.mjs oja_market\.hocon --manifest agent-manifest\.json --check/, "checks the network build"],
   [/worker-harness\.mjs --port 8787 browser/, "runs the browser check"],
   [/worker-harness\.mjs --port 8787 interop\b/, "runs the spec §6 interoperability check"],
+  [/^ +node arbiter\/scripts\/worker-harness\.mjs --port 8787 page$/m, "runs the arbiter's page check"],
+  [/PAGE_CONTROLS=1 node arbiter\/scripts\/worker-harness\.mjs --port 8787 page$/m, "shows that each protection of the arbiter's page matters"],
   [/INTEROP_CONTROLS=1 node arbiter\/scripts\/worker-harness\.mjs --port 8787 interop\b/, "shows that each interoperability case can fail"],
 ];
 export function ciProblems(text) {

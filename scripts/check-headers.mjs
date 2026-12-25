@@ -1,6 +1,7 @@
 // Compare what a deployed site serves with the _headers it was built with (P1.4a AC-4.2):
 //   node scripts/check-headers.mjs https://oja-staging.<subdomain>.workers.dev dist/oja-staging/_headers
 //   node scripts/check-headers.mjs https://tundolari-foodstuff-staging.pages.dev dist/tundolari-staging/_headers --site tundolari
+//   node scripts/check-headers.mjs https://open-arbiter-staging.<subdomain>.workers.dev arbiter/public/_headers --site arbiter
 // Redirects are not followed by fetch: the redirect itself is checked (307 from Workers assets, 308 from
 // Pages), then its target. Files that must not be published have to be 404. Exits 1 on any problem, 2 on
 // a usage error.
@@ -22,7 +23,14 @@ export function sitePaths(site) {
       absent: ["/_headers", "/environments.json", "/tests/cross_site_check.py", "/tests/storefront.test.mjs", "/no-such-page"],
     };
   }
-  throw new Error(`unknown site ${site}: oja|tundolari`);
+  // The arbiter's public page (Sprint 3): the root is the Worker's answer to a browser and must carry the files' headers.
+  if (site === "arbiter") {
+    return {
+      paths: ["/ui/page.html", "/ui/page.js", "/ui/page.css", "/ui/verify.js", "/ui/favicon.svg"], page: { path: "/", as: "/ui/page.html" },
+      absent: ["/_headers", "/ui/_headers", "/ui/", "/ui/page", "/index.html", "/wrangler.toml", "/src/index.js", "/public/ui/page.js"],
+    };
+  }
+  throw new Error(`unknown site ${site}: oja|tundolari|arbiter`);
 }
 
 /** The headers _headers sets on a path: every matching rule, with a trailing * as a wildcard. */
@@ -34,9 +42,18 @@ export function expectedHeaders(text, path) {
   return out;
 }
 
-export async function checkHeaders(base, text, { paths = PATHS, absent = ABSENT } = {}) {
+export async function checkHeaders(base, text, { paths = PATHS, absent = ABSENT, page = null } = {}) {
   const problems = [], lines = [];
-  const get = (path) => fetch(new URL(path, base), { redirect: "manual", signal: AbortSignal.timeout(15_000) });
+  const get = (path, headers = {}) => fetch(new URL(path, base), { headers, redirect: "manual", signal: AbortSignal.timeout(15_000) });
+  if (page) {
+    const shown = await get(page.path, { accept: "text/html" }), data = await get(page.path, { accept: "application/json" });
+    for (const [name, value] of Object.entries({ ...expectedHeaders(text, page.as), "content-type": "text/html; charset=utf-8", vary: "Accept" })) {
+      if (shown.headers.get(name) !== value && !(name === "vary" && /(^|,\s*)accept(,|$)/i.test(shown.headers.get(name) ?? ""))) problems.push(`${page.path} to a browser: ${name} is ${JSON.stringify(shown.headers.get(name))}, expected ${JSON.stringify(value)}`);
+    }
+    if (shown.status !== 200) problems.push(`${page.path} to a browser: answered ${shown.status}`);
+    if (data.status !== 200 || !/^application\/json/.test(data.headers.get("content-type") ?? "")) problems.push(`${page.path} to a program: ${data.status} ${data.headers.get("content-type")}, expected JSON`);
+    lines.push(`${shown.status} ${page.path}: the page to a browser, ${data.headers.get("content-type")} to a program`);
+  }
   const queue = [...paths], seen = new Set();
   while (queue.length) {
     const path = queue.shift();
@@ -64,7 +81,7 @@ export async function checkHeaders(base, text, { paths = PATHS, absent = ABSENT 
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [base, file, flag, site = "oja"] = process.argv.slice(2);
-  if (!base || !file || (flag !== undefined && flag !== "--site")) { process.stderr.write("usage: check-headers.mjs <site url> <built _headers file> [--site oja|tundolari]\n"); process.exit(2); }
+  if (!base || !file || (flag !== undefined && flag !== "--site")) { process.stderr.write("usage: check-headers.mjs <site url> <built _headers file> [--site oja|tundolari|arbiter]\n"); process.exit(2); }
   const { problems, lines } = await checkHeaders(base, readFileSync(file, "utf8"), sitePaths(site));
   process.stdout.write(`${lines.join("\n")}\n`);
   for (const p of problems) process.stderr.write(`PROBLEM ${p}\n`);
