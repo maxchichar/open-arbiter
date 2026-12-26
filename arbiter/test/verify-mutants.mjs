@@ -1,5 +1,5 @@
-// Do the verifier's tests catch a broken verifier? Each mutant is verify.js with one protection removed, in a
-// throwaway copy; the tests must fail on every one.   node arbiter/test/verify-mutants.mjs
+// Do the verifier's tests catch a broken verifier? Each mutant is verify.js, or the command that uses it, with one thing
+// broken, in a throwaway copy; the tests must fail on every one.   node arbiter/test/verify-mutants.mjs
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { availableParallelism, tmpdir } from "node:os";
@@ -7,8 +7,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REPO = fileURLToPath(new URL("../../", import.meta.url));
-const FILE = "arbiter/public/ui/verify.js";
-const code = readFileSync(join(REPO, FILE), "utf8");
+const FILE = "arbiter/public/ui/verify.js", COMMAND = "arbiter/scripts/verify-receipt.mjs";
 const M = [ // [what is broken, the code, its replacement]
   ["signature result ignored", "if (good !== true) return", "if (false) return"],
   ["signature shape not checked", "/^[A-Za-z0-9_-]{85}[AQgw]$/.test(signature)", "signature.length > 0"],
@@ -48,6 +47,15 @@ const M = [ // [what is broken, the code, its replacement]
   ["checkpoint hash not checked", " || !/^[0-9a-f]{64}$/.test(head_hash)", ""],
   ["long pastes accepted", "if (t.length > MAX_TEXT)", "if (false)"],
   ["currency table: USDC with 2 decimals", "bdA02913\", decimals: 6", "bdA02913\", decimals: 2"],
+  // The command: what it prints and what it exits with.
+  ["command: the list price shown as the total", "`${f.currency} ${f.total} (list", "`${f.currency} ${f.list_total} (list", COMMAND],
+  ["command: every amount called naira", "`${f.currency} ${f.total} (list", "`NGN ${f.total} (list", COMMAND],
+  ["command: amounts without a currency", "`${f.currency} ${f.total} (list", "`${f.total} (list", COMMAND],
+  ["command: the version left out", " (version ${f.version})", "", COMMAND],
+  ["command: a refused receipt exits 0", "process.exitCode = v.valid ? 0 : 1;", "process.exitCode = 0;", COMMAND],
+  ["command: staging's keys by default", "opts.env ?? \"production\"", "opts.env ?? \"staging\"", COMMAND],
+  ["command: contents shown with a refusal", "process.stdout.write(`NOT VALID (${v.code}): ${v.reason}\\n", "process.stdout.write(`NOT VALID (${v.code}): ${v.reason} ${JSON.stringify(record)}\\n", COMMAND],
+  ["command: checks a signature its own way", "const v = await verifyReceipt(record, keys);", "const v = await verifyReceipt(record, keys); await crypto.subtle.verify({ name: \"ECDSA\", hash: \"SHA-256\" }, await crypto.subtle.importKey(\"jwk\", { kty: \"EC\", crv: \"P-256\", x: (keys.keys ?? keys)[0].x, y: (keys.keys ?? keys)[0].y }, { name: \"ECDSA\", namedCurve: \"P-256\" }, false, [\"verify\"]), new Uint8Array(64), new Uint8Array(1));", COMMAND],
 ];
 const COPY = ["arbiter/src", "arbiter/public", "arbiter/scripts", "arbiter/migrations", "arbiter/test", "sites/oja/js", "sites/oja/tests/fixtures", "sites/oja/environments.json", "package.json"];
 const root = mkdtempSync(join(tmpdir(), "verify-mutants-"));
@@ -62,11 +70,12 @@ let bad = 0;
 const lines = new Array(jobs.length);
 async function worker() {
   for (let i; (i = next++) < jobs.length;) {
-    const [what, from, to] = jobs[i], dir = join(root, String(i));
+    const [what, from, to, at = FILE] = jobs[i], dir = join(root, String(i));
     for (const p of COPY) { mkdirSync(join(dir, p, ".."), { recursive: true }); cpSync(join(REPO, p), join(dir, p), { recursive: true }); }
     if (from !== null) {
+      const code = readFileSync(join(REPO, at), "utf8");
       if (code.split(from).length !== 2) { lines[i] = `STALE    ${what}: its code is not there once`; bad++; continue; }
-      writeFileSync(join(dir, FILE), code.replace(from, () => to));
+      writeFileSync(join(dir, at), code.replace(from, () => to));
     }
     const r = await failing(dir);
     const ok = from === null ? r.status === 0 : r.status !== 0;
