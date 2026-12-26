@@ -1,11 +1,12 @@
 // Compare what a deployed site serves with the _headers it was built with (P1.4a AC-4.2):
 //   node scripts/check-headers.mjs https://oja-staging.<subdomain>.workers.dev dist/oja-staging/_headers
 //   node scripts/check-headers.mjs https://tundolari-foodstuff-staging.pages.dev dist/tundolari-staging/_headers --site tundolari
-//   node scripts/check-headers.mjs https://open-arbiter-staging.<subdomain>.workers.dev arbiter/public/_headers --site arbiter
+//   node scripts/check-headers.mjs https://open-arbiter-staging.<subdomain>.workers.dev dist/arbiter-staging/_headers --site arbiter
 // Redirects are not followed by fetch: the redirect itself is checked (307 from Workers assets, 308 from
 // Pages), then its target. Files that must not be published have to be 404. Exits 1 on any problem, 2 on
 // a usage error.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseHeaders } from "./build-oja.mjs";
 
@@ -14,8 +15,23 @@ export const PATHS = ["/", "/index.html", "/vendor", "/vendor.html", "/agent-man
   "/fonts/Bricolage.woff2", "/fonts/Bricolage-OFL.txt", "/fonts/Inter.woff2", "/fonts/Inter-OFL.txt"];
 export const ABSENT = ["/_headers", "/.oja-build", "/.assetsignore", "/environments.json", "/wrangler.toml", "/tests/browser_check.py"];
 
-/** The paths to check for each site (Sprint 1 slice 4: the Tundolari storefront on Pages). */
-export function sitePaths(site) {
+/**
+ * What to check for each site (Sprint 1 slice 4: the Tundolari storefront on Pages). dir: the built folder. Its pages'
+ * files are in /v/<hash>/, one folder for each version that is kept (hashed.mjs), and each of them must be served.
+ */
+export function sitePaths(site, dir) {
+  const { paths, ...rest } = plainPaths(site), under = site === "arbiter" ? "/ui/" : "/", at = dir && join(dir, under, "v");
+  const folders = at && existsSync(at) ? readdirSync(at).sort().map((id) => `${under}v/${id}/`) : [];
+  if (rest.page && dir && !existsSync(join(dir, rest.page.as))) rest.page = { ...rest.page, none: true }; // its files went first
+  if (!folders.length) return { paths, ...rest };
+  const moved = (path) => /\.(css|js|woff2)$|\/fonts\//.test(path), known = (path) => !dir || existsSync(join(dir, path));
+  return {
+    ...rest,
+    paths: [...paths.filter((path) => !moved(path) || /^\/runtime\//.test(path)), ...folders.flatMap((folder) => paths.filter(moved).map((path) => folder + path.slice(under.length)))].filter((path) => !/\.(css|js|woff2|txt)$/.test(path) || known(path)),
+  };
+}
+
+function plainPaths(site) {
   if (site === "oja") return { paths: PATHS, absent: ABSENT };
   if (site === "tundolari") {
     return {
@@ -49,6 +65,9 @@ export async function checkHeaders(base, text, { paths = PATHS, absent = ABSENT,
   const get = (path, headers = {}) => fetch(new URL(path, base), { headers, redirect: "manual", signal: AbortSignal.timeout(15_000) });
   if (page) {
     const shown = await get(page.path, { accept: "text/html" }), data = await get(page.path, { accept: "application/json" });
+    if (page.none) {
+      if (shown.status !== 200 || !/^application\/json/.test(shown.headers.get("content-type") ?? "")) problems.push(`${page.path} to a browser: ${shown.status} ${shown.headers.get("content-type")}, expected JSON: no page is published yet`);
+    } else
     for (const [name, value] of Object.entries({ ...expectedHeaders(text, page.as), "content-type": "text/html; charset=utf-8", vary: "Accept" })) {
       if (shown.headers.get(name) !== value && !(name === "vary" && /(^|,\s*)accept(,|$)/i.test(shown.headers.get(name) ?? ""))) problems.push(`${page.path} to a browser: ${name} is ${JSON.stringify(shown.headers.get(name))}, expected ${JSON.stringify(value)}`);
     }
@@ -84,7 +103,7 @@ export async function checkHeaders(base, text, { paths = PATHS, absent = ABSENT,
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [base, file, flag, site = "oja"] = process.argv.slice(2);
   if (!base || !file || (flag !== undefined && flag !== "--site")) { process.stderr.write("usage: check-headers.mjs <site url> <built _headers file> [--site oja|tundolari|arbiter]\n"); process.exit(2); }
-  const { problems, lines } = await checkHeaders(base, readFileSync(file, "utf8"), sitePaths(site));
+  const { problems, lines } = await checkHeaders(base, readFileSync(file, "utf8"), sitePaths(site, dirname(file)));
   process.stdout.write(`${lines.join("\n")}\n`);
   for (const p of problems) process.stderr.write(`PROBLEM ${p}\n`);
   process.stdout.write(problems.length ? `check-headers: ${problems.length} problem(s)\n` : "check-headers: every rule is served\n");

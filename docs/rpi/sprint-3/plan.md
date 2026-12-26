@@ -76,3 +76,16 @@ Only slice 2 changes what a deploy ships. No migration, mechanism, price, receip
 | Undoing the deploy | `wrangler rollback` to the version before, which has no files; no data changes |
 
 **Not in these slices:** checking the whole log offline, checkpoints in the CLI, a package on npm, agreement records with supplier signatures (P3.2 to P3.5).
+
+## 6. The command again (26 Dec 2026)
+
+Asked: "the offline receipt verifier CLI (node, no network, same verify code as the page, v1 and v2, all four currencies)". It exists since slice 1 and does all of this. What was missing was proof through the command itself: its tests used one receipt in euros and the staging receipts, and never read the total that it prints.
+
+| Asked | Before | Now |
+| --- | --- | --- |
+| Node, no network | Tested: any use of the network ends the process | The same, for every receipt below |
+| The page's verify code | Tested for the command | Also that the page and the command have no other signature check |
+| Version 2 in NGN, USD, EUR and USDC, and version 1 | Tested in `verify.js`; through the command only "valid" | Exact total, list price and currency for each, as text and as JSON, against amounts worked by hand. One unit less is refused |
+| Version 1 in the other currencies | Tested in `verify.js` | Refused by the command too: version 1 was only ever naira |
+
+**Red first:** `verify-mutants.mjs` now also breaks the command in 8 ways. With the tests from before, 4 went unnoticed, the wrong total among them (`evidence/cli-red.txt`). Now all 46 are caught (`cli-green.txt`). The command itself needed no change.

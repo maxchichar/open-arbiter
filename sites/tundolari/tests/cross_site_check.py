@@ -52,7 +52,8 @@ if DEPLOYED:
     OJA_LOG = None
 else:
     SHOP, OJA = "http://localhost:8081", "http://127.0.0.1:8080"
-    SHOP_DIR, OJA_DIR = ROOT / "sites/tundolari", ROOT / "sites/oja"
+    # The harness serves copies with their files at hashed addresses, as a deploy publishes them, and says where they are.
+    SHOP_DIR, OJA_DIR = ROOT / os.environ.get("SHOP_DIST", "sites/tundolari"), ROOT / os.environ.get("OJA_DIST", "sites/oja")
     OJA_LOG = Path(os.environ["OJA_LOG"])
 LLM = "http://127.0.0.1:8799"  # the scripted model
 PROVIDER = "https://api.otari.ai" if DEPLOYED else LLM  # where the visitor's model calls go

@@ -1,0 +1,29 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-jjiyqw
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_xzlKu628gPWHdKSY created (3 sealed listings)
+Okapemi Provisions: ven_RUIDBbSeguAZaJFc created (4 sealed listings)
+Zuvaleko Grains: ven_eoq3LV9OwQWBEy4M created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_xzlKu628gPWHdKSY unchanged (3 sealed listings)
+Okapemi Provisions: ven_RUIDBbSeguAZaJFc unchanged (4 sealed listings)
+Zuvaleko Grains: ven_eoq3LV9OwQWBEy4M unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== oja ===
+  FAIL chromium: announces only news (0.7 s): new offers, and a screen reader hears 2 things: ['1 × garri-ijebu-50kgOffers readyZuvaleko Grains · ₦47,200 save ₦2,800list ₦50,000 · delivers within 2 d · open until 2:01:16 AMAcceptTundolari Foodstuff · ₦50,400 save ₦3
+OJA DESIGN CHECK FAILED, chromium: 0 of 1
+  FAIL webkit: announces only news (1.5 s): new offers, and a screen reader hears 3 things: ['Assistant connected to this page.', '1 × rice-50kgOffers readyOkapemi Provisions · ₦86,400 save ₦2,600list ₦89,000 · delivers within 6 h · open until 2:01:17 AMAcceptTund
+OJA DESIGN CHECK FAILED, webkit: 0 of 1
+  FAIL firefox: announces only news (2.4 s): new offers, and a screen reader hears 2 things: ['1 × beans-oloyin-50kgOffers readyZuvaleko Grains · ₦107,200 save ₦4,800list ₦112,000 · delivers within 3 d · open until 2:01:19 AMAcceptTundolari Foodstuff · ₦110,400 sav
+OJA DESIGN CHECK FAILED, firefox: 0 of 1
+  ok   3G: oja /: 94.3 of 95 KB own files, 129.1 KB chat runtime, 0.7 KB data, 53 requests; main content 0.88 s, usable 1.66 s, assistant ready 4.54 s
+  ok   3G: oja /vendor.html: 63.4 of 70 KB own files, 0.3 KB data, 8 requests; main content 0.79 s, usable 1.64 s
+LOAD CHECK OK
+
+harness results: {"seed":true,"oja":false}
+exit: 1

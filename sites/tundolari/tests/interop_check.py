@@ -157,7 +157,8 @@ class Run:
         ctx.route(f"{PROVIDER}/**", self.answer)
         ctx.route(f"{PEER_ROUTER}/**", lambda r: r.abort())
         for url, edit in alter.items():
-            ctx.route(url, self.serve(url, edit))
+            # A built site's pages load their files from /v/<hash>/ (scripts/hashed.mjs): the same file, wherever it is.
+            ctx.route(lambda asked, at=url: re.sub(r"/v/[0-9a-f]{16}/", "/", asked) == at, self.serve(url, edit))
         page = self.page = ctx.new_page()
         self.violations, self.page_errors = [], []
         page.on("console", lambda m: self.violations.append(m.text) if m.text.startswith("CSP-VIOLATION ") else None)

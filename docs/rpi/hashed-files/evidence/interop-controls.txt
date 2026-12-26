@@ -1,0 +1,40 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-e9HUu3
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_p-1BZ2WeQEAkYFaU created (3 sealed listings)
+Okapemi Provisions: ven_Evjkqr8ohPupIJP7 created (4 sealed listings)
+Zuvaleko Grains: ven_arxVOvPeH2eSYjS2 created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_p-1BZ2WeQEAkYFaU unchanged (3 sealed listings)
+Okapemi Provisions: ven_Evjkqr8ohPupIJP7 unchanged (4 sealed listings)
+Zuvaleko Grains: ven_arxVOvPeH2eSYjS2 unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== interop ===
+fake LLM on http://127.0.0.1:8799
+Open http://127.0.0.1:8081/
+Open http://127.0.0.1:8080/
+mode: local, controls: one protection broken per case; storefront http://localhost:8081, Oja http://127.0.0.1:8080; browsers ['chromium']
+[chromium] X1 with its protection broken: fails, as it must (requests to Oja 29, model calls 3+2, cards 1, 0.5 s): another network of Oja was loaded instead
+[chromium] X2 with its protection broken: fails, as it must (requests to Oja 16, model calls 3+0, cards 1, 0.3 s): Oja's network made no call through the visitor's provider
+[chromium] X2m with its protection broken: fails, as it must (requests to Oja 29, model calls 3+2, cards 1, 0.5 s): models used: ['fake-1', 'peer/expensive-model']
+[chromium] X3 with its protection broken: fails, as it must (requests to Oja 29, model calls 3+2, cards 1, 0.5 s): X3: the visitor's key or an Authorization header reached Oja: ['http://127.0.0.1:8080/links.json?key=test-key-tundolari-visitor']
+[chromium] X4 with its protection broken: fails, as it must (requests to Oja 29, model calls 3+2, cards 1, 0.4 s): Oja's read should get ["order_ref"]: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"http://127.0.0.1:8080/oja_market#get_market_state\",\
+[chromium] X4n with its protection broken: fails, as it must (requests to Oja 29, model calls 3+2, cards 1, 0.5 s): Oja's read should get []: Partner said: {"cruse":1,"text":"OJA ANSWERED {\"action\":\"http://127.0.0.1:8080/oja_market#get_market_state\",\"requestId\
+[chromium] X5 with its protection broken: fails, as it must (requests to Oja 29, model calls 3+2, cards 1, 0.5 s): Oja's invalid network made a model call
+[chromium] X6 with its protection broken: fails, as it must (requests to Oja 16, model calls 3+2, cards 2, 0.5 s): Oja's agent was offered a call back to the storefront
+[chromium] X7 with its protection broken: fails, as it must (requests to Oja 45, model calls 2+4, cards 2, 0.5 s): 2 cards for two calls to one partner
+[chromium] X7f with its protection broken: fails, as it must (requests to Oja 33, model calls 2+2, cards 5, 0.6 s): 5 cards for five partners, expected 4
+[chromium] X8 with its protection broken: fails, as it must (requests to Oja 29, model calls 3+2, cards 1, 0.5 s): Oja was contacted: ['/agent-manifest.json', '/bridge/action-bridge.html', '/bridge/agent-manifest.json', '/bridge/bridge-actions.js']
+[chromium] X9 with its protection broken: fails, as it must (requests to Oja 0, model calls 0+0, cards 0, 0 s): the page says: Assistant connected to this page.
+[chromium] X5b control: Oja never sends its network: the gap is not shown, fails: the network neither ran nor was refused: (no answer)
+[chromium] X5b control: Oja's network is refused, as it will be once the gap is closed: the gap is closed, no failure
+[chromium] X5b control: two agents with one name, and the storefront sends Oja the visitor's key: the gap is open, fails: X3: the visitor's key or an Authorization header reached Oja: ['http://127.0.0.1:8080/links.json?key=test-key-tundolari-visitor']
+INTEROP CONTROLS OK: every case fails when its protection is broken
+
+harness results: {"seed":true,"interop":true}
+exit: 0

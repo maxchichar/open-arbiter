@@ -43,13 +43,13 @@ export class AssistantMount {
    */
   static async start() {
     const status = document.querySelector("#assistant-status");
-    const siteBase = new URL("./", import.meta.url).href;
+    const siteBase = new URL("./", document.baseURI).href; // the site's own address; this script may be in /v/<hash>/
     try {
       // Load the runtime here, so a missing or broken runtime is reported too.
       const { boot } = await import("./runtime/index.js");
       const booted = await boot("#agent-app", {
         originUrl: siteBase,
-        sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
+        sandboxWorkerUrl: new URL("./runtime/sandbox-worker.js", import.meta.url).href,
       });
       AssistantMount.engine = booted.engine;
       AssistantMount.defaultReview = booted.engine.onActionConfirm;

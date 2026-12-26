@@ -1,4 +1,6 @@
-# Staging: the two redesigned sites, and the arbiter again with the new wrangler (for approval, not run)
+# Staging: the two redesigned sites, and the arbiter again with the new wrangler
+
+**Written for commit `45ae5f7`, with one deploy per site.** From the commit with hashed file addresses on, each site takes two deploys (runbook R8): V4, V7 and V10 then need a `--files` step before them and a minute between. Run on 26 Dec 2026: [`staging-results.md`](staging-results.md).
 
 **What ships, in this order:**
 
@@ -57,7 +59,7 @@ No data changes except V14's deals, which stay in the log.
 | Do | You should hear or see |
 | --- | --- |
 | Oja: press H through the page, then Tab through the form | Headings in order; each field's label; "Demo: no real payment" is read near the top |
-| Ask for offers with the form | The new offers are announced, and the best price is read as its final amount, never as a moving number. **Then wait a minute:** the page redraws the offers every 30 s, and Orca may read them all again. It did this before the redesign too |
+| Ask for offers with the form | One sentence: how many offers, and the best price as its final amount, never as a moving number. **Then wait a minute:** nothing more is read. (With the version of V7, before the change of 26 Dec, Orca may read all offers again every 30 s) |
 | Accept one, **with Orca still on** | The box's title, the sentence that this is binding, the details, two buttons; then the receipt. **Playwright's Firefox crashed here** when a script read one accessibility property. If yours closes, note the version from `about:support` |
 | Ask the assistant for the same with your own words | It proposes a bid; nothing is sent before you press "Seal and negotiate"; it doesn't state your limit back to a seller |
 | The storefront: ask for today's price of a product | A card asks before Oja is contacted; Orca reads its question. Decline once, then allow |

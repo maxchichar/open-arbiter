@@ -34,9 +34,11 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else None  # no directory, no screenshots
 LIVE = os.environ.get("OJA_URL", "").rstrip("/")
 ORIGIN = LIVE or "http://127.0.0.1:8080"
 SITE = f"{ORIGIN}/"
-SITE_DIR = Path(os.environ["OJA_DIST"]) if LIVE else Path(__file__).parent.parent
-ARBITER = re.search(r'^export const DEFAULT_ARBITER_URL = "([^"]*)";$', (SITE_DIR / "js/config.js").read_text(), re.M).group(1)
-PINNED = not re.search(r"^export const ARBITER_KEYS = \[\];$", (SITE_DIR / "js/config.js").read_text(), re.M)
+SITE_DIR = Path(os.environ["OJA_DIST"]) if LIVE else Path(os.environ.get("OJA_DIST", Path(__file__).parent.parent))
+# A built page loads its files from /v/<hash>/ (scripts/hashed.mjs); more than one such folder can be there.
+CONFIG = (SITE_DIR / (re.search(r'href="/?((?:v/[0-9a-f]{16}/)?)styles\.css"', (SITE_DIR / "index.html").read_text()).group(1) + "js/config.js")).read_text()
+ARBITER = re.search(r'^export const DEFAULT_ARBITER_URL = "([^"]*)";$', CONFIG, re.M).group(1)
+PINNED = not re.search(r"^export const ARBITER_KEYS = \[\];$", CONFIG, re.M)
 # Identical terms (sku, quantity, deadline, sellers) are refused per caller for good, so repeated runs
 # against one deployment draw the deadline from the whole allowed range (up to 2160 h). Every garri
 # seller delivers within 48 h; rice's Tundolari (24 h) and Okapemi (6 h) always qualify, and Zuvaleko

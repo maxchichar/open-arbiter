@@ -146,7 +146,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const outDir = rest[0] === "--out" && rest.length === 2 ? rest[1] : rest.length ? null : undefined;
   if (outDir === null) { process.stderr.write("usage: npm run build:tundolari -- <staging|production> [--out <dir>]\n"); process.exit(2); }
   try {
-    process.stdout.write(`${await buildTundolari(name, { outDir })}\n`);
+    const dir = await buildTundolari(name, { outDir }), { hashFiles } = await import("./hashed.mjs");
+    process.stdout.write(`${dir}: its pages' files are in ${hashFiles(dir, "tundolari")}\n`);
   } catch (e) {
     process.stderr.write(`build:tundolari: ${e.message}\n`);
     process.exit(2);

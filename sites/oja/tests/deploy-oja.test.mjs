@@ -50,6 +50,8 @@ test("deploy:oja refuses without an environment, an explicit account, or a produ
   assert.throws(() => deployOjaArgs(["production"], ACCOUNT, GIT), /--confirm-production/);
   assert.deepEqual(deployOjaArgs(["staging"], ACCOUNT, GIT), ["deploy", "--env", "staging", "--tag", "aaaaaaaaaaaa"]);
   assert.deepEqual(deployOjaArgs(["staging", "--dry-run"], {}, { ...GIT, dirty: true }), ["deploy", "--env", "staging", "--dry-run", "--tag", "aaaaaaaaaaaa-dirty"]);
+  assert.deepEqual(deployOjaArgs(["staging", "--files"], ACCOUNT, GIT), ["deploy", "--env", "staging", "--tag", "aaaaaaaaaaaa-files"], "the first step is marked in the list of versions: it is the one to roll back to");
+  assert.throws(() => deployOjaArgs(["production", "--files"], ACCOUNT, GIT), /--confirm-production/);
 });
 
 const HEADERS = "/\n  Content-Security-Policy: default-src 'none'\n/bridge/*\n  X-A: 1\n";

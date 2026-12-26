@@ -17,5 +17,6 @@
   .offers { @apply mt-4 grid gap-2; } .offers li { @apply flex flex-wrap items-center justify-between gap-3 rounded-md border border-border p-4; } .offers li:first-child:not(.void, .expired) { @apply border-primary bg-accent; }
   .price { @apply inline-block tabular-nums; } .price.counting .plain { @apply sr-only; } number-flow { @apply -my-2 align-baseline; }
   .offers li.accepted { @apply border-success! bg-success-tint!; } .offers li:is(.void, .expired) { @apply bg-sunken text-muted-foreground; }
+  #news { @apply sr-only; }
   .ticks { @apply mt-6 grid gap-4; } .ticks li { @apply border-l-2 border-mark pl-4 text-[.95rem] text-muted-foreground; } #checkpoint-status { @apply mt-4 rounded-md bg-sunken p-4 font-medium; } #trust h2 + p { @apply mt-4; }
 }

@@ -85,7 +85,8 @@ npx wrangler secret put ADMIN_TOKEN --env staging
 npx wrangler secret put BUYER_SALT --env staging
 node scripts/keygen.mjs --out ~/keys/open-arbiter-staging.jwk    # outside the repo; one key per environment
 npx wrangler secret put ARBITER_SIGNING_JWK --env staging < ~/keys/open-arbiter-staging.jwk
-cd .. && npm run deploy:arbiter -- staging                       # refuses without an environment
+cd .. && npm run deploy:arbiter -- staging --files               # first: the live page stays, the new page's files come (runbook R8)
+npm run deploy:arbiter -- staging                                # a minute later: the new page. Refuses without an environment
 ```
 
 `wrangler deploy` fails while a required secret is unset (`secrets.required`). `npm run deploy:arbiter` refuses to run without `staging` or `production` and while that environment's ids are placeholders. Production also needs `--confirm-production`.

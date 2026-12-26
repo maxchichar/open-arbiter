@@ -114,11 +114,11 @@ def keyboard_walk(page, where):
 
 
 def fits(page, where):
-    """No sideways scrolling, and no text cut off or spilling out."""
+    """No sideways scrolling, and no text cut off or spilling out (but for text that is only for screen readers)."""
     wide = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
     assert wide <= 0, f"{where}: scrolls sideways by {wide}px"
     cut = page.evaluate("""[...document.querySelectorAll('h1, h2, h3, p, li, dt, dd, button, a.btn')].filter((e) => e.offsetParent && !e.closest('.scroll')
-      && getComputedStyle(e).display !== 'inline' && e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.trim().slice(0, 40))""")
+      && getComputedStyle(e).display !== 'inline' && getComputedStyle(e).clipPath !== 'inset(50%)' && e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.trim().slice(0, 40))""")
     assert cut == [], f"{where}: text is cut off or spills out: {cut}"
 
 
@@ -177,7 +177,8 @@ class Visit:
         self.browser, self.alter, self.base, self.out, self.scripts = browser, alter, base, out, scripts
         self.name, self.contexts = browser.browser_type.name, []
 
-    def open(self, path="/", scheme="light", size=(1280, 800), motion="reduce"):
+    def open(self, path="/", scheme="light", size=(1280, 800), motion="reduce", clock=False):
+        """clock: the page's own clock can then be moved on with page.clock.run_for(ms)."""
         context = self.browser.new_context(viewport={"width": size[0], "height": size[1]}, color_scheme=scheme, reduced_motion=motion)
         self.contexts.append(context)
         context.set_default_timeout(8_000)
@@ -191,6 +192,8 @@ class Visit:
         page.on("pageerror", lambda e: page.problems.append(f"page error: {e}"))
         if self.alter:
             self.alter(page)
+        if clock:
+            page.clock.install()
         page.goto(self.base + path)
         return page
 
@@ -213,6 +216,11 @@ def within_view(page, locator, where):
     assert box["x"] >= 0 and box["y"] >= 0 and box["x"] + box["width"] <= view["width"] and box["y"] + box["height"] <= view["height"], f"{where}: {box} doesn't fit {view}"
 
 
+def plain(url):
+    """An address without the hash of a built page: /v/<hash>/js/app.js is /js/app.js (scripts/hashed.mjs)."""
+    return re.sub(r"/v/[0-9a-f]{16}/", "/", url)
+
+
 def change(base, path, *edits, csp=True, policy=None):
     """Breaks one served file on purpose, for a control. Fails as stale if the text to replace is no longer there."""
     def alter(page):
@@ -229,7 +237,7 @@ def change(base, path, *edits, csp=True, policy=None):
                 assert policy[0] in headers.get("content-security-policy", ""), f"control is stale: {policy[0]!r}"
                 headers["content-security-policy"] = headers["content-security-policy"].replace(*policy)
             route.fulfill(status=got.status, headers=headers, body=text)
-        page.route(base + path, go)
+        page.route(lambda url: plain(url) == base + path, go)
     return alter
 
 

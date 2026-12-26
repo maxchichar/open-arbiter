@@ -261,6 +261,46 @@ def price_without_the_counter(v):
     v.done(page, "a price, the counter came late")
 
 
+# What a screen reader is told by itself: the text of a live region each time something in it changes.
+HEAR = """() => { window.__heard = []; const live = '[aria-live]:not([aria-live=off]), [role=status], [role=alert], [role=log]', at = new Set();
+  new MutationObserver((all) => { for (const m of all) { const r = (m.target.closest ? m.target : m.target.parentElement)?.closest(live); if (r) at.add(r); }
+    for (const r of at) if (r.textContent.trim()) window.__heard.push(r.textContent.replace(/\\s+/g, ' ').trim()); at.clear();
+  }).observe(document.body, { childList: true, characterData: true, subtree: true }); }"""
+
+
+def announces_only_news(v):
+    page = market(v, assistant=True, clock=True)
+    page.evaluate(HEAR)
+
+    def heard():
+        page.wait_for_timeout(150)
+        return page.evaluate("window.__heard.splice(0)")
+
+    ask(page, v)
+    best, price = (page.locator(f".offers li:first-child {part}").inner_text() for part in ("strong", ".price"))
+    said = heard()
+    assert len(said) == 1 and best in said[0] and price in said[0], f"new offers, and a screen reader hears {len(said)} things: {said}"
+    assert page.locator(".offers li").count() > 1 and page.locator(".offers li").nth(1).locator("strong").inner_text() not in said[0], f"it reads out every offer: {said[0]}"
+    accept = page.locator(".offers button").first
+    accept.focus()
+    for _ in range(4):
+        page.clock.run_for(30_000)  # the page looks every 30 seconds whether an offer has expired
+    assert heard() == [], "nothing changed for two minutes, and it speaks"
+    assert page.evaluate("document.activeElement.textContent") == "Accept", "nothing changed, and the button under the visitor's focus was replaced"
+    accept.click()
+    page.get_by_role("button", name="Accept and settle").click()
+    expect(page.locator(".receipt .badge")).to_contain_text("Signature verified")
+    said = heard()
+    assert len(said) == 1 and best in said[0] and price in said[0] and "Deal" in said[0], f"one deal, and a screen reader hears {len(said)} things: {said}"
+    for _ in range(2):  # the same terms again: refused, and said each time
+        page.click("#haggle-form button[type=submit]")
+        expect(page.locator("#flash.error")).to_be_visible()
+        expect(page.locator("#haggle-form button[type=submit]")).to_be_enabled()
+        said = heard()
+        assert said == [page.locator("#flash").inner_text()], f"a refusal, and a screen reader hears {said}"
+    v.done(page, "what a screen reader hears")
+
+
 def reduced_motion(v):
     page = market(v)
     design.still(page, "the market")
@@ -280,7 +320,7 @@ def narrow_and_zoomed(v):
 
 
 CASES = [market_page, deal_in_light, deal_in_dark_on_a_phone, chat_in_light_on_a_phone, chat_in_dark, seller_page, keyboard_walk, confirm_by_keyboard,
-         fonts_and_banner, arbiter_badge, price_counts_once, price_without_the_counter, reduced_motion, narrow_and_zoomed]
+         fonts_and_banner, arbiter_badge, price_counts_once, price_without_the_counter, announces_only_news, reduced_motion, narrow_and_zoomed]
 
 
 def change(path, *edits, **options):
@@ -306,6 +346,11 @@ CONTROL_CASES = [
     ("the plain price shows beside the moving one", "both prices show at once", price_counts_once, change("/js/price-count.js", ('price.classList.add("counting");', ""))),
     ("a price already shown jumps back up to count", "only the offer that came after the script", price_without_the_counter, change("/js/app.js", ("shown.add(o.offer_id);", ""))),
     ("the price counts for a visitor who asked for less motion", "a price counts for a visitor who asked for less motion", price_without_the_counter, change("/js/price-count.js", ('matchMedia("(prefers-reduced-motion: reduce)").matches', "false"))),
+    ("the list of offers is a live region again", "a screen reader hears 2 things", announces_only_news, change("/", ('<div id="negotiations">', '<div id="negotiations" aria-live="polite">'))),
+    ("the message under the form is a live region again", "a screen reader hears 2 things", announces_only_news, change("/", ('<p id="flash" class="flash">', '<p id="flash" class="flash" role="status">'))),
+    ("the news is said again at every look", "nothing changed for two minutes, and it speaks", announces_only_news, change("/js/news.js", ("!this.#told.has(id) && this.#told.add(id)", "true"))),
+    ("the list is redrawn when nothing changed", "the button under the visitor's focus was replaced", announces_only_news, change("/js/app.js", ("if (now === drawn) return;", ""))),
+    ("an error is only shown", "a refusal, and a screen reader hears []", announces_only_news, change("/js/app.js", ("if (isError) say(text);", ""))),
     ("scrolling glides for everyone", "scrolling glides", reduced_motion, change("/styles.css", ("@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}", "@media all{html{scroll-behavior:smooth}"))),
     ("the cards don't shrink on a small phone", "scrolls sideways", narrow_and_zoomed, change("/styles.css", ("minmax(min(100%,19rem),1fr)", "minmax(19rem,1fr)"))),
     ("the seller's table can't scroll inside itself", "scrolls sideways", seller_page, change("/styles.css", (".scroll{overflow-x:auto}", ""))),
