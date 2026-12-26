@@ -114,7 +114,18 @@ No `unsafe-inline`, `unsafe-eval` or outside origin is added anywhere, and no ne
 | Oja, without the runtime | 29 KB | 84 KB | **95 KB**, NumberFlow included |
 | Storefront, without the runtime | 11 KB | 64 KB | **75 KB** |
 
-On every page: CSS up to 8 KB, fonts up to 52 KB in two files, framework code 0. Fonts are most of the growth. They load once per site, and text shows in a system font until then.
+On every page: CSS up to 8 KB, fonts up to 52 KB in two files (42 KB since 26 Dec, below), framework code 0. Fonts are most of the growth. They load once per site, and text shows in a system font until then.
+
+**26 Dec 2026, fonts cut again** (owner's request: headroom for Oja). They hold ASCII with $, the Latin letters, the Yoruba, Igbo and Hausa letters with their two tone marks, ₦ and €, and the punctuation that the pages and the chat use. 34 signs that no page uses are gone (¢ ¼ ¿ « ↑ ≥ and the like). `design/tests/design.test.mjs` holds the fonts to exactly what the pages use.
+
+| Own files, compressed | Before | Now | Budget |
+| --- | --- | --- | --- |
+| Arbiter page | 72.7 KB | 62.5 KB | 80 KB |
+| **Oja** | 94.3 KB | **84.5 KB** | 95 KB |
+| Oja, seller page | 63.4 KB | 53.5 KB | 70 KB |
+| Storefront | 67.6 KB | 59.7 KB | 75 KB |
+
+A sample text drawn with the old and the new files is the same to the pixel in all five fonts in Chromium, Firefox and WebKit, with one exception: in Bricolage in Chromium, the space in "Ọ̀ṣ" is 1.25 px wider. A seller's name can hold any other character; the browser then takes it from a system font, as it did for those outside Latin before.
 
 ## 7. Before and after
 
