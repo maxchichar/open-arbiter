@@ -141,8 +141,9 @@ export async function livePages(name, read) {
 
 /**
  * Prepares a hashed build for one step of a deploy: "files" (every page and every other fixed address stays as it is live,
- * with its policy, but for the name of the actions script; the new files come) or "page". Both keep the live pages' files. "page" is refused unless the site already serves the new folder, `times` answers in a row; a dry
- * run (check: false) says so instead.
+ * with its policy, but for the name of the actions script; the new files come) or "page". Both keep the live pages' files.
+ * "page" is refused unless the site already serves the new folder, `times` answers in a row; a dry run (check: false) says
+ * so instead.
  */
 export async function prepare(dir, name, folder, step, read, { times = 10, gap = 1000, policy, check = true } = {}) {
   const { pages, files } = await livePages(name, read);
