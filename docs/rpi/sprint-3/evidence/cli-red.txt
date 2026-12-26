@@ -1,0 +1,49 @@
+passes   unchanged
+caught   signature result ignored: an altered receipt exits 1, gives the reason and shows none of its contents
+caught   signature shape not checked: things that are not a signed receipt at all
+caught   non-canonical last character accepted: things that are not a signed receipt at all
+caught   type not checked: changing any one value of a signed receipt is caught
+caught   inherited type accepted: something else the arbiter signed is not a receipt
+caught   any key may answer for the named one: with the network denied: real staging receipts verify against the keys pinned in this repository
+caught   key listed twice accepted: a key is used only if its id is the hash of that key, once, with a readable retirement time
+caught   key id not checked against the key: exit 2, never 0 or 1, when it could not check at all
+caught   retirement ignored: a retired key counts only for receipts issued before it retired
+caught   issued at the retirement second accepted: a retired key counts only for receipts issued before it retired
+caught   no issue time passes a retired key: a retired key counts only for receipts issued before it retired
+caught   unreadable retired_at treated as absent: a key is used only if its id is the hash of that key, once, with a readable retirement time
+caught   31 February accepted: a key is used only if its id is the hash of that key, once, with a readable retirement time
+caught   any version accepted: a well-signed receipt that this verifier can't read is refused, not guessed at
+caught   version 1 in any currency: a well-signed receipt that this verifier can't read is refused, not guessed at
+caught   decimals not checked: a well-signed receipt that this verifier can't read is refused, not guessed at
+caught   currency id not checked: a well-signed receipt that this verifier can't read is refused, not guessed at
+caught   the receipt's own table not checked: a well-signed receipt that this verifier can't read is refused, not guessed at
+caught   prototype names pass as a currency: a well-signed receipt that this verifier can't read is refused, not guessed at
+caught   both amount names accepted: a well-signed receipt that this verifier can't read is refused, not guessed at
+caught   version 1 with *_minor beside it: a well-signed receipt that this verifier can't read is refused, not guessed at
+caught   version 1 may use *_minor: a well-signed receipt that this verifier can't read is refused, not guessed at
+caught   amounts not checked: a well-signed receipt that this verifier can't read is refused, not guessed at
+caught   fields not checked: a well-signed receipt that this verifier can't read is refused, not guessed at
+caught   floating point amounts: amounts are written from their digits, never through floating point
+caught   thousands not grouped: deals made by the arbiter in all four currencies verify, with exact amounts
+caught   hidden characters shown raw: a title can't drive the terminal, in a valid receipt or in a reason
+caught   title shown raw: a title can't drive the terminal, in a valid receipt or in a reason
+caught   seller shown raw: what a person can't see is shown as a code, and nothing about the mandate or the caller is shown
+caught   key id shown raw in a reason: a title can't drive the terminal, in a valid receipt or in a reason
+caught   mandate id shown: what a person can't see is shown as a code, and nothing about the mandate or the caller is shown
+caught   contents shown with a refusal: a well-signed receipt that this verifier can't read is refused, not guessed at
+caught   keys sorted wrongly: a title can't drive the terminal, in a valid receipt or in a reason
+caught   deep nesting throws: things that are not a signed receipt at all
+caught   checkpoint time not checked: a checkpoint verifies, and an altered one, a retired key's late one or a receipt doesn't
+caught   checkpoint hash not checked: a checkpoint verifies, and an altered one, a retired key's late one or a receipt doesn't
+caught   long pastes accepted: parseRecord reads a pasted record and says plainly what is wrong with anything else
+caught   currency table: USDC with 2 decimals: with the network denied: real staging receipts verify against the keys pinned in this repository
+SURVIVED command: the list price shown as the total
+SURVIVED command: every amount called naira
+SURVIVED command: amounts without a currency
+SURVIVED command: the version left out
+caught   command: a refused receipt exits 0: with the network denied: real staging receipts verify against the keys pinned in this repository
+caught   command: staging's keys by default: with the network denied: real staging receipts verify against the keys pinned in this repository
+caught   command: contents shown with a refusal: an altered receipt exits 1, gives the reason and shows none of its contents
+caught   command: checks a signature its own way: with the network denied: real staging receipts verify against the keys pinned in this repository
+VERIFY MUTANTS: 4 problem(s)
+exit: 1

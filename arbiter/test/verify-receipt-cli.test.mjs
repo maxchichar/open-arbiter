@@ -1,8 +1,8 @@
 // Sprint 3, slice 1: `node arbiter/scripts/verify-receipt.mjs`, the offline verifier (plan §4, C1 and C2).
-import { test } from "node:test";
+import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,10 +13,12 @@ const REPO = fileURLToPath(new URL("../../", import.meta.url));
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const STAGING = [...read("../../sites/oja/tests/fixtures/staging-receipts.json").v1, ...read("./fixtures/staging-receipts-v2.json").receipts];
 const dir = mkdtempSync(join(tmpdir(), "verify-receipt-"));
+after(() => rmSync(dir, { recursive: true, force: true }));
 const file = (name, data) => { const p = join(dir, name); writeFileSync(p, typeof data === "string" ? data : JSON.stringify(data)); return p; };
 const A = await pair(), B = await pair();
 const keys = file("keys.json", { keys: [A.pub] });
-const { record } = (await deals(A)).find((d) => d.currency === "EUR");
+const DEALS = await deals(A);
+const { record } = DEALS.find((d) => d.currency === "EUR");
 const eur = file("eur.json", record);
 
 // (Port 45123: fetch refuses low ports such as 9 by itself, which would prove nothing.)
@@ -47,6 +49,50 @@ test("with the network denied: a valid receipt exits 0 and says who, what, how m
   assert.match(r.stdout, /^VALID\b/);
   for (const text of [record.receipt.receipt_id, "2027-01-15T08:00:00.000Z", "Iya Basira", "Rice, 50 kg bag", "2 × ", "EUR", "90.00", A.pub.kid, "simulated", keys]) assert.ok(r.stdout.includes(text), `${text}\n${r.stdout}`);
   assert.doesNotMatch(r.stdout, /man_|off_|caller/i, "nothing about the mandate or the caller");
+});
+
+// Every kind of receipt that the arbiter issues or has issued, through the command itself: [version, currency, total, list price, currency id].
+// Worked by hand, two units each. The limits are half the list price and all of it, so the middle is ¾ of it, put on the price grid
+// (ADR 0007): ₦67,500 → 42 × ₦1,600; $33.75 → 53 × $0.64, and the same in euros; 9.375 USDC → 59 × 0.16. Version 1 is hand-made.
+const ISSUED = [
+  [2, "NGN", "134,400.00", "180,000.00", "iso4217:NGN"], [2, "USD", "67.84", "90.00", "iso4217:USD"], [2, "EUR", "67.84", "90.00", "iso4217:EUR"],
+  [2, "USDC", "18.88", "25.00", "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"], [1, "NGN", "94,400.00", "100,000.00", "iso4217:NGN"],
+];
+for (const [version, currency, total, list, id] of ISSUED) {
+  test(`with the network denied: a version ${version} receipt in ${currency}, its exact amounts, and one unit less is refused`, async () => {
+    const deal = DEALS.find((d) => d.currency === currency), signed = version === 1 ? await sign(A, v1()) : deal.record;
+    assert.deepEqual([signed.receipt.version, signed.receipt.currency], [version, currency]);
+    const path = file(`v${version}-${currency}.json`, signed), text = run([path, "--keys", keys]), json = run([path, "--keys", keys, "--json"]);
+    assert.deepEqual([text.status, text.stderr, json.status], [0, "", 0], text.stdout + text.stderr);
+    const row = (name) => text.stdout.match(new RegExp(`^  ${name} +(.*)$`, "m"))?.[1];
+    assert.deepEqual([row("Total"), row("Currency")], [`${currency} ${total} (list price ${list})`, id]);
+    assert.equal(row("Receipt"), `${signed.receipt.receipt_id} (version ${version})`);
+    const { valid, facts } = JSON.parse(json.stdout);
+    assert.deepEqual([valid, facts.version, facts.currency, facts.total, facts.list_total, facts.currency_id], [true, version, currency, total, list, id]);
+    if (version === 2) assert.equal(run([file(`accepted-${currency}.json`, deal.accepted), "--keys", keys, "--json"]).stdout, json.stdout, "the answer to accept, saved as it came, says the same");
+    const field = version === 1 ? "total_cents" : "total_minor", less = structuredClone(signed); less.receipt[field] -= 1;
+    const bad = run([file(`less-${version}-${currency}.json`, less), "--keys", keys]);
+    assert.equal(bad.status, 1, bad.stdout + bad.stderr);
+    assert.match(bad.stdout, /^NOT VALID \(bad_signature\)/);
+  });
+}
+
+test("a currency can't be passed off as another, and version 1 is naira only", async () => {
+  const signed = async (receipt) => run([file("odd-currency.json", await sign(A, receipt)), "--keys", keys]);
+  for (const currency of ["USD", "EUR", "USDC"]) {
+    const r = await signed(v1({ currency }));
+    assert.equal(r.status, 1, `version 1 in ${currency}: ${r.stdout}`);
+    assert.match(r.stdout, /^NOT VALID/);
+  }
+  const usdc = DEALS.find((d) => d.currency === "USDC").record.receipt;
+  assert.equal((await signed({ ...usdc, currency: "USD" })).status, 1, "USDC amounts under the name USD, well signed");
+});
+
+test("the page and this command use one verifier: the same file, and no second one", () => {
+  const page = readFileSync(new URL("../public/ui/page.js", import.meta.url), "utf8");
+  assert.match(page, /from "\.\/verify\.js"/);
+  assert.match(readFileSync(SCRIPT, "utf8"), /from "\.\.\/public\/ui\/verify\.js"/);
+  assert.doesNotMatch(page + readFileSync(SCRIPT, "utf8"), /subtle\.verify/, "a signature check of its own");
 });
 
 test("with the network denied: real staging receipts verify against the keys pinned in this repository", () => {
