@@ -13,15 +13,16 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gitState } from "../arbiter/scripts/deploy.mjs";
 import { buildTundolari, validateStorefrontEnvironments } from "./build-tundolari.mjs";
+import { hashFiles, prepare, readLive } from "./hashed.mjs";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..");
-const USAGE = "usage: npm run deploy:tundolari -- <staging|production> [--dry-run] [--confirm-production]";
+const USAGE = "usage: npm run deploy:tundolari -- <staging|production> [--files] [--dry-run] [--confirm-production]";
 
 /** The environment, whether it is a dry run, and the wrangler arguments for argv; or throws with the reason. */
 export function deployTundolariArgs(argv, env, git, envs) {
   const [name, ...flags] = argv;
   if (!["staging", "production"].includes(name)) throw new Error(`name an environment: staging|production\n${USAGE}`);
-  const unknown = flags.filter((f) => !["--dry-run", "--confirm-production"].includes(f));
+  const unknown = flags.filter((f) => !["--files", "--dry-run", "--confirm-production"].includes(f));
   if (unknown.length) throw new Error(`unknown argument(s): ${unknown.join(" ")}\n${USAGE}`);
   const dryRun = flags.includes("--dry-run");
   if (name === "production" && !dryRun && !flags.includes("--confirm-production")) {
@@ -33,14 +34,16 @@ export function deployTundolariArgs(argv, env, git, envs) {
   validateStorefrontEnvironments(envs);
   const wrangler = ["pages", "deploy", join(REPO, "dist", `tundolari-${name}`), "--project-name", envs[name].pages_project,
     "--branch", "main", "--commit-hash", git.sha, `--commit-dirty=${git.dirty}`];
-  return { name, dryRun, wrangler };
+  return { name, dryRun, files: flags.includes("--files"), wrangler };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     const envs = JSON.parse(readFileSync(join(REPO, "sites", "tundolari", "environments.json"), "utf8"));
-    const { name, dryRun, wrangler } = deployTundolariArgs(process.argv.slice(2), process.env, gitState(), envs);
-    process.stdout.write(`built ${await buildTundolari(name)}\n`);
+    const { name, dryRun, files, wrangler } = deployTundolariArgs(process.argv.slice(2), process.env, gitState(), envs);
+    const dir = await buildTundolari(name), folder = hashFiles(dir, "tundolari");
+    const done = await prepare(dir, "tundolari", folder, files ? "files" : "page", (path) => readLive(envs[name].origin, path), { check: !dryRun });
+    process.stdout.write(`built ${dir}: ${done.said}\n`);
     if (dryRun) {
       process.stdout.write(`dry run, not run: wrangler ${wrangler.join(" ")}\n`);
       process.exit(0);

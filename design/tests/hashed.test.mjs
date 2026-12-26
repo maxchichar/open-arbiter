@@ -1,0 +1,214 @@
+// While a new version is deployed, Cloudflare answers with the old and the new one by turns. Here every page of every
+// version is loaded with each of its files taken from each version that can answer at the same time: it must get exactly
+// the files it was made with (docs/rpi/hashed-files/plan.md). The builds are the real ones, for staging; nothing is sent.
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { appendFileSync, cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { createServer } from "node:http";
+import { tmpdir } from "node:os";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildOja, parseHeaders } from "../../scripts/build-oja.mjs";
+import { expectedHeaders, sitePaths } from "../../scripts/check-headers.mjs";
+import { buildTundolari } from "../../scripts/build-tundolari.mjs";
+import { buildArbiter } from "../../arbiter/scripts/deploy.mjs";
+import { PAGE_HEADERS } from "../../arbiter/src/page.js";
+import { PAGE_ACTIONS, SITES, hashFiles, livePages, loads, prepare, readLive } from "../../scripts/hashed.mjs";
+
+const REPO = fileURLToPath(new URL("../../", import.meta.url)), work = mkdtempSync(join(tmpdir(), "hashed-")), plain = {};
+const POLICY = PAGE_HEADERS["content-security-policy"], QUICK = { times: 3, gap: 0 };
+before(async () => {
+  plain.oja = await buildOja("staging", { outDir: join(work, "plain-oja") });
+  plain.tundolari = await buildTundolari("staging", { outDir: join(work, "plain-tundolari") });
+  plain.arbiter = buildArbiter(join(work, "plain-arbiter"));
+});
+after(() => rmSync(work, { recursive: true, force: true }));
+
+let n = 0;
+/** A version of a site: its plain build, with a mark in each place where a page could notice a mix. */
+function version(name, mark) {
+  const dir = join(work, `${name}-${++n}`);
+  cpSync(plain[name], dir, { recursive: true });
+  const css = name === "arbiter" ? "ui/page.css" : "styles.css", js = { oja: "js/price-count.js", tundolari: "js/config.js", arbiter: "ui/verify.js" }[name];
+  if (mark) {
+    appendFileSync(join(dir, css), `/* ${mark} */`);
+    appendFileSync(join(dir, js), `// ${mark}\n`);
+    for (const { file } of SITES[name].pages) appendFileSync(join(dir, file), `<!-- ${mark} -->\n`);
+    if (name !== "arbiter") for (const file of ["agent-manifest.json", ...readdirSync(dir).filter((f) => f.endsWith(".network.json"))]) appendFileSync(join(dir, file), " ".repeat(mark.length));
+    if (name !== "arbiter") writeFileSync(join(dir, "_headers"), readFileSync(join(dir, "_headers"), "utf8").replaceAll("base-uri 'none'", `base-uri 'none'; report-to ${mark.replaceAll(" ", "-")}`));
+  }
+  return dir;
+}
+
+/** Answers as Cloudflare does for that folder: pages without .html, the storefront's 404 page, the arbiter's page at the root. */
+const site = (name, dir) => async (path) => {
+  if (path === "/index.html" && name !== "arbiter") path = "/";
+  const page = SITES[name].pages.find((p) => p.at === path || `/${p.file}` === path), rules = existsSync(join(dir, "_headers")) ? readFileSync(join(dir, "_headers"), "utf8") : "";
+  const policy = name === "arbiter" ? POLICY : expectedHeaders(rules, path)["content-security-policy"] ?? "";
+  const file = join(dir, page ? page.file : path);
+  if (existsSync(file) && statSync(file).isFile()) return { status: page?.status ?? 200, type: page ? "text/html; charset=utf-8" : "text/plain", policy, body: readFileSync(file) };
+  if (page && name === "arbiter") return { status: 200, type: "application/json", policy: "", body: Buffer.from("{}") };
+  return { status: 404, type: "text/plain", policy: "", body: Buffer.from("not found") };
+};
+
+/** What goes wrong when these two versions answer by turns. */
+async function mixes(name, a, b) {
+  const wrong = [];
+  for (const from of [a, b]) {
+    const { files } = await livePages(name, site(name, from));
+    for (const [path, body] of files) for (const other of [a, b]) {
+      const got = await site(name, other)(path);
+      if (got.status !== 200) wrong.push(`${path}: missing`);
+      else if (!got.body.equals(body)) wrong.push(`${path}: another version's`);
+    }
+  }
+  return [...new Set(wrong)];
+}
+
+const manifestWithPageActions = (body) => { const m = JSON.parse(body); m.actions.module = "./page-actions.js"; return m; };
+const served = (dir, d = dir) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? served(dir, join(d, f)) : [`/${relative(dir, join(d, f))}`])).filter((p) => !/^\/(_headers|\.)/.test(p) || p.startsWith("/.well-known/"));
+
+async function step(name, mark, which, live) {
+  const dir = version(name, mark), folder = hashFiles(dir, name);
+  await prepare(dir, name, folder, which, live, { ...QUICK, policy: name === "arbiter" ? POLICY : undefined });
+  return dir;
+}
+
+for (const name of Object.keys(SITES)) {
+  test(`${name}: in every state of a deploy a page gets exactly its own files`, async () => {
+    const today = version(name, "today");
+    let live = today, folders;
+    for (const mark of ["next", "the one after", "", "a fourth"]) {
+      const files = await step(name, mark, "files", site(name, live));
+      assert.deepEqual(await mixes(name, live, files), [], `${mark}: while the files are published`);
+      for (const path of served(files)) { // the first step changes nothing that is live: it only adds the new folder
+        const now = await site(name, files)(path), then = await site(name, live)(path);
+        if (path === "/page-actions.js") assert.equal(now.body.toString(), PAGE_ACTIONS);
+        else if (path === "/agent-manifest.json") assert.deepEqual(JSON.parse(now.body), manifestWithPageActions(then.body));
+        else if (then.status === 404 && path !== "/404.html") assert.match(path, /^\/(ui\/)?v\//, `${path} is new, outside the folder`);
+        else assert.ok(now.body.equals(then.body) && now.policy === then.policy, `${path} changed in the first step`);
+      }
+      const page = await step(name, mark, "page", site(name, files));
+      assert.deepEqual(await mixes(name, files, page), [], `${mark}: while the page is published`);
+      folders = readdirSync(join(page, SITES[name].under, "v"));
+      assert.ok(folders.length <= 2, `${folders.length} versions are kept`);
+      live = page;
+    }
+    assert.equal(folders.length, 2);
+    const again = await step(name, "a fourth", "page", site(name, live)); // the same version once more
+    assert.deepEqual(await mixes(name, live, again), []);
+  });
+
+  test(`${name}: this test notices today's way, and hashed names without the first step`, async () => {
+    const today = version(name, "today"), sheet = name === "arbiter" ? "/ui/page.css" : "/styles.css";
+    assert.ok((await mixes(name, today, version(name, "next"))).includes(`${sheet}: another version's`));
+    const next = version(name, "next"), folder = hashFiles(next, name);
+    assert.ok((await mixes(name, today, next)).includes(`${folder}${sheet.split("/").pop()}: missing`));
+  });
+
+  test(`${name}: the new page can't go out before its files`, async () => {
+    const today = version(name, "today"), files = await step(name, "next", "files", site(name, today));
+    await assert.rejects(step(name, "next", "page", site(name, today)), /Publish the files first/);
+    let k = 0; // still by turns: two answers from the new version, then one from the old
+    const both = (path) => (/\.css$/.test(path) && /\/v\//.test(path) && ++k === 3 ? site(name, today) : site(name, files))(path);
+    await assert.rejects(step(name, "next", "page", both), /Publish the files first/);
+  });
+
+  test(`${name}: built pages name only hashed files, nothing else of theirs is published, and no file is changed`, () => {
+    const dir = version(name), was = version(name), folder = hashFiles(dir, name), { under, own, plain: stays, pages } = SITES[name];
+    assert.match(folder, /^\/(ui\/)?v\/[0-9a-f]{16}\/$/);
+    for (const { file } of pages) for (const path of loads(`/${file}`, readFileSync(join(dir, file), "utf8"))) assert.ok(path.startsWith(folder), `${file}: ${path}`);
+    for (const entry of own) assert.equal(existsSync(join(dir, under, entry)), stays.includes(entry), `${entry} at its old address`);
+    const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
+    for (const p of walk(join(dir, folder))) assert.ok(readFileSync(p).equals(readFileSync(join(was, under, relative(join(dir, folder), p)))), p);
+    const again = version(name), other = version(name, "x");
+    assert.equal(hashFiles(again, name), folder);
+    assert.notEqual(hashFiles(other, name), folder);
+  });
+}
+
+for (const name of ["oja", "tundolari"]) test(`${name}: no policy gets wider; the sandbox worker keeps its own at both addresses, for each kept version`, async () => {
+  const before_ = parseHeaders(readFileSync(join(plain[name], "_headers"), "utf8")), worker = "runtime/sandbox-worker.js", dir = version(name), folder = hashFiles(dir, name);
+  const rules = parseHeaders(readFileSync(join(dir, "_headers"), "utf8"));
+  assert.deepEqual(rules[folder + worker], before_[`/${worker}`]);
+  delete rules[folder + worker];
+  assert.deepEqual(rules, before_);
+  const live = await step(name, "one", "files", site(name, version(name, "today"))), one = await step(name, "one", "page", site(name, live));
+  const next = await step(name, "two", "files", site(name, one)), last = parseHeaders(readFileSync(join(next, "_headers"), "utf8"));
+  const at = Object.keys(last).filter((r) => r.endsWith(worker));
+  assert.equal(at.length, 3); // the fixed address, the live page's folder and the new one
+  for (const rule of at) assert.deepEqual(last[rule], before_[`/${worker}`], rule);
+});
+
+test("the assistant's actions are always the page's own, whichever version's manifest it gets", async () => {
+  for (const name of ["oja", "tundolari"]) {
+    const today = version(name, "today"), files = await step(name, "next", "files", site(name, today)), page = await step(name, "next", "page", site(name, files));
+    const last = await step(name, "the one after", "files", site(name, page)), after_ = await step(name, "the one after", "page", site(name, last));
+    for (const dir of [files, page, last, after_]) {
+      assert.equal(JSON.parse(readFileSync(join(dir, "agent-manifest.json"), "utf8")).actions.module, "./page-actions.js");
+      assert.equal(readFileSync(join(dir, "page-actions.js"), "utf8"), PAGE_ACTIONS, "it must be the same in every version: its address has no hash");
+    }
+    // The manifest today names ./site-actions.js. It is still there for the page of today, which page-actions.js sends to it.
+    assert.ok(readFileSync(join(page, "site-actions.js")).equals(readFileSync(join(today, "site-actions.js"))));
+    for (const [dir, want] of [[files, "/site-actions.js"], [page, null]]) {
+      const src = readFileSync(join(dir, "index.html"), "utf8").match(/<script type="module" src="([^"]*site\.js)">/)[1], at = new URL("site-actions.js", new URL(src, "http://site.invalid/")).pathname;
+      if (want) assert.equal(at, want); else assert.match(at, /^\/v\/[0-9a-f]{16}\/site-actions\.js$/);
+      assert.ok(existsSync(join(dir, at)), at);
+    }
+  }
+});
+
+test("Oja's shared actions load their scripts from the folder; the bridge page itself isn't changed", () => {
+  const dir = version("oja"), folder = hashFiles(dir, "oja"), code = readFileSync(join(dir, "bridge/bridge-actions.js"), "utf8");
+  const used = loads("/bridge/bridge-actions.js", code);
+  assert.equal(used.length, 3);
+  for (const path of used) assert.ok(path.startsWith(`${folder}js/`) && existsSync(join(dir, path)), path);
+  assert.ok(readFileSync(join(dir, "bridge/action-bridge.html")).equals(readFileSync(join(REPO, "sites/oja/bridge/action-bridge.html"))));
+  assert.deepEqual(loads("/bridge/action-bridge.html", readFileSync(join(dir, "bridge/action-bridge.html"), "utf8")), ["/runtime/action-bridge.js"]);
+});
+
+test("after a deploy, check-headers asks for every kept version's files, and for no page while there is none", async () => {
+  const wanted = { oja: "styles.css", tundolari: "assistant.css", arbiter: "page.js" };
+  for (const [name, file] of Object.entries(wanted)) {
+    const { under } = SITES[name], one = await step(name, "one", "files", site(name, join(work, "nothing"))), page = await step(name, "one", "page", site(name, one));
+    const { paths } = sitePaths(name, await step(name, "two", "files", site(name, page)));
+    const asked = paths.filter((p) => p.endsWith(`/${file}`));
+    assert.equal(asked.length, 2);
+    for (const p of asked) assert.match(p, new RegExp(`^/${under}v/[0-9a-f]{16}/${file}$`));
+    assert.deepEqual(sitePaths(name).paths.includes(`/${under}${file}`), true, "an unbuilt site as before");
+  }
+  const none = await step("arbiter", "one", "files", site("arbiter", join(work, "nothing")));
+  assert.equal(sitePaths("arbiter", none).page.none, true);
+});
+
+test("a file without a hash that differs from the live one stops the deploy", async () => {
+  const today = version("oja", "today");
+  appendFileSync(join(today, "runtime/index.js"), "// another runtime\n");
+  await assert.rejects(step("oja", "next", "files", site("oja", today)), /\/runtime\/index\.js differs from the live one/);
+});
+
+test("a site without a page yet: the files go first, alone, then the page", async () => {
+  for (const name of Object.keys(SITES)) {
+    const empty = join(work, `${name}-empty`), files = await step(name, "first", "files", site(name, empty));
+    for (const { file } of SITES[name].pages) assert.ok(!existsSync(join(files, file)), `${file} is published before its files are everywhere`);
+    const page = await step(name, "first", "page", site(name, files));
+    assert.deepEqual(await mixes(name, files, page), []);
+  }
+});
+
+test("a changed policy of the arbiter's page isn't given to the page that is live", async () => {
+  const dir = version("arbiter", "next"), folder = hashFiles(dir, "arbiter");
+  await assert.rejects(prepare(dir, "arbiter", folder, "files", site("arbiter", version("arbiter", "today")), { ...QUICK, policy: "default-src 'none'" }), /policy changed/);
+});
+
+test("a site that can't be read is an error, never a site without a page; one failed read is tried again", async () => {
+  let calls = 0;
+  const server = createServer((req, res) => (++calls === 1 ? req.socket.destroy() : res.writeHead(200, { "content-type": "text/html" }).end("<html>"))).listen(0, "127.0.0.1");
+  await new Promise((r) => server.once("listening", r));
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  assert.equal((await readLive(origin, "/", { wait: 1 })).status, 200);
+  assert.equal(calls, 2);
+  server.close();
+  await assert.rejects(readLive(origin, "/", { tries: 2, wait: 1 }), /can't be read/);
+  await assert.rejects(livePages("oja", async () => ({ status: 503, type: "text/html", policy: "", body: Buffer.from("<html>") })), /answered 503/);
+});

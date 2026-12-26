@@ -20,7 +20,7 @@
 //       them retired; then scripts/check-headers.mjs and arbiter/test/page_check.py. PAGE_CONTROLS=1 breaks
 //       the page instead; PAGE_REHEARSE=1 also tries the read-only check for a deployed arbiter. Needs neither Oja nor AGENTIC_WEB.
 //   node arbiter/scripts/worker-harness.mjs --port 8787 oja
-//       oja (design overhaul): sites/oja on :8080 with its own _headers (design/tests/compress-proxy.mjs) and the
+//       oja (design overhaul): sites/oja, its files at hashed addresses as in a deploy, on :8080 with its own _headers (design/tests/compress-proxy.mjs) and the
 //       scripted LLM on :8799; sites/oja/tests/design_check.py in every browser at once, then the slow-network check.
 //       PAGE_CONTROLS=1 breaks the site instead. Needs no AGENTIC_WEB.
 //   node arbiter/scripts/worker-harness.mjs --port 8787 tundolari
@@ -29,11 +29,12 @@
 // Exits non-zero if any step fails. Every step runs even if an earlier one failed,
 // except that e2e and concurrency need seed.
 import { spawn, spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createServer } from "node:net";
 import { fileURLToPath } from "node:url";
+import { hashFiles } from "../../scripts/hashed.mjs";
 
 const arbiterDir = fileURLToPath(new URL("..", import.meta.url));
 const wrangler = join(arbiterDir, "..", "node_modules", ".bin", "wrangler");
@@ -58,6 +59,9 @@ const envFile = join(state, "harness.env");
 // The page check needs a published key set with a retired key: throwaway keys, only in this temp file.
 const fixtures = want.includes("page") ? await (await import("../test/page-fixtures.mjs")).pageFixtures() : null;
 writeFileSync(envFile, `ADMIN_TOKEN=${ADMIN}\nBUYER_SALT=harness\nDEV=1\n${Object.entries(fixtures?.env ?? {}).map(([k, v]) => `${k}='${v}'\n`).join("")}`, { mode: 0o600 });
+// The page step serves the page as a deploy publishes it, its files at hashed addresses.
+const publicDir = join(state, "public");
+if (want.includes("page")) { cpSync(join(arbiterDir, "public"), publicDir, { recursive: true }); hashFiles(publicDir, "arbiter"); }
 const port = fixedPort || await freePort();
 const base = `http://127.0.0.1:${port}`;
 
@@ -65,7 +69,7 @@ const base = `http://127.0.0.1:${port}`;
 const schema = spawnSync(wrangler, ["d1", "migrations", "apply", "open-arbiter", "--local", "--persist-to", state], { cwd: arbiterDir, encoding: "utf8", env: { ...process.env, CI: "1" } });
 if (schema.status !== 0) { console.error(schema.stdout, schema.stderr); process.exit(2); }
 
-const server = spawn(wrangler, ["dev", "--local", "--port", String(port), "--ip", "127.0.0.1", "--persist-to", state,
+const server = spawn(wrangler, ["dev", "--local", "--port", String(port), "--ip", "127.0.0.1", "--persist-to", state, ...(want.includes("page") ? ["--assets", publicDir] : []),
   "--env-file", envFile, "--var", `ADMIN_TOKEN:${ADMIN}`, "--var", "BUYER_SALT:harness", "--var", "DEV:1",
   "--show-interactive-dev-session=false", "--log-level", "warn"], { cwd: arbiterDir, detached: true, stdio: ["ignore", "pipe", "pipe"] });
 let serverLog = "";
@@ -116,6 +120,15 @@ if (want.includes("page")) results.page = results.seed && await page();
 if (want.includes("oja")) results.oja = results.seed && await site("oja", "http://127.0.0.1:8080");
 if (want.includes("tundolari")) results.tundolari = results.seed && await site("tundolari", "http://localhost:8081", ["oja", 8080]);
 
+/** A copy of a site as a deploy publishes it: its files at hashed addresses, still with the local addresses. */
+function built(name) {
+  const from = join(arbiterDir, "../sites", name), to = join(state, `site-${name}`);
+  if (existsSync(to)) return to;
+  cpSync(from, to, { recursive: true, filter: (path) => !/[\\/](tests|\.wrangler)([\\/]|$)/.test(path.slice(from.length)) });
+  hashFiles(to, name);
+  return to;
+}
+
 /** A site's design check in every browser at once, then a first visit on a slow network. partner: the site it asks. */
 async function site(name, url, partner) {
   console.log(`\n=== ${name} ===`);
@@ -123,7 +136,7 @@ async function site(name, url, partner) {
   const sites = [[name, Number(new URL(url).port)], ...(partner ? [partner] : [])];
   const kids = [
     spawn(process.execPath, [join(repo, "sites/oja/tests/fake-llm.mjs"), "8799"], { stdio: ["ignore", "ignore", "inherit"], detached: true }),
-    ...sites.map(([s, port]) => spawn(process.execPath, [join(repo, "design/tests/compress-proxy.mjs"), join(repo, "sites", s), String(port), "--headers", join(repo, "sites", s, "_headers"), "--connect", llm], { stdio: ["ignore", "ignore", "inherit"], detached: true })),
+    ...sites.map(([s, port]) => [built(s), port]).map(([folder, port]) => spawn(process.execPath, [join(repo, "design/tests/compress-proxy.mjs"), folder, String(port), "--headers", join(folder, "_headers"), "--connect", llm], { stdio: ["ignore", "ignore", "inherit"], detached: true })),
   ];
   helpers.push(...kids);
   try {
@@ -152,7 +165,7 @@ async function page() {
   const env = { ...process.env, ARBITER_URL: base, PAGE_FIXTURES: file, PAGE_DEAL: deal };
   const browsers = (process.env.BROWSERS || "chromium firefox webkit").split(" ");
   const each = (vars) => Promise.all(browsers.map((b) => python([check, ...(out ? [out] : [])], { ...vars, BROWSERS: b })));
-  if (spawnSync(process.execPath, [join(repo, "scripts/check-headers.mjs"), base, join(arbiterDir, "public/_headers"), "--site", "arbiter"], { stdio: "inherit" }).status !== 0) return false;
+  if (spawnSync(process.execPath, [join(repo, "scripts/check-headers.mjs"), base, join(publicDir, "_headers"), "--site", "arbiter"], { stdio: "inherit" }).status !== 0) return false;
   if (spawnSync("python3", [check], { stdio: "inherit", env: { ...env, PAGE_SETUP: "1" } }).status !== 0) return false;
   let good = (await each(env)).every(Boolean);
   // A first visit on a slow phone network, against the size budget (docs/rpi/design-overhaul/plan.md §6).
@@ -177,17 +190,17 @@ function python(args, env) {
 
 /** Site on :8080 and the scripted LLM on :8799, then browser_check.py. Both are stopped afterwards. */
 async function browser() {
-  return withSites("browser", [["sites/oja", 8080]], "sites/oja/tests/browser_check.py", {});
+  return withSites("browser", [["oja", 8080]], "sites/oja/tests/browser_check.py");
 }
 
 /** Oja on :8080 (logging its requests), the storefront on :8081 and the scripted LLM, then cross_site_check.py. */
 async function crosssite(name = "crosssite", check = "sites/tundolari/tests/cross_site_check.py") {
   const log = join(state, "oja-requests.jsonl");
-  return withSites(name, [["sites/oja", 8080, log], ["sites/tundolari", 8081]], check, { OJA_LOG: log });
+  return withSites(name, [["oja", 8080, log], ["tundolari", 8081]], check, { OJA_LOG: log, SHOP_DIST: built("tundolari") });
 }
 
 /** Start the scripted LLM and each site with the skill's serve_site.mjs, run one Python check, stop them all. */
-async function withSites(name, sites, check, env) {
+async function withSites(name, sites, check, env = {}) {
   console.log(`\n=== ${name} ===`);
   const repo = join(arbiterDir, "..");
   const aw = process.env.AGENTIC_WEB;
@@ -195,7 +208,7 @@ async function withSites(name, sites, check, env) {
   const serve = join(aw, "skills/agentify-website/scripts/serve_site.mjs");
   const kids = [
     spawn(process.execPath, [join(repo, "sites/oja/tests/fake-llm.mjs"), "8799"], { stdio: "inherit", detached: true }),
-    ...sites.map(([dir, port, log]) => spawn(process.execPath, [serve, join(repo, dir), "--host", "127.0.0.1", "--port", String(port), ...(log ? ["--log", log] : [])], { stdio: "inherit", detached: true })),
+    ...sites.map(([s, port, log]) => spawn(process.execPath, [serve, built(s), "--host", "127.0.0.1", "--port", String(port), ...(log ? ["--log", log] : [])], { stdio: "inherit", detached: true })),
   ];
   helpers.push(...kids);
   try {
@@ -203,7 +216,7 @@ async function withSites(name, sites, check, env) {
       if (!await answers(url)) { console.error(`${name}: ${url} did not start`); return false; }
     }
     const out = process.env.BROWSER_OUT; // screenshots only when asked for; CI asks for none
-    const r = spawnSync("python3", [join(repo, check), ...(out ? [out] : [])], { stdio: "inherit", env: { ...process.env, ...env } });
+    const r = spawnSync("python3", [join(repo, check), ...(out ? [out] : [])], { stdio: "inherit", env: { ...process.env, OJA_DIST: built("oja"), ...env } });
     if (out) console.log(`${name}: screenshots in ${out}`);
     return r.status === 0;
   } finally {

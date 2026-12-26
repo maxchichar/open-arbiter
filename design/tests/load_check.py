@@ -18,6 +18,7 @@ import sys
 import time
 import urllib.request
 from playwright.sync_api import sync_playwright, expect
+import page_checks as design
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HERE, "../..")
@@ -43,7 +44,7 @@ PAINT = """window.__lcp = 0; new PerformanceObserver((l) => { for (const e of l.
 def kind(url, base):
     if not url.startswith(base + "/"):
         return "data"
-    path = url[len(base):].split("?")[0]
+    path = design.plain(url[len(base):].split("?")[0])
     if path.startswith("/runtime/"):
         return "runtime"
     return "data" if path.startswith(("/v1/", "/.well-known/", "/health")) else "own"

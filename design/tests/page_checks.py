@@ -216,6 +216,11 @@ def within_view(page, locator, where):
     assert box["x"] >= 0 and box["y"] >= 0 and box["x"] + box["width"] <= view["width"] and box["y"] + box["height"] <= view["height"], f"{where}: {box} doesn't fit {view}"
 
 
+def plain(url):
+    """An address without the hash of a built page: /v/<hash>/js/app.js is /js/app.js (scripts/hashed.mjs)."""
+    return re.sub(r"/v/[0-9a-f]{16}/", "/", url)
+
+
 def change(base, path, *edits, csp=True, policy=None):
     """Breaks one served file on purpose, for a control. Fails as stale if the text to replace is no longer there."""
     def alter(page):
@@ -232,7 +237,7 @@ def change(base, path, *edits, csp=True, policy=None):
                 assert policy[0] in headers.get("content-security-policy", ""), f"control is stale: {policy[0]!r}"
                 headers["content-security-policy"] = headers["content-security-policy"].replace(*policy)
             route.fulfill(status=got.status, headers=headers, body=text)
-        page.route(base + path, go)
+        page.route(lambda url: plain(url) == base + path, go)
     return alter
 
 
