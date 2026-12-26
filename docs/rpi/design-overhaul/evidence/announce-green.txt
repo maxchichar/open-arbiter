@@ -1,29 +1,71 @@
-harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-6hGIj7
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-wPBEHw
 
 === seed ===
 floors: committed fixtures (local or staging)
-Tundolari Foodstuff: ven_Tj0O4BLdNhyZ73N5 created (3 sealed listings)
-Okapemi Provisions: ven_bwAPAv6iuyHXpbx8 created (4 sealed listings)
-Zuvaleko Grains: ven_76VqO9Ek8sxYJT7x created (3 sealed listings)
+Tundolari Foodstuff: ven_eKdDXACZ9L-w63oP created (3 sealed listings)
+Okapemi Provisions: ven_8xPz_i1oQL1X7MJ5 created (4 sealed listings)
+Zuvaleko Grains: ven_IoQDUxShdSCE-5Nn created (3 sealed listings)
 seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
 
 === seed again: nothing changes ===
 floors: committed fixtures (local or staging)
-Tundolari Foodstuff: ven_Tj0O4BLdNhyZ73N5 unchanged (3 sealed listings)
-Okapemi Provisions: ven_bwAPAv6iuyHXpbx8 unchanged (4 sealed listings)
-Zuvaleko Grains: ven_76VqO9Ek8sxYJT7x unchanged (3 sealed listings)
+Tundolari Foodstuff: ven_eKdDXACZ9L-w63oP unchanged (3 sealed listings)
+Okapemi Provisions: ven_8xPz_i1oQL1X7MJ5 unchanged (4 sealed listings)
+Zuvaleko Grains: ven_IoQDUxShdSCE-5Nn unchanged (3 sealed listings)
 seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
 
 === oja ===
-  ok   chromium: announces only news (2.0 s)
-OJA DESIGN CHECK OK, chromium: 1 of 1
-  ok   webkit: announces only news (3.0 s)
-OJA DESIGN CHECK OK, webkit: 1 of 1
-  ok   firefox: announces only news (3.9 s)
-OJA DESIGN CHECK OK, firefox: 1 of 1
-  FAIL 3G: oja /: 95.2 of 95 KB own files, 129.1 KB chat runtime, 0.7 KB data, 54 requests; main content 0.90 s, usable 1.73 s, assistant ready 4.67 s: 95.2 KB of own files, over the budget of 95 KB
-  ok   3G: oja /vendor.html: 63.4 of 70 KB own files, 0.3 KB data, 8 requests; main content 0.81 s, usable 1.68 s
-LOAD CHECK FAILED
+  ok   chromium: market page (4.5 s)
+  ok   chromium: deal in light (2.4 s)
+  ok   chromium: deal in dark on a phone (2.3 s)
+  ok   chromium: chat in light on a phone (3.3 s)
+  ok   chromium: chat in dark (2.4 s)
+  ok   chromium: seller page (2.2 s)
+  ok   chromium: keyboard walk (3.7 s)
+  ok   chromium: confirm by keyboard (0.6 s)
+  ok   chromium: fonts and banner (0.9 s)
+  ok   chromium: arbiter badge (0.7 s)
+  ok   chromium: price counts once (4.3 s)
+  ok   chromium: price without the counter (6.6 s)
+  ok   chromium: announces only news (1.8 s)
+  ok   chromium: reduced motion (0.6 s)
+  ok   chromium: narrow and zoomed (1.7 s)
+OJA DESIGN CHECK OK, chromium: 15 of 15
+  ok   webkit: market page (7.5 s)
+  ok   webkit: deal in light (3.1 s)
+  ok   webkit: deal in dark on a phone (3.0 s)
+  ok   webkit: chat in light on a phone (4.0 s)
+  ok   webkit: chat in dark (3.1 s)
+  ok   webkit: seller page (3.4 s)
+  ok   webkit: keyboard walk (5.4 s)
+  ok   webkit: confirm by keyboard (1.5 s)
+  ok   webkit: fonts and banner (2.7 s)
+  ok   webkit: arbiter badge (2.1 s)
+  ok   webkit: price counts once (5.1 s)
+  ok   webkit: price without the counter (5.8 s)
+  ok   webkit: announces only news (2.6 s)
+  ok   webkit: reduced motion (1.6 s)
+  ok   webkit: narrow and zoomed (3.7 s)
+OJA DESIGN CHECK OK, webkit: 15 of 15
+  ok   firefox: market page (8.0 s)
+  ok   firefox: deal in light (3.4 s)
+  ok   firefox: deal in dark on a phone (3.6 s)
+  ok   firefox: chat in light on a phone (4.3 s)
+  ok   firefox: chat in dark (3.8 s)
+  ok   firefox: seller page (3.8 s)
+  ok   firefox: keyboard walk (5.8 s)
+  ok   firefox: confirm by keyboard (1.4 s)
+  ok   firefox: fonts and banner (3.1 s)
+  ok   firefox: arbiter badge (2.7 s)
+  ok   firefox: price counts once (4.5 s)
+  ok   firefox: price without the counter (7.0 s)
+  ok   firefox: announces only news (2.4 s)
+  ok   firefox: reduced motion (1.0 s)
+  ok   firefox: narrow and zoomed (3.3 s)
+OJA DESIGN CHECK OK, firefox: 15 of 15
+  ok   3G: oja /: 85.4 of 95 KB own files, 129.1 KB chat runtime, 0.7 KB data, 54 requests; main content 0.88 s, usable 1.72 s, assistant ready 4.66 s
+  ok   3G: oja /vendor.html: 53.5 of 70 KB own files, 0.3 KB data, 8 requests; main content 0.78 s, usable 1.69 s
+LOAD CHECK OK
 
-harness results: {"seed":true,"oja":false}
-exit: 1
+harness results: {"seed":true,"oja":true}
+exit: 0
