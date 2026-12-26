@@ -152,6 +152,11 @@ jobs:
         run: |
           PAGE_REHEARSE=1 node arbiter/scripts/worker-harness.mjs --port 8787 page
           PAGE_CONTROLS=1 node arbiter/scripts/worker-harness.mjs --port 8787 page
+      - name: the quickstart's page for another site, as a reader would make it, and that each check can fail
+        if: matrix.site == 'arbiter'
+        run: |
+          node arbiter/scripts/worker-harness.mjs --port 8787 quickstart
+          PAGE_CONTROLS=1 node arbiter/scripts/worker-harness.mjs --port 8787 quickstart
       # Design overhaul: a whole deal, the chat and the seller page in light and dark, on a wide screen and a phone.
       - name: Oja's pages (a deal, the chat, the seller page, accessibility, slow network), and that each check can fail
         if: matrix.site == 'oja'

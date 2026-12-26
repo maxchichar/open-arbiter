@@ -1,0 +1,45 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-XJ5nOg
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_Z3V8ay9q4fA1z7E8 created (3 sealed listings)
+Okapemi Provisions: ven_NrX8JiW6HRTQ1vV_ created (4 sealed listings)
+Zuvaleko Grains: ven_pDlLKZNJUJSIl-Rr created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_Z3V8ay9q4fA1z7E8 unchanged (3 sealed listings)
+Okapemi Provisions: ven_NrX8JiW6HRTQ1vV_ unchanged (4 sealed listings)
+Zuvaleko Grains: ven_pDlLKZNJUJSIl-Rr unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== quickstart ===
+  NOTICED  chromium: the policy without the arbiter's address: Locator expected to have text 're.compile('offers 1 for NGN [\\d,.]+\\.$')'
+  NOTICED  chromium: it buys by itself: something was bought before the person clicked
+  NOTICED  chromium: the button stays after a click: one click bought 2 times
+  NOTICED  chromium: the button names another price: Locator expected to have text 'Buy 4 for NGN 339,200'
+  NOTICED  chromium: a page that doesn't say its language: an offer: ['html-has-lang: html']
+  NOTICED  chromium: the old offer stays: Locator expected to have count '0'
+  NOTICED  chromium: a lost answer called a failure: Locator expected to have text 're.compile('may have bought it')'
+  NOTICED  chromium: refusals not said: Locator expected to have text 're.compile('already negotiated', re.IGNORECASE)'
+  NOTICED  firefox: the policy without the arbiter's address: Locator expected to have text 're.compile('offers 10 for NGN [\\d,.]+\\.$')'
+  NOTICED  firefox: it buys by itself: something was bought before the person clicked
+  NOTICED  firefox: the button stays after a click: one click bought 2 times
+  NOTICED  firefox: the button names another price: Locator expected to have text 'Buy 13 for NGN 1,102,400'
+  NOTICED  firefox: a page that doesn't say its language: an offer: ['html-has-lang: html']
+  NOTICED  firefox: the old offer stays: Locator expected to have count '0'
+  NOTICED  firefox: a lost answer called a failure: Locator expected to have text 're.compile('may have bought it')'
+  NOTICED  firefox: refusals not said: Locator expected to have text 're.compile('already negotiated', re.IGNORECASE)'
+  NOTICED  webkit: the policy without the arbiter's address: Locator expected to have text 're.compile('offers 19 for NGN [\\d,.]+\\.$')'
+  NOTICED  webkit: it buys by itself: something was bought before the person clicked
+  NOTICED  webkit: the button stays after a click: one click bought 2 times
+  NOTICED  webkit: the button names another price: Locator expected to have text 'Buy 22 for NGN 1,865,600'
+  NOTICED  webkit: a page that doesn't say its language: an offer: ['html-has-lang: html']
+  NOTICED  webkit: the old offer stays: Locator expected to have count '0'
+  NOTICED  webkit: a lost answer called a failure: Locator expected to have text 're.compile('may have bought it')'
+  NOTICED  webkit: refusals not said: Locator expected to have text 're.compile('already negotiated', re.IGNORECASE)'
+QUICKSTART PAGE CONTROLS OK, chromium firefox webkit: 24 of 24
+
+harness results: {"seed":true,"quickstart":true}
+exit: 0

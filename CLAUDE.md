@@ -70,7 +70,7 @@ Publishing Oja: `sites/oja/` is the local-dev site (loopback arbiter, no pins). 
 
 The arbiter's public page (ADR 0008): static files in `arbiter/public/ui/`, shown at the root to browsers only (`src/page.js`); programs get the same JSON there as before. It is read-only and uses four public addresses with `GET`. Its CSP is stricter than Oja's (`trusted-types 'none'`, no inline style; `font-src 'self'` for its own fonts) and lives twice, in `arbiter/public/_headers` and `PAGE_HEADERS`; `page.test.mjs` keeps them equal. `page.css`, `fonts/` and the SVGs in `ui/` are built by `npm run design`: edit `design/`, not them. The checks that every page shares are in `design/tests/page_checks.py` (axe in light and dark, keyboard walk, reduced motion, zoom, fonts, banner); `load_check.py` loads a page on an emulated 3G network against its size budget. CI runs them in Chromium, Firefox and WebKit (job `pages`, one run per site); a deliberate breakage counts only if the check fails for the reason it names. After a deploy: `check-headers.mjs <arbiter url> arbiter/public/_headers --site arbiter`. The page's bound and example come from ADR 0001 and are checked against `mechanism.js`.
 
-`docs/quickstart.md` is run by `arbiter/test/quickstart.test.mjs`: each of its code blocks has a name, and a changed or new block needs its test.
+`docs/quickstart.md` is run by `arbiter/test/quickstart.test.mjs`: each of its code blocks has a name, and a changed or new block needs its test. Its page for another site (section 4) is opened in Chromium, Firefox and WebKit by `node arbiter/scripts/worker-harness.mjs --port 8787 quickstart` (`arbiter/test/quickstart_check.py`; `PAGE_CONTROLS` and `PAGE_ONLY` work here too).
 
 ## Invariants: never break these
 

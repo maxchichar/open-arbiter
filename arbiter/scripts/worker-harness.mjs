@@ -25,6 +25,9 @@
 //       PAGE_CONTROLS=1 breaks the site instead. Needs no AGENTIC_WEB.
 //   node arbiter/scripts/worker-harness.mjs --port 8787 tundolari
 //       tundolari: the same for the storefront, on http://localhost:8081, with Oja on :8080 for it to ask.
+//   node arbiter/scripts/worker-harness.mjs --port 8787 quickstart
+//       quickstart (Sprint 3): the page of docs/quickstart.md section 4, served as the document says, in three browsers
+//       (arbiter/test/quickstart_check.py). PAGE_CONTROLS=1 breaks the page instead. Needs no AGENTIC_WEB.
 // Run one harness at a time: of two started together from this folder, one never answers (seen 2026-12-25).
 // Exits non-zero if any step fails. Every step runs even if an earlier one failed,
 // except that e2e and concurrency need seed.
@@ -45,7 +48,7 @@ const portArg = args.indexOf("--port");
 const fixedPort = portArg >= 0 ? Number(args[portArg + 1]) : 0;
 if (portArg >= 0 && !(Number.isInteger(fixedPort) && fixedPort > 0)) { console.error("--port needs a port number"); process.exit(2); }
 const steps = args.filter((a, i) => !a.startsWith("--") && !(portArg >= 0 && i === portArg + 1));
-const unknown = steps.filter((s) => !["seed", "e2e", "concurrency", "browser", "crosssite", "interop", "page", "oja", "tundolari"].includes(s));
+const unknown = steps.filter((s) => !["seed", "e2e", "concurrency", "browser", "crosssite", "interop", "page", "oja", "tundolari", "quickstart"].includes(s));
 if (unknown.length) { console.error(`unknown step(s): ${unknown.join(" ")}`); process.exit(2); }
 const want = steps.length ? steps : ["seed", "e2e", "concurrency"];
 
@@ -71,6 +74,7 @@ if (schema.status !== 0) { console.error(schema.stdout, schema.stderr); process.
 
 const server = spawn(wrangler, ["dev", "--local", "--port", String(port), "--ip", "127.0.0.1", "--persist-to", state, ...(want.includes("page") ? ["--assets", publicDir] : []),
   "--env-file", envFile, "--var", `ADMIN_TOKEN:${ADMIN}`, "--var", "BUYER_SALT:harness", "--var", "DEV:1",
+  ...(want.includes("quickstart") ? ["--var", "MANDATES_PER_ITEM_PER_DAY:200"] : []), // one address asks for every browser
   "--show-interactive-dev-session=false", "--log-level", "warn"], { cwd: arbiterDir, detached: true, stdio: ["ignore", "pipe", "pipe"] });
 let serverLog = "";
 server.stdout.on("data", (d) => { serverLog += d; });
@@ -117,6 +121,10 @@ if (want.includes("crosssite")) results.crosssite = results.seed && await crosss
 if (want.includes("interop")) results.interop = results.seed && await crosssite("interop", "sites/tundolari/tests/interop_check.py");
 
 if (want.includes("page")) results.page = results.seed && await page();
+if (want.includes("quickstart")) {
+  console.log("\n=== quickstart ===");
+  results.quickstart = results.seed && await python([join(arbiterDir, "test/quickstart_check.py"), ...(process.env.BROWSER_OUT ? [process.env.BROWSER_OUT] : [])], { ...process.env, SEED_KEYS: join(state, "seed-keys.json") });
+}
 if (want.includes("oja")) results.oja = results.seed && await site("oja", "http://127.0.0.1:8080");
 if (want.includes("tundolari")) results.tundolari = results.seed && await site("tundolari", "http://localhost:8081", ["oja", 8080]);
 

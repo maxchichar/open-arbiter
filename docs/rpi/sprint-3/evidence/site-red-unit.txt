@@ -1,0 +1,409 @@
+{
+  ts: '2026-12-26T10:31:10.858Z',
+  level: 'info',
+  request_id: '64c7c5ca80486d677d6cc352ebf8ca48',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 10
+}
+{
+  ts: '2026-12-26T10:31:10.878Z',
+  level: 'info',
+  request_id: '2d335ba01e1ec1a9bd7f398406bce752',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-26T10:31:10.886Z',
+  level: 'info',
+  request_id: 'f4b4465db8650cae64c393bd67b2aa4f',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-26T10:31:10.893Z',
+  level: 'info',
+  request_id: '1ad3dbba9c06835cf1be1feeeb7f106c',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-26T10:31:10.898Z',
+  level: 'info',
+  request_id: '5d51505480d5a84f8f985d8a06c28043',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-26T10:31:10.905Z',
+  level: 'info',
+  request_id: 'a6f4d6311ad208deb0a239a6cfe0d955',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-26T10:31:10.909Z',
+  level: 'info',
+  request_id: '1e84878f525e487eb0e3ab4c11fb5d6e',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-26T10:31:10.915Z',
+  level: 'info',
+  request_id: '772f822b881ce5c27ed11efafc11ad68',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-26T10:31:10.920Z',
+  level: 'info',
+  request_id: 'fda4cd9e55f374ac4b37db4ee2489ebc',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-26T10:31:10.926Z',
+  level: 'info',
+  request_id: '09c4d5edb40228c5ea97b564d368a3db',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-26T10:31:10.932Z',
+  level: 'info',
+  request_id: '2e1183c44ce5310486c773e2afaaf40f',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-26T10:31:10.937Z',
+  level: 'info',
+  request_id: '731c5d77581e9c75b43c9d9776392ef2',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-26T10:31:10.941Z',
+  level: 'info',
+  request_id: 'c054ac44417081f06ccd7e802de83418',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-26T10:31:10.946Z',
+  level: 'info',
+  request_id: 'a69cf22d4c34a22ff74673c38ab7d0fe',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-26T10:31:10.950Z',
+  level: 'info',
+  request_id: '5fd132caf0b0a9805af604514d004cf1',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-26T10:31:10.954Z',
+  level: 'info',
+  request_id: '1da095e4aa5bfd65bf30377ddd7deb5c',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+✖ every block that a reader would run is named here, so none is skipped (269.456278ms)
+{
+  ts: '2026-12-26T10:31:11.106Z',
+  level: 'info',
+  request_id: 'a8beb93f297cc7a8c4791d15155913d8',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-26T10:31:11.126Z',
+  level: 'info',
+  request_id: 'de4b1f248651e2d0f6f55688267474b4',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 4
+}
+{
+  ts: '2026-12-26T10:31:11.141Z',
+  level: 'info',
+  request_id: '002c54e5c0e9b72cd50e8d0a21ac5eeb',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/offers/:id/accept',
+  status: 200,
+  code: null,
+  duration_ms: 9
+}
+{
+  ts: '2026-12-26T10:31:11.149Z',
+  level: 'info',
+  request_id: '2d228e1e744cdd25b228345de31ded28',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/.well-known/jwks.json',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-26T10:31:11.372Z',
+  level: 'info',
+  request_id: '909f580c863de0f32dda2869470006eb',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 409,
+  code: 'identical_terms',
+  duration_ms: 3
+}
+✔ the JavaScript way: negotiate, accept, verify; and the same terms again are refused with a reason (414.271215ms)
+{
+  ts: '2026-12-26T10:31:11.414Z',
+  level: 'info',
+  request_id: '774982c7980236033346f047c785c281',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-26T10:31:11.436Z',
+  level: 'info',
+  request_id: '104c8d7d2edb09f2bd975a8812b254c9',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-26T10:31:11.458Z',
+  level: 'info',
+  request_id: 'c974f89de6ce8f3b7a81738ed5ba03f9',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 4
+}
+{
+  ts: '2026-12-26T10:31:11.479Z',
+  level: 'info',
+  request_id: '1b2169ab15b80fd54837908f3148000c',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/offers/:id/accept',
+  status: 200,
+  code: null,
+  duration_ms: 4
+}
+✔ the HTTP way: catalogue, mandate, resolve, accept, step by step (87.160194ms)
+{
+  ts: '2026-12-26T10:31:11.505Z',
+  level: 'info',
+  request_id: '305e79dcba5fbf1175b6538aecd75724',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/mcp',
+  status: 200,
+  code: null,
+  duration_ms: 6,
+  mcp: [ { code: null, method: 'tools/call', tool: 'negotiate' } ]
+}
+✔ the MCP way: the settings name real tools without accept_offer, and the call works (26.130072ms)
+{
+  ts: '2026-12-26T10:31:11.525Z',
+  level: 'info',
+  request_id: 'ecb2a1d392652c9ecacb67ff8a0b7df2',
+  env: 'local',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/.well-known/jwks.json',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ the receipt: pin the keys once, then check offline (104.052073ms)
+✖ the page for another site: a policy that allows the arbiter only, text never as HTML, and one place that buys (0.844806ms)
+✖ the actions for an agentic site: the real runtime takes them, asks first, and never shows the buyer's secret (1.03212ms)
+✔ the start command is one that the harness really has, and deals are made on a local arbiter only (0.681337ms)
+✔ every error code that the document names exists, and so does every file it links to (1.042249ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 6
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1082.634974
+
+✖ failing tests:
+
+test at arbiter/test/quickstart.test.mjs:55:1
+✖ every block that a reader would run is named here, so none is skipped (269.456278ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      'shell start',
+      'js deal.mjs',
+      'shell run-deal',
+      'shell catalog',
+  ...
+      'shell offline',
+  -   'html index.html',
+  -   'js shop.js',
+  -   'shell serve',
+  -   'js site-actions.js'
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/704402349642/scratchpad/wts/arbiter/test/quickstart.test.mjs:57:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'shell start', 'js deal.mjs', 'shell run-deal', 'shell catalog', 'shell mandate', 'shell resolve', 'shell accept', 'json mcp', 'shell mcp-negotiate', 'shell pin', 'shell offline' ],
+    expected: [ 'shell start', 'js deal.mjs', 'shell run-deal', 'shell catalog', 'shell mandate', 'shell resolve', 'shell accept', 'json mcp', 'shell mcp-negotiate', 'shell pin', 'shell offline', 'html index.html', 'js shop.js', 'shell serve', 'js site-actions.js' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/quickstart.test.mjs:109:1
+✖ the page for another site: a policy that allows the arbiter only, text never as HTML, and one place that buys (0.844806ms)
+  AssertionError [ERR_ASSERTION]: the document has no page
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/704402349642/scratchpad/wts/arbiter/test/quickstart.test.mjs:111:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at arbiter/test/quickstart.test.mjs:120:1
+✖ the actions for an agentic site: the real runtime takes them, asks first, and never shows the buyer's secret (1.03212ms)
+  AssertionError [ERR_ASSERTION]: the document has no actions
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/704402349642/scratchpad/wts/arbiter/test/quickstart.test.mjs:121:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit: 1
