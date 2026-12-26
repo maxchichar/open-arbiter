@@ -78,7 +78,7 @@ def measure(browser, base, path, usable, assistant, network):
     cdp.send("Network.emulateNetworkConditions", {"offline": False, **network})
     urls, whole, declared, failed = {}, {}, {}, []
     cdp.on("Network.requestWillBeSent", lambda e: urls.__setitem__(e["requestId"], e["request"]["url"]))
-    cdp.on("Network.responseReceived", lambda e: declared.__setitem__(e["response"]["url"], {k.lower(): v for k, v in e["response"]["headers"].items()}.get("content-length")))
+    cdp.on("Network.responseReceived", lambda e: declared.__setitem__(e["requestId"], {k.lower(): v for k, v in e["response"]["headers"].items()}.get("content-length")))
     cdp.on("Network.loadingFinished", lambda e: whole.__setitem__(e["requestId"], e["encodedDataLength"]))
     cdp.on("Network.loadingFailed", lambda e: failed.append(f"{urls.get(e['requestId'])}: {e['errorText']}"))
     page.goto(base + path, wait_until="commit", timeout=30_000)
@@ -96,7 +96,9 @@ def measure(browser, base, path, usable, assistant, network):
     assert not failed, failed
     asked = sorted(urls[rid] for rid in whole if kind(urls[rid], base) == "own")
     assert sorted(url for url, _ in own) == asked, f"files counted: {sorted(url for url, _ in own)}, files loaded: {asked}"
-    short = [f"{url}: {size} of {declared[url]} bytes" for url, size in own if size <= 0 or declared.get(url) and size != int(declared[url])]
+    # By request: one address can give two answers (the arbiter's root is a page to a browser and JSON to a script).
+    short = [f"{url}: {size} bytes" for url, size in own if size <= 0]
+    short += [f"{urls[rid]}: {n} bytes declared" for rid, n in declared.items() if n and rid in whole and kind(urls[rid], base) == "own" and (urls[rid], int(n)) not in own]
     assert not short, f"files not counted in full: {short}"
     total = {k: sum(n for rid, n in whole.items() if kind(urls[rid], base) == k) / KB for k in ("runtime", "data")}  # with their headers; no budget
     return {"own": sum(size for _, size in own) / KB, **total, "requests": len(whole), "painted": painted, "ready": ready, "chat": chat}

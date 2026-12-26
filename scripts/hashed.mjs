@@ -27,7 +27,7 @@ export const SITES = {
   // The page is the Worker's answer at the root, with the Worker's own policy (arbiter/src/page.js).
   arbiter: { under: "ui/", own: ["page.css", "page.js", "verify.js", "fonts"], plain: [], fixed: [], pages: [{ file: "ui/page.html", at: "/" }] },
 };
-const HIDDEN = new Set(["/_headers", "/.assetsignore", "/.oja-build"]); // for Cloudflare or this computer, never served
+export const HIDDEN = new Set(["/_headers", "/.assetsignore", "/.oja-build"]); // for Cloudflare or this computer, never served
 
 /**
  * The manifest has a fixed address, so for some seconds a page can get another version's manifest. The actions must still
@@ -49,7 +49,7 @@ const nameActions = (dir) => {
 
 const FOLDER = /^\/(?:ui\/)?v\/[0-9a-f]{16}\//;
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
-const walk = (dir) => (statSync(dir).isDirectory() ? readdirSync(dir).sort().flatMap((n) => walk(join(dir, n))) : [dir]);
+export const walk = (dir) => (statSync(dir).isDirectory() ? readdirSync(dir).sort().flatMap((n) => walk(join(dir, n))) : [dir]);
 const fail = (why) => { throw new Error(why); };
 
 /** The folder's name for these files: any change in any of them, or in a name, gives another. */

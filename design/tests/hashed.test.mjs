@@ -13,6 +13,7 @@ import { expectedHeaders, sitePaths } from "../../scripts/check-headers.mjs";
 import { buildTundolari } from "../../scripts/build-tundolari.mjs";
 import { buildArbiter } from "../../arbiter/scripts/deploy.mjs";
 import { PAGE_HEADERS } from "../../arbiter/src/page.js";
+import { differences, settled, watch } from "../../scripts/check-served.mjs";
 import { PAGE_ACTIONS, SITES, hashFiles, livePages, loads, prepare, readLive } from "../../scripts/hashed.mjs";
 
 const REPO = fileURLToPath(new URL("../../", import.meta.url)), work = mkdtempSync(join(tmpdir(), "hashed-")), plain = {};
@@ -212,3 +213,50 @@ test("a site that can't be read is an error, never a site without a page; one fa
   await assert.rejects(readLive(origin, "/", { tries: 2, wait: 1 }), /can't be read/);
   await assert.rejects(livePages("oja", async () => ({ status: 503, type: "text/html", policy: "", body: Buffer.from("<html>") })), /answered 503/);
 });
+
+/** Every kind of answer that a deploy can give: k tells how many reads there were. */
+const byTurns = (name, a, b, when) => { let k = 0; return (path) => (when(++k) ? site(name, b) : site(name, a))(path); };
+
+for (const name of Object.keys(SITES)) {
+  test(`${name}: check-served waits for the new version and names each file that isn't as built`, async () => {
+    const today = version(name, "today"), files = await step(name, "next", "files", site(name, today)), page = await step(name, "next", "page", site(name, files));
+    for (const dir of [files, page]) {
+      assert.equal(await settled(name, dir, site(name, dir), { gap: 0 }), true);
+      const { compared, problems } = await differences(name, dir, site(name, dir));
+      assert.deepEqual(problems, []);
+      assert.ok(compared >= (name === "arbiter" ? 10 : 50), `${compared} files compared`);
+    }
+    assert.equal(await settled(name, page, site(name, files), { gap: 0, tries: 5 }), false, "the old page still answers");
+    assert.equal(await settled(name, files, site(name, today), { gap: 0, tries: 5 }), false, "the new files aren't served yet");
+    let k = 0; // every other time, the page of before
+    const turns = (path) => site(name, SITES[name].pages.some((p) => p.at === path) && ++k % 2 === 0 ? files : page)(path);
+    assert.equal(await settled(name, page, turns, { gap: 0, tries: 6 }), false, "by turns");
+    const broken = join(work, `${name}-broken`), folder = readdirSync(join(page, SITES[name].under, "v"))[0], css = `/${SITES[name].under}v/${folder}/${name === "arbiter" ? "page.css" : "styles.css"}`;
+    cpSync(page, broken, { recursive: true });
+    appendFileSync(join(broken, css), "/* changed */");
+    const [gone] = readdirSync(join(page, SITES[name].under, "v", folder, "fonts"));
+    rmSync(join(broken, SITES[name].under, "v", folder, "fonts", gone));
+    const found = (await differences(name, page, site(name, broken))).problems;
+    assert.equal(found.length, 2, found.join("; "));
+    assert.ok(found.some((p) => p.startsWith(`${css}: `) && /differs/.test(p)) && found.some((p) => p.includes(gone) && /404/.test(p)), found.join("; "));
+  });
+
+  test(`${name}: a visitor during a real deploy: check-served sees both versions and no mix, and notices one`, async () => {
+    const today = version(name, "today"), files = await step(name, "next", "files", site(name, today)), page = await step(name, "next", "page", site(name, files));
+    const quick = { gap: 0, visitors: 1, enough: 3, limit: 5000 };
+    const random = (seed) => () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648, dice = random(7);
+    const turning = (a, b, reads) => byTurns(name, a, b, (k) => k > reads || (k > reads / 4 && dice() < 0.5));
+    const good = await watch(name, files, turning(files, page, 400), quick);
+    assert.deepEqual(good.wrong, []);
+    assert.ok(good.before > 0 && good.after >= 3, JSON.stringify(good));
+    const next = version(name, "next"); // today's way: no folder, one step
+    assert.ok((await watch(name, today, turning(today, next, 400), quick)).wrong.some((w) => /another version/.test(w)));
+    const hashedOnly = version(name, "next"); // hashed names, without the first step
+    hashFiles(hashedOnly, name);
+    assert.ok((await watch(name, today, turning(today, hashedOnly, 400), quick)).wrong.some((w) => /answered 404/.test(w)));
+    const never = await watch(name, files, site(name, files), { ...quick, limit: 50 });
+    assert.ok(never.before > 0 && never.after === 0, "the new page never came");
+    const busy = await watch(name, files, async () => ({ status: 429, type: "text/plain", policy: "", body: Buffer.from("") }), { ...quick, limit: 50 });
+    assert.ok(busy.unfinished.length > 0 && busy.wrong.length === 0, "a refused read isn't a mix");
+  });
+}
