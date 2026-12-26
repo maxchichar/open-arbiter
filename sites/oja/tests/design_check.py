@@ -114,6 +114,9 @@ def a_chat(v, scheme, size, send):
     expect(page.locator("#ns-msgs .ns-msg.bot").last).to_contain_text("Which one" if send else "No agreement", timeout=15_000)
     expect(page.locator("#ns-send")).to_be_enabled()
     design.axe(page, f"the answer, {where}")
+    if size == PHONE:
+        design.long_chat_by_keyboard(page)
+        design.axe(page, f"a long conversation, {where}")
     for part in (".ns-settings", ".ns-settings-advanced"):
         page.locator(f"{part} > summary").first.click()
     design.axe(page, f"the chat's settings, {where}")
@@ -273,6 +276,7 @@ CONTROL_CASES = [
     ("the policy doesn't allow the page's own fonts", "fonts: ", fonts_and_banner, change("/", policy=("font-src 'self'; ", ""))),
     ("the demo banner scrolls out of view", "demo banner is out of view", fonts_and_banner, change("/styles.css", (".top{z-index:40;position:sticky;top:0}", ""))),
     ("secondary text is too pale in light mode", "color-contrast", market_page, change("/styles.css", ("--muted-foreground:#65574a", "--muted-foreground:#a89a8c"))),
+    ("a keyboard can't reach the conversation", "the keyboard can't reach the conversation", chat_in_light_on_a_phone, change("/site.js", ('"tabindex", "0"', '"tabindex", "-1"'))),
     ("the chat keeps white bubbles in dark mode", "color-contrast", chat_in_dark, change("/assistant.css", ("--ns-msgbg: var(--sunken)", "--ns-msgbg: #fff"))),
     ("the confirm box keeps a white background in dark mode", "the confirm box, dark", deal_in_dark_on_a_phone, change("/assistant.css", ("body > dialog { margin: auto; background: var(--card);", "body > dialog { margin: auto; background: #fff !important;"))),
     ("the confirm box is wider than a phone", "doesn't fit", deal_in_dark_on_a_phone, change("/assistant.css", (".assistant-review { max-width: 640px; width: 85%;", ".assistant-review { max-width: 640px; width: 640px;"))),

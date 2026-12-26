@@ -67,12 +67,12 @@ def a_question(v, scheme, size):
     ask(page).locator("button[data-d=allow]").click()
     expect(page.locator("#ns-msgs .ns-msg.bot").last).to_contain_text("From Oja:", timeout=30_000)
     expect(page.locator("#ns-send")).to_be_enabled()
-    design.axe(page, f"Oja's answer, {where}", design.CHAT_LIST)
     if size == PHONE:
         design.long_chat_by_keyboard(page)
+    design.axe(page, f"Oja's answer, {where}")
     for part in (".ns-settings", ".ns-settings-advanced"):
         page.locator(f"{part} > summary").first.click()
-    design.axe(page, f"the chat's settings, {where}", design.CHAT_LIST)
+    design.axe(page, f"the chat's settings, {where}")
     design.fits(page, f"the chat's settings, {where}")
     v.done(page, f"a question, {where}", f"tundolari-chat-{scheme}-{size[0]}")
 
@@ -168,6 +168,7 @@ def change(path, *edits, **options):
 
 # What is broken, what the check must then say, the case, the change.
 CONTROL_CASES = [
+    ("a keyboard can't reach the conversation", "the keyboard can't reach the conversation", card_in_light_on_a_phone, change("/site.js", ('"tabindex", "0"', '"tabindex", "-1"'))),
     ("the policy doesn't allow the page's own fonts", "fonts: ", fonts_and_banner, change("/", policy=("font-src 'self'; ", ""))),
     ("the demo banner scrolls out of view", "demo banner is out of view", fonts_and_banner, change("/styles.css", (".top{z-index:40;position:sticky;top:0}", ""))),
     ("secondary text is too pale in light mode", "color-contrast", shop_page, change("/styles.css", ("--muted-foreground:#4b5a4f", "--muted-foreground:#9aa89d"))),

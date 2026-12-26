@@ -44,6 +44,7 @@ export class AssistantMount {
       booted.engine.onActionConfirm = AssistantMount.review;
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
+      AssistantMount.letKeyboardScroll();
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey
         ? "Assistant needs your AI provider key. Add it in AI model settings below."
@@ -71,6 +72,14 @@ export class AssistantMount {
     return !engine.mockLLM
       && !engine.publisherFundedLLM
       && (!engine.byokKey || engine.byokKey === "demo");
+  }
+
+  /**
+   * Let a keyboard reach the conversation and scroll it. Safari leaves a scrolling area out of
+   * the Tab order unless the page asks, and the runtime doesn't (docs/production-plan.md, P8.5).
+   */
+  static letKeyboardScroll() {
+    document.querySelector("#ns-msgs")?.setAttribute("tabindex", "0");
   }
 
   /**

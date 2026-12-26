@@ -60,25 +60,20 @@ def axe(page, where, unsure_about=None):
     assert left == [], f"{where}: axe can't decide {left}"
 
 
-# Once a conversation is long enough to scroll, axe asks whether a keyboard can scroll it. The list is the runtime's, which we
-# never edit. Pass this as unsure_about, and check it with long_chat_by_keyboard().
-CHAT_LIST = r"^scrollable-region-focusable #ns-msgs$"
-
-
 def long_chat_by_keyboard(page):
-    """From the box where the visitor types, Shift+Tab goes to the conversation and the arrow keys scroll it. Known gap: in
-    WebKit it doesn't, because Safari doesn't put scrolling areas in the Tab order by itself and the runtime doesn't ask for it."""
+    """From the box where the visitor types, Shift+Tab goes to the conversation and the arrow keys scroll it. Each site's site.js
+    asks for this, because Safari leaves a scrolling area out of the Tab order unless the page asks and the runtime doesn't."""
     top = "document.querySelector('#ns-msgs').scrollTop"
-    page.evaluate("(() => { const m = document.querySelector('#ns-msgs'); m.scrollTo({ top: m.scrollHeight, behavior: 'instant' }); })()")
+    page.evaluate("""() => { const m = document.querySelector('#ns-msgs'), last = [...m.querySelectorAll('.ns-msg')].at(-1);
+      for (let i = 0; i < 40 && m.scrollHeight < m.clientHeight + 200; i++) m.append(last.cloneNode(true));
+      m.scrollTo({ top: m.scrollHeight, behavior: 'instant' }); }""")
     before = page.evaluate(top)
     assert before > 0, "the conversation is too short to scroll: this checks nothing"
     page.focus("#ns-input")
     page.keyboard.press("Shift+Tab")
-    reached = page.evaluate("document.activeElement.id") == "ns-msgs"
-    if page.context.browser.browser_type.name == "webkit":
-        assert not reached, "WebKit reaches the conversation now: take this known gap out of the check and the records"
-        return
-    assert reached, "the keyboard can't reach the conversation"
+    page.wait_for_timeout(100)
+    assert page.evaluate("document.activeElement.id") == "ns-msgs", "the keyboard can't reach the conversation"
+    assert page.evaluate(FOCUSED)["outline"] >= 2, "the conversation doesn't show that it has the focus"
     for _ in range(3):
         page.keyboard.press("ArrowUp")
     page.wait_for_timeout(500)

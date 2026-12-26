@@ -33,14 +33,15 @@ The design check asks a question, declines Oja's card, asks again and allows it,
 
 The page's own text and the link to Oja need no script, so "usable" here means the assistant, which comes last. 4.7 s is close to the limit, but steady: repeated runs were all between 4.67 and 4.72 s.
 
-## Known gap: a long conversation in Safari, by keyboard
+## A long conversation, by keyboard
 
-Once the conversation is long enough to scroll, Shift+Tab from the text box reaches it in Chrome and Firefox, and the arrow keys scroll it. **In WebKit, Safari's engine, the keyboard can't reach it,** so earlier messages can't be read back that way. A mouse, a finger and the latest message are fine.
+Once the conversation is long enough to scroll, Shift+Tab from the text box should reach it, and the arrow keys should scroll it. Safari leaves a scrolling area out of the Tab order unless the page asks for it, and the upstream runtime doesn't. So each site's `site.js` sets one attribute, `tabindex="0"`, on the runtime's conversation list. This goes further than the owner's rule for the chat panel (CSS and theme only); the owner allowed this one attribute on 25 Dec 2026. The runtime's files are not edited.
 
-The list belongs to the upstream runtime, which we never edit, and CSS can't fix it. Oja uses the same runtime, so it has the same gap. The check expects the gap in WebKit and fails when it's gone, so the note can't go stale. Two ways to close it:
+- Red first: [unit](evidence/safari-red-unit.txt), and [in the browsers](evidence/safari-red-oja.txt), where WebKit couldn't reach the list and axe reported it on a long conversation in Chromium and Firefox too.
+- Now [Oja's check](evidence/safari-oja.txt) and [the storefront's](evidence/safari-tundolari.txt) pass in all three browsers, and setting `-1` instead is noticed in each ([Oja](evidence/safari-oja-controls.txt), [storefront](evidence/safari-tundolari-controls.txt)).
+- It is on the upstream issue list (`docs/production-plan.md`, P8.5). If the runtime sets it, a unit test asks whether our line can go.
 
-1. One attribute (`tabindex="0"`) set from each site's own `site.js`. This goes further than the owner's rule for the chat panel (CSS and theme only), so it needs the owner's word.
-2. Report it upstream.
+The conversation is now a stop in the Tab order also while it is short. A screen reader reads its messages there; it has no name of its own.
 
 ## Not checked
 
