@@ -1,0 +1,29 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-6hGIj7
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_Tj0O4BLdNhyZ73N5 created (3 sealed listings)
+Okapemi Provisions: ven_bwAPAv6iuyHXpbx8 created (4 sealed listings)
+Zuvaleko Grains: ven_76VqO9Ek8sxYJT7x created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_Tj0O4BLdNhyZ73N5 unchanged (3 sealed listings)
+Okapemi Provisions: ven_bwAPAv6iuyHXpbx8 unchanged (4 sealed listings)
+Zuvaleko Grains: ven_76VqO9Ek8sxYJT7x unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== oja ===
+  ok   chromium: announces only news (2.0 s)
+OJA DESIGN CHECK OK, chromium: 1 of 1
+  ok   webkit: announces only news (3.0 s)
+OJA DESIGN CHECK OK, webkit: 1 of 1
+  ok   firefox: announces only news (3.9 s)
+OJA DESIGN CHECK OK, firefox: 1 of 1
+  FAIL 3G: oja /: 95.2 of 95 KB own files, 129.1 KB chat runtime, 0.7 KB data, 54 requests; main content 0.90 s, usable 1.73 s, assistant ready 4.67 s: 95.2 KB of own files, over the budget of 95 KB
+  ok   3G: oja /vendor.html: 63.4 of 70 KB own files, 0.3 KB data, 8 requests; main content 0.81 s, usable 1.68 s
+LOAD CHECK FAILED
+
+harness results: {"seed":true,"oja":false}
+exit: 1
