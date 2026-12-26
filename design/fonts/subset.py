@@ -17,9 +17,12 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
 HERE = pathlib.Path(__file__).parent
-# Basic Latin and Latin-1, punctuation, arrows and maths signs, ₦ and €, and the letters of Yoruba, Igbo and Hausa.
-LETTERS = "ẸẹỌọṢṣỊịỤụṄṅƁɓƊɗƘƙƳƴ" + "\u0300\u0301\u0304\u0323"
-KEEP = {*range(0x20, 0x7F), *range(0xA0, 0x100), *map(ord, "–—‘’“”•…′₦€←↑→↓↗−≈≤≥×" + LETTERS)}
+# What the pages use (design/tests/design.test.mjs holds the fonts to it): ASCII with $, the letters of Latin-1, those of
+# Yoruba, Igbo and Hausa with the two tone marks, ₦ and €, and the punctuation of the pages and the chat. A seller's name
+# may hold anything else: the browser then takes that character from a system font.
+LETTERS = "ẸẹỌọṢṣỊịỤụṄṅƁɓƊɗƘƙƳƴ" + "\u0300\u0301"
+LATIN_1 = {*range(0xC0, 0x100)} - {0xD7, 0xF7}
+KEEP = {*range(0x20, 0x7F), 0xA0, *LATIN_1, *map(ord, "₦€·×–—‘’“”•…←→↗" + LETTERS)}
 
 
 def cut(source, spec):
