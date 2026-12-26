@@ -1,6 +1,7 @@
 // Renders the Oja page and wires its own forms. The assistant uses the same App.page.
 import { App, formatAmount } from "./market.js";
 import { CURRENCY_DECIMALS } from "./money.js";
+import { News } from "./news.js";
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => {
@@ -74,10 +75,20 @@ function prefill(sku, currency) {
   $("#h-qty").focus();
 }
 
+const news = new News();
+/** Read out by a screen reader, once. A new element each time, so the same words can be said again. */
+const say = (text) => $("#news").replaceChildren(el("span", {}, text));
+
+let drawn; // redrawn only when something changed, so a button keeps its focus and nothing is read out again
 function renderNegotiations(m) {
   const list = $("#negotiations");
-  list.replaceChildren();
   const state = m.getState();
+  const fresh = news.since(state);
+  if (fresh.length) say(fresh.join(" "));
+  const now = JSON.stringify(state.negotiations);
+  if (now === drawn) return;
+  drawn = now;
+  list.replaceChildren();
   if (!state.negotiations.length) {
     list.append(el("p", { class: "muted" }, "No negotiations yet. Sellers never see your sealed maximum."));
     return;
@@ -135,6 +146,7 @@ function flash(text, isError = false) {
   const f = $("#flash");
   f.textContent = text;
   f.className = isError ? "flash error" : "flash";
+  if (isError) say(text); // good news is in the page's state: renderNegotiations says it
 }
 
 async function onHaggle(ev) {

@@ -114,11 +114,11 @@ def keyboard_walk(page, where):
 
 
 def fits(page, where):
-    """No sideways scrolling, and no text cut off or spilling out."""
+    """No sideways scrolling, and no text cut off or spilling out (but for text that is only for screen readers)."""
     wide = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
     assert wide <= 0, f"{where}: scrolls sideways by {wide}px"
     cut = page.evaluate("""[...document.querySelectorAll('h1, h2, h3, p, li, dt, dd, button, a.btn')].filter((e) => e.offsetParent && !e.closest('.scroll')
-      && getComputedStyle(e).display !== 'inline' && e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.trim().slice(0, 40))""")
+      && getComputedStyle(e).display !== 'inline' && getComputedStyle(e).clipPath !== 'inset(50%)' && e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.trim().slice(0, 40))""")
     assert cut == [], f"{where}: text is cut off or spills out: {cut}"
 
 
@@ -177,7 +177,8 @@ class Visit:
         self.browser, self.alter, self.base, self.out, self.scripts = browser, alter, base, out, scripts
         self.name, self.contexts = browser.browser_type.name, []
 
-    def open(self, path="/", scheme="light", size=(1280, 800), motion="reduce"):
+    def open(self, path="/", scheme="light", size=(1280, 800), motion="reduce", clock=False):
+        """clock: the page's own clock can then be moved on with page.clock.run_for(ms)."""
         context = self.browser.new_context(viewport={"width": size[0], "height": size[1]}, color_scheme=scheme, reduced_motion=motion)
         self.contexts.append(context)
         context.set_default_timeout(8_000)
@@ -191,6 +192,8 @@ class Visit:
         page.on("pageerror", lambda e: page.problems.append(f"page error: {e}"))
         if self.alter:
             self.alter(page)
+        if clock:
+            page.clock.install()
         page.goto(self.base + path)
         return page
 

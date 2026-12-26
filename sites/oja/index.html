@@ -16,6 +16,7 @@
   <link rel="modulepreload" href="js/arbiter-client.js">
   <link rel="modulepreload" href="js/config.js">
   <link rel="modulepreload" href="js/money.js">
+  <link rel="modulepreload" href="js/news.js">
   <link rel="modulepreload" href="runtime/index.js">
   <link rel="modulepreload" href="runtime/engine.js">
   <link rel="modulepreload" href="runtime/hocon.js">
@@ -99,12 +100,13 @@
           <label>Most you will pay in total (<span id="h-max-currency">NGN</span>) <input id="h-max" type="number" min="0" step="1" required placeholder="e.g. 170000"></label>
           <p class="muted small">Sealed: sellers never see it. These exact terms can be negotiated once.</p>
           <button type="submit">Seal and negotiate</button>
-          <p id="flash" class="flash" role="status"></p>
+          <p id="flash" class="flash"></p>
         </form>
       </div>
       <div>
         <h2>Your negotiations</h2>
-        <div id="negotiations" aria-live="polite"></div>
+        <div id="negotiations"></div>
+        <p id="news" role="status"></p>
         <h2>Receipts</h2>
         <div id="receipts"></div>
       </div>
