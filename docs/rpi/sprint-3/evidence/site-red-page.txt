@@ -1,0 +1,21 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-B9CsBn
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_oDq6tRXcb3VuWxXs created (3 sealed listings)
+Okapemi Provisions: ven_vKOVmKpIUz1n4zL9 created (4 sealed listings)
+Zuvaleko Grains: ven_l8uBncxm-1eJ0Fbx created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_oDq6tRXcb3VuWxXs unchanged (3 sealed listings)
+Okapemi Provisions: ven_vKOVmKpIUz1n4zL9 unchanged (4 sealed listings)
+Zuvaleko Grains: ven_l8uBncxm-1eJ0Fbx unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== quickstart ===
+QUICKSTART CHECK FAILED: docs/quickstart.md has no block called index.html
+
+harness results: {"seed":true,"quickstart":false}
+exit: 1

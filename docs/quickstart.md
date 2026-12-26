@@ -1,6 +1,6 @@
 # Quickstart: negotiate from your own site or agent
 
-Open Arbiter takes a buyer's most and a seller's least, both sealed, and answers with one price by a fixed public rule. This guide takes you from nothing to a signed deal that you have checked yourself.
+Open Arbiter takes a buyer's most and a seller's least, both sealed, and answers with one price by a fixed public rule. This guide takes you from nothing to a signed deal that you have checked yourself, and then to a page on your own site.
 
 **Deals here are made on an arbiter on your own machine.** Settlement is simulated everywhere: no money moves. The public demo arbiter is `https://open-arbiter-production.openarbiter.workers.dev`. Open it in a browser to look around, but please don't make test deals there, because its log is kept for good.
 
@@ -114,11 +114,129 @@ It exits with 0 for valid, 1 for not valid and 2 if it couldn't check. For the p
 
 "Valid" means that the arbiter signed exactly this record. It doesn't mean that anyone paid or delivered.
 
-## Before you put it on a site
+## 4. Put it on your own site
+
+Your page can be on any origin. It needs three files: `arbiter-client.js` from step 2, and these two.
+
+```html index.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; connect-src http://127.0.0.1:8787; base-uri 'none'; form-action 'none'">
+<title>Buy rice</title>
+<script type="module" src="shop.js"></script>
+</head>
+<body>
+<main>
+<h1>Buy rice</h1>
+<form id="ask">
+  <p><label>Bags <input id="quantity" type="number" min="1" max="100" value="2" required></label></p>
+  <p><label>The most I will pay in total, in naira <input id="most" type="number" min="1" step="0.01" required></label></p>
+  <button>Ask for a price</button>
+</form>
+<p id="said" role="status"></p>
+<button id="accept" hidden></button>
+</main>
+</body>
+</html>
+```
+
+```js shop.js
+import { ArbiterClient } from "./arbiter-client.js";
+
+const arbiter = new ArbiterClient("http://127.0.0.1:8787");
+const at = (id) => document.getElementById(id);
+const say = (text) => { at("said").textContent = text; }; // always as text: a seller wrote the names
+let offer = null;
+
+at("ask").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  offer = null;
+  at("accept").hidden = true;
+  say("Asking…");
+  const asked = await arbiter.negotiate({
+    sku: "rice-50kg", quantity: at("quantity").valueAsNumber, maxTotal: at("most").valueAsNumber, deliverWithinHours: 48,
+  });
+  if (!asked.ok) return say(asked.reason);
+  if (!asked.outcome.agreement) return say(asked.outcome.message);
+  offer = asked.outcome.offers[0];
+  const price = `${offer.currency} ${offer.total.toLocaleString("en")}`;
+  say(`${offer.vendor_name} offers ${offer.quantity} for ${price}.`);
+  at("accept").textContent = `Buy ${offer.quantity} for ${price}`;
+  at("accept").hidden = false;
+});
+
+// Only this click buys.
+at("accept").addEventListener("click", async () => {
+  at("accept").hidden = true; // one click, one purchase
+  const deal = await arbiter.accept(offer.offer_id);
+  if (deal.unknown) return say("No answer came back. You may have bought it, so don't buy it again yet.");
+  if (!deal.ok) return say(deal.reason);
+  const check = await arbiter.verify(deal);
+  say(`Receipt ${deal.receipt.receipt_id}: ${check.valid ? "valid" : "NOT valid"}. This is a demo: no money moved.`);
+});
+```
+
+Serve the folder and open `http://127.0.0.1:8090/`:
+
+```shell serve
+python3 -m http.server 8090 --bind 127.0.0.1
+```
+
+Apart from its own files, the page's policy lets it reach one address, the arbiter's. The buyer's maximum goes there and nowhere else.
+
+### If your site has its own agent
+
+On the agentic-web runtime, give your agent two actions. Save this as `site-actions.js` beside `arbiter-client.js`, and name it in your manifest as `"actions": { "version": 1, "module": "./site-actions.js" }`:
+
+```js site-actions.js
+import { ArbiterClient } from "./arbiter-client.js";
+
+const arbiter = new ArbiterClient("http://127.0.0.1:8787");
+
+export function registerActions(actions) {
+  actions.register({
+    name: "negotiate",
+    description: "Ask the arbiter for a price in naira. Needs the most the visitor will pay in total: ask them, and never choose it for them.",
+    effect: "irreversible", // the runtime asks the visitor first
+    inputSchema: {
+      type: "object", additionalProperties: false, required: ["sku", "quantity", "max_total", "deliver_within_hours"],
+      properties: {
+        sku: { type: "string", minLength: 1, maxLength: 64 },
+        quantity: { type: "integer", minimum: 1, maximum: 10000 },
+        max_total: { type: "number", minimum: 1, maximum: 10000000 },
+        deliver_within_hours: { type: "integer", minimum: 0, maximum: 2160 },
+      },
+    },
+    execute: (a) => arbiter.negotiate({ sku: a.sku, quantity: a.quantity, maxTotal: a.max_total, deliverWithinHours: a.deliver_within_hours }),
+  });
+  actions.register({
+    name: "accept_offer",
+    description: "Buy: accept one offer. It is binding. Call it only after the visitor chose this seller and this price.",
+    effect: "irreversible",
+    inputSchema: {
+      type: "object", additionalProperties: false, required: ["offer_id"],
+      properties: { offer_id: { type: "string", minLength: 5, maxLength: 64 } },
+    },
+    execute: async ({ offer_id }, context) => {
+      const deal = await arbiter.accept(offer_id, { signal: context?.signal });
+      if (deal.unknown) throw new Error(deal.reason); // the runtime then reports "unknown", so nobody buys twice
+      return deal.ok ? { ...deal, valid: (await arbiter.verify(deal)).valid === true } : deal;
+    },
+  });
+}
+```
+
+The buyer's secret stays in `ArbiterClient`, so your model can't accept an offer without the visitor's yes. Oja does the same with more checks: [`site-actions.js`](../sites/oja/site-actions.js).
+
+## Before your site goes live
 
 - **Pin the keys.** Pass them as `new ArbiterClient(url, { pinnedKeys: [...] })`. For an arbiter that isn't on your machine, the client reports every receipt as not verified until you do. Never fetch the keys at the moment you check: that asks the arbiter to vouch for itself.
-- **Ask a person before `accept`.** In a site built on the agentic-web runtime, register `negotiate` and `accept_offer` as `irreversible` actions and the runtime asks. Oja does this in [`site-actions.js`](../sites/oja/site-actions.js).
-- **Allow one address.** If your page has a Content-Security-Policy, add the arbiter's origin to `connect-src`. Nothing else is needed.
+- **Ask a person before `accept`**, with a button or the runtime's question, as above.
+- **Send the policy as a header.** Name your arbiter in `connect-src`, and add `frame-ancestors 'none'`, which works only in a header: without it, another site could put your buy button in a frame and trick someone into clicking it.
+- **Use HTTPS.** The client needs the browser's cryptography, which plain `http://` pages have only on your own machine.
 - **Keep the buyer's token private.** Whoever has it can accept the offers. Don't log it, show it, or give it to a model.
 - **Read a receipt's amounts by its `version`.** Version 2 has `total_minor`, version 1 has `total_cents`. Both are in the currency's smallest unit; divide by 10 to the power of `currency_decimals`, which is 6 for USDC and otherwise 2.
 - **Name the currency** if it isn't naira: `currency: "USD"`, `"EUR"` or `"USDC"`. Nothing is ever converted.

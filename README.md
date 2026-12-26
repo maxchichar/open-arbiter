@@ -94,7 +94,7 @@ Then pin the environment in `sites/oja/environments.json`: its arbiter origin as
 
 ## Use the arbiter from your own site
 
-**Start with [the quickstart](docs/quickstart.md):** a local arbiter, a deal by JavaScript, HTTP or MCP, and a receipt you check yourself. `arbiter/test/quickstart.test.mjs` runs its code. Details:
+**Start with [the quickstart](docs/quickstart.md):** a local arbiter, a deal by JavaScript, HTTP or MCP, a receipt you check yourself, and a page for your own site. `arbiter/test/quickstart.test.mjs` runs its code. Details:
 
 - **Browser:** copy `sites/oja/js/arbiter-client.js`; register `negotiate` and `accept_offer` as `irreversible` site actions so the runtime confirms them. The client keeps buyer tokens out of page state and agent context.
 - **MCP:** list `{"url": "https://<arbiter>/mcp", "tools": ["list_catalog", "negotiate"]}` in an agent's `tools`. Note that over MCP the `buyer_token` is returned to the caller.

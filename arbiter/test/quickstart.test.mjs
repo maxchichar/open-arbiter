@@ -7,7 +7,7 @@ import { createServer } from "node:http";
 import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import worker from "../src/index.js";
 import { ERRORS } from "../src/errors.js";
 import { memoryD1 } from "./sqlite-d1.mjs";
@@ -17,7 +17,7 @@ const DOC = readFileSync(join(REPO, "docs/quickstart.md"), "utf8");
 const DOCUMENTED = "http://127.0.0.1:8787";
 const ADMIN = "quickstart-admin";
 const dir = mkdtempSync(join(tmpdir(), "quickstart-"));
-let base, server;
+let base, server, dropAccepts = false, requests = 0;
 
 /** The document's code blocks: ```<language> <name>. Every block that a reader runs has a name. */
 const blocks = Object.fromEntries([...DOC.matchAll(/^```(\w+) ([\w.-]+)\n([\s\S]*?)^```$/gm)].map((m) => [m[2], { lang: m[1], code: m[3] }]));
@@ -40,8 +40,10 @@ const answer = async (name, env) => { const r = await shell(name, env); assert.e
 before(async () => {
   const env = { DB: memoryD1(), ADMIN_TOKEN: ADMIN, DEV: "1", BUYER_SALT: "q", ENVIRONMENT: "local", IP_LIMIT_PER_60S: "1000" };
   server = createServer(async (req, res) => {
+    requests++;
     const chunks = []; for await (const c of req) chunks.push(c);
     const r = await worker.fetch(new Request(base + req.url, { method: req.method, headers: req.headers, body: chunks.length ? Buffer.concat(chunks) : undefined }), env);
+    if (dropAccepts && req.url.endsWith("/accept")) return res.destroy();
     res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(Buffer.from(await r.arrayBuffer()));
   }).listen(0, "127.0.0.1");
   await new Promise((ok) => server.once("listening", ok));
@@ -53,7 +55,7 @@ after(() => { server?.close(); rmSync(dir, { recursive: true, force: true }); })
 
 test("every block that a reader would run is named here, so none is skipped", () => {
   const all = [...DOC.matchAll(/^```(.*)\n/gm)].map((m) => m[1]).filter(Boolean);
-  assert.deepEqual(all, ["shell start", "js deal.mjs", "shell run-deal", "shell catalog", "shell mandate", "shell resolve", "shell accept", "json mcp", "shell mcp-negotiate", "shell pin", "shell offline"]);
+  assert.deepEqual(all, ["shell start", "js deal.mjs", "shell run-deal", "shell catalog", "shell mandate", "shell resolve", "shell accept", "json mcp", "shell mcp-negotiate", "shell pin", "shell offline", "html index.html", "js shop.js", "shell serve", "js site-actions.js"]);
 });
 
 test("the JavaScript way: negotiate, accept, verify; and the same terms again are refused with a reason", async () => {
@@ -102,6 +104,52 @@ test("the receipt: pin the keys once, then check offline", async () => {
   const r = await run("bash", ["-euc", code]);
   assert.equal(r.status, 0, r.out + r.err);
   assert.match(r.out, /^VALID/);
+});
+
+// arbiter/test/quickstart_check.py opens the page in real browsers. Here: what can be read from the code.
+test("the page for another site: a policy that allows the arbiter only, text never as HTML, and one place that buys", () => {
+  const page = blocks["index.html"]?.code, script = blocks["shop.js"]?.code;
+  assert.ok(page && script, "the document has no page");
+  const policy = page.match(/http-equiv="Content-Security-Policy" content="([^"]*)"/)?.[1];
+  assert.deepEqual(policy?.split("; "), ["default-src 'none'", "script-src 'self'", "img-src 'self'", `connect-src ${DOCUMENTED}`, "base-uri 'none'", "form-action 'none'"]);
+  assert.doesNotMatch(page + script, /innerHTML|insertAdjacentHTML|outerHTML|document\.write|\son\w+=|style=/);
+  assert.equal(script.split(".accept(").length, 2, "one call of accept");
+  assert.match(script, /at\("accept"\)\.addEventListener\("click"[\s\S]*\.accept\(/);
+  assert.match(blocks.serve.code, /--bind 127\.0\.0\.1/, "the reader's folder isn't shown to the network");
+});
+
+test("the actions for an agentic site: the real runtime takes them, asks first, and never shows the buyer's secret", async () => {
+  assert.ok(blocks["site-actions.js"], "the document has no actions");
+  const { ActionRegistry } = await import("../../sites/oja/runtime/actions.js");
+  copyFileSync(join(REPO, "sites/oja/js/arbiter-client.js"), join(dir, "arbiter-client.js"));
+  writeFileSync(join(dir, "site-actions.mjs"), blocks["site-actions.js"].code.replaceAll(DOCUMENTED, base));
+  const { registerActions } = await import(pathToFileURL(join(dir, "site-actions.mjs")));
+  const registry = new ActionRegistry(), scope = { base: "https://shop.example/", network: "shop" };
+  registerActions({ register: (d) => registry.register(scope, d) });
+  const refs = Object.fromEntries([...registry.entries.keys()].map((k) => [k.split("#")[1], k]));
+  assert.deepEqual(Object.keys(refs).sort(), ["accept_offer", "negotiate"]);
+  let asked = 0;
+  const call = async (name, args, yes, id) => ((await registry.execute(registry.prepare({ kind: "action", action: refs[name], arguments: args }), async () => { asked++; return yes; }, id)) ?? [{ status: "declined" }])[0];
+  const terms = { sku: "rice-50kg", quantity: 5, max_total: 440000, deliver_within_hours: 48 };
+  const before_ = requests;
+  assert.notEqual((await call("negotiate", terms, false, "a")).status, "succeeded", "the visitor said no");
+  assert.deepEqual([asked, requests], [1, before_], "so nothing reached the arbiter");
+  const got = await call("negotiate", terms, true, "b");
+  assert.equal(got.status, "succeeded", JSON.stringify(got));
+  assert.equal(got.result.outcome.agreement, true, JSON.stringify(got));
+  const { offer_id } = got.result.outcome.offers[0];
+  assert.notEqual((await call("accept_offer", { offer_id }, false, "c")).status, "succeeded");
+  const deal = await call("accept_offer", { offer_id }, true, "d");
+  assert.deepEqual([asked, deal.status, deal.result.valid], [4, "succeeded", true], JSON.stringify(deal));
+  assert.doesNotMatch(JSON.stringify([got, deal]), /bt_|buyer_token|440000|44000000/, "the secret or the maximum in what the model reads");
+
+  // The arbiter takes the purchase, but its answer is lost: the runtime must say "unknown", not "failed".
+  const more = await call("negotiate", { ...terms, quantity: 6, max_total: 528000 }, true, "e");
+  dropAccepts = true;
+  try {
+    const lost = await call("accept_offer", { offer_id: more.result.outcome.offers[0].offer_id }, true, "f");
+    assert.equal(lost.status, "unknown", JSON.stringify(lost));
+  } finally { dropAccepts = false; }
 });
 
 test("the start command is one that the harness really has, and deals are made on a local arbiter only", () => {
