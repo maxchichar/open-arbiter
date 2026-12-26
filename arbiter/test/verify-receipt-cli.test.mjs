@@ -1,8 +1,8 @@
 // Sprint 3, slice 1: `node arbiter/scripts/verify-receipt.mjs`, the offline verifier (plan §4, C1 and C2).
-import { test } from "node:test";
+import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,6 +13,7 @@ const REPO = fileURLToPath(new URL("../../", import.meta.url));
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const STAGING = [...read("../../sites/oja/tests/fixtures/staging-receipts.json").v1, ...read("./fixtures/staging-receipts-v2.json").receipts];
 const dir = mkdtempSync(join(tmpdir(), "verify-receipt-"));
+after(() => rmSync(dir, { recursive: true, force: true }));
 const file = (name, data) => { const p = join(dir, name); writeFileSync(p, typeof data === "string" ? data : JSON.stringify(data)); return p; };
 const A = await pair(), B = await pair();
 const keys = file("keys.json", { keys: [A.pub] });
