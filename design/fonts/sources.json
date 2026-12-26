@@ -26,7 +26,7 @@
         "tnum",
         "case"
       ],
-      "sha256": "9f562842287dc8caffec55239eb85836f1e7bcdc46f415c85e7fb16e145790fb"
+      "sha256": "ca42cd2ad1a307bd9f6960d3365ae66291aeb280ad6ad8672674a4d09ea8bc12"
     },
     "SpaceGrotesk": {
       "source": "ofl/spacegrotesk/SpaceGrotesk[wght].ttf",
@@ -47,7 +47,7 @@
         "mkmk",
         "tnum"
       ],
-      "sha256": "9e4d8825f3a685722edd16ab86cea8772919a0bdee8891c3bdffe5fa712ffab6"
+      "sha256": "811e1ac0e8d21f681336b9c8bce2596e07a37e25010a944a40b0d72b2da02afc"
     },
     "Bricolage": {
       "source": "ofl/bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf",
@@ -69,7 +69,7 @@
         "mkmk",
         "tnum"
       ],
-      "sha256": "cb93b84b91dc53655380aca5ff57e8c6c077dada905c2228479b26651c4d6a9c"
+      "sha256": "728185580cc1eddd82cf1b79373a09a6a0b89ead487eead7a9d30b6c2a16bcbb"
     },
     "Fraunces": {
       "source": "ofl/fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf",
@@ -92,7 +92,7 @@
         "mkmk",
         "tnum"
       ],
-      "sha256": "becc00af27734332487c3d03003dc72d51630c198f270dc414460adf1b391028"
+      "sha256": "3f69f82af990f199289774cadeb5cdd7eb2ea8732863b5cb43fce2105c579737"
     },
     "WorkSans": {
       "source": "ofl/worksans/WorkSans[wght].ttf",
@@ -115,7 +115,7 @@
         "mkmk",
         "tnum"
       ],
-      "sha256": "b583148b263124ecae38c280d4c593dc930970344bff433100c990a34094d31f"
+      "sha256": "89d355a9949d279f66812d3554ae566499f453fa37594e4a6141ba7fbe32c06d"
     }
   }
 }

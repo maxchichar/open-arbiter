@@ -113,18 +113,18 @@ function characters(file) {
 
 const facesOf = (name) => [...read(`themes/${name}.css`).matchAll(/url\("fonts\/([\w-]+)\.woff2"\)/g)].map((m) => m[1]);
 
-test("each theme's fonts: two files, 52 KB at most, with a licence, ₦ and the letters of Nigerian names", () => {
+test("each theme's fonts: two files, 42 KB at most, with a licence, ₦ and the letters of Nigerian names", () => {
   const sources = JSON.parse(read("fonts/sources.json"));
   for (const name of THEMES) {
     const faces = facesOf(name);
     assert.equal(faces.length, 2, `${name} loads ${faces.length} font files`);
     const files = faces.map((f) => new URL(`fonts/${f}.woff2`, DESIGN));
     const size = files.reduce((n, f) => n + readFileSync(f).length, 0);
-    assert.ok(size <= 52 * KB, `${name}: ${(size / KB).toFixed(1)} KB of fonts`);
+    assert.ok(size <= 42 * KB, `${name}: ${(size / KB).toFixed(1)} KB of fonts`);
     const sets = files.map(characters);
     for (const c of "0123456789AZaz₦€$.,-–’“”…→") assert.ok(sets.some((s) => s.has(c.codePointAt(0))), `${name}: no font has ${c}`);
     for (const c of "₦0123456789,.") for (const [i, s] of sets.entries()) assert.ok(s.has(c.codePointAt(0)), `${faces[i]} has no ${c}: a price would mix two fonts`);
-    for (const c of "ẸẹỌọṢṣỊịỤụṄṅ") assert.ok(sets.some((s) => s.has(c.codePointAt(0))), `${name}: no font has ${c}`);
+    for (const c of "ẸẹỌọṢṣỊịỤụṄṅ\u0300\u0301") assert.ok(sets.some((s) => s.has(c.codePointAt(0))), `${name}: no font has ${c}`);
     for (const f of faces) {
       const s = sources.fonts[f];
       assert.ok(s, `${f} is not in sources.json`);
@@ -135,6 +135,26 @@ test("each theme's fonts: two files, 52 KB at most, with a licence, ₦ and the 
   }
   assert.match(sources.repository, /^https:\/\/github\.com\/google\/fonts$/);
   assert.match(sources.commit, /^[0-9a-f]{40}$/);
+});
+
+// Everything a visitor can read that is written in this repository: the pages, their scripts, the chat runtime, the demo data.
+function written() {
+  const files = ["arbiter/public/ui", "sites/oja", "sites/oja/js", "sites/oja/runtime", "sites/tundolari", "sites/tundolari/runtime", "arbiter/scripts"]
+    .flatMap((dir) => readdirSync(new URL(`../${dir}/`, DESIGN), { withFileTypes: true }).filter((f) => f.isFile() && /\.(html|m?js|json|hocon)$/.test(f.name)).map((f) => `../${dir}/${f.name}`));
+  return new Set(files.flatMap((f) => [...read(f).normalize("NFC")]));
+}
+
+test("the fonts hold the letters, the currency signs and the marks that the pages use, and no others", () => {
+  const used = written(), plain = (c) => c >= " " && c <= "~", latin = (c) => /[À-ÖØ-öø-ÿẸẹỌọṢṣỊịỤụṄṅƁɓƊɗƘƙƳƴ\u0300\u0301]/.test(c);
+  // Small pictures (⚠ ✓ ⚙ ⟨⟩ …) come from the visitor's system, as before: no text font has all of them. § ≈ ≤ are only in
+  // comments and in what the model is told.
+  const picture = (c) => /[\p{So}\p{Extended_Pictographic}\ufe0f▶▸●↩⟨⟩§≈≤]/u.test(c);
+  for (const f of new Set(THEMES.flatMap(facesOf))) {
+    const has = new Set([...characters(new URL(`fonts/${f}.woff2`, DESIGN))].map((c) => String.fromCodePoint(c)));
+    assert.deepEqual([...has].filter((c) => !plain(c) && !latin(c) && c !== "\u00a0" && !used.has(c)).join(" "), "", `${f} carries characters that no page uses`);
+    // Each font may lack an arrow; the test above asks that a site's two fonts have them between them.
+    assert.deepEqual([...used].filter((c) => c > "~" && !picture(c) && !/[←→↗]/.test(c) && !has.has(c)).join(" "), "", `${f} lacks characters that a page uses`);
+  }
 });
 
 test("the built CSS loads only the theme's own font files, has dark mode, and is at most 8 KB compressed", async () => {

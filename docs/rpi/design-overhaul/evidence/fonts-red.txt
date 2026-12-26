@@ -1,0 +1,67 @@
+✔ the arbiter, Oja and the storefront each have a theme, and every theme gives every token a value in light and in dark (4.303812ms)
+✔ contrast: the formula gives the known values (0.474767ms)
+✔ every text pair has at least 4.5:1 and every edge at least 3:1, in every theme and mode (5.847309ms)
+✔ the list of pairs is complete: every token but the decorative border is in it (1.802796ms)
+✔ the arbiter's theme uses the brand's own purples, black and white (0.649577ms)
+✔ purple is OpenArbiter's alone: no other theme has a purple (1.209646ms)
+✔ the badge's paper and ink are the brand's white and black, the same in every theme and mode (0.720952ms)
+✖ each theme's fonts: two files, 42 KB at most, with a licence, ₦ and the letters of Nigerian names (2.056886ms)
+✖ the fonts hold the letters, the currency signs and the marks that the pages use, and no others (162.622744ms)
+✔ the built CSS loads only the theme's own font files, has dark mode, and is at most 8 KB compressed (2012.80857ms)
+✔ motion: nothing scrolls smoothly or animates for a visitor who asked for less (1.31251ms)
+✔ components and pages use tokens, never a colour of their own (1.213322ms)
+✔ the assistant's main colour, which the runtime takes from the manifest, is the theme's (0.842351ms)
+✔ every variable that a page's styles or its chat styles use has a value (2.142228ms)
+✔ the committed files are what the sources build, and check() notices when they aren't (2601.575059ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 13
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4954.904509
+
+✖ failing tests:
+
+test at design/tests/design.test.mjs:116:1
+✖ each theme's fonts: two files, 42 KB at most, with a licence, ₦ and the letters of Nigerian names (2.056886ms)
+  AssertionError [ERR_ASSERTION]: arbiter: 49.7 KB of fonts
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/704402349642/scratchpad/wtc/design/tests/design.test.mjs:123:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at design/tests/design.test.mjs:147:1
+✖ the fonts hold the letters, the currency signs and the marks that the pages use, and no others (162.622744ms)
+  AssertionError [ERR_ASSERTION]: Inter carries characters that no page uses
+  + actual - expected
+  
+  + '¡ ¢ £ ¤ ¥ ¦ ¨ © ª « ¬ ® ¯ ° ± ² ³ ´ µ ¶ ¸ ¹ º » ¼ ½ ¾ ¿ ÷ ̄ ̣ ′ ↑ ↓ − ≤ ≥'
+  - ''
+  
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/704402349642/scratchpad/wtc/design/tests/design.test.mjs:153:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '¡ ¢ £ ¤ ¥ ¦ ¨ © ª « ¬ ® ¯ ° ± ² ³ ´ µ ¶ ¸ ¹ º » ¼ ½ ¾ ¿ ÷ ̄ ̣ ′ ↑ ↓ − ≤ ≥',
+    expected: '',
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit: 1
