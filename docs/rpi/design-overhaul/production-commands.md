@@ -1,0 +1,74 @@
+# Production: brought up to what staging runs (draft for review, not run)
+
+One list for everything since the last production deploys. It replaces the arbiter-only draft in [`../sprint-3/production-commands.md`](../sprint-3/production-commands.md).
+
+**From:** `C` = `8fae1a10293df3966b9766f3e424fecd259fa8a6`, the commit staging runs and passed with ([results](../hashed-files/staging-results.md)). `main` stays at `C` until G21 is done: this pull request is merged afterwards, with the results.
+
+**What ships, in this order, each in two deploys (runbook R8):**
+
+| | Now | Changes |
+| --- | --- | --- |
+| 1. **Arbiter** (Worker `open-arbiter-production`) | `eb4fec7`, no public page | the public page at the root, for browsers only; a retirement date in the published key set for a signing key that has one (production's has none, so that answer stays the same) |
+| 2. **Oja** (Worker `oja-production`) | `f4049b1` | the new design and own fonts, the "Prices by OpenArbiter" badge, the counting price, the Safari keyboard fix (#68), preload hints (#69), announcements of changes only (#73) |
+| 3. **Storefront** (Pages project `tundolari-foodstuff`) | `f4049b1` | the same design work, without the counting price |
+
+All three also get the smaller fonts (#71) and hashed file addresses (#75), and are deployed with wrangler 4.172.1 (#70). #72, #74 and #76 change tests, tools and documents only.
+
+**The arbiter's page goes first** because the badge on both sites leads to it.
+
+**Page policies:** each site adds `font-src 'self'` for its own fonts, and Oja one style hash for the counting price. Both were approved with the design. Nothing else is added.
+
+**What doesn't ship:** no migration, seed, listing, secret, key or KV change; no change to `connect-src`, the bridge's callers or what it shares; no new Cloudflare resource; not #49 or the two held branches.
+
+**No deal on production.** Pricing, signing and the receipt format are the same as today, and so are Oja's modules that make and check deals (`market.js`, `arbiter-client.js`, `site-actions.js`): no new receipt path to prove. Accepting a deal in the new design was tried on staging (H19), with the same files but for the environment's addresses and keys. The older receipts show that checking works here.
+
+**Rehearsed locally, 26 Dec, without contacting production** (`~/oa-evidence/production-sites/`): from the exact versions the sites run now, no page gets a missing or mixed file in either step. In the state between the two steps, the old pages start normally in Chromium, Firefox and WebKit, assistant included.
+
+**Names:** `A=https://open-arbiter-production.openarbiter.workers.dev`, `O=https://oja-production.openarbiter.workers.dev`, `S=https://tundolari-foodstuff.pages.dev`, `K=~/.config/open-arbiter/production`, `E=~/oa-evidence/production-sites`, `R="rct_VJXtQOeDgBoOXDVB rct_teq9yHBcimqPq7mr rct_LkBAHAAlSPlyU8uZ"`, `R6` = `R` and `rct_xmZns5fu-GWyczeM rct_VbApD2IV1acdoED_ rct_KF7Qt8z4X2JKeTrT`. Each step is saved with `save-output.mjs`; `CLOUDFLARE_ACCOUNT_ID` is exported and never printed. The full verify reads the admin token from its file into a header. The six steps in **bold** change state.
+
+| Step | Command | Effect | Expected; else |
+| --- | --- | --- | --- |
+| G0 | `git rev-parse HEAD origin/main`; `git status --porcelain`; `gh run list --commit <C> --workflow ci`; staging's `/health`; `npm ci`; `npx wrangler --version`; `npm audit`; `npm run design -- --check` | read; installs packages here | HEAD = origin/main = `C`, clean, CI success; staging runs `C`; wrangler 4.172.1; 0 advisories. **Your Orca pass and real-model run on staging are done, or you waive them.** Else stop |
+| G1 | `curl -sS $A/health`; save `$A/` (as a program and as a browser), `$A/.well-known/jwks.json`, `$A/v1/catalog`, `$O/`, `$O/vendor`, `$S/`; full verify; checkpoint | read | Worker `af3841d8-5bea-4c60-a3e9-3661e69ae789`, git `eb4fec7…`, 4.0.0, 0005/0005, kid `b737437804620e87`; JSON at the root for both; 10 items; `ok`, `done`. Record the event count `n` (38 on 25 Dec) |
+| G2 | `npx wrangler deployments list --env production` in `arbiter/` and in `sites/oja/`; `npx wrangler pages deployment list --project-name tundolari-foodstuff` | read | arbiter as in G1; Oja `4e7f81ca-cd9b-4cdf-a7bf-f27977f2e0f3`; one storefront deployment, from `f4049b1`. These are the undo targets. Anything else: stop |
+| G3 | `npm run deploy:<arbiter\|oja\|tundolari> -- production --files --dry-run` | read: builds, uploads nothing | arbiter: "no page, as now", `/ui/v/5436a201222f58ce/`, the bindings as before plus `ASSETS`; Oja: 45 live files, `/v/8669329b90df5a78/`; storefront: 40 live files, `/v/886000667feb2c36/`. No staging address or key in any build |
+| **G4** | `npm run deploy:arbiter -- production --confirm-production --files` | **changes state**: production arbiter, still without a page | record the version |
+| G5 | `node scripts/check-served.mjs arbiter production`; `/health`; G1's four files of the arbiter with `cmp`; `node scripts/check-headers.mjs $A dist/arbiter-production/_headers --site arbiter` | read | every file as built; git = `C`, the same kid and migration; all four byte for byte the same, JSON for a browser too; every rule served. Else undo. Go on at least 60 s after G4 |
+| **G6** | together: `node scripts/check-served.mjs arbiter production --watch`, and 5 s later `npm run deploy:arbiter -- production --confirm-production` | **changes state**: production arbiter, the page appears | record the version. The watch: no file missing or of another version |
+| G7 | as G5 | read | as G5, but a browser now gets the page at the root; a program still gets the same JSON |
+| G8 | `BROWSERS=<chromium, firefox, webkit> PAGE_LIVE=production ARBITER_URL=$A RECEIPTS="$R" python3 arbiter/test/page_check.py`, each at least 60 s after the one before | read (`GET` only) | 9 of 9 each |
+| **G9** | `npm run deploy:oja -- production --confirm-production --files` | **changes state**: production Oja, the old pages with the new files | record the version |
+| G10 | `node scripts/check-served.mjs oja production`; G1's two pages with `cmp`; `node scripts/check-headers.mjs $O dist/oja-production/_headers` | read | every file as built; both pages byte for byte the same; every rule served. Else undo. Go on at least 60 s after G9 |
+| **G11** | together: `node scripts/check-served.mjs oja production --watch`, and 5 s later `npm run deploy:oja -- production --confirm-production` | **changes state**: production Oja, the new pages | as G6 |
+| G12 | as G10, without comparing the pages | read | as G10 |
+| G13 | `node sites/oja/tests/fake-llm.mjs 8799` runs here from now to G20; `VERIFY_ONLY=1 VERIFY_RECEIPTS=<R6, comma-separated> OJA_URL=$O OJA_DIST=dist/oja-production python3 sites/oja/tests/browser_check.py` | read (no deal) | all six older receipts valid on the new Oja: version 1 and 2, NGN, USD and USDC; 0 policy violations. Else undo |
+| **G14** | `npm run deploy:tundolari -- production --confirm-production --files` | **changes state**: production storefront, the old page with the new files | record the deployment (its per-deploy address is never published). Repeat only if `pages deployment list` shows no new one |
+| G15 | `node scripts/check-served.mjs tundolari production`; G1's page with `cmp`; `node scripts/check-headers.mjs $S dist/tundolari-production/_headers --site tundolari` | read | as G10. Go on at least 60 s after G14 |
+| **G16** | together: `node scripts/check-served.mjs tundolari production --watch`, and 5 s later `npm run deploy:tundolari -- production --confirm-production` | **changes state**: production storefront, the new page | as G6 |
+| G17 | as G15, without comparing the page | read | as G15 |
+| G18 | the badge on `$O` and `$S`: read its address from the served page, then `curl -H 'accept: text/html'` that address | read | both lead to `$A/`, which answers with the page, not JSON |
+| G19 | together: `gh workflow run load-check.yml --ref main -f where=production`; `gh workflow run conformance.yml --ref main` | read: GitHub runners visit the public sites | all four pages within their sizes and times (staging: 62.8, 87.1, 53.7 and 59.4 KB); production Oja PASS with "2 agents: oja_steward, oja_dealer" |
+| G20 | `SHOP_URL=$S OJA_URL=$O SHOP_DIST=dist/tundolari-production OJA_DIST=dist/oja-production BROWSERS="chromium firefox webkit" python3 sites/tundolari/tests/cross_site_check.py`; `node <agentic-web>/conformance/check_site.mjs $S/ --chrome /usr/bin/google-chrome` | read: a market read, no deal. From here, because `cross-site.yml` visits staging only | "CROSS-SITE CHECK OK" in each; Result: PASS |
+| G21 | full verify; `node scripts/check-receipts.mjs production rct_VJXtQOeDgBoOXDVB=1:NGN:91200 rct_xmZns5fu-GWyczeM=1:NGN:160000 rct_VbApD2IV1acdoED_=2:NGN:91200 rct_teq9yHBcimqPq7mr=2:USD:42.24 rct_LkBAHAAlSPlyU8uZ=2:USDC:11.84 rct_KF7Qt8z4X2JKeTrT=2:NGN:160000` | read | `ok`, `done`, still `n` events unless a visitor dealt meanwhile; six valid |
+
+**A deploy that fails on the network** is repeated only after `/health` (arbiter) or the list of deployments shows that no new version came.
+
+**Stop** at the first unexpected result, and report. A read that fails on the network may be repeated; every output is kept. A watch that ends without having seen the old page is reported and isn't a failure: G7, G12 or G17 decide. A time over its limit in G19: stop and report, no undo. Not between 01:55 and 02:10 UTC. Any step not listed here is named before it is run, even a read. A short report after each site.
+
+## Undo (only after a failed check, with your approval)
+
+| After | Back to | Command |
+| --- | --- | --- |
+| G4 | `af3841d8-5bea-4c60-a3e9-3661e69ae789` | `(cd arbiter && npx wrangler rollback <version> --env production -m "undo G4" -y)`. A version with files back to one without was tried on staging (Y11) |
+| G6 | G4's version: no page, the same data | the same command |
+| G9 | `4e7f81ca-cd9b-4cdf-a7bf-f27977f2e0f3` | `(cd sites/oja && npx wrangler rollback <version> --env production -m "undo G9" -y)` |
+| G11 | G9's version: the old pages with both pages' files | the same command |
+| G14, G16 | G2's deployment, or G14's | in the Cloudflare dashboard, roll the project back (wrangler has no command for it) |
+
+**Never past the first step's version in one go**, and **the sites before the arbiter**: once a badge is live, the arbiter's page must stay. No step changes data, so there is nothing else to undo.
+
+## Not shown by this list
+
+- A deal made on production's new Oja (see above).
+- The spec §6 interoperability cases on production: they ran on staging, on the same files (H18).
+- A real model: your own run on staging is the evidence.

@@ -1,4 +1,6 @@
-# Staging: hashed files, smaller fonts, quieter announcements (for approval, not run)
+# Staging: hashed files, smaller fonts, quieter announcements (run on 26 Dec 2026)
+
+**Done, all as expected:** [`staging-results.md`](staging-results.md).
 
 **What ships:** #71 (fonts cut to the characters in use), #73 (Oja's offers region says only what changed) and #75 (hashed file addresses). **Every site takes two deploys** (runbook R8): first the new files beside the page that is live, then the new page. Order: the arbiter, Oja, the storefront.
 
@@ -68,4 +70,4 @@ No data changes except H19's deals, which stay in the log.
 ## After it passes
 
 - **Your part:** the Orca pass and the real-model run, with the guide in [`../design-overhaul/staging-commands.md`](../design-overhaul/staging-commands.md). Better after H20 than now: from then on, Oja no longer reads all offers again every 30 seconds.
-- **Then one production list** for your review: the arbiter's public page first, the two redesigned sites, #68 to #75 and wrangler 4.172.1, two deploys per site, old receipts verified.
+- **Then production:** one list for your review, [`../design-overhaul/production-commands.md`](../design-overhaul/production-commands.md).
