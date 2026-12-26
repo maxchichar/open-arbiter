@@ -1,0 +1,51 @@
+# How long a first visit to each deployed site takes on an emulated 3G network, and how much it downloads, from a
+# GitHub-hosted runner: its own connection to Cloudflare adds a few milliseconds, where a home connection can add
+# hundreds. Public reads only: no credential, nothing uploaded; the addresses come from the sites' environments.json.
+# Runs by hand (Actions tab or `gh workflow run load-check.yml -f where=staging`) or on a pull request that changes
+# this file or the check. The times are only in the job log. Red means over a limit of design/tests/load_check.py.
+name: load-check
+
+on:
+  workflow_dispatch:
+    inputs:
+      where:
+        description: Which deployed sites
+        type: choice
+        options: [staging, production]
+        default: staging
+  pull_request:
+    paths:
+      - ".github/workflows/load-check.yml"
+      - "design/tests/load_check.py"
+
+permissions:
+  contents: read
+
+jobs:
+  load:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [arbiter, oja, tundolari]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - name: Playwright and Chromium
+        run: |
+          python -m pip install --require-hashes -r sites/oja/tests/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: three first visits to each page, the middle one counts
+        env:
+          LOAD_ENV: ${{ inputs.where || 'staging' }}
+        run: python design/tests/load_check.py ${{ matrix.site }}

@@ -54,7 +54,8 @@ node arbiter/scripts/worker-harness.mjs --port 8787 page
 node arbiter/scripts/worker-harness.mjs --port 8787 oja
 # The storefront's page the same way, with Oja beside it for the assistant to ask:
 node arbiter/scripts/worker-harness.mjs --port 8787 tundolari
-# A deployed page on an emulated 3G network, GET only: LOAD_URL=https://… python3 design/tests/load_check.py arbiter
+# The deployed pages on an emulated 3G network, GET only, from a GitHub runner so that your own connection isn't in the times:
+gh workflow run load-check.yml -f where=staging   # from here: LOAD_ENV=staging python3 design/tests/load_check.py <arbiter|oja|tundolari>
 # Run one worker-harness at a time: of two started together, one never answers.
 # Spec §6 (Sprint 2): one served file altered per case; INTEROP_CONTROLS=1 breaks each protection and expects a failure:
 AGENTIC_WEB=<agentic-web> node arbiter/scripts/worker-harness.mjs --port 8787 interop
