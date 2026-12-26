@@ -2,7 +2,9 @@
 
     python3 design/tests/load_check.py arbiter        (its server must be running; worker-harness.mjs does this)
     LOAD_CONTROLS=1 ...                               (uncompressed, then a far slower network: both must be noticed)
-    LOAD_URL=https://… ...                            (a deployed page, GET only, without the proxy)
+    LOAD_ENV=staging ...                              (that environment's deployed page, GET only, without the proxy;
+                                                       .github/workflows/load-check.yml does this on a GitHub runner)
+    LOAD_URL=https://… ...                            (the same for any address)
 
 Chromium only: the network is slowed through its debugging protocol, to 1.6 Mbit/s down, 768 kbit/s up and 300 ms per
 round trip ("3G" in WebPageTest). Cloudflare is stood in for by compress-proxy.mjs. This is an emulation: it has no
@@ -13,9 +15,11 @@ within 2.5 s (the "good" mark for Largest Contentful Paint); the page usable, an
 """
 import json
 import os
+import socket
 import subprocess
 import sys
 import time
+import urllib.parse
 import urllib.request
 from playwright.sync_api import sync_playwright, expect
 import page_checks as design
@@ -24,7 +28,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HERE, "../..")
 KB = 1024
 LCP, USABLE = 2_500, 5_000  # milliseconds
-LIVE = os.environ.get("LOAD_URL", "").rstrip("/")
+DEPLOYED = {"arbiter": ("sites/oja", "arbiter_url"), "oja": ("sites/tundolari", "oja_page"), "tundolari": ("sites/tundolari", "origin")}  # who names each address
+
+
+def deployed(site):
+    """The address to load, or nothing for the local page: LOAD_URL, else LOAD_ENV's from environments.json."""
+    env = os.environ.get("LOAD_ENV", "")
+    if env and not os.environ.get("LOAD_URL"):
+        folder, key = DEPLOYED[site]
+        envs = json.load(open(os.path.join(REPO, folder, "environments.json")))
+        assert env in envs, f"LOAD_ENV is one of {', '.join(envs)}"
+        return envs[env][key].rstrip("/")
+    return os.environ.get("LOAD_URL", "").rstrip("/")
+
+
 G3 = {"latency": 300, "downloadThroughput": 1_600_000 / 8, "uploadThroughput": 768_000 / 8}
 FAR_SLOWER = {"latency": 800, "downloadThroughput": 100_000 / 8, "uploadThroughput": 100_000 / 8}  # for the control
 ASSISTANT = "#assistant-status:has-text('needs your AI provider key')"  # what a visitor without a key sees once the chat is ready
@@ -38,6 +55,7 @@ PAGES = {
     "tundolari": {"target": os.path.join(REPO, "sites/tundolari"), "headers": "sites/tundolari/_headers", "pages": {
         "/": {"budget": 75, "usable": ASSISTANT}}},
 }
+SIZES = """performance.getEntries().filter((e) => e.entryType === 'navigation' || e.entryType === 'resource').map((e) => [e.name, e.encodedBodySize])"""
 PAINT = """window.__lcp = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true });"""
 
 
@@ -58,9 +76,9 @@ def measure(browser, base, path, usable, assistant, network):
     cdp.send("Network.enable")
     cdp.send("Network.setCacheDisabled", {"cacheDisabled": True})
     cdp.send("Network.emulateNetworkConditions", {"offline": False, **network})
-    urls, size, whole, failed = {}, {}, {}, []
+    urls, whole, declared, failed = {}, {}, {}, []
     cdp.on("Network.requestWillBeSent", lambda e: urls.__setitem__(e["requestId"], e["request"]["url"]))
-    cdp.on("Network.dataReceived", lambda e: size.__setitem__(e["requestId"], size.get(e["requestId"], 0) + e["encodedDataLength"]))
+    cdp.on("Network.responseReceived", lambda e: declared.__setitem__(e["requestId"], {k.lower(): v for k, v in e["response"]["headers"].items()}.get("content-length")))
     cdp.on("Network.loadingFinished", lambda e: whole.__setitem__(e["requestId"], e["encodedDataLength"]))
     cdp.on("Network.loadingFailed", lambda e: failed.append(f"{urls.get(e['requestId'])}: {e['errorText']}"))
     page.goto(base + path, wait_until="commit", timeout=30_000)
@@ -71,14 +89,32 @@ def measure(browser, base, path, usable, assistant, network):
         chat = page.evaluate("performance.now()")
     page.wait_for_load_state("networkidle", timeout=60_000)
     painted = page.evaluate("window.__lcp")
-    total = {}
-    for rid in {**size, **whole}:
-        # On a deployed page Chromium sometimes reports no bytes while a file arrives, only its size at the end (with the headers).
-        k = kind(urls[rid], base)
-        total[k] = total.get(k, 0) + (size.get(rid) or whole.get(rid, 0))
+    # The page's own files: each one's compressed size without its headers, as the browser's timing API gives it. The
+    # debugging protocol can't: the first bytes of a deployed file arrive with its headers, and it counts them as headers.
+    own = [(url, size) for url, size in page.evaluate(SIZES) if kind(url, base) == "own"]
     context.close()
     assert not failed, failed
-    return {"own": total.get("own", 0) / KB, "runtime": total.get("runtime", 0) / KB, "data": total.get("data", 0) / KB, "requests": len({**size, **whole}), "painted": painted, "ready": ready, "chat": chat}
+    asked = sorted(urls[rid] for rid in whole if kind(urls[rid], base) == "own")
+    assert sorted(url for url, _ in own) == asked, f"files counted: {sorted(url for url, _ in own)}, files loaded: {asked}"
+    # By request: one address can give two answers (the arbiter's root is a page to a browser and JSON to a script).
+    short = [f"{url}: {size} bytes" for url, size in own if size <= 0]
+    short += [f"{urls[rid]}: {n} bytes declared" for rid, n in declared.items() if n and rid in whole and kind(urls[rid], base) == "own" and (urls[rid], int(n)) not in own]
+    assert not short, f"files not counted in full: {short}"
+    total = {k: sum(n for rid, n in whole.items() if kind(urls[rid], base) == k) / KB for k in ("runtime", "data")}  # with their headers; no budget
+    return {"own": sum(size for _, size in own) / KB, **total, "requests": len(whole), "painted": painted, "ready": ready, "chat": chat}
+
+
+def round_trip(url):
+    """Milliseconds for this computer to open a connection to the site: what its own network adds to the emulated one."""
+    host, times = urllib.parse.urlsplit(url).hostname, []
+    address = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)[0]
+    for _ in range(5):
+        start = time.perf_counter()
+        with socket.socket(*address[:3]) as s:
+            s.settimeout(10)
+            s.connect(address[4])
+        times.append((time.perf_counter() - start) * 1000)
+    return sorted(times)[2]
 
 
 def problems(got, budget):
@@ -95,15 +131,15 @@ def problems(got, budget):
 
 
 def main():
-    site = PAGES[sys.argv[1]]
+    site, live = PAGES[sys.argv[1]], deployed(sys.argv[1])
     controls = os.environ.get("LOAD_CONTROLS") == "1"
     port = 8795
-    assert not (LIVE and controls), "controls are for a local page"
+    assert not (live and controls), "controls are for a local page"
     bad = 0
     for what, network, extra in ([("nothing is compressed", G3, ["--plain"]), ("a far slower network", FAR_SLOWER, [])] if controls else [("3G", G3, [])]):
         headers = ["--headers", os.path.join(REPO, site["headers"])] if "headers" in site else []
-        proxy = None if LIVE else subprocess.Popen(["node", os.path.join(HERE, "compress-proxy.mjs"), site["target"], str(port), *headers, *extra], stdout=subprocess.DEVNULL)
-        base = LIVE or f"http://127.0.0.1:{port}"
+        proxy = None if live else subprocess.Popen(["node", os.path.join(HERE, "compress-proxy.mjs"), site["target"], str(port), *headers, *extra], stdout=subprocess.DEVNULL)
+        base = live or f"http://127.0.0.1:{port}"
         try:
             for _ in range(60):
                 try:
@@ -111,6 +147,8 @@ def main():
                     break
                 except OSError:
                     time.sleep(0.1)
+            if live:
+                print(f"  {live}, {round_trip(live):.0f} ms per round trip from this computer, on top of the emulated {network['latency']} ms", flush=True)
             with sync_playwright() as p:
                 browser = p.chromium.launch()
                 for path, page in site["pages"].items():

@@ -85,9 +85,9 @@ Drill, staging, 2026-12-21: bookmark `00000015-00000000-00005148-a4e4a2cd3bd4e5d
 For some seconds after a deploy, the old and the new version answer by turns. A page's stylesheets, fonts and scripts are therefore in a folder named after their contents, `/v/<hash>/` (`/ui/v/<hash>/` on the arbiter), and both versions must have both pages' files. For each site:
 
 1. `npm run deploy:<arbiter|oja|tundolari> -- <env> --files`. Every page stays as it is live; the new folder is added. (For the arbiter, the new Worker code comes now, with the old page.)
-2. Wait a minute. Check: the pages are the same as before, and `check-headers.mjs` passes on the built folder.
-3. `npm run deploy:<…> -- <env>`. The new page. It refuses if the site doesn't answer with the new files ten times in a row.
-4. The checks after a deploy.
+2. Wait a minute. Check: `node scripts/check-served.mjs <site> <env>` (every file as built, the pages as before), and `check-headers.mjs` on the built folder.
+3. `npm run deploy:<…> -- <env>`. The new page. It refuses if the site doesn't answer with the new files ten times in a row. Start `node scripts/check-served.mjs <site> <env> --watch` 5 seconds before it: it visits the pages during the change and names any file that is missing or of another version.
+4. `check-served.mjs` again, then the checks after a deploy.
 
 **Roll back to step 1's version** (its tag ends in `-files`), never past it in one go: that version has the old page and both pages' files. **Don't deploy one site from two places at once.** The files of the page before are kept, not of older ones.
 

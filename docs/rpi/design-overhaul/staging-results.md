@@ -19,9 +19,9 @@
 | V12 | Pass: the badge on both sites leads to the arbiter's page |
 | V13 | Pass ([run 51941560212](https://github.com/maxchichar/open-arbiter/actions/runs/51941560212)): the storefront asks Oja after consent in Chromium, Firefox and WebKit, 0 policy violations; the spec cases (X5b is the known gap); upstream's checker PASS, without a real model |
 | V14 | Pass: four simulated deals (two NGN, USD, USDC), all receipts valid, 0 policy violations |
-| V15 | **Sizes within budget; times over the limit from this computer.** Own files: Oja about 91 KB of 95 (added up from the served files; the check itself said 70.3, too low, because files were still arriving), its seller page 63.9 of 70, storefront 67.7 of 75. Usable after 8.9 s (Oja), 10.8 s (seller page) and 5.3 s (storefront), limit 5 s. This includes the real connection here, about 0.3 s per round trip on top of the emulated 3G. Reported, not a reason to undo |
+| V15 | **Corrected later the same day. Oja is over its size budget by 0.7 KB:** 95.7 KB of 95; its seller page 63.5 of 70, storefront 67.0 of 75, the arbiter's page 73.1 of 80. The first report here said "within budget": the check counted too little on a deployed page (the first bytes of a file arrive with its headers, and the browser's debugging protocol counts them as headers), and the sum by hand left out the manifest and network files. #71's smaller fonts take about 10 KB off. **The times were this computer's connection** (usable after 8.9 s on Oja, 10.8 s on the seller page, 5.3 s on the storefront): from a GitHub runner all pages are within the limits ([numbers](../hashed-files/staging-commands.md)) |
 | V16 | Pass: full verify `ok`, 206 events (190 + 16); all seven receipts as expected |
 
 **Staging now:** all three at `45ae5f7`. Undo targets: V2's. Nothing was undone.
 
-**Still open:** the owner's pass with Orca and a real model, and a two-step deploy of the hashed files (runbook R8), which needs a new list.
+**Still open:** the owner's pass with Orca and a real model, and a two-step deploy of the hashed files (runbook R8), which has [its own list](../hashed-files/staging-commands.md).
