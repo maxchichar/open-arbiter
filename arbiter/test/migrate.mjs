@@ -1,5 +1,5 @@
 // Apply arbiter/migrations/ to a node:sqlite database the way `wrangler d1 migrations apply` does
-// (wrangler 4.166.0, src/d1/migrations/helpers.ts and apply.ts): the same d1_migrations table,
+// (wrangler 4.166.0; its functions are the same in 4.172.1; src/d1/migrations/helpers.ts and apply.ts): the same d1_migrations table,
 // files `migrations/*.sql` in name order, skipping names already recorded, each file followed by
 // `INSERT INTO d1_migrations (name) values ('<file>')` and run as one unit. D1 runs a query in an
 // implicit transaction and wrangler documents that a failed migration "will be rolled back", so a

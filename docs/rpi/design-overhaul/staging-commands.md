@@ -10,18 +10,18 @@ The arbiter's page goes first, here and in production: the badge on both sites l
 
 **What doesn't ship:** no migration, seed, listing, secret, key or KV change; `connect-src`, the bridge's callers and what it shares stay the same; nothing on production.
 
-**From:** `D`, the head of `main` once #65, #66, #67, the keyboard fix, the preload hints and the wrangler upgrade are merged, with CI green. `main` stays at `D` from V0 to V16.
+**From:** `D`, the head of `main` once #68 (keyboard), #69 (preload hints) and #70 (wrangler) are merged, with CI green. #64 to #67 are merged already. `main` stays at `D` from V0 to V16.
 
 **Names:** `A=https://open-arbiter-staging.openarbiter.workers.dev`, `O=https://oja-staging.openarbiter.workers.dev`, `S=https://tundolari-foodstuff-staging.pages.dev`, `E=~/oa-evidence/staging-sites`, `R` = the three receipts of Y8. Each step is saved with `save-output.mjs`; `CLOUDFLARE_ACCOUNT_ID` is exported and never printed. The full verify reads the admin token from its file into a header.
 
 | Step | Command | Effect | Expected; else |
 | --- | --- | --- | --- |
 | V0 | `git rev-parse HEAD origin/main`; `git status --porcelain`; `gh run list --commit <D> --workflow ci`; `npm ci`; `npx wrangler --version`; `npm audit`; `npm run design -- --check` | read; installs packages here | HEAD = origin/main = `D`, clean, CI success, wrangler 4.172.1, 0 advisories, built files match. Else stop |
-| V1 | `curl -sS $A/health`; save `$A/`, `$A/.well-known/jwks.json`, `$A/v1/catalog`; full verify | read | git = the commit of Y12, 4.0.0, 0005/0005, kid `07b28474641bdfb3`; `ok`, `done`. Record the event count `n` |
+| V1 | `curl -sS $A/health` (now version `41204d2e-e28c-4e85-8456-7c44de778bb2`, git `0252a99`); save `$A/`, `$A/.well-known/jwks.json`, `$A/v1/catalog`; full verify | read | git = the commit of Y12, 4.0.0, 0005/0005, kid `07b28474641bdfb3`; `ok`, `done`. Record the event count `n` |
 | V2 | `npx wrangler deployments list --env staging` in `arbiter/` and in `sites/oja/`; `npx wrangler pages deployment list --project-name tundolari-foodstuff-staging` | read | record the three current versions: the undo targets |
 | V3 | `npm run deploy:arbiter -- staging --dry-run`; `npm run deploy:oja -- staging --dry-run`; `npm run deploy:tundolari -- staging --dry-run` | read: builds, uploads nothing | the arbiter: Y3's bindings and 14 entries. Oja: configuration, manifest and `_headers` agree. The storefront: `--project-name tundolari-foodstuff-staging --branch main`. No production address in either build |
 | **V4** | `npm run deploy:arbiter -- staging` | **changes state**: staging arbiter | record the version. If it fails on the network, repeat only after `/health` still shows V1's version |
-| V5 | `/health`; V1's three files compared with `cmp`; `node scripts/check-headers.mjs $A arbiter/public/_headers --site arbiter` | read | git = `D`; byte for byte the same; every rule served. Else undo U1 |
+| V5 | `/health` until it shows `D` three times in a row; V1's three files compared with `cmp`; `node scripts/check-headers.mjs $A arbiter/public/_headers --site arbiter` | read | git = `D`; byte for byte the same; every rule served. Else undo U1 |
 | V6 | Y8 and Y9 again: the page check in Chromium, Firefox and WebKit, each at least 60 s after the one before | read (`GET` only) | 9 of 9 each |
 | **V7** | `npm run deploy:oja -- staging` | **changes state**: staging Oja | record the version. May be repeated as is |
 | V8 | every file in `dist/oja-staging` that is published, compared with what `$O` serves; `node scripts/check-headers.mjs $O dist/oja-staging/_headers` | read | all equal; every rule served; unpublished paths 404. Wait 30 s and repeat once, then undo U2 |
@@ -33,6 +33,8 @@ The arbiter's page goes first, here and in production: the badge on both sites l
 | **V14** | `OJA_URL=$O OJA_DIST=dist/oja-staging python3 sites/oja/tests/browser_check.py` (scripted model, no screenshots) | **changes state**: four simulated deals in staging's public log | every receipt valid; 0 policy violations |
 | V15 | `LOAD_URL=$O python3 design/tests/load_check.py oja`; `LOAD_URL=$S python3 design/tests/load_check.py tundolari` | read | own files within 95 KB (`/vendor.html` 70) and 75 KB as Cloudflare compresses them. The times include this computer's real connection: over a limit is reported, and isn't a reason to undo |
 | V16 | full verify; `node scripts/check-receipts.mjs staging …` for `R` and V14's four | read | `ok`, `done`; `n` + 16 events unless a visitor dealt meanwhile; all valid |
+
+**After each deploy, wait:** for a few seconds the old and the new version both answer (seen in Y11). The checks after V4, V7 and V10 start only when the new version has answered three times in a row.
 
 **Stop** at the first unexpected result, except the times in V15. A read that fails on the network may be repeated; every output is kept. If V14 stops after making deals, it isn't repeated: the deals stand. Not between 01:55 and 02:10 UTC.
 
