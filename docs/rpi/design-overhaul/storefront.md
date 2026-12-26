@@ -25,7 +25,7 @@
 | Unit tests, written first: 9 failed before the change ([red run](evidence/pr5-red.txt)) | All pass |
 | [Design check](evidence/pr5-design-check.txt): 10 cases each in Chromium, Firefox and WebKit, 0 policy violations | 30 of 30 |
 | [The page broken on purpose](evidence/pr5-design-controls.txt), 14 ways in each browser; each must fail for the reason it names | 42 of 42 noticed |
-| First visit on an emulated 3G network | 65 KB of 75 KB; main content after 0.8 s (limit 2.5), assistant ready after 4.7 s (limit 5) |
+| First visit on an emulated 3G network | 65 KB (68 KB counted properly: [correction](oja.md#correction-the-sizes-in-these-records)) of 75 KB; main content after 0.8 s (limit 2.5), assistant ready after 4.7 s (limit 5) |
 | Existing checks on the new page: two sites, spec §6 and its controls | Pass |
 | Upstream's Stage 1 conformance check on the local site ([output](evidence/pr5-conformance.txt)) | PASS. It skips its real-model request, as no key is set |
 

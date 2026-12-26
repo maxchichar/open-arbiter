@@ -1,0 +1,4 @@
+  FAIL 3G: oja /: 91.0 of 95 KB own files, 129.1 KB chat runtime, 0.7 KB data, 52 requests; main content 0.89 s, usable 2.22 s, assistant ready 5.14 s: assistant ready after 5.1 s, over 5.0 s
+  ok   3G: oja /vendor.html: 61.1 of 70 KB own files, 0.3 KB data, 8 requests; main content 0.80 s, usable 1.68 s
+LOAD CHECK FAILED
+exit: 1

@@ -1,0 +1,71 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-B9ZHpS
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_3gtRdebSwSEsoIWE created (3 sealed listings)
+Okapemi Provisions: ven_0TeR3VsnqLiCMhHH created (4 sealed listings)
+Zuvaleko Grains: ven_CwBAf_pKDEwFPjtU created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_3gtRdebSwSEsoIWE unchanged (3 sealed listings)
+Okapemi Provisions: ven_0TeR3VsnqLiCMhHH unchanged (4 sealed listings)
+Zuvaleko Grains: ven_CwBAf_pKDEwFPjtU unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== tundolari ===
+  NOTICED  chromium: a keyboard can't reach the conversation: the keyboard can't reach the conversation
+  NOTICED  chromium: the policy doesn't allow the page's own fonts: fonts: ['Fraunces error', 'Work Sans error']
+  NOTICED  chromium: the demo banner scrolls out of view: the shop, 1280 px: the demo banner is out of view, scrolled to document.documentElement.scrollHeight / 2
+  NOTICED  chromium: secondary text is too pale in light mode: the shop, light, 1280 px: ['color-contrast: a[href$="#shop"],a[href$="#buy"],a[href$="#assistant"]']
+  NOTICED  chromium: the card that asks before Oja is contacted stays light in dark mode: the card that asks before Oja is contacted, dark, 1280 px: ['color-contrast: .ns-consent-title,b,.ns-consent-sub']
+  NOTICED  chromium: the card's buttons don't wrap on a phone: the card, light, 390 px: these buttons don't fit in it: ['Decline']
+  NOTICED  chromium: focus can't be seen on the card: no visible focus on 'allow': {'name': 'Allow', 'order': 114, 'outline': 0, 'box': 'top 216, bottom 248 of 800, under it BUTTON., page at 1846', 'seen': True}
+  NOTICED  chromium: focus can't be seen: the shop, 1280 px: no visible focus on #main
+  NOTICED  chromium: the banner covers the skip link: the shop, 390 px: focus is on #main, which is out of view or covered (top 12, bottom 54 of 844, under it P.demo-banner, page at 0)
+  NOTICED  chromium: the keyboard can't reach the link to Oja: the shop, 1280 px: Tab reached 13 of 14, the last was ⚙ AI model settings
+  NOTICED  chromium: scrolling glides for everyone: the shop: scrolling glides
+  NOTICED  chromium: the headline doesn't break on a small phone: the shop, 320 px, text at 100%: scrolls sideways by 349px
+  NOTICED  chromium: the badge leads somewhere else: light: the badge leads to https://example.com/
+  NOTICED  chromium: the badge is dark in dark mode: dark: the badge isn't white
+  NOTICED  chromium: the not-found page has no banner: the not-found page, light, 390 px: the demo banner is out of view, scrolled to 0
+STOREFRONT DESIGN CONTROLS OK, chromium: 15 of 15
+  NOTICED  webkit: a keyboard can't reach the conversation: the keyboard can't reach the conversation
+  NOTICED  webkit: the policy doesn't allow the page's own fonts: fonts: ['Fraunces unloaded', 'Work Sans unloaded']
+  NOTICED  webkit: the demo banner scrolls out of view: the shop, 1280 px: the demo banner is out of view, scrolled to document.documentElement.scrollHeight / 2
+  NOTICED  webkit: secondary text is too pale in light mode: the shop, light, 1280 px: ['color-contrast: a[href$="#shop"],a[href$="#buy"],a[href$="#assistant"]']
+  NOTICED  webkit: the card that asks before Oja is contacted stays light in dark mode: the card that asks before Oja is contacted, dark, 1280 px: ['color-contrast: .ns-consent-title,b,.ns-consent-sub']
+  NOTICED  webkit: the card's buttons don't wrap on a phone: the card, light, 390 px: these buttons don't fit in it: ['Decline']
+  NOTICED  webkit: focus can't be seen on the card: no visible focus on 'allow': {'name': 'Allow', 'order': 114, 'outline': 0, 'box': 'top 216, bottom 249 of 800, under it BUTTON., page at 1846', 'seen': True}
+  NOTICED  webkit: focus can't be seen: the shop, 1280 px: no visible focus on #main
+  NOTICED  webkit: the banner covers the skip link: the shop, 390 px: focus is on #main, which is out of view or covered (top 12, bottom 54 of 844, under it P.demo-banner, page at 0)
+  NOTICED  webkit: the keyboard can't reach the link to Oja: the shop, 1280 px: Tab reached 13 of 14, the last was ⚙ AI model settings
+  NOTICED  webkit: scrolling glides for everyone: the shop: scrolling glides
+  NOTICED  webkit: the headline doesn't break on a small phone: the shop, 320 px, text at 100%: scrolls sideways by 349px
+  NOTICED  webkit: the badge leads somewhere else: light: the badge leads to https://example.com/
+  NOTICED  webkit: the badge is dark in dark mode: dark: the badge isn't white
+  NOTICED  webkit: the not-found page has no banner: the not-found page, light, 390 px: the demo banner is out of view, scrolled to 0
+STOREFRONT DESIGN CONTROLS OK, webkit: 15 of 15
+  NOTICED  firefox: a keyboard can't reach the conversation: the keyboard can't reach the conversation
+  NOTICED  firefox: the policy doesn't allow the page's own fonts: fonts: ['Fraunces error', 'Work Sans error']
+  NOTICED  firefox: the demo banner scrolls out of view: the shop, 1280 px: the demo banner is out of view, scrolled to document.documentElement.scrollHeight / 2
+  NOTICED  firefox: secondary text is too pale in light mode: the shop, light, 1280 px: ['color-contrast: a[href$="#shop"],a[href$="#buy"],a[href$="#assistant"]']
+  NOTICED  firefox: the card that asks before Oja is contacted stays light in dark mode: the card that asks before Oja is contacted, dark, 1280 px: ['color-contrast: .ns-consent-title,b,.ns-consent-sub']
+  NOTICED  firefox: the card's buttons don't wrap on a phone: the card, light, 390 px: these buttons don't fit in it: ['Decline']
+  NOTICED  firefox: focus can't be seen on the card: no visible focus on 'allow': {'name': 'Allow', 'order': 114, 'outline': 0, 'box': 'top 216, bottom 249 of 800, under it BUTTON., page at 1846', 'seen': True}
+  NOTICED  firefox: focus can't be seen: the shop, 1280 px: no visible focus on #main
+  NOTICED  firefox: the banner covers the skip link: the shop, 390 px: focus is on #main, which is out of view or covered (top 12, bottom 54 of 844, under it P.demo-banner, page at 0)
+  NOTICED  firefox: the keyboard can't reach the link to Oja: the shop, 1280 px: Tab reached 13 of 14, the last was ⚙ AI model settings
+  NOTICED  firefox: scrolling glides for everyone: the shop: scrolling glides
+  NOTICED  firefox: the headline doesn't break on a small phone: the shop, 320 px, text at 100%: scrolls sideways by 349px
+  NOTICED  firefox: the badge leads somewhere else: light: the badge leads to https://example.com/
+  NOTICED  firefox: the badge is dark in dark mode: dark: the badge isn't white
+  NOTICED  firefox: the not-found page has no banner: the not-found page, light, 390 px: the demo banner is out of view, scrolled to 0
+STOREFRONT DESIGN CONTROLS OK, firefox: 15 of 15
+  NOTICED  nothing is compressed: tundolari /: 112.4 of 75 KB own files, 386.5 KB chat runtime, 0.0 KB data, 45 requests; main content 0.98 s, usable 5.20 s: 112.4 KB of own files, over the budget of 75 KB; usable after 5.2 s, over 5.0 s
+  NOTICED  a far slower network: tundolari /: 67.6 of 75 KB own files, 129.1 KB chat runtime, 0.0 KB data, 45 requests; main content 3.64 s, usable 23.92 s: largest content drawn after 3.6 s, over 2.5 s; usable after 23.9 s, over 5.0 s
+LOAD CONTROLS OK
+
+harness results: {"seed":true,"tundolari":true}
+exit: 0

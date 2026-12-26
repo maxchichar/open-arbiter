@@ -9,7 +9,7 @@ round trip ("3G" in WebPageTest). Cloudflare is stood in for by compress-proxy.m
 packet loss, no radio wake-up, and the round trips of a new HTTPS connection aren't in it.
 
 The limits were set before the first measurement: the size budget; the largest thing on the first screen drawn
-within 2.5 s (the "good" mark for Largest Contentful Paint); the page usable within 5 s.
+within 2.5 s (the "good" mark for Largest Contentful Paint); the page usable, and its assistant ready, within 5 s.
 """
 import json
 import os
@@ -26,14 +26,16 @@ LCP, USABLE = 2_500, 5_000  # milliseconds
 LIVE = os.environ.get("LOAD_URL", "").rstrip("/")
 G3 = {"latency": 300, "downloadThroughput": 1_600_000 / 8, "uploadThroughput": 768_000 / 8}
 FAR_SLOWER = {"latency": 800, "downloadThroughput": 100_000 / 8, "uploadThroughput": 100_000 / 8}  # for the control
+ASSISTANT = "#assistant-status:has-text('needs your AI provider key')"  # what a visitor without a key sees once the chat is ready
 # budget: this site's own files, compressed. usable: what shows that the page's script has run and read its data.
+# assistant: what shows that the chat is ready too, where the page is usable before it. The same limit holds for both.
 PAGES = {
     "arbiter": {"target": "http://127.0.0.1:8787", "pages": {"/": {"budget": 80, "usable": "#key-list table"}}},
     "oja": {"target": os.path.join(REPO, "sites/oja"), "headers": "sites/oja/_headers", "pages": {
-        "/": {"budget": 95, "usable": ".item-card"}, "/vendor.html": {"budget": 70, "usable": "#arbiter-health:has-text('healthy')"}}},
+        "/": {"budget": 95, "usable": ".item-card", "assistant": ASSISTANT}, "/vendor.html": {"budget": 70, "usable": "#arbiter-health:has-text('healthy')"}}},
     # The page's own text needs no script, so what counts as usable is the assistant, which comes last.
     "tundolari": {"target": os.path.join(REPO, "sites/tundolari"), "headers": "sites/tundolari/_headers", "pages": {
-        "/": {"budget": 75, "usable": "#assistant-status:has-text('needs your AI provider key')"}}},
+        "/": {"budget": 75, "usable": ASSISTANT}}},
 }
 PAINT = """window.__lcp = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true });"""
 
@@ -47,7 +49,7 @@ def kind(url, base):
     return "data" if path.startswith(("/v1/", "/.well-known/", "/health")) else "own"
 
 
-def measure(browser, base, path, usable, network):
+def measure(browser, base, path, usable, assistant, network):
     context = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
     context.add_init_script(PAINT)
     page = context.new_page()
@@ -55,22 +57,27 @@ def measure(browser, base, path, usable, network):
     cdp.send("Network.enable")
     cdp.send("Network.setCacheDisabled", {"cacheDisabled": True})
     cdp.send("Network.emulateNetworkConditions", {"offline": False, **network})
-    urls, size, failed = {}, {}, []
+    urls, size, whole, failed = {}, {}, {}, []
     cdp.on("Network.requestWillBeSent", lambda e: urls.__setitem__(e["requestId"], e["request"]["url"]))
     cdp.on("Network.dataReceived", lambda e: size.__setitem__(e["requestId"], size.get(e["requestId"], 0) + e["encodedDataLength"]))
+    cdp.on("Network.loadingFinished", lambda e: whole.__setitem__(e["requestId"], e["encodedDataLength"]))
     cdp.on("Network.loadingFailed", lambda e: failed.append(f"{urls.get(e['requestId'])}: {e['errorText']}"))
     page.goto(base + path, wait_until="commit", timeout=30_000)
     expect(page.locator(usable).first).to_be_visible(timeout=60_000)
-    ready = page.evaluate("performance.now()")
+    ready = chat = page.evaluate("performance.now()")
+    if assistant:
+        expect(page.locator(assistant)).to_be_visible(timeout=60_000)
+        chat = page.evaluate("performance.now()")
     page.wait_for_load_state("networkidle", timeout=60_000)
     painted = page.evaluate("window.__lcp")
     total = {}
-    for rid, n in size.items():
+    for rid in {**size, **whole}:
+        # On a deployed page Chromium sometimes reports no bytes while a file arrives, only its size at the end (with the headers).
         k = kind(urls[rid], base)
-        total[k] = total.get(k, 0) + n
+        total[k] = total.get(k, 0) + (size.get(rid) or whole.get(rid, 0))
     context.close()
     assert not failed, failed
-    return {"own": total.get("own", 0) / KB, "runtime": total.get("runtime", 0) / KB, "data": total.get("data", 0) / KB, "requests": len(size), "painted": painted, "ready": ready}
+    return {"own": total.get("own", 0) / KB, "runtime": total.get("runtime", 0) / KB, "data": total.get("data", 0) / KB, "requests": len({**size, **whole}), "painted": painted, "ready": ready, "chat": chat}
 
 
 def problems(got, budget):
@@ -81,6 +88,8 @@ def problems(got, budget):
         out.append(f"largest content drawn after {got['painted'] / 1000:.1f} s, over {LCP / 1000} s")
     if got["ready"] > USABLE:
         out.append(f"usable after {got['ready'] / 1000:.1f} s, over {USABLE / 1000} s")
+    elif got["chat"] > USABLE:
+        out.append(f"assistant ready after {got['chat'] / 1000:.1f} s, over {USABLE / 1000} s")
     return out
 
 
@@ -105,11 +114,12 @@ def main():
                 browser = p.chromium.launch()
                 for path, page in site["pages"].items():
                     # The middle one of three, so one hiccup of the computer doesn't decide. A control needs only one.
-                    runs = sorted((measure(browser, base, path, page["usable"], network) for _ in range(1 if controls else 3)), key=lambda r: r["ready"])
+                    runs = sorted((measure(browser, base, path, page["usable"], page.get("assistant"), network) for _ in range(1 if controls else 3)), key=lambda r: r["chat"])
                     got = runs[len(runs) // 2]
                     found = problems(got, page["budget"])
                     line = (f"{sys.argv[1]} {path}: {got['own']:.1f} of {page['budget']} KB own files" + (f", {got['runtime']:.1f} KB chat runtime" if got["runtime"] else "")
-                            + f", {got['data']:.1f} KB data, {got['requests']} requests; main content {got['painted'] / 1000:.2f} s, usable {got['ready'] / 1000:.2f} s")
+                            + f", {got['data']:.1f} KB data, {got['requests']} requests; main content {got['painted'] / 1000:.2f} s, usable {got['ready'] / 1000:.2f} s"
+                            + (f", assistant ready {got['chat'] / 1000:.2f} s" if "assistant" in page else ""))
                     if controls:
                         bad += not found
                         print(f"  {'NOTICED ' if found else 'MISSED  '} {what}: {line}: {'; '.join(found)}")

@@ -1,7 +1,6 @@
 // Renders the Oja page and wires its own forms. The assistant uses the same App.page.
 import { App, formatAmount } from "./market.js";
 import { CURRENCY_DECIMALS } from "./money.js";
-import { PriceCount } from "./price-count.js";
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => {
@@ -14,7 +13,13 @@ const el = (tag, attrs = {}, ...kids) => {
   for (const k of kids.flat()) if (k !== null && k !== undefined) e.append(k);
   return e;
 };
-const prices = new PriceCount();
+let prices = null; // counts the best offer's price down; loaded with the first field, so a first visit doesn't wait for it
+const shown = new Set(); // offers whose price is on the page already: it must not jump back up to count
+const price = (o, best) => {
+  if (prices) return prices.show(o, best);
+  shown.add(o.offer_id);
+  return formatAmount(o.total, o.currency);
+};
 const dur = (h) => (h < 24 ? `${h} h` : `${Math.round(h / 24)} d`);
 
 function renderCatalog(m) {
@@ -85,7 +90,7 @@ function renderNegotiations(m) {
       n.agreement ? null : el("p", { class: "muted" }, n.message || ""),
       n.offers.length ? el("ol", { class: "offers" }, n.offers.map((o, i) => el("li", { class: o.state.toLowerCase() },
         el("div", {},
-          el("strong", {}, o.seller), " · ", prices.show(o, i === 0 && o.state === "OPEN" && n.state !== "SETTLED"),
+          el("strong", {}, o.seller), " · ", price(o, i === 0 && o.state === "OPEN" && n.state !== "SETTLED"),
           el("span", { class: "save" }, ` save ${formatAmount(o.saving, o.currency)}`),
           el("div", { class: "muted small" }, `list ${formatAmount(o.list_total, o.currency)} · delivers within ${dur(o.delivery_hours)} · ${o.state === "OPEN" ? `open until ${new Date(o.expires_at).toLocaleTimeString()}` : o.state.toLowerCase()}`)),
         o.state === "OPEN" && n.state !== "SETTLED"
@@ -157,6 +162,14 @@ async function onVerify(ev) {
     : "Invalid: this receipt does not match the arbiter's signature.";
 }
 
+async function loadPrices() {
+  try {
+    const { PriceCount } = await import("./price-count.js");
+    prices = new PriceCount({ shown });
+    await prices.prepare();
+  } catch { /* prices stay plain */ }
+}
+
 export function start() {
   const m = App.page;
   m.onChange(() => { renderCatalog(m); renderNegotiations(m); renderReceipts(m); });
@@ -167,7 +180,7 @@ export function start() {
   $("#jwks-link").href = `${m.client.baseUrl}/.well-known/jwks.json`;
   $("#mcp-url").textContent = `${m.client.baseUrl}/mcp`;
   renderNegotiations(m);
-  document.addEventListener("focusin", () => prices.prepare(), { once: true }); // the first field, in the form or the chat
+  document.addEventListener("focusin", loadPrices, { once: true }); // the first field, in the form or the chat
   m.client.verifyCheckpoint().then((r) => {
     const status = $("#checkpoint-status");
     if (r.status === "rewound") status.textContent = "The arbiter reports that the audit log was rewound.";

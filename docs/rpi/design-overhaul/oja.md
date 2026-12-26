@@ -23,8 +23,8 @@
 | Unit tests, written first: 12 failed before the change ([red run](evidence/pr4-red.txt)) | All pass |
 | [Design check](evidence/pr4-design-check.txt): 12 cases each in Chromium, Firefox and WebKit, 0 policy violations | 36 of 36 |
 | [The site broken on purpose](evidence/pr4-design-controls.txt), 15 ways in each browser; each must fail for the reason it names | 45 of 45 noticed |
-| First visit on an emulated 3G network, market | 90 KB of 95 KB; main content after 0.9 s (limit 2.5), usable after 2.2 s (limit 5) |
-| The same, seller page | 61 KB of 70 KB; 0.8 s and 1.6 s |
+| First visit on an emulated 3G network, market | 90 KB (94 KB counted properly: [correction](oja.md#correction-the-sizes-in-these-records)) of 95 KB; main content after 0.9 s (limit 2.5), usable after 2.2 s (limit 5) |
+| The same, seller page | 61 KB (63 KB counted properly: [correction](oja.md#correction-the-sizes-in-these-records)) of 70 KB; 0.8 s and 1.6 s |
 | Existing checks on the new page: `browser_check.py`, two sites, spec §6 | Pass |
 | Upstream's Stage 1 conformance check on the local site ([output](evidence/pr4-conformance.txt)) | PASS. It skips its real-model request, as no key is set |
 
@@ -37,9 +37,30 @@ It found these, now fixed:
 
 ## On a slow network the assistant comes later than the market
 
-"Usable" above means that the market's items are there and the form works. The assistant is ready after **5.2 s**, a little over the 5 s set for a page. It took the same 5.2 s before the redesign: the runtime's files load one after another, each found only when the one before has arrived. CI times the market, not the assistant.
+"Usable" above means that the market's items are there and the form works. In this PR the assistant was ready only after **5.2 s**, a little over the 5 s set for a page, and just as late as before the redesign. The runtime's files loaded one after another, each found only when the one before had arrived.
 
-A list of those files in the page's head (`modulepreload`), so that the browser asks for them at once, brought it to 4.7 s on a copy of the site. It needs no policy change. It isn't in this PR.
+**Fixed in a later PR** (allowed by the owner on 25 Dec 2026): each page's head now lists every script it needs (`modulepreload`), so the browser asks for them at once. No policy change, and nothing more is downloaded.
+
+| First visit on the emulated 3G network | Before ([red](evidence/preload-red.txt)) | After ([Oja](evidence/preload-oja.txt), [storefront](evidence/preload-tundolari.txt)) |
+| --- | --- | --- |
+| Oja: market usable | 2.2 s | 1.7 s |
+| Oja: assistant ready | 5.1 s, over the limit | 4.6 s |
+| Storefront: assistant ready | 4.7 s | 4.2 s |
+
+`node scripts/preloads.mjs` writes the list from the pages' real imports, and a unit test fails when it is out of date, for example after replacing the runtime. CI now times Oja's assistant too, against the same 5 s. Loading the runtime's files with a lower priority was tried and gained nothing.
+
+## Correction: the sizes in these records
+
+Until 25 Dec 2026 the slow-network check counted some files as 0 bytes, most often the page's own HTML: Chromium reports their size only once they have arrived. So the sizes in the earlier records and PRs were too low. Counted properly:
+
+| First visit, own files | Recorded | Really | Budget |
+| --- | --- | --- | --- |
+| Arbiter page | 68 KB | 73 KB | 80 KB |
+| Oja's market | 91 KB | 95.2 KB, **0.2 over**; now 94 KB | 95 KB |
+| Oja's seller page | 61 KB | 63 KB | 70 KB |
+| Storefront | 65 KB | 68 KB | 75 KB |
+
+The budgets stay as they were. Oja is back under its own because the script that manages the counting price now loads with the counter, when the visitor enters the first field. **Under 1 KB is left on Oja's market page:** the next thing added there needs something else to go. The unit tests' sum of file sizes was right all along; it compresses harder than a live server.
 
 ## A crash in Firefox, not caused by this page
 

@@ -20,7 +20,7 @@
 | Unit tests, written first: 11 failed before the change ([red run](evidence/pr2-red.txt)) | All pass |
 | [Page check](evidence/pr3-page-check.txt): 22 cases each in Chromium, Firefox and WebKit, 0 policy violations | 66 of 66 |
 | [The page broken on purpose](evidence/pr3-page-controls.txt), 19 ways in each browser; each must fail for the reason it names | 57 of 57 noticed |
-| First visit on an emulated 3G network (1.6 Mbit/s, 300 ms round trip) | 68 KB of 80 KB; main content after 0.8 s (limit 2.5), usable after 1.7 s (limit 5) |
+| First visit on an emulated 3G network (1.6 Mbit/s, 300 ms round trip) | 68 KB (73 KB counted properly: [correction](oja.md#correction-the-sizes-in-these-records)) of 80 KB; main content after 0.8 s (limit 2.5), usable after 1.7 s (limit 5) |
 
 New browser cases: axe in light and dark at 1280 and 390 px, with a valid and a refused receipt; a keyboard walk over every control; reduced motion; 320 px, 200% zoom and 200% text; both fonts loaded; the banner in view wherever the page is scrolled.
 

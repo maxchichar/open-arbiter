@@ -151,6 +151,8 @@ Each starts with tests that fail, and each merge needs the owner's approval.
 | 5 | NumberFlow on offers (D3; [record](numberflow.md)) | The best price counts from list price to offer, once. The plain price stays in the page for tests and screen readers | CSP hash recomputed from the package; reduced motion; the price's text is unchanged |
 | 6 | Lists | Staging, then production, for approval | |
 
+After those, two small PRs the owner allowed on 25 Dec 2026: the chat by keyboard in Safari ([record](storefront.md#a-long-conversation-by-keyboard)) and the preload hints ([record](oja.md#on-a-slow-network-the-assistant-comes-later-than-the-market)). Staging list for both sites: [`staging-commands.md`](staging-commands.md).
+
 **Accessibility checks added in 2 to 4,** in Chrome and Firefox: axe in light and dark; a keyboard walk through each page (order, visible focus, nothing trapped, dialogs give focus back); reduced motion; no sideways scrolling at 320 px and at 200% zoom; touch targets.
 
 **What must not change:** `sites/*/runtime/`, any price or arbiter code, what the bridge exposes, element ids, refusal messages, the wording of consent and confirmation, and the existing tests. Three kinds of test do need an edit, made on purpose and shown in the PR: the exact CSP strings, the arbiter page's file list, and the texts that say "Open Arbiter".
