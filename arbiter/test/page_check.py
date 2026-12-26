@@ -109,8 +109,9 @@ def served(r):
     assert page.first.status == 200 and h["content-type"].startswith("text/html"), h
     assert h["content-security-policy"] == CSP, h["content-security-policy"]
     assert h["vary"].lower().find("accept") >= 0, h["vary"]
+    folder = re.search(r'href="(/ui/[^"]*)page\.css"', page.first.text()).group(1)  # /ui/v/<hash>/ on a built page
     for f in FILES:
-        got = page.request.get(f"{BASE}/ui/{f}")
+        got = page.request.get(f"{BASE}{folder if re.search('css|js|woff2', f) else '/ui/'}{f}")
         assert got.status == 200 and got.headers["content-security-policy"] == CSP, f
     expect(page.get_by_role("heading", level=1)).to_be_visible()
     r.clean(page)
@@ -204,7 +205,7 @@ def nothing_sent(r):
     expect(r.paste(page, r.deal)).to_have_attribute("data-verdict", "valid")
     page.wait_for_timeout(200)
     assert page.seen[before:] == [], f"checking a pasted receipt made requests: {page.seen[before:]}"
-    paths = sorted({u.removeprefix(BASE) for _, u, _ in page.seen})
+    paths = sorted({design.plain(u.removeprefix(BASE)) for _, u, _ in page.seen})
     allowed = {"/", "/.well-known/jwks.json", "/v1/audit/checkpoint", *(f"/ui/{f}" for f in FILES if f != "page.html")}
     assert set(paths) <= allowed, paths
     assert {m for m, _, _ in page.seen} == {"GET"}, page.seen
@@ -308,7 +309,7 @@ def not_framed(r):
     page.route(framer, lambda route: route.fulfill(content_type="text/html", body=f"<iframe src='{BASE}/' id=f></iframe>"))
     # A refused frame can't be asked anything (Firefox never answers), but a page that loaded fetches its script.
     seen = []
-    page.on("request", lambda q: seen.append(q.url.removeprefix(BASE)))
+    page.on("request", lambda q: seen.append(design.plain(q.url.removeprefix(BASE))))
     page.goto(framer)
     page.wait_for_timeout(700)
     assert "/" in seen, f"the frame wasn't even tried: {seen}"

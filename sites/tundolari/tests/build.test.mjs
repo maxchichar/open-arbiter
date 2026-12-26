@@ -124,6 +124,9 @@ test("deploy:tundolari deploys to the project's production branch only, with an 
   assert.throws(() => deployTundolariArgs(["production"], ACCOUNT, GIT, envs()), /--confirm-production/);
   assert.deepEqual(deployTundolariArgs(["staging"], ACCOUNT, GIT, envs()).wrangler,
     ["pages", "deploy", join(REPO, "dist/tundolari-staging"), "--project-name", "tundolari-foodstuff-staging", "--branch", "main", "--commit-hash", "b".repeat(40), "--commit-dirty=false"]);
+  assert.equal(deployTundolariArgs(["staging"], ACCOUNT, GIT, envs()).files, false);
+  assert.equal(deployTundolariArgs(["staging", "--files"], ACCOUNT, GIT, envs()).files, true);
+  assert.throws(() => deployTundolariArgs(["production", "--files"], ACCOUNT, GIT, envs()), /--confirm-production/);
   const dry = deployTundolariArgs(["staging", "--dry-run"], {}, { ...GIT, dirty: true }, envs());
   assert.equal(dry.dryRun, true);
   assert.ok(dry.wrangler.includes("--commit-dirty=true"));

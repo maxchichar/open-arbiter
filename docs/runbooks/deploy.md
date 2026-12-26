@@ -81,6 +81,18 @@ Steps (staging names; production needs owner approval for step 3):
 
 Drill, staging, 2026-12-21: bookmark `00000015-00000000-00005148-a4e4a2cd3bd4e5d3e21dfe43f4de63eb` at 79 events. Added a marker row in `audit_state` and one chain event (a mandate), giving 80 events and the marker. After the restore: 79 events, no marker, no mandate, full verify ok (79 events), `/health` 200, checkpoint `ok`. Evidence: `docs/rpi/phase-1/evidence/p1.4n-summary.md`.
 
+### R8. Deploy a page in two steps (hashed files, 2026-12-26)
+For some seconds after a deploy, the old and the new version answer by turns. A page's stylesheets, fonts and scripts are therefore in a folder named after their contents, `/v/<hash>/` (`/ui/v/<hash>/` on the arbiter), and both versions must have both pages' files. For each site:
+
+1. `npm run deploy:<arbiter|oja|tundolari> -- <env> --files`. Every page stays as it is live; the new folder is added. (For the arbiter, the new Worker code comes now, with the old page.)
+2. Wait a minute. Check: the pages are the same as before, and `check-headers.mjs` passes on the built folder.
+3. `npm run deploy:<…> -- <env>`. The new page. It refuses if the site doesn't answer with the new files ten times in a row.
+4. The checks after a deploy.
+
+**Roll back to step 1's version** (its tag ends in `-files`), never past it in one go: that version has the old page and both pages' files. **Don't deploy one site from two places at once.** The files of the page before are kept, not of older ones.
+
+**If a step says that a file "differs from the live one and has no hash"**: the runtime was replaced while a page from before this change is still live. Publish the hashed page with the old runtime first.
+
 ## After a deploy
 
 1. `curl -s https://<arbiter origin>/health` must answer **200** with `"ok": true`. Check that `version.git` is the commit you deployed, that `version.worker` is the new version id (`wrangler deployments list --env <env>`), that `key.kid` is the `kid` pinned in that environment's Oja (`sites/oja/environments.json`), and that `migrations.applied` is the latest file in `arbiter/migrations/`. A **503** names what is wrong in `error`:

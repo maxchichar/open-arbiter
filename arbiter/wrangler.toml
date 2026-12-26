@@ -26,7 +26,8 @@ preview_urls = false
 
 # The public page's files (Sprint 3, ADR 0008), served by Cloudflare under /ui/ and by the Worker at the root
 # (src/page.js). Inherited by both environments. "none" twice: no redirects and no index.html, so the root and
-# every address without a file reach the Worker as before.
+# every address without a file reach the Worker as before. Local development serves ./public; a deploy serves
+# dist/arbiter-<env>/ instead, with the page's files under /ui/v/<hash>/ (scripts/hashed.mjs).
 [assets]
 directory = "./public"
 binding = "ASSETS"
