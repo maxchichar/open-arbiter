@@ -1,4 +1,6 @@
-# Staging: the two redesigned sites, and the arbiter again with the new wrangler (for approval, not run)
+# Staging: the two redesigned sites, and the arbiter again with the new wrangler
+
+**Written for commit `45ae5f7`, with one deploy per site.** From the commit with hashed file addresses on, each site takes two deploys (runbook R8): V4, V7 and V10 then need a `--files` step before them and a minute between. Results so far: [`staging-results.md`](staging-results.md).
 
 **What ships, in this order:**
 

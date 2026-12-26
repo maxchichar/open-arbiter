@@ -1,0 +1,200 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-dWlwtR
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_Rj1sIIQ2XezMpDvj created (3 sealed listings)
+Okapemi Provisions: ven_GUpCfLH0uRJ-NlsC created (4 sealed listings)
+Zuvaleko Grains: ven_MDf9kuEAvmg8LJSD created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_Rj1sIIQ2XezMpDvj unchanged (3 sealed listings)
+Okapemi Provisions: ven_GUpCfLH0uRJ-NlsC unchanged (4 sealed listings)
+Zuvaleko Grains: ven_MDf9kuEAvmg8LJSD unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== page ===
+200 /: the page to a browser, application/json; charset=utf-8 to a program
+200 /ui/page.html: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/favicon.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/openarbiter-seal.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/openarbiter-seal-dark.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/5436a201222f58ce/page.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/5436a201222f58ce/page.css: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/5436a201222f58ce/verify.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/5436a201222f58ce/fonts/Inter.woff2: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/5436a201222f58ce/fonts/SpaceGrotesk.woff2: content-security-policy, x-content-type-options, referrer-policy
+404 /_headers: must be absent
+404 /ui/_headers: must be absent
+404 /ui/: must be absent
+404 /ui/page: must be absent
+404 /index.html: must be absent
+404 /wrangler.toml: must be absent
+404 /src/index.js: must be absent
+404 /public/ui/page.js: must be absent
+check-headers: every rule is served
+  ok   chromium: served (1.5 s)
+  ok   chromium: keys shown (0.7 s)
+  ok   chromium: receipt by number (0.8 s)
+  ok   chromium: four currencies and version 1 (1.5 s)
+  ok   chromium: refused (1.7 s)
+  ok   chromium: not checked (2.0 s)
+  ok   chromium: hostile title (0.7 s)
+  ok   chromium: nothing sent (0.7 s)
+  ok   chromium: checkpoint real (0.4 s)
+  ok   chromium: checkpoint states mocked (1.3 s)
+  ok   chromium: arbiter down mocked (1.0 s)
+  ok   chromium: another receipt mocked (0.3 s)
+  ok   chromium: newest check wins (0.5 s)
+  ok   chromium: policy blocks (0.3 s)
+  ok   chromium: not framed (0.8 s)
+  ok   chromium: small screen and keyboard (0.4 s)
+  ok   chromium: fonts and banner (0.6 s)
+  ok   chromium: accessible in light (3.2 s)
+  ok   chromium: accessible in dark (2.9 s)
+  ok   chromium: keyboard walk (1.9 s)
+  ok   chromium: reduced motion (1.7 s)
+  ok   chromium: narrow and zoomed (1.3 s)
+PAGE CHECK OK, chromium: 22 of 22
+  ok   firefox: served (6.9 s)
+  ok   firefox: keys shown (1.0 s)
+  ok   firefox: receipt by number (1.1 s)
+  ok   firefox: four currencies and version 1 (1.4 s)
+  ok   firefox: refused (1.3 s)
+  ok   firefox: not checked (1.9 s)
+  ok   firefox: hostile title (0.8 s)
+  ok   firefox: nothing sent (1.0 s)
+  ok   firefox: checkpoint real (0.7 s)
+  ok   firefox: checkpoint states mocked (3.7 s)
+  ok   firefox: arbiter down mocked (2.2 s)
+  ok   firefox: another receipt mocked (0.6 s)
+  ok   firefox: newest check wins (0.9 s)
+  ok   firefox: policy blocks (0.6 s)
+  ok   firefox: not framed (1.2 s)
+  ok   firefox: small screen and keyboard (0.7 s)
+  ok   firefox: fonts and banner (1.1 s)
+  ok   firefox: accessible in light (4.9 s)
+  ok   firefox: accessible in dark (3.7 s)
+  ok   firefox: keyboard walk (2.5 s)
+  ok   firefox: reduced motion (3.0 s)
+  ok   firefox: narrow and zoomed (2.2 s)
+PAGE CHECK OK, firefox: 22 of 22
+  ok   webkit: served (3.6 s)
+  ok   webkit: keys shown (3.2 s)
+  ok   webkit: receipt by number (2.4 s)
+  ok   webkit: four currencies and version 1 (1.9 s)
+  ok   webkit: refused (1.6 s)
+  ok   webkit: not checked (1.5 s)
+  ok   webkit: hostile title (1.3 s)
+  ok   webkit: nothing sent (1.4 s)
+  ok   webkit: checkpoint real (1.2 s)
+  ok   webkit: checkpoint states mocked (3.5 s)
+  ok   webkit: arbiter down mocked (2.8 s)
+  ok   webkit: another receipt mocked (1.1 s)
+  ok   webkit: newest check wins (0.9 s)
+  ok   webkit: policy blocks (0.8 s)
+  ok   webkit: not framed (1.0 s)
+  ok   webkit: small screen and keyboard (1.0 s)
+  ok   webkit: fonts and banner (1.5 s)
+  ok   webkit: accessible in light (4.0 s)
+  ok   webkit: accessible in dark (4.1 s)
+  ok   webkit: keyboard walk (3.1 s)
+  ok   webkit: reduced motion (2.4 s)
+  ok   webkit: narrow and zoomed (2.7 s)
+PAGE CHECK OK, webkit: 22 of 22
+  ok   3G: arbiter /: 62.5 of 80 KB own files, 0.7 KB data, 11 requests; main content 0.85 s, usable 1.75 s
+LOAD CHECK OK
+
+=== oja ===
+  ok   chromium: market page (4.5 s)
+  ok   chromium: deal in light (2.5 s)
+  ok   chromium: deal in dark on a phone (2.2 s)
+  ok   chromium: chat in light on a phone (3.3 s)
+  ok   chromium: chat in dark (2.5 s)
+  ok   chromium: seller page (2.1 s)
+  ok   chromium: keyboard walk (3.7 s)
+  ok   chromium: confirm by keyboard (0.5 s)
+  ok   chromium: fonts and banner (1.0 s)
+  ok   chromium: arbiter badge (0.6 s)
+  ok   chromium: price counts once (4.3 s)
+  ok   chromium: price without the counter (5.3 s)
+  ok   chromium: announces only news (1.6 s)
+  ok   chromium: reduced motion (0.6 s)
+  ok   chromium: narrow and zoomed (1.6 s)
+OJA DESIGN CHECK OK, chromium: 15 of 15
+  ok   webkit: market page (7.8 s)
+  ok   webkit: deal in light (3.3 s)
+  ok   webkit: deal in dark on a phone (3.1 s)
+  ok   webkit: chat in light on a phone (4.0 s)
+  ok   webkit: chat in dark (3.4 s)
+  ok   webkit: seller page (3.2 s)
+  ok   webkit: keyboard walk (5.2 s)
+  ok   webkit: confirm by keyboard (1.0 s)
+  ok   webkit: fonts and banner (2.4 s)
+  ok   webkit: arbiter badge (2.1 s)
+  ok   webkit: price counts once (4.6 s)
+  ok   webkit: price without the counter (5.9 s)
+  ok   webkit: announces only news (2.5 s)
+  ok   webkit: reduced motion (1.8 s)
+  ok   webkit: narrow and zoomed (3.4 s)
+OJA DESIGN CHECK OK, webkit: 15 of 15
+  ok   firefox: market page (8.5 s)
+  ok   firefox: deal in light (3.8 s)
+  ok   firefox: deal in dark on a phone (3.6 s)
+  ok   firefox: chat in light on a phone (4.5 s)
+  ok   firefox: chat in dark (3.7 s)
+  ok   firefox: seller page (4.0 s)
+  ok   firefox: keyboard walk (5.1 s)
+  ok   firefox: confirm by keyboard (1.4 s)
+  ok   firefox: fonts and banner (2.4 s)
+  ok   firefox: arbiter badge (2.4 s)
+  ok   firefox: price counts once (4.5 s)
+  ok   firefox: price without the counter (7.1 s)
+  ok   firefox: announces only news (2.4 s)
+  ok   firefox: reduced motion (0.9 s)
+  ok   firefox: narrow and zoomed (3.4 s)
+OJA DESIGN CHECK OK, firefox: 15 of 15
+  ok   3G: oja /: 85.4 of 95 KB own files, 129.1 KB chat runtime, 1.3 KB data, 56 requests; main content 0.88 s, usable 1.73 s, assistant ready 4.66 s
+  ok   3G: oja /vendor.html: 53.5 of 70 KB own files, 0.3 KB data, 8 requests; main content 0.80 s, usable 1.69 s
+LOAD CHECK OK
+
+=== tundolari ===
+  ok   chromium: shop page (3.7 s)
+  ok   chromium: card in light on a phone (3.2 s)
+  ok   chromium: card in dark (2.1 s)
+  ok   chromium: card by keyboard (0.4 s)
+  ok   chromium: keyboard walk (1.3 s)
+  ok   chromium: fonts and banner (0.4 s)
+  ok   chromium: arbiter badge (0.5 s)
+  ok   chromium: reduced motion (0.5 s)
+  ok   chromium: narrow and zoomed (0.8 s)
+  ok   chromium: not found page (1.2 s)
+STOREFRONT DESIGN CHECK OK, chromium: 10 of 10
+  ok   webkit: shop page (6.5 s)
+  ok   webkit: card in light on a phone (3.8 s)
+  ok   webkit: card in dark (3.3 s)
+  ok   webkit: card by keyboard (1.0 s)
+  ok   webkit: keyboard walk (2.3 s)
+  ok   webkit: fonts and banner (1.2 s)
+  ok   webkit: arbiter badge (1.3 s)
+  ok   webkit: reduced motion (1.2 s)
+  ok   webkit: narrow and zoomed (2.0 s)
+  ok   webkit: not found page (1.7 s)
+STOREFRONT DESIGN CHECK OK, webkit: 10 of 10
+  ok   firefox: shop page (7.4 s)
+  ok   firefox: card in light on a phone (4.1 s)
+  ok   firefox: card in dark (3.5 s)
+  ok   firefox: card by keyboard (0.8 s)
+  ok   firefox: keyboard walk (2.3 s)
+  ok   firefox: fonts and banner (2.1 s)
+  ok   firefox: arbiter badge (1.3 s)
+  ok   firefox: reduced motion (1.1 s)
+  ok   firefox: narrow and zoomed (1.6 s)
+  ok   firefox: not found page (2.2 s)
+STOREFRONT DESIGN CHECK OK, firefox: 10 of 10
+  ok   3G: tundolari /: 59.8 of 75 KB own files, 129.1 KB chat runtime, 0.0 KB data, 45 requests; main content 0.81 s, usable 4.24 s
+LOAD CHECK OK
+
+harness results: {"seed":true,"page":true,"oja":true,"tundolari":true}
+exit: 0

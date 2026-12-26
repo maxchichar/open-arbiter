@@ -1,17 +1,17 @@
-harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-iWirUL
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-zUfCkG
 
 === seed ===
 floors: committed fixtures (local or staging)
-Tundolari Foodstuff: ven_mjziI8FatjbuKf5s created (3 sealed listings)
-Okapemi Provisions: ven_HwtENMUg82rmlvpC created (4 sealed listings)
-Zuvaleko Grains: ven_wOKSdUNF05zZ1mTx created (3 sealed listings)
+Tundolari Foodstuff: ven_Ds8EqEwrp0LTjVf5 created (3 sealed listings)
+Okapemi Provisions: ven_Q7oHjEQdRyNcqcm8 created (4 sealed listings)
+Zuvaleko Grains: ven_18NxbD3gKCYL-dc9 created (3 sealed listings)
 seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
 
 === seed again: nothing changes ===
 floors: committed fixtures (local or staging)
-Tundolari Foodstuff: ven_mjziI8FatjbuKf5s unchanged (3 sealed listings)
-Okapemi Provisions: ven_HwtENMUg82rmlvpC unchanged (4 sealed listings)
-Zuvaleko Grains: ven_wOKSdUNF05zZ1mTx unchanged (3 sealed listings)
+Tundolari Foodstuff: ven_Ds8EqEwrp0LTjVf5 unchanged (3 sealed listings)
+Okapemi Provisions: ven_Q7oHjEQdRyNcqcm8 unchanged (4 sealed listings)
+Zuvaleko Grains: ven_18NxbD3gKCYL-dc9 unchanged (3 sealed listings)
 seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
 
 === oja ===
@@ -32,12 +32,17 @@ seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0
   NOTICED  chromium: the plain price shows beside the moving one: both prices show at once
   NOTICED  chromium: a price already shown jumps back up to count: 2 counts, one was expected: only the offer that came after the script
   NOTICED  chromium: the price counts for a visitor who asked for less motion: a price counts for a visitor who asked for less motion
+  NOTICED  chromium: the list of offers is a live region again: new offers, and a screen reader hears 2 things: ['2 offers for 1 × garri-ijebu-50kg. Best: ₦47,200 from Zuvaleko Grains.', '1 × garri-ijebu-50kgOffers readyZuvaleko Grains · ₦47,200 save ₦2,800list ₦50,000 · delivers wit
+  NOTICED  chromium: the message under the form is a live region again: new offers, and a screen reader hears 2 things: ['2 offers for 1 × garri-ijebu-50kg. Best: ₦47,200 from Zuvaleko Grains.', '2 offer(s) ready below.']
+  NOTICED  chromium: the news is said again at every look: nothing changed for two minutes, and it speaks
+  NOTICED  chromium: the list is redrawn when nothing changed: nothing changed, and the button under the visitor's focus was replaced
+  NOTICED  chromium: an error is only shown: a refusal, and a screen reader hears []
   NOTICED  chromium: scrolling glides for everyone: the market: scrolling glides
   NOTICED  chromium: the cards don't shrink on a small phone: market, 320 px, text at 100%: scrolls sideways by 4px
   NOTICED  chromium: the seller's table can't scroll inside itself: the seller page, light, 390 px, signed in: scrolls sideways by 154px
   NOTICED  chromium: the badge leads somewhere else: light: the badge leads to https://example.com/
   NOTICED  chromium: the badge is dark in dark mode: dark: the badge isn't white
-OJA DESIGN CONTROLS OK, chromium: 22 of 22
+OJA DESIGN CONTROLS OK, chromium: 27 of 27
   NOTICED  webkit: the policy doesn't allow the page's own fonts: fonts: ['Bricolage Grotesque unloaded', 'Inter unloaded']
   NOTICED  webkit: the demo banner scrolls out of view: market, 1280 px: the demo banner is out of view, scrolled to document.documentElement.scrollHeight / 2
   NOTICED  webkit: secondary text is too pale in light mode: the market, light, 1280 px: ['color-contrast: a[href$="#catalog"],nav > a[href$="#haggle"],nav > a[href$="#assistant"]']
@@ -55,12 +60,17 @@ OJA DESIGN CONTROLS OK, chromium: 22 of 22
   NOTICED  webkit: the plain price shows beside the moving one: both prices show at once
   NOTICED  webkit: a price already shown jumps back up to count: 2 counts, one was expected: only the offer that came after the script
   NOTICED  webkit: the price counts for a visitor who asked for less motion: a price counts for a visitor who asked for less motion
+  NOTICED  webkit: the list of offers is a live region again: new offers, and a screen reader hears 2 things: ['3 offers for 1 × rice-50kg. Best: ₦86,400 from Okapemi Provisions.', '1 × rice-50kgOffers readyOkapemi Provisions · ₦86,400 save ₦2,600list ₦89,000 · delivers within 6 h 
+  NOTICED  webkit: the message under the form is a live region again: new offers, and a screen reader hears 2 things: ['3 offers for 1 × rice-50kg. Best: ₦86,400 from Okapemi Provisions.', '3 offer(s) ready below.']
+  NOTICED  webkit: the news is said again at every look: nothing changed for two minutes, and it speaks
+  NOTICED  webkit: the list is redrawn when nothing changed: nothing changed, and the button under the visitor's focus was replaced
+  NOTICED  webkit: an error is only shown: a refusal, and a screen reader hears []
   NOTICED  webkit: scrolling glides for everyone: the market: scrolling glides
   NOTICED  webkit: the cards don't shrink on a small phone: market, 320 px, text at 100%: scrolls sideways by 4px
   NOTICED  webkit: the seller's table can't scroll inside itself: the seller page, light, 390 px, signed in: scrolls sideways by 147px
   NOTICED  webkit: the badge leads somewhere else: light: the badge leads to https://example.com/
   NOTICED  webkit: the badge is dark in dark mode: dark: the badge isn't white
-OJA DESIGN CONTROLS OK, webkit: 22 of 22
+OJA DESIGN CONTROLS OK, webkit: 27 of 27
   NOTICED  firefox: the policy doesn't allow the page's own fonts: fonts: ['Bricolage Grotesque error', 'Inter error']
   NOTICED  firefox: the demo banner scrolls out of view: market, 1280 px: the demo banner is out of view, scrolled to document.documentElement.scrollHeight / 2
   NOTICED  firefox: secondary text is too pale in light mode: the market, light, 1280 px: ['color-contrast: a[href$="#catalog"],nav > a[href$="#haggle"],nav > a[href$="#assistant"]']
@@ -78,16 +88,21 @@ OJA DESIGN CONTROLS OK, webkit: 22 of 22
   NOTICED  firefox: the plain price shows beside the moving one: both prices show at once
   NOTICED  firefox: a price already shown jumps back up to count: 2 counts, one was expected: only the offer that came after the script
   NOTICED  firefox: the price counts for a visitor who asked for less motion: a price counts for a visitor who asked for less motion
+  NOTICED  firefox: the list of offers is a live region again: new offers, and a screen reader hears 2 things: ['2 offers for 1 × beans-oloyin-50kg. Best: ₦107,200 from Zuvaleko Grains.', '1 × beans-oloyin-50kgOffers readyZuvaleko Grains · ₦107,200 save ₦4,800list ₦112,000 · deliver
+  NOTICED  firefox: the message under the form is a live region again: new offers, and a screen reader hears 2 things: ['2 offers for 1 × beans-oloyin-50kg. Best: ₦107,200 from Zuvaleko Grains.', '2 offer(s) ready below.']
+  NOTICED  firefox: the news is said again at every look: nothing changed for two minutes, and it speaks
+  NOTICED  firefox: the list is redrawn when nothing changed: nothing changed, and the button under the visitor's focus was replaced
+  NOTICED  firefox: an error is only shown: a refusal, and a screen reader hears []
   NOTICED  firefox: scrolling glides for everyone: the market: scrolling glides
   NOTICED  firefox: the cards don't shrink on a small phone: market, 320 px, text at 100%: scrolls sideways by 4px
   NOTICED  firefox: the seller's table can't scroll inside itself: the seller page, light, 390 px, signed in: scrolls sideways by 147px
   NOTICED  firefox: the badge leads somewhere else: light: the badge leads to https://example.com/
   NOTICED  firefox: the badge is dark in dark mode: dark: the badge isn't white
-OJA DESIGN CONTROLS OK, firefox: 22 of 22
-  NOTICED  nothing is compressed: oja /: 179.4 of 95 KB own files, 386.5 KB chat runtime, 0.7 KB data, 53 requests; main content 1.25 s, usable 1.85 s, assistant ready 5.90 s: 179.4 KB of own files, over the budget of 95 KB; assistant ready after 5.9 s, over 5.0 s
-  NOTICED  nothing is compressed: oja /vendor.html: 90.0 of 70 KB own files, 0.3 KB data, 8 requests; main content 0.92 s, usable 1.73 s: 90.0 KB of own files, over the budget of 70 KB
-  NOTICED  a far slower network: oja /: 94.4 of 95 KB own files, 129.1 KB chat runtime, 0.7 KB data, 53 requests; main content 4.10 s, usable 7.46 s, assistant ready 26.63 s: largest content drawn after 4.1 s, over 2.5 s; usable after 7.5 s, over 5.0 s
-  NOTICED  a far slower network: oja /vendor.html: 63.4 of 70 KB own files, 0.3 KB data, 8 requests; main content 2.92 s, usable 5.28 s: largest content drawn after 2.9 s, over 2.5 s; usable after 5.3 s, over 5.0 s
+OJA DESIGN CONTROLS OK, firefox: 27 of 27
+  NOTICED  nothing is compressed: oja /: 171.6 of 95 KB own files, 386.5 KB chat runtime, 0.7 KB data, 54 requests; main content 1.17 s, usable 2.20 s, assistant ready 5.65 s: 171.6 KB of own files, over the budget of 95 KB; assistant ready after 5.6 s, over 5.0 s
+  NOTICED  nothing is compressed: oja /vendor.html: 80.3 of 70 KB own files, 0.3 KB data, 8 requests; main content 0.90 s, usable 1.70 s: 80.3 KB of own files, over the budget of 70 KB
+  NOTICED  a far slower network: oja /: 85.4 of 95 KB own files, 129.1 KB chat runtime, 0.7 KB data, 54 requests; main content 3.82 s, usable 7.38 s, assistant ready 25.75 s: largest content drawn after 3.8 s, over 2.5 s; usable after 7.4 s, over 5.0 s
+  NOTICED  a far slower network: oja /vendor.html: 53.5 of 70 KB own files, 0.3 KB data, 8 requests; main content 2.92 s, usable 5.26 s: largest content drawn after 2.9 s, over 2.5 s; usable after 5.3 s, over 5.0 s
 LOAD CONTROLS OK
 
 harness results: {"seed":true,"oja":true}
