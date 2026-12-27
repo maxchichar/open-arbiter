@@ -1,0 +1,25 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-8qmey3
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_5UQV09518ZkcO4Qp created (3 sealed listings)
+Okapemi Provisions: ven_Brgvvcb9H9iet0Cd created (4 sealed listings)
+Zuvaleko Grains: ven_KXZIyAmqVbhpObgw created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_5UQV09518ZkcO4Qp unchanged (3 sealed listings)
+Okapemi Provisions: ven_Brgvvcb9H9iet0Cd unchanged (4 sealed listings)
+Zuvaleko Grains: ven_KXZIyAmqVbhpObgw unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== oja ===
+  FAIL chromium: google key (8.3 s): Locator expected to contain text 'fast model'
+OJA DESIGN CHECK FAILED, chromium: 0 of 1
+  ok   3G: oja /: 84.6 of 95 KB own files, 135.1 KB chat runtime, 1.6 KB data, 54 requests; main content 0.86 s, usable 1.68 s, assistant ready 4.54 s
+  ok   3G: oja /vendor.html: 52.7 of 70 KB own files, 0.8 KB data, 8 requests; main content 0.78 s, usable 1.64 s
+LOAD CHECK OK
+
+harness results: {"seed":true,"oja":false}
+exit: 1

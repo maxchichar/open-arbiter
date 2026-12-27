@@ -132,6 +132,70 @@ def chat_in_dark(v):
     a_chat(v, "dark", WIDE, send=True)
 
 
+def busy_at(page, *which):
+    """The visitor's AI provider answers 503 to these model calls, counted from now. The runtime never repeats one."""
+    seen = []
+
+    def go(route):
+        if route.request.method == "POST":
+            seen.append(route.request.url)
+            if len(seen) in which:
+                return route.fulfill(status=503, headers={"access-control-allow-origin": "*", "content-type": "application/json"}, body='{"error": {"message": "This model is currently experiencing high demand."}}')
+        return route.continue_()
+    page.route("http://127.0.0.1:8799/**", go)
+
+
+def failed_message(v, scheme="light", size=WIDE):
+    """The last model call of a bid fails, then the last one of the purchase: the chat says so, and the page says what went through."""
+    where = f"a failed message, {scheme}, {size[0]} px"
+    page = market(v, assistant=True, scheme=scheme, size=size)
+    busy_at(page, 5, 11)  # five calls for the bid; six for the purchase, because the failed answer never showed the offers in the chat
+    page.evaluate(HEAR)
+    notice, dialog, last = page.locator("#assistant-notice"), page.locator("dialog.assistant-review[open]"), page.locator("#ns-msgs .ns-msg.bot").last
+    page.fill("#ns-input", f"I need 2 bags of rice within {CHAT_HOURS[v.name] + next(hours)} hours and won't pay more than 170,000 naira in total.")
+    page.click("#ns-send")
+    dialog.get_by_role("button", name="Seal and negotiate").click(timeout=15_000)
+    expect(last).to_contain_text("HTTP 503", timeout=15_000)
+    expect(notice).to_contain_text("your bid went through")
+    expect(page.locator(".offers button").first).to_be_visible()
+    page.wait_for_timeout(150)
+    said = [s for s in page.evaluate("window.__heard.splice(0)") if "your bid went through" in s]
+    assert len(said) == 1, f"the notice is announced {len(said)} times"
+    design.axe(page, where)
+    design.fits(page, where)
+    notice.get_by_role("link").click()
+    assert page.url.endswith("#negotiations"), page.url
+    page.fill("#ns-input", "Accept the cheapest offer.")
+    page.click("#ns-send")
+    expect(dialog).to_contain_text("Accept this offer", timeout=15_000)
+    assert notice.inner_text() == "", "the notice about the message before is still there"
+    dialog.get_by_role("button", name="Accept and settle").click()
+    expect(notice).to_contain_text("your purchase went through", timeout=15_000)
+    expect(last).to_contain_text("HTTP 503")
+    expect(page.locator(".receipt .badge").first).to_contain_text("Signature verified")
+    v.done(page, where, f"oja-failed-{scheme}-{size[0]}")
+
+
+def failed_message_in_dark_on_a_phone(v):
+    failed_message(v, "dark", PHONE)
+
+
+def google_key(v):
+    page = market(v, assistant=True)
+    asked = []
+    page.on("request", lambda r: asked.append(r.url) if "googleapis.com" in r.url else None)
+    for part in (".ns-settings", ".ns-settings-advanced"):
+        page.locator(f"{part} > summary").first.click()
+    expect(page.locator("#oja-model-note")).to_contain_text("fast model")
+    page.fill("#ns-key", "AIza" + "x" * 35)  # made up
+    expect(page.locator("#ns-router")).to_have_value("https://generativelanguage.googleapis.com/v1beta/openai")
+    model = page.locator("#ns-model").input_value()
+    assert model == "models/gemini-3.5-flash-lite", f"a Google key gets {model}"
+    assert asked == [], f"asked before Save and start: {asked}"
+    page.fill("#ns-key", "")
+    v.done(page, "a Google key")
+
+
 def seller_page(v):
     for scheme, size in (("light", PHONE), ("dark", WIDE)):
         where = f"the seller page, {scheme}, {size[0]} px"
@@ -319,7 +383,7 @@ def narrow_and_zoomed(v):
             v.done(page, "zoomed")
 
 
-CASES = [market_page, deal_in_light, deal_in_dark_on_a_phone, chat_in_light_on_a_phone, chat_in_dark, seller_page, keyboard_walk, confirm_by_keyboard,
+CASES = [market_page, deal_in_light, deal_in_dark_on_a_phone, chat_in_light_on_a_phone, chat_in_dark, failed_message, failed_message_in_dark_on_a_phone, google_key, seller_page, keyboard_walk, confirm_by_keyboard,
          fonts_and_banner, arbiter_badge, price_counts_once, price_without_the_counter, announces_only_news, reduced_motion, narrow_and_zoomed]
 
 
@@ -351,6 +415,10 @@ CONTROL_CASES = [
     ("the news is said again at every look", "nothing changed for two minutes, and it speaks", announces_only_news, change("/js/news.js", ("!this.#told.has(id) && this.#told.add(id)", "true"))),
     ("the list is redrawn when nothing changed", "the button under the visitor's focus was replaced", announces_only_news, change("/js/app.js", ("if (now === drawn) return;", ""))),
     ("an error is only shown", "a refusal, and a screen reader hears []", announces_only_news, change("/js/app.js", ("if (isError) say(text);", ""))),
+    ("the notice after a failed message isn't announced", "the notice is announced 0 times", failed_message, change("/", ('<p id="assistant-notice" role="status">', '<p id="assistant-notice">'))),
+    ("the notice stays when the next message starts", "the notice about the message before is still there", failed_message, change("/js/turn-notice.js", ("show(null);", ""))),
+    ("the page doesn't hear that a message failed", "assistant-notice", failed_message, change("/js/turn-notice.js", ('status === "error"', 'status === "never"'))),
+    ("a Google key gets the runtime's slower model", "a Google key gets models/gemini-3.8-flash", google_key, change("/site.js", ("preferFastModels();", ""))),
     ("scrolling glides for everyone", "scrolling glides", reduced_motion, change("/styles.css", ("@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}", "@media all{html{scroll-behavior:smooth}"))),
     ("the cards don't shrink on a small phone", "scrolls sideways", narrow_and_zoomed, change("/styles.css", ("minmax(min(100%,19rem),1fr)", "minmax(19rem,1fr)"))),
     ("the seller's table can't scroll inside itself", "scrolls sideways", seller_page, change("/styles.css", (".scroll{overflow-x:auto}", ""))),
