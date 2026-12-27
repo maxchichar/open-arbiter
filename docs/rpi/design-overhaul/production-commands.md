@@ -1,15 +1,20 @@
-# Production: brought up to what staging runs (draft for review, not run)
+# Production: the redesign and the assistant's shorter turn, together (draft for review, not run)
 
 One list for everything since the last production deploys. It replaces the arbiter-only draft in [`../sprint-3/production-commands.md`](../sprint-3/production-commands.md).
 
-**From:** `C` = `8fae1a10293df3966b9766f3e424fecd259fa8a6`, the commit staging runs and passed with ([results](../hashed-files/staging-results.md)). `main` stays at `C` until G21 is done: this pull request is merged afterwards, with the results.
+**From:** `C` = the head of `main` once #78 (the assistant's shorter turn) is merged. **Its hash is filled in here before you approve this list.** Two things come first:
+
+1. #78 is merged and its staging list (J0 to J11) has passed, so that staging's Oja runs `C`.
+2. Your own real-model run on staging has finished a bid and a purchase.
+
+The redesign itself has passed on staging already ([results](../hashed-files/staging-results.md), `8fae1a1`). `main` stays at `C` until G21 is done: this pull request is merged afterwards, with the results.
 
 **What ships, in this order, each in two deploys (runbook R8):**
 
 | | Now | Changes |
 | --- | --- | --- |
 | 1. **Arbiter** (Worker `open-arbiter-production`) | `eb4fec7`, no public page | the public page at the root, for browsers only; a retirement date in the published key set for a signing key that has one (production's has none, so that answer stays the same) |
-| 2. **Oja** (Worker `oja-production`) | `f4049b1` | the new design and own fonts, the "Prices by OpenArbiter" badge, the counting price, the Safari keyboard fix (#68), preload hints (#69), announcements of changes only (#73) |
+| 2. **Oja** (Worker `oja-production`) | `f4049b1` | the new design and own fonts, the "Prices by OpenArbiter" badge, the counting price, the Safari keyboard fix (#68), preload hints (#69), announcements of changes only (#73); **the assistant's shorter turn (#78)**: five model calls instead of six, no forms or cards in the chat, a fast default model for Google keys, and a box that says what went through after a failed message |
 | 3. **Storefront** (Pages project `tundolari-foodstuff`) | `f4049b1` | the same design work, without the counting price |
 
 All three also get the smaller fonts (#71) and hashed file addresses (#75), and are deployed with wrangler 4.172.1 (#70). #72, #74 and #76 change tests, tools and documents only.
@@ -20,18 +25,18 @@ All three also get the smaller fonts (#71) and hashed file addresses (#75), and 
 
 **What doesn't ship:** no migration, seed, listing, secret, key or KV change; no change to `connect-src`, the bridge's callers or what it shares; no new Cloudflare resource; not #49 or the two held branches.
 
-**No deal on production.** Pricing, signing and the receipt format are the same as today, and so are Oja's modules that make and check deals (`market.js`, `arbiter-client.js`, `site-actions.js`): no new receipt path to prove. Accepting a deal in the new design was tried on staging (H19), with the same files but for the environment's addresses and keys. The older receipts show that checking works here.
+**No deal on production.** Pricing, signing and the receipt format are the same as today, and so is the code that makes and checks deals: `arbiter-client.js` is unchanged, and in `market.js` and `site-actions.js` #78 changes only sentences that the assistant reads. What is new is how the assistant finds the offer to accept (by seller, item, quantity and total); that is tried on staging (J10), with the same files but for the environment's addresses and keys. So there is no new receipt path to prove here. The older receipts show that checking works.
 
-**Rehearsed locally, 26 Dec, without contacting production** (`~/oa-evidence/production-sites/`): from the exact versions the sites run now, no page gets a missing or mixed file in either step. In the state between the two steps, the old pages start normally in Chromium, Firefox and WebKit, assistant included.
+**Rehearsed locally, 26 Dec, without contacting production, and before #78** (`~/oa-evidence/production-sites/`): from the exact versions the sites run now, no page gets a missing or mixed file in either step. In the state between the two steps, the old pages start normally in Chromium, Firefox and WebKit, assistant included.
 
 **Names:** `A=https://open-arbiter-production.openarbiter.workers.dev`, `O=https://oja-production.openarbiter.workers.dev`, `S=https://tundolari-foodstuff.pages.dev`, `K=~/.config/open-arbiter/production`, `E=~/oa-evidence/production-sites`, `R="rct_VJXtQOeDgBoOXDVB rct_teq9yHBcimqPq7mr rct_LkBAHAAlSPlyU8uZ"`, `R6` = `R` and `rct_xmZns5fu-GWyczeM rct_VbApD2IV1acdoED_ rct_KF7Qt8z4X2JKeTrT`. Each step is saved with `save-output.mjs`; `CLOUDFLARE_ACCOUNT_ID` is exported and never printed. The full verify reads the admin token from its file into a header. The six steps in **bold** change state.
 
 | Step | Command | Effect | Expected; else |
 | --- | --- | --- | --- |
-| G0 | `git rev-parse HEAD origin/main`; `git status --porcelain`; `gh run list --commit <C> --workflow ci`; staging's `/health`; `npm ci`; `npx wrangler --version`; `npm audit`; `npm run design -- --check` | read; installs packages here | HEAD = origin/main = `C`, clean, CI success; staging runs `C`; wrangler 4.172.1; 0 advisories. **Your Orca pass and real-model run on staging are done, or you waive them.** Else stop |
+| G0 | `git rev-parse HEAD origin/main`; `git status --porcelain`; `gh run list --commit <C> --workflow ci`; `node scripts/check-served.mjs oja staging`; `npm ci`; `npx wrangler --version`; `npm audit`; `npm run design -- --check` | read; installs packages here | HEAD = origin/main = `C`, clean, CI success; **staging's Oja serves exactly the files of `C`** (the arbiter and the storefront there are still at `8fae1a1`: #78 changes no file of theirs); wrangler 4.172.1; 0 advisories. **Your real-model run on staging passed after J11, and your Orca pass is done, or you waive them.** Else stop |
 | G1 | `curl -sS $A/health`; save `$A/` (as a program and as a browser), `$A/.well-known/jwks.json`, `$A/v1/catalog`, `$O/`, `$O/vendor`, `$S/`; full verify; checkpoint | read | Worker `af3841d8-5bea-4c60-a3e9-3661e69ae789`, git `eb4fec7…`, 4.0.0, 0005/0005, kid `b737437804620e87`; JSON at the root for both; 10 items; `ok`, `done`. Record the event count `n` (38 on 25 Dec) |
 | G2 | `npx wrangler deployments list --env production` in `arbiter/` and in `sites/oja/`; `npx wrangler pages deployment list --project-name tundolari-foodstuff` | read | arbiter as in G1; Oja `4e7f81ca-cd9b-4cdf-a7bf-f27977f2e0f3`; one storefront deployment, from `f4049b1`. These are the undo targets. Anything else: stop |
-| G3 | `npm run deploy:<arbiter\|oja\|tundolari> -- production --files --dry-run` | read: builds, uploads nothing | arbiter: "no page, as now", `/ui/v/5436a201222f58ce/`, the bindings as before plus `ASSETS`; Oja: 45 live files, `/v/8669329b90df5a78/`; storefront: 40 live files, `/v/886000667feb2c36/`. No staging address or key in any build |
+| G3 | `npm run deploy:<arbiter\|oja\|tundolari> -- production --files --dry-run` | read: builds, uploads nothing | arbiter: "no page, as now", `/ui/v/5436a201222f58ce/`, the bindings as before plus `ASSETS`; Oja: 45 live files, `/v/c6129ef24c76e613/`; storefront: 40 live files, `/v/886000667feb2c36/`. No staging address or key in any build |
 | **G4** | `npm run deploy:arbiter -- production --confirm-production --files` | **changes state**: production arbiter, still without a page | record the version |
 | G5 | `node scripts/check-served.mjs arbiter production`; `/health`; G1's four files of the arbiter with `cmp`; `node scripts/check-headers.mjs $A dist/arbiter-production/_headers --site arbiter` | read | every file as built; git = `C`, the same kid and migration; all four byte for byte the same, JSON for a browser too; every rule served. Else undo. Go on at least 60 s after G4 |
 | **G6** | together: `node scripts/check-served.mjs arbiter production --watch`, and 5 s later `npm run deploy:arbiter -- production --confirm-production` | **changes state**: production arbiter, the page appears | record the version. The watch: no file missing or of another version |
@@ -47,7 +52,7 @@ All three also get the smaller fonts (#71) and hashed file addresses (#75), and 
 | **G16** | together: `node scripts/check-served.mjs tundolari production --watch`, and 5 s later `npm run deploy:tundolari -- production --confirm-production` | **changes state**: production storefront, the new page | as G6 |
 | G17 | as G15, without comparing the page | read | as G15 |
 | G18 | the badge on `$O` and `$S`: read its address from the served page, then `curl -H 'accept: text/html'` that address | read | both lead to `$A/`, which answers with the page, not JSON |
-| G19 | together: `gh workflow run load-check.yml --ref main -f where=production`; `gh workflow run conformance.yml --ref main` | read: GitHub runners visit the public sites | all four pages within their sizes and times (staging: 62.8, 87.1, 53.7 and 59.4 KB); production Oja PASS with "2 agents: oja_steward, oja_dealer" |
+| G19 | together: `gh workflow run load-check.yml --ref main -f where=production`; `gh workflow run conformance.yml --ref main` | read: GitHub runners visit the public sites | all four pages within their sizes and times (staging at `8fae1a1`: 62.8, 87.1, 53.7 and 59.4 KB; Oja's page is about 1 KB more with #78); production Oja PASS with "2 agents: oja_steward, oja_dealer" |
 | G20 | `SHOP_URL=$S OJA_URL=$O SHOP_DIST=dist/tundolari-production OJA_DIST=dist/oja-production BROWSERS="chromium firefox webkit" python3 sites/tundolari/tests/cross_site_check.py`; `node <agentic-web>/conformance/check_site.mjs $S/ --chrome /usr/bin/google-chrome` | read: a market read, no deal. From here, because `cross-site.yml` visits staging only | "CROSS-SITE CHECK OK" in each; Result: PASS |
 | G21 | full verify; `node scripts/check-receipts.mjs production rct_VJXtQOeDgBoOXDVB=1:NGN:91200 rct_xmZns5fu-GWyczeM=1:NGN:160000 rct_VbApD2IV1acdoED_=2:NGN:91200 rct_teq9yHBcimqPq7mr=2:USD:42.24 rct_LkBAHAAlSPlyU8uZ=2:USDC:11.84 rct_KF7Qt8z4X2JKeTrT=2:NGN:160000` | read | `ok`, `done`, still `n` events unless a visitor dealt meanwhile; six valid |
 
@@ -70,5 +75,5 @@ All three also get the smaller fonts (#71) and hashed file addresses (#75), and 
 ## Not shown by this list
 
 - A deal made on production's new Oja (see above).
-- The spec §6 interoperability cases on production: they ran on staging, on the same files (H18).
+- The spec §6 interoperability cases on production: they ran on staging, on the same files (H18, and J9 for Oja's changed network).
 - A real model: your own run on staging is the evidence.
