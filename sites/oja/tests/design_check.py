@@ -132,6 +132,21 @@ def chat_in_dark(v):
     a_chat(v, "dark", WIDE, send=True)
 
 
+def offers_in_the_chat_on_a_phone(v):
+    """The table is all the chat has to compare offers with, so each column must be in view without scrolling sideways."""
+    page = market(v, assistant=True, size=PHONE)
+    page.fill("#ns-input", f"I need 2 bags of rice within {CHAT_HOURS[v.name] + next(hours)} hours and won't pay more than 170,000 naira in total.")
+    page.click("#ns-send")
+    page.locator("dialog.assistant-review[open]").get_by_role("button", name="Seal and negotiate").click(timeout=15_000)
+    table = page.locator("#ns-msgs table").last
+    expect(table).to_contain_text("Delivery", timeout=15_000)
+    cut = table.evaluate("""t => { let box = t; while (box && getComputedStyle(box).overflowX === 'visible') box = box.parentElement;
+        return Math.max(t.getBoundingClientRect().right - box.getBoundingClientRect().right, t.scrollWidth - t.clientWidth); }""")
+    assert cut <= 1, f"{cut:.0f} px of the offers table are out of view"
+    design.fits(page, "offers in the chat, on a phone")
+    v.done(page, "offers in the chat, on a phone", "oja-chat-offers-phone")
+
+
 def busy_at(page, *which):
     """The visitor's AI provider answers 503 to these model calls, counted from now. The runtime never repeats one."""
     seen = []
@@ -149,10 +164,11 @@ def failed_message(v, scheme="light", size=WIDE):
     """The last model call of a bid fails, then the last one of the purchase: the chat says so, and the page says what went through."""
     where = f"a failed message, {scheme}, {size[0]} px"
     page = market(v, assistant=True, scheme=scheme, size=size)
+    sku, price = ITEM[v.name]
     busy_at(page, 5, 11)  # five calls for the bid; six for the purchase, because the failed answer never showed the offers in the chat
     page.evaluate(HEAR)
     notice, dialog, last = page.locator("#assistant-notice"), page.locator("dialog.assistant-review[open]"), page.locator("#ns-msgs .ns-msg.bot").last
-    page.fill("#ns-input", f"I need 2 bags of rice within {CHAT_HOURS[v.name] + next(hours)} hours and won't pay more than 170,000 naira in total.")
+    page.fill("#ns-input", f"I need 1 bag of {sku.split('-')[0]} within {CHAT_HOURS[v.name] + next(hours)} hours and won't pay more than {price:,} naira in total.")
     page.click("#ns-send")
     dialog.get_by_role("button", name="Seal and negotiate").click(timeout=15_000)
     expect(last).to_contain_text("HTTP 503", timeout=15_000)
@@ -383,7 +399,7 @@ def narrow_and_zoomed(v):
             v.done(page, "zoomed")
 
 
-CASES = [market_page, deal_in_light, deal_in_dark_on_a_phone, chat_in_light_on_a_phone, chat_in_dark, failed_message, failed_message_in_dark_on_a_phone, google_key, seller_page, keyboard_walk, confirm_by_keyboard,
+CASES = [market_page, deal_in_light, deal_in_dark_on_a_phone, chat_in_light_on_a_phone, chat_in_dark, offers_in_the_chat_on_a_phone, failed_message, failed_message_in_dark_on_a_phone, google_key, seller_page, keyboard_walk, confirm_by_keyboard,
          fonts_and_banner, arbiter_badge, price_counts_once, price_without_the_counter, announces_only_news, reduced_motion, narrow_and_zoomed]
 
 
@@ -417,7 +433,8 @@ CONTROL_CASES = [
     ("an error is only shown", "a refusal, and a screen reader hears []", announces_only_news, change("/js/app.js", ("if (isError) say(text);", ""))),
     ("the notice after a failed message isn't announced", "the notice is announced 0 times", failed_message, change("/", ('<p id="assistant-notice" role="status">', '<p id="assistant-notice">'))),
     ("the notice stays when the next message starts", "the notice about the message before is still there", failed_message, change("/js/turn-notice.js", ("show(null);", ""))),
-    ("the page doesn't hear that a message failed", "assistant-notice", failed_message, change("/js/turn-notice.js", ('status === "error"', 'status === "never"'))),
+    ("the page doesn't hear that a message failed", "expected to contain text 'your bid went through'", failed_message, change("/js/turn-notice.js", ('status === "error"', 'status === "never"'))),
+    ("the offers table is cut off on a phone", "of the offers table are out of view", offers_in_the_chat_on_a_phone, change("/styles.css", ("#agent-app .ns-msg:has(table){max-width:100%}", ""))),
     ("a Google key gets the runtime's slower model", "a Google key gets models/gemini-3.8-flash", google_key, change("/site.js", ("preferFastModels();", ""))),
     ("scrolling glides for everyone", "scrolling glides", reduced_motion, change("/styles.css", ("@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}", "@media all{html{scroll-behavior:smooth}"))),
     ("the cards don't shrink on a small phone", "scrolls sideways", narrow_and_zoomed, change("/styles.css", ("minmax(min(100%,19rem),1fr)", "minmax(19rem,1fr)"))),

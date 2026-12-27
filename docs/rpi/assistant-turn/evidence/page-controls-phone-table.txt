@@ -1,0 +1,31 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-2WBH1V
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_x5tY_dbASy33tHUM created (3 sealed listings)
+Okapemi Provisions: ven_GDU7Ltw4Rt5oe-zI created (4 sealed listings)
+Zuvaleko Grains: ven_O30Iapi9_TfzLPVy created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_x5tY_dbASy33tHUM unchanged (3 sealed listings)
+Okapemi Provisions: ven_GDU7Ltw4Rt5oe-zI unchanged (4 sealed listings)
+Zuvaleko Grains: ven_O30Iapi9_TfzLPVy unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== oja ===
+  NOTICED  chromium: the offers table is cut off on a phone: 17 px of the offers table are out of view
+OJA DESIGN CONTROLS OK, chromium: 1 of 1
+  NOTICED  webkit: the offers table is cut off on a phone: 14 px of the offers table are out of view
+OJA DESIGN CONTROLS OK, webkit: 1 of 1
+  NOTICED  firefox: the offers table is cut off on a phone: 14 px of the offers table are out of view
+OJA DESIGN CONTROLS OK, firefox: 1 of 1
+  NOTICED  nothing is compressed: oja /: 175.0 of 95 KB own files, 391.9 KB chat runtime, 1.6 KB data, 55 requests; main content 1.14 s, usable 2.19 s, assistant ready 5.57 s: 175.0 KB of own files, over the budget of 95 KB; assistant ready after 5.6 s, over 5.0 s
+  NOTICED  nothing is compressed: oja /vendor.html: 79.9 of 70 KB own files, 0.8 KB data, 8 requests; main content 0.88 s, usable 1.64 s: 79.9 KB of own files, over the budget of 70 KB
+  NOTICED  a far slower network: oja /: 85.9 of 95 KB own files, 135.1 KB chat runtime, 1.6 KB data, 55 requests; main content 3.77 s, usable 7.25 s, assistant ready 25.90 s: largest content drawn after 3.8 s, over 2.5 s; usable after 7.3 s, over 5.0 s
+  NOTICED  a far slower network: oja /vendor.html: 52.8 of 70 KB own files, 0.8 KB data, 8 requests; main content 2.91 s, usable 5.20 s: largest content drawn after 2.9 s, over 2.5 s; usable after 5.2 s, over 5.0 s
+LOAD CONTROLS OK
+
+harness results: {"seed":true,"oja":true}
+exit: 0

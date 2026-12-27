@@ -42,6 +42,19 @@ test("nothing new: what the page shows still stands; an empty page or an expired
   for (const gone of [state(), state([bid("m1", [])]), state([bid("m1", [offer({ state: "EXPIRED" })])]), state([bid("m1", [offer({ state: "VOID" })])])]) assert.equal(afterFailure(gone, gone), null);
 });
 
+test("a purchase with no answer is asked about once more, and the notice then says what came of it", async () => {
+  const trace = new TraceBus(), shown = [];
+  let now = state([bid("m1", [offer()])]), asked = 0;
+  watchTurns(trace, () => now, (notice) => shown.push(notice?.text ?? null), async () => { asked += 1; now = state([bid("m1", [offer({ state: "ACCEPTED" })])], [receipt("rct_1")]); });
+  const run = trace.start("run", {});
+  now = state([bid("m1", [offer({ state: "UNKNOWN" })])]);
+  trace.fail(run, new Error("HTTP 503"));
+  await new Promise((done) => setTimeout(done));
+  assert.equal(asked, 1);
+  assert.match(shown[1], /isn't known yet/);
+  assert.match(shown[2], /your purchase went through/);
+});
+
 test("it listens to the runtime's own events: only a failed message shows a notice, and the next message clears it", () => {
   const trace = new TraceBus(), shown = [];
   let now = state();

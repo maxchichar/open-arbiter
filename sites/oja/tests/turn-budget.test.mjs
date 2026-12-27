@@ -79,7 +79,7 @@ test("the dealer fails after the bid was sent: the steward is told it may have h
     assert.equal(asked.length, 1, "the visitor is asked once");
     assert.ok(model.toolResults(5)[1].includes(m.getState().negotiations[0].offers[0].offer_id), "the market state has the offers");
   });
-  const rule = rules(FRONT).split("\n").find((l) => /error/i.test(l) && /oja_dealer/.test(l));
+  const rule = rules(FRONT).split("\n").find((l) => /error from oja_dealer/i.test(l));
   assert.ok(rule, "a rule for an error from oja_dealer");
   assert.match(rule, /may already/i);
   assert.match(rule, /do not ask it again/i);
