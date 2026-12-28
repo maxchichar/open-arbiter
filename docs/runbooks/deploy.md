@@ -93,6 +93,9 @@ For some seconds after a deploy, the old and the new version answer by turns. A 
 
 **If a step says that a file "differs from the live one and has no hash"**: the runtime was replaced while a page from before this change is still live. Publish the hashed page with the old runtime first.
 
+### R9. The free model's kill switch (P5.7, 2026-12-28)
+`oja-llm-<env>` spends the owner's money on visitors' messages, up to `DAILY_USD` a day. To stop it: `npm run deploy:llm -- <env> --off` (production also `--confirm-production`). Without this computer: Cloudflare dashboard, the Worker, Settings, `DAILY_USD` = `0`, or delete the key in Google AI Studio. Check: `/health` of the Worker says `"open": false`. Visitors are told to add their own key; Oja needs no deploy. To start it again: the same command without `--off`.
+
 ## After a deploy
 
 1. `curl -s https://<arbiter origin>/health` must answer **200** with `"ok": true`. Check that `version.git` is the commit you deployed, that `version.worker` is the new version id (`wrangler deployments list --env <env>`), that `key.kid` is the `kid` pinned in that environment's Oja (`sites/oja/environments.json`), and that `migrations.applied` is the latest file in `arbiter/migrations/`. A **503** names what is wrong in `error`:

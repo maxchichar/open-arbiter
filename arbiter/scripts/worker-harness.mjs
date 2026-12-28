@@ -34,7 +34,8 @@
 //       then a whole deal without a key (sites/oja/tests/free_model_check.py). Needs no AGENTIC_WEB.
 //   node arbiter/scripts/worker-harness.mjs --port 8787 measure
 //       measure: the same, with Google as the provider and your own key, for one real deal in your own browser. It asks for
-//       the key without showing it, and prints each call's tokens and cost, never a message.
+//       the key without showing it, and prints each call's tokens and cost, never a message. MEASURE_REHEARSE=1 puts the
+//       scripted LLM in Google's place, so that any made-up key of 20 characters does.
 // Run one harness at a time: of two started together from this folder, one never answers (seen 2026-12-25).
 // Exits non-zero if any step fails. Every step runs even if an earlier one failed,
 // except that e2e and concurrency need seed.
@@ -196,7 +197,9 @@ async function free() {
 
 /** One real deal in the owner's own browser. Ends with Enter. */
 async function measure() {
-  const tally = new Tally(), kid = await freeModel("measure", googleKey, {}, (line) => console.log(tally.add(line)));
+  const rehearse = process.env.MEASURE_REHEARSE === "1";
+  if (rehearse) helpers.push(spawn(process.execPath, [join(arbiterDir, "../sites/oja/tests/fake-llm.mjs"), "8799"], { stdio: ["ignore", "ignore", "inherit"], detached: true, env: { ...process.env, FAKE_USAGE: "1" } }));
+  const tally = new Tally(), kid = await freeModel("measure", googleKey, rehearse ? { PROVIDER_URL: "http://127.0.0.1:8799/chat/completions" } : {}, (line) => console.log(tally.add(line)));
   if (!kid || !await ojaWithFreeModel("'self'")) return false;
   console.log(["", "Ready. In your browser, in a private window (so that no saved key is used), open  http://127.0.0.1:8080/#assistant",
     "Send the two messages, and confirm each dialog:", "  1. I need 2 bags of rice within 48 hours and won't pay more than 170,000 naira in total.", "  2. Accept the cheapest offer.",
@@ -205,8 +208,8 @@ async function measure() {
   process.stdin.pause();
   await end(kid);
   console.log(tally.report());
-  const file = tally.save();
-  console.log(`\nSaved in ${file} (numbers only: no message, no key).`);
+  if (rehearse) console.log("\nA rehearsal: nothing saved.");
+  else console.log(`\nSaved in ${tally.save()} (numbers only: no message, no key).`);
   return tally.ok;
 }
 

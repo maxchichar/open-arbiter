@@ -56,7 +56,7 @@ export function providerBody(text) {
 function line(text) {
   if (!text.startsWith("data:")) return null;
   const data = text.slice(5).trim();
-  if (data === "[DONE]") return { out: "data: [DONE]\n\n" };
+  if (data === "[DONE]") return { out: "data: [DONE]\n\n", complete: true };
   let chunk;
   try { chunk = JSON.parse(data); } catch { return null; }
   if (!isObject(chunk)) return null;
@@ -68,8 +68,8 @@ function line(text) {
 }
 
 /**
- * The provider's stream, line by line. `ended` is called once: with the usage when the answer is complete, else with
- * null (the provider broke off, or the visitor left). A broken answer ends in an error, so the chat doesn't take half
+ * The provider's stream, line by line. `ended` is called once: with the usage at [DONE], else with null (the provider
+ * broke off or stopped before it, or the visitor left: a count seen until then may be an interim one). A broken answer ends in an error, so the chat doesn't take half
  * a reply for a whole one.
  */
 export function relay(body, ended) {
@@ -83,9 +83,9 @@ export function relay(body, ended) {
           const { value, done } = await reader.read();
           const lines = (rest + (done ? `${decoder.decode()}\n` : decoder.decode(value, { stream: true }))).split("\n");
           rest = lines.pop();
-          for (const got of lines.map((l) => line(l.trim()))) if (got) { out += got.out; usage = got.usage ?? usage; }
+          for (const got of lines.map((l) => line(l.trim()))) if (got) { out += got.out; usage = got.usage ?? usage; if (got.complete) end(usage); }
           if (out) controller.enqueue(encoder.encode(out));
-          if (done) { end(usage); controller.close(); return; }
+          if (done) { end(null); controller.close(); return; }
         }
       } catch {
         end(null);

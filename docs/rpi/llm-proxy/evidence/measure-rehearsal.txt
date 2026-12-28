@@ -1,0 +1,29 @@
+Ready. In your browser, in a private window (so that no saved key is used), open  http://127.0.0.1:8080/#assistant
+Send the two messages, and confirm each dialog:
+  1. I need 2 bags of rice within 48 hours and won't pay more than 170,000 naira in total.
+  2. Accept the cheapest offer.
+Each model call is listed here. Press Enter when the deal is done.
+
+call 1: ok, provider 200, 0.0 s, 9,000 tokens in, 120 out (40 of them only in the total), $0.00300
+call 2: ok, provider 200, 0.0 s, 9,000 tokens in, 120 out (40 of them only in the total), $0.00300
+call 3: ok, provider 200, 0.0 s, 9,000 tokens in, 120 out (40 of them only in the total), $0.00300
+call 4: ok, provider 200, 0.0 s, 9,000 tokens in, 120 out (40 of them only in the total), $0.00300
+call 5: ok, provider 200, 0.0 s, 9,000 tokens in, 120 out (40 of them only in the total), $0.00300
+call 6: ok, provider 200, 0.0 s, 9,000 tokens in, 120 out (40 of them only in the total), $0.00300
+call 7: ok, provider 200, 0.0 s, 9,000 tokens in, 120 out (40 of them only in the total), $0.00300
+call 8: ok, provider 200, 0.0 s, 9,000 tokens in, 120 out (40 of them only in the total), $0.00300
+call 9: ok, provider 200, 0.0 s, 9,000 tokens in, 120 out (40 of them only in the total), $0.00300
+call 10: ok, provider 200, 0.0 s, 9,000 tokens in, 120 out (40 of them only in the total), $0.00300
+
+10 calls, 0 of them not answered in full
+tokens: 90,000 in, 1,200 out, 400 of them only in the total (thinking)
+time: 0.1 s over all calls, the slowest 0.0 s
+cost: $0.03000; $0.20 a day is 6 such runs, $2 is 66
+
+A rehearsal: nothing saved.
+
+harness results: {"seed":true,"measure":true}
+
+the key was shown: False
+exit 0
+exit: 0

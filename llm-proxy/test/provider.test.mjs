@@ -44,6 +44,12 @@ test("the provider's key goes to Google only: a deployed Worker ignores another 
   assert.equal(elsewhere.sent[0].url, GOOGLE);
 });
 
+test("the log names an answer without a token count: its hold stands", async () => {
+  const p = proxy({ replies: [() => answer("x", null)] });
+  await p.ask();
+  assert.equal(p.lines.at(-1).code, "uncounted");
+});
+
 test("the runtime's own client reads the answer: text, a tool call with its signature, and the tokens, however the bytes are cut", async () => {
   const text = [{ choices: [{ index: 0, delta: { role: "assistant", content: "₦91,200 " } }] },
     { choices: [{ index: 0, delta: { tool_calls: [{ id: "c1", type: "function", function: { name: "website_negotiate", arguments: '{"sku":"rice"}' }, extra_content: SIGNATURE }] } }] },

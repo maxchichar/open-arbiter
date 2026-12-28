@@ -30,7 +30,7 @@ A Worker with its own database, in `llm-proxy/`. A request passes these steps in
 3. **No key.** A request with a key is refused, never forwarded.
 4. **Rate:** 40 calls a minute per address (a deal is about 10).
 5. **Body:** at most 64 KB, and rebuilt from a list of known fields. The proxy sets the model and the highest output length. Text only: a picture's address is short, and its tokens are not. No tools but the site's own functions: Google's search is billed apart. No service tier.
-6. **Money.** One database statement holds the call's highest possible cost for the address and for the site, or writes nothing. A token is at least one byte, so the body's bytes at the input price plus 1,024 output tokens is an upper bound. When the answer ends, the hold becomes what the reported tokens cost. Without a report the hold stands.
+6. **Money.** One database statement holds the call's highest possible cost for the address and for the site, or writes nothing. A token is at least one byte, so the body's bytes at the input price plus 1,024 output tokens is an upper bound. At the provider's `[DONE]`, the hold becomes what the reported tokens cost. Without a report, or without `[DONE]`, the hold stands.
 7. **One retry** after 429 or 503, after `Retry-After` or 8 s, at most 15 s.
 8. **The answer** is passed on line by line, known fields only. The provider's error text, headers and ids never are.
 
@@ -54,9 +54,21 @@ A Worker with its own database, in `llm-proxy/`. A request passes these steps in
 
 ## Slices
 
-1. The Worker, local: this plan's steps 1 to 8.
-2. Oja: manifest, build, policy, note, network model; browser checks with the scripted model.
-3. The measurement: one command that asks for the owner's key, without showing or saving it, and reports calls, tokens and cost.
-4. Staging list and production list, for approval. The numbers of slice 3 go in first.
+1. **Done.** The Worker, local: this plan's steps 1 to 8.
+2. **Done.** Oja: manifest, build, policy, note, network model; browser checks with the scripted model.
+3. **Command ready, waits for the owner.** The measurement: `node arbiter/scripts/worker-harness.mjs --port 8787 measure` asks for the owner's key without showing it, and reports calls, tokens and cost. The key is in a private temporary file while it runs, which is deleted at the end.
+4. **Drafts.** [Staging list](staging-commands.md) and [production list](production-commands.md), for approval. The numbers of slice 3 go in first.
+
+## Evidence (28 Dec 2026)
+
+| Criterion | Shown by |
+| --- | --- |
+| 1, 3, 4 | `llm-proxy/test/`; red against a proxy that only forwards: `red-proxy.txt`, `red-done.txt` |
+| 2 | `money.test.mjs`; 50 calls at once on a local Worker and D1, room for 19: 19 answered, 31 refused (`free-model.txt`) |
+| 5, 6 | `free_model_check.py` in Chromium, Firefox and WebKit (`free-model.txt`); three deliberate breakages noticed in each (`free-model-controls.txt`) |
+| 7 | `free-model.test.mjs` (red first: `red-oja.txt`): the router and the policy are as before. **The network's model name is the one difference**, for every environment |
+| Slice 3 | a rehearsal with a made-up key and the scripted model, whose token numbers are made up: `measure-rehearsal.txt` |
+
+**Not shown yet:** anything with the real Google service. The scripted model proves the path, not Google's token counts, its signatures in a real answer, or a real 503.
 
 **This branch isn't merged before the production run of the redesign and #78:** that list needs `main` to stay where it is.

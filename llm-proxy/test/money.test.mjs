@@ -62,6 +62,19 @@ test("a visitor who leaves in the middle of an answer still costs the hold", asy
   assert.equal(p.spent(), p.calls()[0].held_nusd);
 });
 
+test("[DONE] is what makes an answer complete: a visitor who leaves after it pays what was reported, an answer that stops before it costs the hold", async () => {
+  const usage = { prompt_tokens: 1000, completion_tokens: 100, total_tokens: 1100 }, text = await answer("x", usage).text();
+  const open = () => new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode(text)); } }), { headers: { "content-type": "text/event-stream" } }); // the connection stays open
+  const p = proxy({ replies: [open] }), reader = (await p.send(ask())).body.getReader();
+  await reader.read();
+  await reader.cancel();
+  await new Promise((r) => { setImmediate(r); });
+  assert.equal(p.spent(), 1000 * 300 + 100 * 2500);
+  const q = proxy({ replies: [() => stream(text.replace("data: [DONE]\n\n", ""))] });
+  await q.ask();
+  assert.equal(q.spent(), q.calls()[0].held_nusd, "the count may have been an interim one");
+});
+
 test("a refusal by the provider costs nothing; a connection that broke may have cost the whole hold", async () => {
   const p = proxy({ replies: [() => new Response("no", { status: 400 })] });
   await p.ask();

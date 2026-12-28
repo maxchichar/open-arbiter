@@ -94,7 +94,7 @@ export async function handle(request, env, ctx, { fetch, sleep, now, log }) {
 
   let ended;
   ctx.waitUntil(new Promise((resolve) => { ended = resolve; }).then(async (usage) => {
-    note(200, usage ? "ok" : "cut", usage);
+    note(200, usage ? "ok" : "uncounted", usage);
     await pay(costOf(usage));
   }));
   return new Response(relay(answer.body, ended), { headers: { ...headers, "content-type": "text/event-stream; charset=utf-8" } });
