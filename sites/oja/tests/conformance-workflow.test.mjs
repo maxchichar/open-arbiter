@@ -2,6 +2,7 @@
 // the published staging and production Oja (.github/workflows/conformance.yml). It checks the deployed sites, not
 // the PR's code. Public reads only: no credential, no key, no secrets.*, no upload; actions pinned by SHA; the
 // checker comes from agentic-web at the runtime's pin.
+import "../../../arbiter/test/isolate-git.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";

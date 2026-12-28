@@ -1,5 +1,6 @@
 // P1.4a: Oja is an assets-only Worker per environment, its deploy names an environment and an
 // account, the build ships nothing it should not, and check-headers compares what is served.
+import "../../../arbiter/test/isolate-git.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";

@@ -1,6 +1,7 @@
 // While a new version is deployed, Cloudflare answers with the old and the new one by turns. Here every page of every
 // version is loaded with each of its files taken from each version that can answer at the same time: it must get exactly
 // the files it was made with (docs/rpi/hashed-files/plan.md). The builds are the real ones, for staging; nothing is sent.
+import "../../arbiter/test/isolate-git.mjs";
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { appendFileSync, cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";

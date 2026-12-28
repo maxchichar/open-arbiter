@@ -1,4 +1,5 @@
 // P1.1 AC-1.2: `npm run deploy:arbiter` refuses to run without a named environment.
+import "./isolate-git.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";

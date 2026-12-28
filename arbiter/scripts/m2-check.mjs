@@ -5,15 +5,17 @@
 //   node arbiter/scripts/m2-check.mjs                       every v* release tag not at HEAD, and each
 //                                                           deployed rollback target (m2-own-tree.mjs)
 //   node arbiter/scripts/m2-check.mjs --ref v0.0 [--extra-migration <file.sql>]...
-// Each release runs in a detached git worktree of its tag, so its tests find the files they read
-// outside arbiter/ (README, scripts/, sites/, .githooks, docs/) and the history they run git on;
-// the worktree is always removed afterwards; a failing release keeps its test output next to it.
+// Each release runs in a temporary clone checked out at its tag, so its tests find the files they read
+// outside arbiter/ (README, scripts/, sites/, .githooks, docs/) and the history they run git on, and
+// nothing is written to this repository (the clone only reads its objects). The clone is always removed
+// afterwards; a failing release keeps its test output next to it.
 // A schema.sql-era release (v0.0) gets, as its schema.sql, the schema of an empty database migrated
 // to HEAD (migrate.mjs schemaScriptOf). A release with migrations/ gets HEAD's migrations in place
 // of its own, and its "[tree]" tests (which check its own files, not compatibility) are skipped.
 // A release's per-minute limit tests use the real clock, and a tag can't be edited: they run on their own, begun with
 // room left in the clock minute (m2-own-tree.mjs msUntilRoom).
 // Prints "<ref>: PASS" or "<ref>: FAIL" per ref; exits 1 if any failed, 2 on a usage error.
+import "../test/isolate-git.mjs";
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, readFileSync, symlinkSync, rmSync, existsSync, readdirSync, copyFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -61,7 +63,8 @@ const { NODE_TEST_CONTEXT, ...env } = process.env; // a nested run must report i
 let failed = false;
 for (const ref of refs) {
   const tmp = join(mkdtempSync(join(tmpdir(), `m2-${ref}-`)), "tree");
-  git("worktree", "add", "--detach", "--quiet", tmp, `${ref}^{commit}`);
+  execFileSync("git", ["clone", "--quiet", "--shared", "--no-checkout", REPO, tmp]);
+  execFileSync("git", ["-C", tmp, "checkout", "--quiet", "--detach", git("rev-parse", `${ref}^{commit}`)]);
   symlinkSync(join(REPO, "node_modules"), join(tmp, "node_modules"));
   const oldMigrations = join(tmp, "arbiter", "migrations");
   const testArgs = ["--test", "--test-reporter=spec"];
@@ -92,7 +95,7 @@ for (const ref of refs) {
   const log = runs.map((r) => `${r.stdout}${r.stderr}`).join("");
   const out = join(tmp, "..", "m2-test-output.txt");
   writeFileSync(out, log);
-  git("worktree", "remove", "--force", tmp);
+  rmSync(tmp, { recursive: true, force: true });
   const summary = ["tests", "pass", "fail"].map((k) => `ℹ ${k} ${[...log.matchAll(new RegExp(`^ℹ ${k} (\\d+)$`, "gm"))].reduce((n, m) => n + Number(m[1]), 0)}`).join(", ");
   const ok = runs.every((r) => r.status === 0);
   failed ||= !ok;

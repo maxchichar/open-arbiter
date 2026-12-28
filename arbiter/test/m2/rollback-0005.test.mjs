@@ -8,6 +8,7 @@
 //  - Its listing upsert, which turns a missing currency into NGN, cannot change a USD listing's
 //    currency: refused, the listing unchanged.
 // It loads v0.1's own arbiter/src from the tag, so it runs with `npm run test:m2` (CI fetches tags).
+import "../isolate-git.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";

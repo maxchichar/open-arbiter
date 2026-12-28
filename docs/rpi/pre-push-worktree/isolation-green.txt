@@ -1,0 +1,42 @@
+✔ [tree] every workflow passes the guards, and ci.yml runs every required check (17.05154ms)
+✔ the minimal good workflow passes (0.604853ms)
+✔ AC-3.4: production, remote migrations, credentials and deploys are refused (1.776867ms)
+✔ no workflow saves or uploads screenshots, traces or other test output (3.435788ms)
+✔ AC-3.7: hardening rules (1.213674ms)
+✔ ci.yml requirements: each missing check is named (7.821367ms)
+✔ AC-3.5 M3: a mechanism version change may not ship as split traffic (7.460129ms)
+✔ AC-3.5 M3 CLI: base = HEAD compares with HEAD~1 and passes (162.272643ms)
+✔ test:m2 without tags (a shallow clone) fails loudly instead of checking nothing (11723.031705ms)
+✔ secret scan --history finds a key that was committed and later removed, without printing it (213.242171ms)
+✔ reviewed blobs: only the exact reviewed .env.example blob passes; a different .env.example is refused (3020.229237ms)
+✔ Discord bot tokens and NVIDIA API keys are detected; placeholders are not (0.381988ms)
+✔ a clean tree whose npm test passes on HEAD is pushed (1260.017225ms)
+✔ a commit whose npm test fails is not pushed (793.94113ms)
+✔ OPEN_ARBITER_ALLOW_RED_PUSH=1 pushes a red commit and says the hook was bypassed (367.844725ms)
+✔ any other value of the opt-out does not bypass (1828.040053ms)
+✔ a dirty working tree is refused, even with the opt-out (212.045401ms)
+✔ a secret file in history is refused, even with the opt-out (189.386152ms)
+✔ pushing a ref that is not HEAD is refused (npm test runs on HEAD only) (95.871793ms)
+✔ deleting a remote branch needs no test run (485.994711ms)
+✔ the pre-push hook is versioned and executable (0.639398ms)
+✔ a push from a linked worktree: npm test can't reach the real repository through git's own variables (479.010428ms)
+✔ tests that make repositories drop git's variables themselves, for any other way that they are set (71.802617ms)
+✔ npm test fails when a test, itself green, leaves a change behind: ~/.gitconfig gains a setting (526.164435ms)
+✔ npm test fails when a test, itself green, leaves a change behind: ~/.config/git/config appears (643.688006ms)
+✔ npm test fails when a test, itself green, leaves a change behind: the repository's core.bare is set (543.572865ms)
+✔ npm test fails when a test, itself green, leaves a change behind: the repository gets a commit (542.649595ms)
+✔ npm test keeps the tests' own result: 0 when all pass and nothing changed, not 0 when one fails (872.131201ms)
+✔ under npm test, git settings that a test writes "for the user" don't reach the user's (361.657803ms)
+✔ isolate-git.mjs alone: HOME and git's settings are in a temporary folder, removed at the end; no variable leads to the real repository (115.853227ms)
+✔ every test that runs git, itself or through one of our scripts, imports isolate-git.mjs before anything else (52.461652ms)
+✔ npm test and test:m2 both go through the guard (0.407627ms)
+✔ m2-check never adds a worktree to the real repository (0.426042ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15401.018545
+exit: 0

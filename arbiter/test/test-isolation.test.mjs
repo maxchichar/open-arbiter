@@ -22,7 +22,7 @@ const { NODE_TEST_CONTEXT, ...ENV } = process.env; // a nested run must report i
 function machine(body) {
   const base = mkdtempSync(join(tmpdir(), "isolation-")), home = join(base, "home"), repo = join(base, "repo");
   for (const d of [home, repo]) mkdirSync(d);
-  const env = { ...ENV, HOME: home, GIT_CONFIG_GLOBAL: undefined, GIT_CONFIG_NOSYSTEM: undefined, XDG_CONFIG_HOME: undefined, REAL_HOME: home, REAL_REPO: repo, ISOLATE };
+  const env = { ...ENV, HOME: home, GIT_CONFIG_GLOBAL: undefined, GIT_CONFIG_NOSYSTEM: "1", XDG_CONFIG_HOME: undefined, REAL_HOME: home, REAL_REPO: repo, ISOLATE };
   for (const k of Object.keys(env)) if (env[k] === undefined) delete env[k];
   const g = (...a) => execFileSync("git", a, { cwd: repo, env, encoding: "utf8" }).trim();
   writeFileSync(join(home, ".gitconfig"), "[user]\n\tname = owner\n\temail = owner@example.invalid\n");
@@ -78,7 +78,7 @@ test("isolate-git.mjs alone: HOME and git's settings are in a temporary folder, 
       g("config", "--global", "user.name", "test");
       const { HOME, GIT_CONFIG_GLOBAL, GIT_CONFIG_NOSYSTEM } = process.env;
       console.log(JSON.stringify({ HOME, GIT_CONFIG_GLOBAL, GIT_CONFIG_NOSYSTEM, seen: g("config", "--list", "--show-origin"), left: Object.keys(process.env).filter((k) => /^(GIT_(DIR|WORK_TREE|INDEX_FILE|COMMON_DIR|AUTHOR_NAME|AUTHOR_EMAIL|COMMITTER_NAME|COMMITTER_EMAIL|CONFIG_SYSTEM|CONFIG_COUNT)|XDG_CONFIG_HOME)$/.test(k)) }));`;
-    const env = { ...m.env, GIT_DIR: join(m.repo, ".git"), GIT_WORK_TREE: m.repo, GIT_INDEX_FILE: "x", GIT_AUTHOR_NAME: "x", GIT_AUTHOR_EMAIL: "x", GIT_COMMITTER_NAME: "x", GIT_COMMITTER_EMAIL: "x", XDG_CONFIG_HOME: join(m.home, ".config"), GIT_CONFIG_GLOBAL: join(m.home, ".gitconfig"), GIT_CONFIG_SYSTEM: join(m.home, ".gitconfig") };
+    const env = { ...m.env, GIT_DIR: join(m.repo, ".git"), GIT_WORK_TREE: m.repo, GIT_INDEX_FILE: "x", GIT_AUTHOR_NAME: "x", GIT_AUTHOR_EMAIL: "x", GIT_COMMITTER_NAME: "x", GIT_COMMITTER_EMAIL: "x", XDG_CONFIG_HOME: join(m.home, ".config"), GIT_CONFIG_GLOBAL: join(m.home, ".gitconfig"), GIT_CONFIG_SYSTEM: join(m.home, ".gitconfig"), GIT_CONFIG_NOSYSTEM: "0" };
     const before = readFileSync(join(m.repo, ".git/config"), "utf8") + readFileSync(join(m.home, ".gitconfig"), "utf8");
     const r = spawnSync(process.execPath, ["--input-type=module", "-e", show], { env, encoding: "utf8" });
     assert.equal(r.status, 0, r.stderr);
