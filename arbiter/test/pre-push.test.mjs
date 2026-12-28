@@ -2,10 +2,11 @@
 // is HEAD, the working tree is clean, the history secret scan is clean and `npm test` passes on
 // HEAD. OPEN_ARBITER_ALLOW_RED_PUSH=1 skips only npm test, and the hook says it was bypassed.
 // Each case pushes for real, to a local bare repository.
+import "./no-git-env.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, copyFileSync, chmodSync, writeFileSync, statSync } from "node:fs";
+import { mkdtempSync, mkdirSync, copyFileSync, chmodSync, readdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -130,4 +131,25 @@ test("deleting a remote branch needs no test run", () => {
 
 test("the pre-push hook is versioned and executable", () => {
   assert.ok(statSync(join(REPO, ".githooks/pre-push")).mode & 0o111);
+});
+
+test("a push from a linked worktree: npm test can't reach the real repository through git's own variables", () => {
+  const r = pushRepo(), linked = join(r.dir, "../linked");
+  writeFileSync(join(r.dir, "check.mjs"), "import { writeFileSync } from 'node:fs';\nwriteFileSync('../seen.txt', Object.keys(process.env).filter((k) => /^GIT_(DIR|WORK_TREE|INDEX_FILE|COMMON_DIR|PREFIX|CONFIG_PARAMETERS)$/.test(k)).join(' '));\n");
+  r.g("commit", "-q", "-am", "check");
+  r.g("worktree", "add", "-q", "-b", "side", linked);
+  const p = spawnSync("git", ["push", "-q", "origin", "side"], { cwd: linked, encoding: "utf8" });
+  assert.equal(p.status, 0, p.stderr);
+  assert.equal(readFileSync(join(linked, "../seen.txt"), "utf8"), "");
+  assert.ok(r.remoteHead("side"));
+});
+
+test("tests that make repositories drop git's variables themselves, for any other way that they are set", () => {
+  const tests = readdirSync(new URL(".", import.meta.url)).filter((f) => f.endsWith(".test.mjs")).map((f) => [f, readFileSync(new URL(f, import.meta.url), "utf8")]);
+  const making = tests.filter(([, text]) => /"init"|"clone"|"worktree"/.test(text));
+  assert.ok(making.length >= 3);
+  for (const [f, text] of making) assert.match(text, /^import "\.\/no-git-env\.mjs";$/m, f);
+  const left = spawnSync(process.execPath, ["-e", "import(process.argv[1]).then(() => console.log(Object.keys(process.env).filter((k) => /^GIT_(DIR|INDEX_FILE|WORK_TREE)$/.test(k)).join(' ')))", new URL("no-git-env.mjs", import.meta.url).href],
+    { encoding: "utf8", env: { ...process.env, GIT_DIR: join(tmpdir(), "nowhere"), GIT_INDEX_FILE: "x", GIT_WORK_TREE: tmpdir() } });
+  assert.equal(left.stdout.trim(), "", left.stderr);
 });

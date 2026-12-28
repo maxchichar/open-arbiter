@@ -1,5 +1,6 @@
 // P1.3: CI guards. AC-3.4 (no production, no credentials), AC-3.5 (M3), AC-3.7 (hardening), and the
 // two CI preconditions from P1.2: test:m2 refuses to pass without tags, and the history secret scan.
+import "./no-git-env.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";

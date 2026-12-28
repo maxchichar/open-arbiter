@@ -9,6 +9,9 @@
 # and says so. Deleting a remote branch runs no checks.
 root=$(git rev-parse --show-toplevel) || exit 1
 cd "$root" || exit 1
+# In a linked worktree git sets GIT_DIR for its hooks. Every git command that npm test runs in a throwaway folder would
+# then work on this repository instead. From here on, git finds the repository by its folder.
+unset $(git rev-parse --local-env-vars)
 say() { echo "pre-push: $*" >&2; }
 
 if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
