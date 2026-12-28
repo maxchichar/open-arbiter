@@ -37,6 +37,32 @@ export function blockedProviderOrigin(value, pageHref = globalThis.location?.hre
   return origin;
 }
 
+/**
+ * A message has 90 seconds for about five model calls, one after another, so a slow model never finishes a bid
+ * (docs/rpi/assistant-turn/plan.md). The runtime's default for Google keys thinks at length before each answer; this one doesn't.
+ */
+const FAST_MODELS = { "Google AI Studio": "models/gemini-3.5-flash-lite" };
+
+/** The settings panel's advice. The providers' other defaults stay the runtime's. */
+export const FAST_MODEL_NOTE = "Choose a fast model: each message gets 90 seconds, and a bid or a purchase takes about five model calls. For a Google AI Studio key, this page fills in gemini-3.5-flash-lite.";
+
+/** Fill in our fast models as the defaults of the runtime's provider list, which the settings panel reads when a key is entered. */
+export function preferFastModels(providers = API_KEY_PROVIDERS) {
+  for (const provider of providers) if (Object.hasOwn(FAST_MODELS, provider.name)) provider.model = FAST_MODELS[provider.name];
+}
+
+/** Put the advice above the key field of the runtime's settings panel (which we do not edit). */
+export function noteFastModels(doc = document) {
+  const field = doc.querySelector("#ns-key")?.closest("label");
+  if (!field) return null;
+  const note = doc.createElement("div");
+  note.id = "oja-model-note";
+  note.className = "ns-hint";
+  note.textContent = FAST_MODEL_NOTE;
+  field.before(note);
+  return note;
+}
+
 /** The visitor-facing sentence for a blocked origin. */
 export function blockedProviderMessage(origin) {
   return `This site's security policy blocks ${origin}, so the assistant cannot use it. `

@@ -1,0 +1,52 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-FF9CjS
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_aKJjd_sh6w7-8bhk created (3 sealed listings)
+Okapemi Provisions: ven_TSLYUYWllLDaS57t created (4 sealed listings)
+Zuvaleko Grains: ven_GXoLY-23k9jhhvLg created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_aKJjd_sh6w7-8bhk unchanged (3 sealed listings)
+Okapemi Provisions: ven_TSLYUYWllLDaS57t unchanged (4 sealed listings)
+Zuvaleko Grains: ven_GXoLY-23k9jhhvLg unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== browser ===
+fake LLM on http://127.0.0.1:8799
+Open http://127.0.0.1:8080/
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"oja_dealer"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"website_get_market_state"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"website_negotiate"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"text"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"text"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"website_get_market_state"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"oja_dealer"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"website_get_market_state"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"website_accept_offer"}
+{"tools":["website_get_market_state","website_negotiate","website_accept_offer","render_cruse"],"decision":"text"}
+{"tools":["website_get_market_state","website_verify_receipt","oja_dealer","render_cruse"],"decision":"text"}
+page CSP (from _headers, + test-only connect-src ['http://127.0.0.1:8799']): default-src 'none'; script-src 'self'; style-src-elem 'self' 'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo=' 'sha256-HR6/MuuYfB8aijiNP5MPm3YOR8WqVmL7UkE3Q8OslTs='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' http://localhost:8787 https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.openai.com https://api.anthropic.com http://127.0.0.1:8799; worker-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types agentify-website
+catalogue: 6 items; assistant: Assistant connected to this page.
+manual terms: garri-ijebu-50kg x2 within 72 h, maximum 100000
+manual offers: Zuvaleko Grains ·  ₦94,400  save ₦5,600 list ₦100,000 · delivers within 2 d · open until 12:32:04 AM Accept | Tundolari Foodstuff · ₦96,000 save ₦12,000 list ₦108,000 · delivers within 1 d · open until 12:32:04 AM Accept
+manual receipt: rct_utemOOPc8EawFPkw | badge: Signature verified (dev key, not pinned)
+USD terms: sesame-25kg x1 within 168 h, maximum 45
+USD offer: Okapemi Provisions ·  $42.24  save $2.76 list $45.00 · delivers within 5 d · open until 12:32:05 AM Accept
+USD receipt: rct_EUcy6f_hhDvXWwSo | Valid: signed by the arbiter. 1 × Hulled sesame seed, 25 kg bag (export price) from Okapemi Provisions for $42.24 (currency USD, iso4217:USD, 2 decimals).
+USDC terms: shea-butter-1kg x1 within 168 h, maximum 12.5
+USDC offer: Okapemi Provisions ·  11.68 USDC  save 0.82 USDC list 12.50 USDC · delivers within 5 d · open until 12:32:06 AM Accept
+USDC receipt: rct_ScQCi3JO7U5HeJmx | Valid: signed by the arbiter. 1 × Unrefined shea butter, 1 kg tub (export price) from Okapemi Provisions for 11.68 USDC (currency USDC, eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, 6 decimals).
+agent terms: rice-50kg x2 within 48 h, maximum 170000
+agent offers: Seller	Total	Saving Tundolari Foodstuff	₦166,400	₦17,600 Okapemi Provisions	₦169,600	₦8,400  Which one would you like?
+agent: Done. Receipt rct_EHNDacm-4x4Rpyc9; the arbiter's signature was checked in your browser.
+Traceback (most recent call last):
+  File "/home/maxchichar/open-arbiter/sites/oja/tests/browser_check.py", line 368, in <module>
+    assert len(made) == 10 and ("oja_steward", "website_get_market_state") not in made, made
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [('oja_steward', 'oja_dealer'), ('oja_dealer', 'website_get_market_state'), ('oja_dealer', 'website_negotiate'), ('oja_dealer', 'text'), ('oja_steward', 'text'), ('oja_steward', 'website_get_market_state'), ('oja_steward', 'oja_dealer'), ('oja_dealer', 'website_get_market_state'), ('oja_dealer', 'website_accept_offer'), ('oja_dealer', 'text'), ('oja_steward', 'text')]
+
+harness results: {"seed":true,"browser":false}
+exit: 1

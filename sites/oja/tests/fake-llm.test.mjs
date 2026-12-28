@@ -65,7 +65,7 @@ test("the front agent passes the dealer's refusal code on", async () => {
 
 test("offers still come through unchanged", async () => {
   const ask = { role: "user", content: "Negotiate sku rice-50kg quantity 2, total maximum 170000 naira, within 30 hours." };
-  const ok = JSON.stringify({ ok: true, offers: [{ offer_id: "off_1", seller: "Okapemi Provisions", total: 166400, saving: 3600 }] });
+  const ok = JSON.stringify({ ok: true, offers: [{ offer_id: "off_1", seller: "Okapemi Provisions", total: 166400, saving: 3600, delivery_hours: 6 }] });
   const { text } = await turn(DEALER, [ask, ...readMarket, ...calledWith("website_negotiate", ok)]);
-  assert.equal(text, "Okapemi Provisions: total 166400, saving 3600");
+  assert.equal(text, "Okapemi Provisions: total 166400, saving 3600, delivery 6 hours");
 });

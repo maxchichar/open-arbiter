@@ -1,0 +1,27 @@
+✔ config: Oja's page and network are the local Oja, on another site than the storefront (1.363452ms)
+✔ the network has one front agent that reads the shop and asks Oja, and nothing else (0.803936ms)
+✔ the manifest allows only Oja as a peer, keeps the policy closed and shares nothing over its bridge (0.3666ms)
+✔ the front agent keeps upstream's partner rules and adds: never a price limit (1.122911ms)
+✔ get_shop_facts returns the page's own facts and Oja's link, and changes nothing (1.372522ms)
+✔ the page links to Oja at the address the read returns (0.30335ms)
+✔ the storefront never reads the arbiter itself (S1-4): only the badge's link names it, and no file has an API path (2.760398ms)
+✔ a keyboard can reach the conversation: Safari needs tabindex, and the runtime doesn't set it (0.981689ms)
+✖ a Google key gets the same fast model as on Oja, and no other provider's default changes (31.774954ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 105.913863
+
+✖ failing tests:
+
+test at sites/tundolari/tests/storefront.test.mjs:129:1
+✖ a Google key gets the same fast model as on Oja, and no other provider's default changes (31.774954ms)
+  TypeError [Error]: AssistantMount.preferFastModel is not a function
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/sites/tundolari/tests/storefront.test.mjs:137:18)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+exit: 1

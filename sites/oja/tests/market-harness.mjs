@@ -28,6 +28,7 @@ export class ScriptedModel {
     this.calls.push({ tools: [...(request.tools || [])], messages: [...(request.messages || [])] });
     const step = this.steps[this.calls.length - 1];
     if (!step) throw new Error(`ScriptedModel ran out of steps after ${this.steps.length} replies.`);
+    if (step.fails) throw new Error(step.fails); // the provider refused this call
     if (step.tool) return { content: "", toolCalls: [{ id: `call-${this.calls.length}`, type: "function", function: { name: step.tool, arguments: JSON.stringify(step.arguments || {}) } }] };
     return { content: step.text, toolCalls: [] };
   }

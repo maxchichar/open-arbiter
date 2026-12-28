@@ -17,6 +17,12 @@
   .offers { @apply mt-4 grid gap-2; } .offers li { @apply flex flex-wrap items-center justify-between gap-3 rounded-md border border-border p-4; } .offers li:first-child:not(.void, .expired) { @apply border-primary bg-accent; }
   .price { @apply inline-block tabular-nums; } .price.counting .plain { @apply sr-only; } number-flow { @apply -my-2 align-baseline; }
   .offers li.accepted { @apply border-success! bg-success-tint!; } .offers li:is(.void, .expired) { @apply bg-sunken text-muted-foreground; }
-  #news { @apply sr-only; }
+  #news { @apply sr-only; } #assistant-notice:not(:empty) { @apply mt-4 rounded-md border border-primary bg-accent p-4 font-medium; }
   .ticks { @apply mt-6 grid gap-4; } .ticks li { @apply border-l-2 border-mark pl-4 text-[.95rem] text-muted-foreground; } #checkpoint-status { @apply mt-4 rounded-md bg-sunken p-4 font-medium; } #trust h2 + p { @apply mt-4; }
+}
+/* The offers table is all the chat has to compare offers with: on a phone it gets the bubble's whole width and narrower
+   cells, so that no column is out of view. Outside the layer, because the runtime's own styles are in none. */
+@media (max-width: 480px) {
+  #agent-app .ns-msg:has(table) { max-width: 100%; }
+  #agent-app .ns-msg table :is(th, td) { padding: 8px 5px; }
 }

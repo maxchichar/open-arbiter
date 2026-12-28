@@ -8,7 +8,7 @@ import { OtariConnect } from "../runtime/otari-connect.js";
 import { OpenRouterConnect } from "../runtime/openrouter-connect.js";
 import { DEFAULT_ARBITER_URL } from "../js/config.js";
 import {
-  ALLOWED_PROVIDER_NAMES, ALLOWED_PROVIDER_ORIGINS, SIGN_IN_ORIGINS, blockedProviderOrigin, blockedProviderMessage, isBlockedProviderCall,
+  ALLOWED_PROVIDER_NAMES, ALLOWED_PROVIDER_ORIGINS, SIGN_IN_ORIGINS, FAST_MODEL_NOTE, blockedProviderOrigin, blockedProviderMessage, isBlockedProviderCall, preferFastModels,
 } from "../js/provider-guard.js";
 
 const PROD = "https://oja.example/";
@@ -75,4 +75,20 @@ test("a key sign-in is never reported as a blocked AI provider", () => {
   assert.equal(blockedProviderOrigin(OtariConnect.ISSUER, PROD), null, "the US sign-in host is allowed by the CSP");
   assert.equal(blockedProviderOrigin(OtariConnect.EU_ISSUER, PROD), null, "the EU sign-in host is allowed by the CSP");
   assert.equal(blockedProviderOrigin("https://otari.ai/api/v1", PROD), "https://otari.ai", "otari.ai is no longer in connect-src");
+});
+
+// A message has 90 seconds for about five model calls, so the model must be fast (docs/rpi/assistant-turn/plan.md).
+test("a Google key gets the fast model, and no other provider's default changes", () => {
+  const before = API_KEY_PROVIDERS.map((p) => ({ ...p }));
+  const google = before.find((p) => p.name === "Google AI Studio");
+  assert.equal(google?.model, "models/gemini-3.8-flash", "the runtime's default for Google changed: see whether this page still has to set its own");
+  const mine = before.map((p) => ({ ...p }));
+  preferFastModels(mine);
+  assert.deepEqual(mine, before.map((p) => (p === google ? { ...p, model: "models/gemini-3.5-flash-lite" } : p)));
+  assert.doesNotThrow(() => preferFastModels([{ name: "Otari", model: "x" }]), "a runtime without Google");
+});
+
+test("the settings note says why a fast model matters and which one a Google key gets", () => {
+  assert.ok(FAST_MODEL_NOTE.length <= 260, `${FAST_MODEL_NOTE.length} characters`);
+  for (const says of [/fast model/i, /90 seconds/, /about five/, /Google AI Studio/, /gemini-3\.5-flash-lite/]) assert.match(FAST_MODEL_NOTE, says);
 });

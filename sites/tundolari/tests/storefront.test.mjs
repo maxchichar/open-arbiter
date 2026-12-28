@@ -124,3 +124,19 @@ test("a keyboard can reach the conversation: Safari needs tabindex, and the runt
   assert.deepEqual(set, [["#ns-msgs", "tabindex", "0"]]);
   assert.ok(read("runtime/ui.js").includes('<div class="ns-msgs" id="ns-msgs">'), "runtime/ui.js changed the conversation: see whether site.js still has to do this");
 });
+
+// A question to Oja runs both sites' agents within the runtime's 90 seconds for one message (docs/rpi/assistant-turn/plan.md).
+test("a Google key gets the same fast model as on Oja, and no other provider's default changes", async () => {
+  const { AssistantMount } = await import("../site.js");
+  const { API_KEY_PROVIDERS } = await import("../runtime/ui.js");
+  const { preferFastModels } = await import("../../oja/js/provider-guard.js");
+  const copy = () => API_KEY_PROVIDERS.map((p) => ({ ...p }));
+  const google = copy().find((p) => p.name === "Google AI Studio");
+  assert.equal(google?.model, "models/gemini-3.8-flash", "the runtime's default for Google changed: see whether this page still has to set its own");
+  const mine = copy(), oja = copy();
+  AssistantMount.preferFastModel(mine);
+  preferFastModels(oja);
+  assert.deepEqual(mine, copy().map((p) => (p.name === google.name ? { ...p, model: "models/gemini-3.5-flash-lite" } : p)));
+  assert.deepEqual(mine, oja, "the two sites differ");
+  assert.doesNotThrow(() => AssistantMount.preferFastModel([{ name: "Otari", model: "x" }]), "a runtime without Google");
+});

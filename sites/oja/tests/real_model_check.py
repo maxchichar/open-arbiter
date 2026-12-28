@@ -31,7 +31,7 @@ SITE = sys.argv[1].rstrip("/")
 assert "production" not in SITE, "staging only"
 FAKE = os.environ.get("OJA_FAKE", "")  # a mode, not a key
 FAKE_KEY = "made-up-key-0123456789abcdef-WXYZ"
-LIMIT = 90  # seconds the runtime allows a model call; reported per call, apart from the waits for a dialog
+LIMIT = 90  # seconds the runtime gives one message, over all its model calls; the waits for a dialog don't count
 DIALOG_WAIT = 300  # how long to wait for a dialog: provider rate-limit waits count here, so it is not a limit
 RETRY_WAIT = 2 if FAKE else 60  # after a 429 ends a message without a dialog, wait this long and send it once more
 CHAT = "#ns-msgs .ns-msg.bot"
@@ -57,7 +57,7 @@ def step(name):
     STEP[0] = name
 
 
-CALLS = {"open": {}, "seconds": [], "429": 0}  # model calls to the provider: timings and statuses only
+CALLS = {"open": {}, "seconds": [], "429": 0, "503": 0}  # model calls to the provider: timings and statuses only
 # P5.1 (S1-1): model calls per turn, to measure the dealer's extra call against the one-agent run.
 # Per turn: calls, their seconds, and the characters each request sent (its body's length only).
 TURN = ["setup"]
@@ -79,8 +79,8 @@ def watch_model_calls(page):
             CALLS["seconds"].append(time.monotonic() - opened[0])
             TURNS[opened[1]]["seconds"] += CALLS["seconds"][-1]
     def answered(resp):
-        if resp.status == 429 and is_call(resp.request):
-            CALLS["429"] += 1
+        if resp.status in (429, 503) and is_call(resp.request):
+            CALLS[str(resp.status)] += 1
     page.on("request", started)
     page.on("requestfinished", ended)
     page.on("requestfailed", ended)
@@ -117,6 +117,14 @@ def ask(page, text, button):
     thinking = time.monotonic() - start
     dialog.locator("button", has_text=button).click()
     return thinking, time.monotonic()
+
+
+def report():
+    """Each message's model calls against its 90 seconds. After a failure too: it shows how far the message got."""
+    for name in ("bid", "accept"):
+        t = TURNS.get(name, {"calls": 0, "seconds": 0.0, "chars": 0})
+        print(f"{name} turn: {t['calls']} model calls, {t['seconds']:.1f} of {LIMIT} s, {t['chars']} characters sent (about {t['chars'] // 4} tokens in)")
+    print(f"longest single model call {max(CALLS['seconds'], default=0.0):.1f} s; {len(CALLS['seconds'])} model calls finished, {CALLS['429']} answered 429, {CALLS['503']} answered 503")
 
 
 def flow(page):
@@ -160,11 +168,7 @@ def flow(page):
     print(f"TIME TO RECEIPT {time.monotonic() - total:.1f} s from the first message")
     step("wait for the accept turn to end")
     expect(page.locator("#ns-input")).to_be_enabled(timeout=DIALOG_WAIT * 1000)
-    for name in ("bid", "accept"):
-        t = TURNS.get(name, {"calls": 0, "seconds": 0.0, "chars": 0})
-        print(f"{name} turn: {t['calls']} model calls, {t['seconds']:.1f} s in model calls, {t['chars']} characters sent (about {t['chars'] // 4} tokens in)")
-    longest = max(CALLS["seconds"], default=0.0)
-    print(f"longest single model call {longest:.1f} s (limit {LIMIT} s{', REACHED' if longest >= LIMIT else ''}); {len(CALLS['seconds'])} model calls, {CALLS['429']} answered 429")
+    report()
     print(f"longest wait for a dialog {max(t1, t2):.1f} s (includes rate-limit waits; information, not a limit)")
     if FAKE == "429" and (not CALLS["429"] or THROTTLE[0]):
         raise Failed("rehearsal: the fake provider's 429 was not seen and waited out")
@@ -187,6 +191,8 @@ with sync_playwright() as p:
         print(f"FAILED at: {STEP[0]}: {e}")
     except BaseException as e:  # never the message: it can hold the page's form fields
         print(f"FAILED at: {STEP[0]} ({type(e).__name__})")
+    if not ok:
+        report()
     if not ok and not FAKE:
         print("The window stays open for 5 minutes so you can read it.", flush=True)
         try:
