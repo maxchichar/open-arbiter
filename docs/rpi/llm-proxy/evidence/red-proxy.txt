@@ -1,0 +1,768 @@
+✖ amounts are whole nano-dollars; anything but a plain amount up to 99.99 is 0 (1.659933ms)
+✖ prices: $0.30 per million tokens in, $2.50 per million out (0.23278ms)
+✖ thinking counts as output, also when completion_tokens leaves it out (0.16963ms)
+✖ a report that isn't whole counts has no cost, so the hold stands (0.184388ms)
+✖ the hold is an upper bound: every byte a token, and the whole output length (0.161725ms)
+✖ a call holds its highest cost, then costs what the provider reports (26.897308ms)
+✖ without a report the hold stands; an answer cut short too (1.082212ms)
+✖ a visitor who leaves in the middle of an answer still costs the hold (1.620158ms)
+✖ a refusal by the provider costs nothing; a connection that broke may have cost the whole hold (2.350026ms)
+✖ 50 calls at once never pass the site's cap, and each one that was refused sent nothing (9.442202ms)
+✖ 50 calls at once from one address never pass its cap, and another address goes on (6.786259ms)
+✖ a new day (UTC) starts from nothing, and an answer that ends after midnight is settled on the day it began (1.050603ms)
+✖ a call is settled once: a second settlement changes nothing (1.8383ms)
+✖ if the database fails before the call, nothing is sent; if it fails after, the visitor still gets the answer and the hold stands (0.925638ms)
+✖ one address: an IPv6 household is one, two IPv4 addresses are two, and tomorrow's hash is another (0.730198ms)
+✖ the provider gets the site's key, the known fields, a highest output length, and nothing else of the visitor's (29.101357ms)
+✖ a tool call goes back with its signature, which Gemini demands, and without fields we don't know (2.51102ms)
+✖ the provider's key goes to Google only: a deployed Worker ignores another address, a local one takes a loopback one (3.600355ms)
+✔ the runtime's own client reads the answer: text, a tool call with its signature, and the tokens, however the bytes are cut (2.836354ms)
+✖ one retry after 429 or 503, after the wait the provider asks for, never more than 15 s (0.945334ms)
+✖ busy twice: the visitor is told so, with no second retry; another failure is not repeated (1.008062ms)
+✖ the provider's error text, headers and ids reach neither the visitor nor the log (1.171591ms)
+✖ an error in the middle of an answer breaks the answer off, so the chat reports a failure and not half a reply (1.167854ms)
+✖ every answer may be read by Oja and by nobody else, and is never stored (0.975792ms)
+✖ the log says what a call cost, and holds no message, answer, address or key (1.066152ms)
+✖ /health says which commit runs and whether the switch is on, and nothing about money or visitors (0.830838ms)
+✖ the model is the one that Oja's network names (0.435883ms)
+✖ the kill switch: 0, nothing, or anything but a plain amount is off, before the database is asked (32.633124ms)
+✖ an address cap that is missing or malformed is off too (1.191469ms)
+✖ a Worker without its key, salt, database, site or rate limit refuses instead of running open (1.006159ms)
+✖ only this environment's Oja: another origin, a look-alike or none is refused, and gets no permission header (1.079468ms)
+✖ a request with a key is refused: the visitor's key goes to their own provider only (1.075601ms)
+✖ the preflight allows Content-Type and nothing else, so a browser can't even send a key (0.750497ms)
+✖ another address or method is refused (1.910667ms)
+✖ the rate limit counts by salted address, before the body is read (0.749044ms)
+✖ a body that isn't the runtime's is refused (0.94293ms)
+✖ a chat that has grown past 64 KB is told to start again, whether or not it says how long it is (1.226154ms)
+✔ no refusal names the provider's key (0.657351ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 2
+ℹ fail 36
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 130.181322
+
+✖ failing tests:
+
+test at llm-proxy/test/money.test.mjs:9:1
+✖ amounts are whole nano-dollars; anything but a plain amount up to 99.99 is 0 (1.659933ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 2000000000
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/money.test.mjs:10:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 2000000000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/money.test.mjs:17:1
+✖ prices: $0.30 per million tokens in, $2.50 per million out (0.23278ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 300000000
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/money.test.mjs:18:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 300000000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/money.test.mjs:22:1
+✖ thinking counts as output, also when completion_tokens leaves it out (0.16963ms)
+  AssertionError [ERR_ASSERTION]: without a total
+  + actual - expected
+  
+  + undefined
+  - 15500
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/money.test.mjs:25:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 15500,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/money.test.mjs:28:1
+✖ a report that isn't whole counts has no cost, so the hold stands (0.184388ms)
+  AssertionError [ERR_ASSERTION]: null
+  + actual - expected
+  
+  + undefined
+  - null
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/money.test.mjs:29:208)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/money.test.mjs:32:1
+✖ the hold is an upper bound: every byte a token, and the whole output length (0.161725ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 2860000
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/money.test.mjs:33:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 2860000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/money.test.mjs:36:1
+✖ a call holds its highest cost, then costs what the provider reports (26.897308ms)
+  AssertionError [ERR_ASSERTION]: held before the provider is called
+  
+  0 !== undefined
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/money.test.mjs:40:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/money.test.mjs:46:1
+✖ without a report the hold stands; an answer cut short too (1.082212ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'held_nusd')
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/money.test.mjs:50:41)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+
+test at llm-proxy/test/money.test.mjs:55:1
+✖ a visitor who leaves in the middle of an answer still costs the hold (1.620158ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'held_nusd')
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/money.test.mjs:62:39)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+
+test at llm-proxy/test/money.test.mjs:65:1
+✖ a refusal by the provider costs nothing; a connection that broke may have cost the whole hold (2.350026ms)
+  TypeError [Error]: network
+      at proxy.replies (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/money.test.mjs:69:45)
+      at Object.fetch (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/fakes.mjs:34:170)
+      at handle (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/src/index.js:3:24)
+      at async Object.ask (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/fakes.mjs:42:24)
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/money.test.mjs:70:3)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+
+test at llm-proxy/test/money.test.mjs:74:1
+✖ 50 calls at once never pass the site's cap, and each one that was refused sent nothing (9.442202ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'held_nusd')
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/money.test.mjs:82:37)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+
+test at llm-proxy/test/money.test.mjs:85:1
+✖ 50 calls at once from one address never pass its cap, and another address goes on (6.786259ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'text')
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/money.test.mjs:89:19)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+
+test at llm-proxy/test/money.test.mjs:95:1
+✖ a new day (UTC) starts from nothing, and an answer that ends after midnight is settled on the day it began (1.050603ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 550000
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/money.test.mjs:99:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 550000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/money.test.mjs:104:1
+✖ a call is settled once: a second settlement changes nothing (1.8383ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   [
+  -     'a',
+  -     400
+  -   ],
+  -   [
+  -     'site',
+  -     400
+  -   ]
+  - ]
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/money.test.mjs:109:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ [ 'a', 400 ], [ 'site', 400 ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/money.test.mjs:115:1
+✖ if the database fails before the call, nothing is sent; if it fails after, the visitor still gets the answer and the hold stands (0.925638ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 503
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/money.test.mjs:119:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 503,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/money.test.mjs:127:1
+✖ one address: an IPv6 household is one, two IPv4 addresses are two, and tomorrow's hash is another (0.730198ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+  
+  undefined
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/money.test.mjs:131:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/provider.test.mjs:14:1
+✖ the provider gets the site's key, the known fields, a highest output length, and nothing else of the visitor's (29.101357ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+        'authorization',
+        'Bearer made-up-provider-key-0123456789'
+      ],
+      [
+  +     'cf-connecting-ip',
+  +     '203.0.113.7'
+  +   ],
+  +   [
+        'content-type',
+        'application/json'
+      ],
+  +   [
+  +     'cookie',
+  +     'a=b'
+  +   ],
+  +   [
+  +     'origin',
+  +     'https://oja.example'
+  +   ],
+  +   [
+  +     'referer',
+  +     'https://oja.example/x'
+  +   ],
+  +   [
+  +     'user-agent',
+  +     'Visitor/1'
+  +   ]
+    ]
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/provider.test.mjs:21:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'authorization', 'Bearer made-up-provider-key-0123456789' ], [ 'cf-connecting-ip', '203.0.113.7' ], [ 'content-type', 'application/json' ], [ 'cookie', 'a=b' ], [ 'origin', 'https://oja.example' ], [ 'referer', 'https://oja.example/x' ], [ 'user-agent', 'Visitor/1' ] ],
+    expected: [ [ 'authorization', 'Bearer made-up-provider-key-0123456789' ], [ 'content-type', 'application/json' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/provider.test.mjs:25:1
+✖ a tool call goes back with its signature, which Gemini demands, and without fields we don't know (2.51102ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      {
+        content: null,
+  +     more: 1,
+        role: 'assistant',
+        tool_calls: [
+          {
+            extra_content: {
+              google: {
+  ...
+            id: 'c1',
+  +         more: 1,
+            type: 'function'
+          }
+        ]
+      },
+      {
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/provider.test.mjs:29:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { role: 'assistant', content: null, tool_calls: [Array], more: 1 }, { role: 'tool', tool_call_id: 'c1', name: 'website_negotiate', content: '{}' } ],
+    expected: [ { role: 'assistant', content: null, tool_calls: [Array] }, { role: 'tool', content: '{}', name: 'website_negotiate', tool_call_id: 'c1' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/provider.test.mjs:32:1
+✖ the provider's key goes to Google only: a deployed Worker ignores another address, a local one takes a loopback one (3.600355ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions'
+  - 'http://127.0.0.1:8799/chat/completions'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/provider.test.mjs:40:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+    expected: 'http://127.0.0.1:8799/chat/completions',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/provider.test.mjs:64:1
+✖ one retry after 429 or 503, after the wait the provider asks for, never more than 15 s (0.945334ms)
+  AssertionError [ERR_ASSERTION]: 429 3
+  
+  429 !== 200
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/provider.test.mjs:68:12)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 429,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/provider.test.mjs:77:1
+✖ busy twice: the visitor is told so, with no second retry; another failure is not repeated (1.008062ms)
+  AssertionError [ERR_ASSERTION]: 429
+  
+  429 !== 503
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/provider.test.mjs:80:12)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 429,
+    expected: 503,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/provider.test.mjs:88:1
+✖ the provider's error text, headers and ids reach neither the visitor nor the log (1.171591ms)
+  AssertionError [ERR_ASSERTION]: case 0: ["{\"error\":{\"message\":\"Quota exceeded for projects/made-up-project-0123456789\"}}",[["content-type","application/json"],["x-goog-project","projects/made-up-project-0123456789"]],[{"status":429}]]
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/provider.test.mjs:97:12)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/provider.test.mjs:102:1
+✖ an error in the middle of an answer breaks the answer off, so the chat reports a failure and not half a reply (1.167854ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^\(cut: /. Input:
+  
+  'data: {"choices":[{"index":0,"delta":{"content":"The price is"}}]}\n' +
+    '\n' +
+    'data: {"error":{"message":"x"}}\n' +
+    '\n'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/provider.test.mjs:104:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'data: {"choices":[{"index":0,"delta":{"content":"The price is"}}]}\n\ndata: {"error":{"message":"x"}}\n\n',
+    expected: /^\(cut: /,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/provider.test.mjs:107:1
+✖ every answer may be read by Oja and by nobody else, and is never stored (0.975792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 'https://oja.example'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/provider.test.mjs:110:12)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'https://oja.example',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/provider.test.mjs:115:1
+✖ the log says what a call cost, and holds no message, answer, address or key (1.066152ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  -   code: 'ok',
+  -   env: 'staging',
+  -   git: '0000000000000000000000000000000000000000',
+      status: 200,
+  -   tokens_in: 1000,
+  -   tokens_out: 100,
+  -   usd: 0.00055,
+  -   waited_ms: 0
+    }
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/provider.test.mjs:120:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200 },
+    expected: { env: 'staging', git: '0000000000000000000000000000000000000000', status: 200, code: 'ok', tokens_in: 1000, tokens_out: 100, usd: 0.00055, waited_ms: 0 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/provider.test.mjs:124:1
+✖ /health says which commit runs and whether the switch is on, and nothing about money or visitors (0.830838ms)
+  SyntaxError [Error]: Unexpected token 'd', "data: {"ob"... is not valid JSON
+      at JSON.parse (<anonymous>)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/provider.test.mjs:128:27)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+
+test at llm-proxy/test/provider.test.mjs:132:1
+✖ the model is the one that Oja's network names (0.435883ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'alibaba/qwen3.8-flash'
+  - 'gemini-3.5-flash-lite'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/provider.test.mjs:134:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'alibaba/qwen3.8-flash',
+    expected: 'gemini-3.5-flash-lite',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/refusals.test.mjs:18:1
+✖ the kill switch: 0, nothing, or anything but a plain amount is off, before the database is asked (32.633124ms)
+  AssertionError [ERR_ASSERTION]: data: {"object":"chat.completion.chunk","model":"gemini-3.5-flash-lite","choices":[{"index":0,"delta":{"role":"assistant","content":"Hello"}}]}
+  
+  data: {"object":"chat.completion.chunk","model":"gemini-3.5-flash-lite","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":1000,"completion_tokens":100,"total_tokens":1100}}
+  
+  data: [DONE]
+  
+  
+  
+  200 !== 503
+  
+      at refused (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/refusals.test.mjs:8:10)
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/refusals.test.mjs:22:15)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 503,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/refusals.test.mjs:28:1
+✖ an address cap that is missing or malformed is off too (1.191469ms)
+  AssertionError [ERR_ASSERTION]: data: {"object":"chat.completion.chunk","model":"gemini-3.5-flash-lite","choices":[{"index":0,"delta":{"role":"assistant","content":"Hello"}}]}
+  
+  data: {"object":"chat.completion.chunk","model":"gemini-3.5-flash-lite","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":1000,"completion_tokens":100,"total_tokens":1100}}
+  
+  data: [DONE]
+  
+  
+  
+  200 !== 503
+  
+      at refused (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/refusals.test.mjs:8:10)
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/refusals.test.mjs:29:62)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 503,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/refusals.test.mjs:32:1
+✖ a Worker without its key, salt, database, site or rate limit refuses instead of running open (1.006159ms)
+  AssertionError [ERR_ASSERTION]: PROVIDER_KEY
+  
+  200 !== 503
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/refusals.test.mjs:37:12)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 503,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/refusals.test.mjs:42:1
+✖ only this environment's Oja: another origin, a look-alike or none is refused, and gets no permission header (1.079468ms)
+  AssertionError [ERR_ASSERTION]: data: {"object":"chat.completion.chunk","model":"gemini-3.5-flash-lite","choices":[{"index":0,"delta":{"role":"assistant","content":"Hello"}}]}
+  
+  data: {"object":"chat.completion.chunk","model":"gemini-3.5-flash-lite","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":1000,"completion_tokens":100,"total_tokens":1100}}
+  
+  data: [DONE]
+  
+  
+  
+  200 !== 403
+  
+      at refused (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/refusals.test.mjs:8:10)
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/refusals.test.mjs:44:15)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/refusals.test.mjs:49:1
+✖ a request with a key is refused: the visitor's key goes to their own provider only (1.075601ms)
+  AssertionError [ERR_ASSERTION]: data: {"object":"chat.completion.chunk","model":"gemini-3.5-flash-lite","choices":[{"index":0,"delta":{"role":"assistant","content":"Hello"}}]}
+  
+  data: {"object":"chat.completion.chunk","model":"gemini-3.5-flash-lite","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":1000,"completion_tokens":100,"total_tokens":1100}}
+  
+  data: [DONE]
+  
+  
+  
+  200 !== 400
+  
+      at refused (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/refusals.test.mjs:8:10)
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/refusals.test.mjs:52:28)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/refusals.test.mjs:57:1
+✖ the preflight allows Content-Type and nothing else, so a browser can't even send a key (0.750497ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 204
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/refusals.test.mjs:59:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 204,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/refusals.test.mjs:66:1
+✖ another address or method is refused (1.910667ms)
+  AssertionError [ERR_ASSERTION]: data: {"object":"chat.completion.chunk","model":"gemini-3.5-flash-lite","choices":[{"index":0,"delta":{"role":"assistant","content":"Hello"}}]}
+  
+  data: {"object":"chat.completion.chunk","model":"gemini-3.5-flash-lite","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":1000,"completion_tokens":100,"total_tokens":1100}}
+  
+  data: [DONE]
+  
+  
+  
+  200 !== 404
+  
+      at refused (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/refusals.test.mjs:8:10)
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/refusals.test.mjs:67:3)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/refusals.test.mjs:71:1
+✖ the rate limit counts by salted address, before the body is read (0.749044ms)
+  AssertionError [ERR_ASSERTION]: data: {"object":"chat.completion.chunk","model":"gemini-3.5-flash-lite","choices":[{"index":0,"delta":{"role":"assistant","content":"Hello"}}]}
+  
+  data: {"object":"chat.completion.chunk","model":"gemini-3.5-flash-lite","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":1000,"completion_tokens":100,"total_tokens":1100}}
+  
+  data: [DONE]
+  
+  
+  
+  200 !== 429
+  
+      at refused (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/refusals.test.mjs:8:10)
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/refusals.test.mjs:73:13)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 429,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/refusals.test.mjs:78:1
+✖ a body that isn't the runtime's is refused (0.94293ms)
+  AssertionError [ERR_ASSERTION]: data: {"object":"chat.completion.chunk","model":"gemini-3.5-flash-lite","choices":[{"index":0,"delta":{"role":"assistant","content":"Hello"}}]}
+  
+  data: {"object":"chat.completion.chunk","model":"gemini-3.5-flash-lite","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":1000,"completion_tokens":100,"total_tokens":1100}}
+  
+  data: [DONE]
+  
+  
+  
+  200 !== 400
+  
+      at refused (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/refusals.test.mjs:8:10)
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/refusals.test.mjs:86:27)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/refusals.test.mjs:89:1
+✖ a chat that has grown past 64 KB is told to start again, whether or not it says how long it is (1.226154ms)
+  AssertionError [ERR_ASSERTION]: data: {"object":"chat.completion.chunk","model":"gemini-3.5-flash-lite","choices":[{"index":0,"delta":{"role":"assistant","content":"Hello"}}]}
+  
+  data: {"object":"chat.completion.chunk","model":"gemini-3.5-flash-lite","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":1000,"completion_tokens":100,"total_tokens":1100}}
+  
+  data: [DONE]
+  
+  
+  
+  200 !== 413
+  
+      at refused (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/refusals.test.mjs:8:10)
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/refusals.test.mjs:91:3)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 413,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit: 1
