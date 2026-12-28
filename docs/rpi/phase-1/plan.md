@@ -1,6 +1,9 @@
 # RPI / Plan: Phase 1 (deploy-ready arbiter and Oja, P1.0–P1.12)
 
 **Tier:** critical · **Created:** 2026-11-24 · **State:** **approved by the owner 2026-11-24**, with the production-plan numbering below · **Branch:** `phase-1` (from `main` `f92f0aa`, `v0.0`)
+
+> Correction 29 Dec 2026: the published v0.0 tag points to 1a07f58 (local tag realigned to GitHub); f92f0aa is a later commit on main.
+
 **Research:** [`research.md`](research.md) (§1 upstream, §2 Cloudflare, §5 owner decisions) · **Upstream pin:** `d67755e` (spec unchanged since `c178171`)
 **Task IDs:** `docs/production-plan.md` is the source of truth (the owner is adding it; it was not in the repo when this plan was written). The numbering below is the owner's, from the approval message of 2026-11-24.
 
