@@ -1,5 +1,6 @@
 // migrate:arbiter never applies a migration without a Time Travel bookmark taken in the same run, and
 // stops at the first failure. P1.4b applied 0002 and 0003 after a bookmark call that had timed out.
+import "./isolate-git.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";

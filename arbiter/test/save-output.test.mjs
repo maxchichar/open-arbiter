@@ -1,4 +1,5 @@
 // scripts/save-output.mjs keeps the command's exit status and never writes a secret to evidence.
+import "./isolate-git.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";

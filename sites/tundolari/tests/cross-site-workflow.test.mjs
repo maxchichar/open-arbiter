@@ -1,6 +1,7 @@
 // Sprint 1 slice 4: the deployed two-site check runs on a GitHub runner only when started by hand, reads
 // the two staging sites and nothing else, and passes the repository's workflow guards (no credential,
 // no secrets, no upload, actions pinned by SHA).
+import "../../../arbiter/test/isolate-git.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
