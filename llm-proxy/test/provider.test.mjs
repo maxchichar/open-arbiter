@@ -15,7 +15,8 @@ test("the provider gets the site's key, the known fields, a highest output lengt
   const p = proxy();
   await p.ask(ask({ headers: { cookie: "a=b", "user-agent": "Visitor/1", referer: "https://oja.example/x" }, body: { ...BODY, tools: [TOOL], tool_choice: "auto",
     max_tokens: 60000, n: 8, service_tier: "priority", reasoning_effort: "high", extra_body: { google: { x: 1 } }, web_search_options: {}, user: "me" } }));
-  const [{ url, method, headers, body }] = p.sent;
+  const [{ url, method, headers, body, redirect }] = p.sent;
+  assert.equal(redirect, "manual", "a redirect would take the key elsewhere");
   assert.equal(url, GOOGLE);
   assert.equal(method, "POST");
   assert.deepEqual([...headers].sort(), [["authorization", `Bearer ${PROVIDER_KEY}`], ["content-type", "application/json"]]);

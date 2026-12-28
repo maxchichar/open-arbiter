@@ -1,6 +1,8 @@
-// A naive proxy, to show the tests red: it adds the key and forwards everything.
-export async function handle(request, env, ctx, deps) {
-  const r = await deps.fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", { method: "POST", headers: { ...Object.fromEntries(request.headers), authorization: `Bearer ${env.PROVIDER_KEY}` }, body: await request.text() });
-  deps.log({ status: r.status });
-  return r;
-}
+// The Worker itself: src/proxy.js with the real network, clock and log.
+import { handle } from "./proxy.js";
+
+export default {
+  fetch: (request, env, ctx) => handle(request, env, ctx, {
+    fetch: (url, init) => fetch(url, init), sleep: (ms) => new Promise((resolve) => { setTimeout(resolve, ms); }), now: Date.now, log: (line) => console.log(JSON.stringify(line)),
+  }),
+};

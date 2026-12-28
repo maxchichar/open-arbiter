@@ -75,6 +75,12 @@ test("the rate limit counts by salted address, before the body is read", async (
   assert.match(keys[0], /^[0-9a-f]{64}$/);
 });
 
+test("a rate limit that fails doesn't stop the visitor: the caps still hold", async () => {
+  const p = proxy({ env: { CALLS: { limit: async () => { throw new Error("x"); } } } });
+  assert.equal((await p.ask()).status, 200);
+  assert.equal(p.calls().length, 1);
+});
+
 test("a body that isn't the runtime's is refused", async () => {
   const bad = ["not json", "[]", "null", { ...BODY, messages: [] }, { ...BODY, messages: "hi" }, { ...BODY, stream: false }, { ...BODY, model: "gemini-4-pro" }, { ...BODY, model: undefined },
     message({ role: "developer", content: "x" }), message({ role: "user", content: 5 }), message(null),

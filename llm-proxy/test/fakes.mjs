@@ -3,7 +3,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync, readdirSync } from "node:fs";
 import { d1Over } from "../../arbiter/test/sqlite-d1.mjs";
-import { handle } from "../src/index.js";
+import { handle } from "../src/proxy.js";
 
 const MIGRATIONS = new URL("../migrations/", import.meta.url);
 export const SITE = "https://oja.example";
