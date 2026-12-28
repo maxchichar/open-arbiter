@@ -19,6 +19,7 @@ Tier: **critical** for the tool descriptions, the market state and the rules on 
 | 3 | An error from `oja_dealer` means "it may have happened": read the market, report what is there, don't ask again | `oja_market.hocon` |
 | 4 | Google keys get `models/gemini-3.5-flash-lite`; a note in the settings recommends a fast model | `js/provider-guard.js`, `site.js` |
 | 5 | After a failed message the page says what went through, or that the offers and receipts shown still stand | `js/turn-notice.js`, `site.js`, `index.html`, `design/pages/oja.css` |
+| 4b | The same default for Google keys on the storefront, whose question to Oja runs both sites' agents within the same 90 seconds (owner, 28 Dec, after the review of #78). No note there | `sites/tundolari/site.js` |
 | 6 | The real-model script reports calls and seconds after a failure too, and takes the 90 s as what it is: per message | `tests/real_model_check.py` |
 
 **Unchanged:** the two agents and who holds the binding tools (S1-1), both confirmation dialogs (invariant 5), the input schemas, the bridge, the policy, `runtime/`, the arbiter.
@@ -28,7 +29,7 @@ Tier: **critical** for the tool descriptions, the market state and the rules on 
 1. A bid and a purchase take 5 model calls each in the scripted flow, only the dealer reads the market in them, and each sends less than half of what it did.
 2. Neither agent is offered `render_cruse`; neither text names it.
 3. If the dealer fails after the bid, the steward's rules send it to the market, and the visitor is asked once.
-4. A Google key fills in the fast model; the other providers' defaults don't change; nothing is sent before "Save and start".
+4. A Google key fills in the fast model, on Oja and on the storefront; the other providers' defaults don't change; nothing is sent before "Save and start".
 5. After a failed message the notice says exactly what the page holds, in one live announcement, and goes away with the next message. It claims nothing when nothing is there.
 6. All suites, the three browsers, 0 policy violations, the size budget.
 
@@ -56,7 +57,7 @@ At about 4.7 s a call (`gemini-3.5-flash-lite`, a published figure, not measured
 - On a phone the four-column offers table was cut off by about 40 px, so the delivery time was out of view. The table is now all the chat has to compare offers with. It gets the bubble's whole width on a phone, and a check in three browsers holds it.
 - A failed message isn't kept in the chat's history (the runtime saves it only after success). So after a failure the assistant doesn't know what was asked, and the rule "if they are not in this chat, read the market for them" is needed: that purchase takes six calls.
 
-**Checks** ([evidence](evidence/)): `red-*.txt` show each new check failing before the change. `page.txt`: 19 cases in Chromium, Firefox and WebKit, the slow-network load (85.9 of 95 KB). `page-controls.txt`: each protection broken on purpose and noticed. `browser.txt`: the ten calls of a bid and a purchase, 0 policy violations. `tundolari.txt`, `crosssite.txt`, `interop.txt`: the storefront still gets its answer from the changed network. Unit tests: in CI.
+**Checks** ([evidence](evidence/)): `red-*.txt` show each new check failing before the change. `page.txt`: 19 cases in Chromium, Firefox and WebKit, the slow-network load (85.9 of 95 KB). `page-controls.txt`: each protection broken on purpose and noticed. `browser.txt`: the ten calls of a bid and a purchase, 0 policy violations. `tundolari.txt`, `crosssite.txt`, `interop.txt`: the storefront still gets its answer from the changed network. Unit tests: in CI. The storefront's default: `red-tundolari-*.txt` before the change, `tundolari.txt` and `tundolari-controls.txt` after it. In a first full run WebKit failed one case that this change does not touch (axe could not decide a contrast in "card in dark", `tundolari-try1-webkit-failed.txt`); the case then passed three times alone and in the full run.
 
 ## The chat before and after
 
