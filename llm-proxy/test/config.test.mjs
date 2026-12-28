@@ -1,4 +1,5 @@
 // The Worker's configuration, as wrangler resolves it for a deploy.
+import "../../arbiter/test/isolate-git.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
