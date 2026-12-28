@@ -1,0 +1,40 @@
+✔ [tree] every workflow passes the guards, and ci.yml runs every required check (5.577982ms)
+✔ the minimal good workflow passes (0.209596ms)
+✔ AC-3.4: production, remote migrations, credentials and deploys are refused (0.646982ms)
+✔ no workflow saves or uploads screenshots, traces or other test output (1.794331ms)
+✔ AC-3.7: hardening rules (0.706294ms)
+✔ ci.yml requirements: each missing check is named (1.058631ms)
+✔ AC-3.5 M3: a mechanism version change may not ship as split traffic (1.35995ms)
+✔ AC-3.5 M3 CLI: base = HEAD compares with HEAD~1 and passes (56.130694ms)
+✔ test:m2 without tags (a shallow clone) fails loudly instead of checking nothing (7421.939203ms)
+✔ secret scan --history finds a key that was committed and later removed, without printing it (110.078782ms)
+✔ reviewed blobs: only the exact reviewed .env.example blob passes; a different .env.example is refused (2065.445392ms)
+✔ Discord bot tokens and NVIDIA API keys are detected; placeholders are not (0.39694ms)
+✔ a clean tree whose npm test passes on HEAD is pushed (436.210633ms)
+✔ a commit whose npm test fails is not pushed (427.785169ms)
+✔ OPEN_ARBITER_ALLOW_RED_PUSH=1 pushes a red commit and says the hook was bypassed (201.561078ms)
+✔ any other value of the opt-out does not bypass (1234.512677ms)
+✔ a dirty working tree is refused, even with the opt-out (160.415917ms)
+✔ a secret file in history is refused, even with the opt-out (138.174933ms)
+✔ pushing a ref that is not HEAD is refused (npm test runs on HEAD only) (70.84334ms)
+✔ deleting a remote branch needs no test run (345.953733ms)
+✔ the pre-push hook is versioned and executable (0.50248ms)
+✔ a push from a linked worktree: npm test can't reach the real repository through git's own variables (317.201733ms)
+✔ tests that make repositories drop git's variables themselves, for any other way that they are set (45.372943ms)
+secret scan: 3 file(s), no findings
+secret scan: 3 file(s), no findings
+✔ the detector finds secret shapes and ignores dev values (2.776096ms)
+✔ redact removes every value and keeps the rest (0.553736ms)
+✔ no tracked file is a secret file or holds a secret value (2157.555444ms)
+✔ pre-commit hook: blocks a staged fake key, a forbidden file, and a staged secret fixed only in the work tree (371.606836ms)
+✔ pre-commit hook: a clean commit goes through (221.818645ms)
+✔ the hook is versioned, executable, and npm install enables it (0.715382ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9771.508302
+exit: 0
