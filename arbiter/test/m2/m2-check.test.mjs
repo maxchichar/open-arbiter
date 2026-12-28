@@ -1,6 +1,7 @@
 // P1.2 AC-2.3 (M2): every migration stays compatible with the previous Worker version. m2-check.mjs
 // runs a previous release's own arbiter tests (from its git tag) against a database migrated to
 // HEAD. Run with `npm run test:m2` (it needs the tags, so CI checks out with fetch-depth 0).
+import "../isolate-git.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";

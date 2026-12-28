@@ -1,0 +1,351 @@
+✖ npm test fails when a test, itself green, leaves a change behind: ~/.gitconfig gains a setting (163.734659ms)
+✖ npm test fails when a test, itself green, leaves a change behind: ~/.config/git/config appears (139.649984ms)
+✖ npm test fails when a test, itself green, leaves a change behind: the repository's core.bare is set (143.840281ms)
+✖ npm test fails when a test, itself green, leaves a change behind: the repository gets a commit (140.187539ms)
+✔ npm test keeps the tests' own result: 0 when all pass and nothing changed, not 0 when one fails (269.557159ms)
+✖ under npm test, git settings that a test writes "for the user" don't reach the user's (140.978637ms)
+✖ isolate-git.mjs alone: HOME and git's settings are in a temporary folder, removed at the end; no variable leads to the real repository (68.957764ms)
+✖ every test that runs git, itself or through one of our scripts, imports isolate-git.mjs before anything else (33.974235ms)
+✖ npm test and test:m2 both go through the guard (0.286355ms)
+✖ m2-check never adds a worktree to the real repository (1.06514ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 1
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1199.553782
+
+✖ failing tests:
+
+test at arbiter/test/test-isolation.test.mjs:44:3
+✖ npm test fails when a test, itself green, leaves a change behind: ~/.gitconfig gains a setting (163.734659ms)
+  AssertionError [ERR_ASSERTION]: npm test must fail
+  ✔ a (0.888163ms)
+  ℹ tests 1
+  ℹ suites 0
+  ℹ pass 1
+  ℹ fail 0
+  ℹ cancelled 0
+  ℹ skipped 0
+  ℹ todo 0
+  ℹ duration_ms 79.126837
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/arbiter/test/test-isolation.test.mjs:49:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/test-isolation.test.mjs:44:3
+✖ npm test fails when a test, itself green, leaves a change behind: ~/.config/git/config appears (139.649984ms)
+  AssertionError [ERR_ASSERTION]: npm test must fail
+  ✔ a (0.767312ms)
+  ℹ tests 1
+  ℹ suites 0
+  ℹ pass 1
+  ℹ fail 0
+  ℹ cancelled 0
+  ℹ skipped 0
+  ℹ todo 0
+  ℹ duration_ms 70.024918
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/arbiter/test/test-isolation.test.mjs:49:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/test-isolation.test.mjs:44:3
+✖ npm test fails when a test, itself green, leaves a change behind: the repository's core.bare is set (143.840281ms)
+  AssertionError [ERR_ASSERTION]: npm test must fail
+  ✔ a (6.620328ms)
+  ℹ tests 1
+  ℹ suites 0
+  ℹ pass 1
+  ℹ fail 0
+  ℹ cancelled 0
+  ℹ skipped 0
+  ℹ todo 0
+  ℹ duration_ms 75.875229
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/arbiter/test/test-isolation.test.mjs:49:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/test-isolation.test.mjs:44:3
+✖ npm test fails when a test, itself green, leaves a change behind: the repository gets a commit (140.187539ms)
+  AssertionError [ERR_ASSERTION]: npm test must fail
+  ✔ a (9.285158ms)
+  ℹ tests 1
+  ℹ suites 0
+  ℹ pass 1
+  ℹ fail 0
+  ℹ cancelled 0
+  ℹ skipped 0
+  ℹ todo 0
+  ℹ duration_ms 78.727906
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/arbiter/test/test-isolation.test.mjs:49:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/test-isolation.test.mjs:63:1
+✖ under npm test, git settings that a test writes "for the user" don't reach the user's (140.978637ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /test/. Input:
+  
+  '[user]\n\tname = test\n\temail = owner@example.invalid\n'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/arbiter/test/test-isolation.test.mjs:68:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '[user]\n\tname = test\n\temail = owner@example.invalid\n',
+    expected: /test/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at arbiter/test/test-isolation.test.mjs:72:1
+✖ isolate-git.mjs alone: HOME and git's settings are in a temporary folder, removed at the end; no variable leads to the real repository (68.957764ms)
+  AssertionError [ERR_ASSERTION]: /tmp/isolation-X/home
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/arbiter/test/test-isolation.test.mjs:86:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at arbiter/test/test-isolation.test.mjs:101:1
+✖ every test that runs git, itself or through one of our scripts, imports isolate-git.mjs before anything else (33.974235ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'arbiter/test/deploy-script.test.mjs',
+  +   'arbiter/test/migrate-script.test.mjs',
+  +   'arbiter/test/save-output.test.mjs',
+  +   'arbiter/test/time-catalog.test.mjs',
+  +   'arbiter/test/m2/m2-check.test.mjs',
+  +   'arbiter/test/m2/rollback-0005.test.mjs',
+  +   'sites/oja/tests/conformance-workflow.test.mjs',
+  +   'sites/oja/tests/deploy-oja.test.mjs',
+  +   'sites/tundolari/tests/build.test.mjs',
+  +   'sites/tundolari/tests/cross-site-workflow.test.mjs',
+  +   'design/tests/hashed.test.mjs',
+  +   'design/tests/load-workflow.test.mjs'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/arbiter/test/test-isolation.test.mjs:113:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'arbiter/test/deploy-script.test.mjs', 'arbiter/test/migrate-script.test.mjs', 'arbiter/test/save-output.test.mjs', 'arbiter/test/time-catalog.test.mjs', 'arbiter/test/m2/m2-check.test.mjs', 'arbiter/test/m2/rollback-0005.test.mjs', 'sites/oja/tests/conformance-workflow.test.mjs', 'sites/oja/tests/deploy-oja.test.mjs', 'sites/tundolari/tests/build.test.mjs', 'sites/tundolari/tests/cross-site-workflow.test.mjs', 'design/tests/hashed.test.mjs', 'design/tests/load-workflow.test.mjs' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/test-isolation.test.mjs:116:1
+✖ npm test and test:m2 both go through the guard (0.286355ms)
+  AssertionError [ERR_ASSERTION]: test
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/arbiter/test/test-isolation.test.mjs:117:50)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'node --no-warnings --test arbiter/test/*.test.mjs sites/oja/tests/*.test.mjs sites/tundolari/tests/*.test.mjs design/tests/*.test.mjs',
+    expected: /^node scripts\/run-tests\.mjs /,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at arbiter/test/test-isolation.test.mjs:120:1
+✖ m2-check never adds a worktree to the real repository (1.06514ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /"worktree"/. Input:
+  
+  '// M2 check (P1.2 AC-2.3, ADR 0005): every migration stays compatible with the previous Worker\n' +
+    '// version, because a rollback does not roll back D1 and migrations are applied before the Worker\n' +
+    "// that needs them is deployed. For each release ref, run that release's own arbiter tests against\n" +
+    '// a database migrated to HEAD (plus any --extra-migration):\n' +
+    '//   node arbiter/scripts/m2-check.mjs                       every v* release tag not at HEAD, and each\n' +
+    '//                                                           deployed rollback target (m2-own-tree.mjs)\n' +
+    '//   node arbiter/scripts/m2-check.mjs --ref v0.0 [--extra-migration <file.sql>]...\n' +
+    '// Each release runs in a detached git worktree of its tag, so its tests find the files they read\n' +
+    '// outside arbiter/ (README, scripts/, sites/, .githooks, docs/) and the history they run git on;\n' +
+    '// the worktree is always removed afterwards; a failing release keeps its test output next to it.\n' +
+    '// A schema.sql-era release (v0.0) gets, as its schema.sql, the schema of an empty database migrated\n' +
+    "// to HEAD (migrate.mjs schemaScriptOf). A release with migrations/ gets HEAD's migrations in place\n" +
+    '// of its own, and its "[tree]" tests (which check its own files, not compatibility) are skipped.\n' +
+    "// A release's per-minute limit tests use the real clock, and a tag can't be edited: they run on their own, begun with\n" +
+    '// room left in the clock minute (m2-own-tree.mjs msUntilRoom).\n' +
+    '// Prints "<ref>: PASS" or "<ref>: FAIL" per ref; exits 1 if any failed, 2 on a usage error.\n' +
+    'import { execFileSync, spawnSync } from "node:child_process";\n' +
+    'import { mkdtempSync, writeFileSync, readFileSync, symlinkSync, rmSync, existsSync, readdirSync, copyFileSync } from "node:fs";\n' +
+    'import { tmpdir } from "node:os";\n' +
+    'import { join, basename } from "node:path";\n' +
+    'import { fileURLToPath } from "node:url";\n' +
+    'import { createHash } from "node:crypto";\n' +
+    'import { DatabaseSync } from "node:sqlite";\n' +
+    'import { applyMigrations, migrationNames, schemaScriptOf, MIGRATIONS_DIR } from "../test/migrate.mjs";\n' +
+    'import { msUntilRoom, ownTreeTests, PER_MINUTE_TESTS, ROLLBACK_TARGETS } from "./m2-own-tree.mjs";\n' +
+    '\n' +
+    'const REPO = fileURLToPath(new URL("../../", import.meta.url));\n' +
+    '\n' +
+    'const escapeRe = (s) => s.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&");\n' +
+    'const git = (...a) => execFileSync("git", ["-C", REPO, ...a], { encoding: "utf8" }).trim();\n' +
+    'const usage = (msg) => { process.stderr.write(`m2-check: ${msg}\\nusage: m2-check.mjs [--ref <tag>]... [--extra-migration <file.sql>]...\\n`); process.exit(2); };\n' +
+    '\n' +
+    'const refs = [], extraFiles = [];\n' +
+    'const argv = process.argv.slice(2);\n' +
+    'for (let i = 0; i < argv.length; i += 2) {\n' +
+    '  if (argv[i] === "--ref" && argv[i + 1]) refs.push(argv[i + 1]);\n' +
+    '  else if (argv[i] === "--extra-migration" && argv[i + 1]) extraFiles.push(argv[i + 1]);\n' +
+    '  else usage(`unknown argument ${argv[i]}`);\n' +
+    '}\n' +
+    'const head = git("rev-parse", "HEAD");\n' +
+    'if (!refs.length) {\n' +
+    '  for (const t of git("tag", "-l", "v*", "--sort=v:refname").split("\\n").filter(Boolean)) {\n' +
+    '    if (git("rev-parse", `${t}^{commit}`) !== head) refs.push(t);\n' +
+    '  }\n' +
+    '  if (!refs.length) usage("no release tags found (CI: check out with fetch-depth: 0)");\n' +
+    '  // The deployed Workers a rollback could return to (m2-own-tree.mjs), unless a tag already names one.\n' +
+    '  const seen = new Set(refs.map((r) => git("rev-parse", `${r}^{commit}`)));\n' +
+    '  for (const t of Object.keys(ROLLBACK_TARGETS)) {\n' +
+    '    const c = git("rev-parse", `${t}^{commit}`);\n' +
+    '    if (!seen.has(c) && c !== head) { refs.push(t.slice(0, 12)); seen.add(c); }\n' +
+    '  }\n' +
+    '}\n' +
+    'for (const r of refs) {\n' +
+    '  if (spawnSync("git", ["-C", REPO, "rev-parse", "--verify", "--quiet", `${r}^{commit}`]).status !== 0) usage(`unknown ref ${r}`);\n' +
+    '}\n' +
+    "// Extra migrations run after HEAD's, numbered after them, as a later release would add them.\n" +
+    'const next = migrationNames().length;\n' +
+    'const extra = extraFiles.map((f, i) => ({ name: `${String(next + i).padStart(4, "0")}_${basename(f).replace(/^\\d+_/, "")}`, sql: readFileSync(f, "utf8") }));\n' +
+    '\n' +
+    'const { NODE_TEST_CONTEXT, ...env } = process.env; // a nested run must report its own exit code\n' +
+    'let failed = false;\n' +
+    'for (const ref of refs) {\n' +
+    '  const tmp = join(mkdtempSync(join(tmpdir(), `m2-${ref}-`)), "tree");\n' +
+    '  git("worktree", "add", "--detach", "--quiet", tmp, `${ref}^{commit}`);\n' +
+    '  symlinkSync(join(REPO, "node_modules"), join(tmp, "node_modules"));\n' +
+    '  const oldMigrations = join(tmp, "arbiter", "migrations");\n' +
+    '  const testArgs = ["--test", "--test-reporter=spec"];\n' +
+    '  if (existsSync(oldMigrations)) {\n' +
+    '    for (const f of readdirSync(oldMigrations)) rmSync(join(oldMigrations, f));\n' +
+    '    for (const n of migrationNames()) copyFileSync(new URL(n, MIGRATIONS_DIR), join(oldMigrations, n));\n' +
+    '    const lock = JSON.parse(readFileSync(new URL("lock.json", MIGRATIONS_DIR), "utf8"));\n' +
+    '    for (const x of extra) {\n' +
+    '      writeFileSync(join(oldMigrations, x.name), x.sql);\n' +
+    '      lock[x.name] = createHash("sha256").update(x.sql).digest("hex");\n' +
+    '    }\n' +
+    '    writeFileSync(join(oldMigrations, "lock.json"), `${JSON.stringify(lock, null, 2)}\\n`);\n' +
+    '    testArgs.push("--test-skip-pattern", "\\\\[tree\\\\]");\n' +
+    '    for (const t of ownTreeTests((r) => git("rev-parse", `${r}^{commit}`), ref)) testArgs.push("--test-skip-pattern", `^${escapeRe(t.name)}$`);\n' +
+    '  } else {\n' +
+    '    const db = new DatabaseSync(":memory:");\n' +
+    '    applyMigrations(db, { extra });\n' +
+    '    writeFileSync(join(tmp, "arbiter", "schema.sql"), schemaScriptOf(db));\n' +
+    '  }\n' +
+    '  const tests = readdirSync(join(tmp, "arbiter", "test")).filter((f) => f.endsWith(".test.mjs")).map((f) => join("arbiter", "test", f));\n' +
+    '  const run = (files) => spawnSync(process.execPath, ["--no-warnings", ...testArgs, ...files], { cwd: tmp, env, encoding: "utf8", maxBuffer: 64 << 20 });\n' +
+    '  const perMinute = tests.filter((f) => PER_MINUTE_TESTS.includes(basename(f)));\n' +
+    '  const runs = [run(tests.filter((f) => !perMinute.includes(f)))];\n' +
+    '  if (perMinute.length) {\n' +
+    '    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, msUntilRoom(Date.now()));\n' +
+    '    runs.push(run(perMinute));\n' +
+    '  }\n' +
+    '  const log = runs.map((r) => `${r.stdout}${r.stderr}`).join("");\n' +
+    '  const out = join(tmp, "..", "m2-test-output.txt");\n' +
+    '  writeFileSync(out, log);\n' +
+    '  git("worktree", "remove", "--force", tmp);\n' +
+    '  const summary = ["tests", "pass", "fail"].map((k) => `ℹ ${k} ${[...log.matchAll(new RegExp(`^ℹ ${k} (\\\\d+)$`, "gm"))].reduce((n, m) => n + Number(m[1]), 0)}`).join(", ");\n' +
+    '  const ok = runs.every((r) => r.status === 0);\n' +
+    '  failed ||= !ok;\n' +
+    '  process.stdout.write(`${ref}: ${ok ? "PASS" : "FAIL"} (${summary}; migrations: ${[...migrationNames(), ...extra.map((x) => x.name)].join(", ")})\\n`);\n' +
+    '  for (const t of ownTreeTests((r) => git("rev-parse", `${r}^{commit}`), ref)) process.stdout.write(`  skipped (own tree): ${t.name}: ${t.why}; instead: ${t.instead}\\n`);\n' +
+    '  if (ok) rmSync(join(tmp, ".."), { recursive: true, force: true });\n' +
+    '  else {\n' +
+    '    const failing = log.split("\\n").filter((l) => /^✖ /.test(l) && !/failing tests/.test(l));\n' +
+    '    process.stdout.write(`${[...new Set(failing)].slice(0, 15).map((l) => `  ${l}`).join("\\n")}\\n  full output: ${out}\\n`);\n' +
+    '  }\n' +
+    '}\n' +
+    'process.exit(failed ? 1 : 0);\n'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/arbiter/test/test-isolation.test.mjs:121:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '// M2 check (P1.2 AC-2.3, ADR 0005): every migration stays compatible with the previous Worker\n// version, because a rollback does not roll back D1 and migrations are applied before the Worker\n// that needs them is deployed. For each release ref, run that release\'s own arbiter tests against\n// a database migrated to HEAD (plus any --extra-migration):\n//   node arbiter/scripts/m2-check.mjs                       every v* release tag not at HEAD, and each\n//                                                           deployed rollback target (m2-own-tree.mjs)\n//   node arbiter/scripts/m2-check.mjs --ref v0.0 [--extra-migration <file.sql>]...\n// Each release runs in a detached git worktree of its tag, so its tests find the files they read\n// outside arbiter/ (README, scripts/, sites/, .githooks, docs/) and the history they run git on;\n// the worktree is always removed afterwards; a failing release keeps its test output next to it.\n// A schema.sql-era release (v0.0) gets, as its schema.sql, the schema of an empty database migrated\n// to HEAD (migrate.mjs schemaScriptOf). A release with migrations/ gets HEAD\'s migrations in place\n// of its own, and its "[tree]" tests (which check its own files, not compatibility) are skipped.\n// A release\'s per-minute limit tests use the real clock, and a tag can\'t be edited: they run on their own, begun with\n// room left in the clock minute (m2-own-tree.mjs msUntilRoom).\n// Prints "<ref>: PASS" or "<ref>: FAIL" per ref; exits 1 if any failed, 2 on a usage error.\nimport { execFileSync, spawnSync } from "node:child_process";\nimport { mkdtempSync, writeFileSync, readFileSync, symlinkSync, rmSync, existsSync, readdirSync, copyFileSync } from "node:fs";\nimport { tmpdir } from "node:os";\nimport { join, basename } from "node:path";\nimport { fileURLToPath } from "node:url";\nimport { createHash } from "node:crypto";\nimport { DatabaseSync } from "node:sqlite";\nimport { applyMigrations, migrationNames, schemaScriptOf, MIGRATIONS_DIR } from "../test/migrate.mjs";\nimport { msUntilRoom, ownTreeTests, PER_MINUTE_TESTS, ROLLBACK_TARGETS } from "./m2-own-tree.mjs";\n\nconst REPO = fileURLToPath(new URL("../../", import.meta.url));\n\nconst escapeRe = (s) => s.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&");\nconst git = (...a) => execFileSync("git", ["-C", REPO, ...a], { encoding: "utf8" }).trim();\nconst usage = (msg) => { process.stderr.write(`m2-check: ${msg}\\nusage: m2-check.mjs [--ref <tag>]... [--extra-migration <file.sql>]...\\n`); process.exit(2); };\n\nconst refs = [], extraFiles = [];\nconst argv = process.argv.slice(2);\nfor (let i = 0; i < argv.length; i += 2) {\n  if (argv[i] === "--ref" && argv[i + 1]) refs.push(argv[i + 1]);\n  else if (argv[i] === "--extra-migration" && argv[i + 1]) extraFiles.push(argv[i + 1]);\n  else usage(`unknown argument ${argv[i]}`);\n}\nconst head = git("rev-parse", "HEAD");\nif (!refs.length) {\n  for (const t of git("tag", "-l", "v*", "--sort=v:refname").split("\\n").filter(Boolean)) {\n    if (git("rev-parse", `${t}^{commit}`) !== head) refs.push(t);\n  }\n  if (!refs.length) usage("no release tags found (CI: check out with fetch-depth: 0)");\n  // The deployed Workers a rollback could return to (m2-own-tree.mjs), unless a tag already names one.\n  const seen = new Set(refs.map((r) => git("rev-parse", `${r}^{commit}`)));\n  for (const t of Object.keys(ROLLBACK_TARGETS)) {\n    const c = git("rev-parse", `${t}^{commit}`);\n    if (!seen.has(c) && c !== head) { refs.push(t.slice(0, 12)); seen.add(c); }\n  }\n}\nfor (const r of refs) {\n  if (spawnSync("git", ["-C", REPO, "rev-parse", "--verify", "--quiet", `${r}^{commit}`]).status !== 0) usage(`unknown ref ${r}`);\n}\n// Extra migrations run after HEAD\'s, numbered after them, as a later release would add them.\nconst next = migrationNames().length;\nconst extra = extraFiles.map((f, i) => ({ name: `${String(next + i).padStart(4, "0")}_${basename(f).replace(/^\\d+_/, "")}`, sql: readFileSync(f, "utf8") }));\n\nconst { NODE_TEST_CONTEXT, ...env } = process.env; // a nested run must report its own exit code\nlet failed = false;\nfor (const ref of refs) {\n  const tmp = join(mkdtempSync(join(tmpdir(), `m2-${ref}-`)), "tree");\n  git("worktree", "add", "--detach", "--quiet", tmp, `${ref}^{commit}`);\n  symlinkSync(join(REPO, "node_modules"), join(tmp, "node_modules"));\n  const oldMigrations = join(tmp, "arbiter", "migrations");\n  const testArgs = ["--test", "--test-reporter=spec"];\n  if (existsSync(oldMigrations)) {\n    for (const f of readdirSync(oldMigrations)) rmSync(join(oldMigrations, f));\n    for (const n of migrationNames()) copyFileSync(new URL(n, MIGRATIONS_DIR), join(oldMigrations, n));\n    const lock = JSON.parse(readFileSync(new URL("lock.json", MIGRATIONS_DIR), "utf8"));\n    for (const x of extra) {\n      writeFileSync(join(oldMigrations, x.name), x.sql);\n      lock[x.name] = createHash("sha256").update(x.sql).digest("hex");\n    }\n    writeFileSync(join(oldMigrations, "lock.json"), `${JSON.stringify(lock, null, 2)}\\n`);\n    testArgs.push("--test-skip-pattern", "\\\\[tree\\\\]");\n    for (const t of ownTreeTests((r) => git("rev-parse", `${r}^{commit}`), ref)) testArgs.push("--test-skip-pattern", `^${escapeRe(t.name)}$`);\n  } else {\n    const db = new DatabaseSync(":memory:");\n    applyMigrations(db, { extra });\n    writeFileSync(join(tmp, "arbiter", "schema.sql"), schemaScriptOf(db));\n  }\n  const tests = readdirSync(join(tmp, "arbiter", "test")).filter((f) => f.endsWith(".test.mjs")).map((f) => join("arbiter", "test", f));\n  const run = (files) => spawnSync(process.execPath, ["--no-warnings", ...testArgs, ...files], { cwd: tmp, env, encoding: "utf8", maxBuffer: 64 << 20 });\n  const perMinute = tests.filter((f) => PER_MINUTE_TESTS.includes(basename(f)));\n  const runs = [run(tests.filter((f) => !perMinute.includes(f)))];\n  if (perMinute.length) {\n    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, msUntilRoom(Date.now()));\n    runs.push(run(perMinute));\n  }\n  const log = runs.map((r) => `${r.stdout}${r.stderr}`).join("");\n  const out = join(tmp, "..", "m2-test-output.txt");\n  writeFileSync(out, log);\n  git("worktree", "remove", "--force", tmp);\n  const summary = ["tests", "pass", "fail"].map((k) => `ℹ ${k} ${[...log.matchAll(new RegExp(`^ℹ ${k} (\\\\d+)$`, "gm"))].reduce((n, m) => n + Number(m[1]), 0)}`).join(", ");\n  const ok = runs.every((r) => r.status === 0);\n  failed ||= !ok;\n  process.stdout.write(`${ref}: ${ok ? "PASS" : "FAIL"} (${summary}; migrations: ${[...migrationNames(), ...extra.map((x) => x.name)].join(", ")})\\n`);\n  for (const t of ownTreeTests((r) => git("rev-parse", `${r}^{commit}`), ref)) process.stdout.write(`  skipped (own tree): ${t.name}: ${t.why}; instead: ${t.instead}\\n`);\n  if (ok) rmSync(join(tmp, ".."), { recursive: true, force: true });\n  else {\n    const failing = log.split("\\n").filter((l) => /^✖ /.test(l) && !/failing tests/.test(l));\n    process.stdout.write(`${[...new Set(failing)].slice(0, 15).map((l) => `  ${l}`).join("\\n")}\\n  full output: ${out}\\n`);\n  }\n}\nprocess.exit(failed ? 1 : 0);\n',
+    expected: /"worktree"/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+exit: 1

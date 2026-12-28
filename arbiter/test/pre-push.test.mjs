@@ -2,7 +2,7 @@
 // is HEAD, the working tree is clean, the history secret scan is clean and `npm test` passes on
 // HEAD. OPEN_ARBITER_ALLOW_RED_PUSH=1 skips only npm test, and the hook says it was bypassed.
 // Each case pushes for real, to a local bare repository.
-import "./no-git-env.mjs";
+import "./isolate-git.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
@@ -148,8 +148,8 @@ test("tests that make repositories drop git's variables themselves, for any othe
   const tests = readdirSync(new URL(".", import.meta.url)).filter((f) => f.endsWith(".test.mjs")).map((f) => [f, readFileSync(new URL(f, import.meta.url), "utf8")]);
   const making = tests.filter(([, text]) => /"init"|"clone"|"worktree"/.test(text));
   assert.ok(making.length >= 3);
-  for (const [f, text] of making) assert.match(text, /^import "\.\/no-git-env\.mjs";$/m, f);
-  const left = spawnSync(process.execPath, ["-e", "import(process.argv[1]).then(() => console.log(Object.keys(process.env).filter((k) => /^GIT_(DIR|INDEX_FILE|WORK_TREE)$/.test(k)).join(' ')))", new URL("no-git-env.mjs", import.meta.url).href],
+  for (const [f, text] of making) assert.match(text, /^import "\.\/isolate-git\.mjs";$/m, f);
+  const left = spawnSync(process.execPath, ["-e", "import(process.argv[1]).then(() => console.log(Object.keys(process.env).filter((k) => /^GIT_(DIR|INDEX_FILE|WORK_TREE)$/.test(k)).join(' ')))", new URL("isolate-git.mjs", import.meta.url).href],
     { encoding: "utf8", env: { ...process.env, GIT_DIR: join(tmpdir(), "nowhere"), GIT_INDEX_FILE: "x", GIT_WORK_TREE: tmpdir() } });
   assert.equal(left.stdout.trim(), "", left.stderr);
 });

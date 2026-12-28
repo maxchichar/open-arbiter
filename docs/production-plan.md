@@ -398,6 +398,7 @@ Schema guard (from slice 4): `commit()` refuses writes when the CHECK or the `pr
 | P7.5 | Mobile and cross-browser pass: Chrome, Firefox, Safari, Android Chrome (includes R11 and a style-src fallback for older browsers) | M | Browser check runs on each; screenshots saved |
 | P7.6 | Error and empty states: arbiter down, supplier down, no key, cap reached | S | Each has plain-language copy and a next step |
 | P7.7 | Performance: Lighthouse on Oja and storefronts | S | Scores recorded; obvious wins taken |
+| P7.8 | **Backlog, not blocking production (owner, 29 Dec).** When the arbiter answers 503 `busy`, Oja tries once more by itself after a short random wait. Safe: `busy` means nothing was written, and an offer can't be accepted twice. Only for `busy`: an unknown outcome (timeout, unreadable answer) stays as it is now | S | Red test first: `busy` then success gives one deal and one receipt; `busy` twice gives today's message; no other error is retried; the wait stops when the visitor stops the turn, and fits its 90 seconds |
 
 **Verify (gate)**
 
