@@ -20,7 +20,7 @@ export const highestCost = (bytes) => bytes * IN + MAX_OUTPUT_TOKENS * OUT;
 export function tokensOf(usage) {
   const { prompt_tokens: input, completion_tokens: said, total_tokens: total = 0 } = usage ?? {};
   if (![input, said, total].every((n) => Number.isSafeInteger(n) && n >= 0)) return null;
-  return { input, output: Math.max(said, total - input) };
+  return { input, output: Math.max(said, total - input), unlisted: Math.max(0, total - input - said) };
 }
 export function costOf(usage) {
   const t = tokensOf(usage);

@@ -41,10 +41,10 @@ export async function handle(request, env, ctx, { fetch, sleep, now, log }) {
 
   const fromOja = !!env.SITE_ORIGIN && request.headers.get("origin") === env.SITE_ORIGIN;
   const headers = { "cache-control": "no-store", vary: "origin", ...(fromOja ? { "access-control-allow-origin": env.SITE_ORIGIN } : {}) };
-  let waited = 0;
+  let waited = 0, provider;
   const note = (status, code, usage) => {
     const t = tokensOf(usage);
-    log({ ts: new Date(started).toISOString(), env: env.ENVIRONMENT, git: env.GIT_SHA, status, code, ms: now() - started, waited_ms: waited, ...(t ? { tokens_in: t.input, tokens_out: t.output, usd: costOf(usage) / 1e9 } : {}) });
+    log({ ts: new Date(started).toISOString(), env: env.ENVIRONMENT, git: env.GIT_SHA, status, code, ms: now() - started, waited_ms: waited, ...(provider ? { provider } : {}), ...(t ? { tokens_in: t.input, tokens_out: t.output, tokens_unlisted: t.unlisted, usd: costOf(usage) / 1e9 } : {}) });
   };
   const refuse = (code, more = {}) => {
     const [status, text] = SAY[code];
@@ -84,6 +84,7 @@ export async function handle(request, env, ctx, { fetch, sleep, now, log }) {
       await sleep(waited);
       answer = await call();
     }
+    provider = answer.status;
   } catch { return refuse("failed"); } // it may have been billed, so the hold stands
   if (!answer.ok || !answer.body || !/^text\/event-stream\b/.test(answer.headers.get("content-type") ?? "")) {
     await answer.body?.cancel();

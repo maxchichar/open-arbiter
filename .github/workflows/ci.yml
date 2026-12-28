@@ -163,6 +163,12 @@ jobs:
         run: |
           node arbiter/scripts/worker-harness.mjs --port 8787 oja
           PAGE_CONTROLS=1 node arbiter/scripts/worker-harness.mjs --port 8787 oja
+      # P5.7: the model that the site pays for, as a local Worker with the scripted LLM as its provider: the switch, the caps under 50 calls at once, a deal without a key.
+      - name: Oja's free model (switched off, its caps, a deal without a key), and that each check can fail
+        if: matrix.site == 'oja'
+        run: |
+          node arbiter/scripts/worker-harness.mjs --port 8787 free
+          PAGE_CONTROLS=1 node arbiter/scripts/worker-harness.mjs --port 8787 free
       - name: the storefront's page (the card that asks before Oja is contacted, accessibility, slow network), and that each check can fail
         if: matrix.site == 'tundolari'
         run: |

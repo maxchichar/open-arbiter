@@ -1,0 +1,32 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-TnIiuC
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_vWKiDcRWlvnmM1m9 created (3 sealed listings)
+Okapemi Provisions: ven_6o-2UmOgD5_QW81c created (4 sealed listings)
+Zuvaleko Grains: ven_urFC0DzyrV8CwgXE created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_vWKiDcRWlvnmM1m9 unchanged (3 sealed listings)
+Okapemi Provisions: ven_6o-2UmOgD5_QW81c unchanged (4 sealed listings)
+Zuvaleko Grains: ven_urFC0DzyrV8CwgXE unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== free ===
+  NOTICED  chromium: the page doesn't say that the site pays: Locator expected to contain text 'this site pays for the model'
+  NOTICED  chromium: the network names another model: Locator expected to have text 'In use: gemini-3.5-flash-lite (this site's model) · paid for by this site, no key needed'
+  NOTICED  chromium: the settings call the free model blocked: Locator expected to be hidden
+FREE MODEL CONTROLS OK, chromium: 3 of 3
+  NOTICED  webkit: the page doesn't say that the site pays: Locator expected to contain text 'this site pays for the model'
+  NOTICED  webkit: the network names another model: Locator expected to have text 'In use: gemini-3.5-flash-lite (this site's model) · paid for by this site, no key needed'
+  NOTICED  webkit: the settings call the free model blocked: Locator expected to be hidden
+FREE MODEL CONTROLS OK, webkit: 3 of 3
+  NOTICED  firefox: the page doesn't say that the site pays: Locator expected to contain text 'this site pays for the model'
+  NOTICED  firefox: the network names another model: Locator expected to have text 'In use: gemini-3.5-flash-lite (this site's model) · paid for by this site, no key needed'
+  NOTICED  firefox: the settings call the free model blocked: Locator expected to be hidden
+FREE MODEL CONTROLS OK, firefox: 3 of 3
+
+harness results: {"seed":true,"free":true}
+exit: 0

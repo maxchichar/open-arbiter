@@ -83,6 +83,7 @@ test("busy twice: the visitor is told so, with no second retry; another failure 
     assert.match(r.text, /your own key in ⚙ AI model settings/);
     assert.equal(p.sent.length, tries);
     assert.equal(p.spent(), 0);
+    assert.equal(p.lines.at(-1).provider, status, "the log says what the provider answered");
   }
 });
 
@@ -118,7 +119,7 @@ test("the log says what a call cost, and holds no message, answer, address or ke
   await p.ask(ask({ body: { ...BODY, messages: [{ role: "user", content: "SECRET-MAXIMUM 170000" }] } }));
   assert.equal(p.lines.length, 1);
   const { ts, ms, ...line } = p.lines[0];
-  assert.deepEqual(line, { env: "staging", git: "0".repeat(40), status: 200, code: "ok", tokens_in: 1000, tokens_out: 100, usd: 0.00055, waited_ms: 0 });
+  assert.deepEqual(line, { env: "staging", git: "0".repeat(40), status: 200, code: "ok", provider: 200, tokens_in: 1000, tokens_out: 100, tokens_unlisted: 0, usd: 0.00055, waited_ms: 0 });
   for (const never of ["SECRET", "203.0.113.7", PROVIDER_KEY, p.calls()[0].who]) assert.ok(!JSON.stringify(p.lines).includes(never), never);
 });
 
