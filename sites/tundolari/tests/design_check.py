@@ -107,6 +107,21 @@ def card_by_keyboard(v):
     v.done(page, "the card by keyboard")
 
 
+def google_key(v):
+    page = shop(v)
+    asked = []
+    page.on("request", lambda r: asked.append(r.url) if "googleapis.com" in r.url else None)
+    for part in (".ns-settings", ".ns-settings-advanced"):
+        page.locator(f"{part} > summary").first.click()
+    page.fill("#ns-key", "AIza" + "x" * 35)  # made up
+    expect(page.locator("#ns-router")).to_have_value("https://generativelanguage.googleapis.com/v1beta/openai")
+    model = page.locator("#ns-model").input_value()
+    assert model == "models/gemini-3.5-flash-lite", f"a Google key gets {model}"
+    assert asked == [], f"asked before Save and start: {asked}"
+    page.fill("#ns-key", "")
+    v.done(page, "a Google key")
+
+
 def keyboard_walk(v):
     for size in (WIDE, PHONE):
         page = shop(v, size=size)
@@ -159,7 +174,7 @@ def not_found_page(v):
         v.done(page, where)
 
 
-CASES = [shop_page, card_in_light_on_a_phone, card_in_dark, card_by_keyboard, keyboard_walk, fonts_and_banner, arbiter_badge, reduced_motion, narrow_and_zoomed, not_found_page]
+CASES = [shop_page, card_in_light_on_a_phone, card_in_dark, card_by_keyboard, google_key, keyboard_walk, fonts_and_banner, arbiter_badge, reduced_motion, narrow_and_zoomed, not_found_page]
 
 
 def change(path, *edits, **options):
@@ -175,6 +190,7 @@ CONTROL_CASES = [
     ("the card that asks before Oja is contacted stays light in dark mode", "the card that asks before Oja is contacted, dark", card_in_dark, change("/assistant.css", ("#agent-app .ns-consent { background: var(--warning-tint);", "#agent-app .ns-consent { background: #fffbeb;"))),
     ("the card's buttons don't wrap on a phone", "these buttons don't fit in it", card_in_light_on_a_phone, change("/assistant.css", ("#agent-app .ns-consent-actions { flex-wrap: wrap; }", ""))),
     ("focus can't be seen on the card", "no visible focus on 'allow'", card_by_keyboard, change("/assistant.css", ("#agent-app :is(button, summary, a):focus-visible,", "#agent-app button:focus-visible { outline: none; } #agent-app :is(summary, a):focus-visible,"))),
+    ("a Google key gets the runtime's slower model", "a Google key gets models/gemini-3.8-flash", google_key, change("/site.js", ("AssistantMount.preferFastModel(API_KEY_PROVIDERS);", ""))),
     ("focus can't be seen", "no visible focus", keyboard_walk, change("/styles.css", (":focus-visible{outline:3px solid var(--ring);outline-offset:2px}", ":focus-visible{outline:none}"))),
     ("the banner covers the skip link", "focus is on #main, which is out of view or covered", keyboard_walk, change("/styles.css", ("z-index:60", "z-index:10"))),
     ("the keyboard can't reach the link to Oja", "Tab reached", keyboard_walk, change("/", ('class="btn">See our prices', 'class="btn" tabindex="-1">See our prices'))),

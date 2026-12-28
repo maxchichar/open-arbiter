@@ -14,7 +14,7 @@ class SiteActions {
   static readState() {
     return {
       name: "get_market_state",
-      description: "Read the live market from the arbiter: every item (sku), seller, public list price per unit in the item's currency (currency: NGN, USD, EUR or USDC; never converted), delivery time and stock, plus this visitor's negotiations, offers (with offer_id, total, saving, expiry) and receipts. Call it before answering about items, prices, sellers or offers, and again in each turn that needs it: the visitor can also use the page. Changes nothing.",
+      description: "Read the live market: every item (sku), seller, public list price per unit in the item's own currency, delivery time and stock, plus this visitor's negotiations, offers (with offer_id, total, saving, expiry) and receipts. The visitor can also use the page, so an earlier read may be out of date. Changes nothing.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: async () => {
@@ -27,7 +27,7 @@ class SiteActions {
   static negotiate() {
     return {
       name: "negotiate",
-      description: "Seal the visitor's bid with the arbiter and get ranked offers. Needs: an sku from website_get_market_state, a quantity, the most the visitor will pay in TOTAL for that quantity in the item's currency (ask if they gave a per-unit figure or none; never choose it for them, and never convert between currencies), and a delivery deadline in hours. Give currency only when the sku is listed in more than one currency, as the visitor chose. The browser asks the visitor to confirm before anything is sent. Each set of terms (sku, quantity, deadline, sellers) can be negotiated once; asking again with only a higher maximum is refused, and each item allows a limited number of negotiations per day (20 by default). Returns offers, or agreement false when no seller can meet the terms.",
+      description: "Seal the visitor's bid with the arbiter and get ranked offers, or agreement false when no seller can meet the terms. Every term is the visitor's own: never choose or change one. The browser asks the visitor to confirm before anything is sent. The same item, quantity, deadline and sellers can be negotiated only once.",
       effect: "irreversible",
       inputSchema: {
         type: "object", additionalProperties: false,
@@ -48,7 +48,7 @@ class SiteActions {
   static acceptOffer() {
     return {
       name: "accept_offer",
-      description: "Accept one open offer: binding, it reserves the seller's stock and returns a signed receipt (settlement is simulated in this demo). Call it only after the visitor chose this seller and price in this conversation. In the turn you call it, first call website_get_market_state to check the offer is still OPEN. The browser asks the visitor to confirm.",
+      description: "Accept one OPEN offer that the visitor picked: binding, it reserves the seller's stock and returns a signed receipt (settlement is simulated in this demo). The browser asks the visitor to confirm.",
       effect: "irreversible",
       inputSchema: {
         type: "object", additionalProperties: false, required: ["offer_id"],

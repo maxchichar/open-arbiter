@@ -364,6 +364,8 @@ with sync_playwright() as p:
         assert made.count(("oja_steward", "oja_dealer")) == 2, made
         assert ("oja_dealer", "website_negotiate") in made and ("oja_dealer", "website_accept_offer") in made, made
         assert not any(d in ("website_negotiate", "website_accept_offer") and a != "oja_dealer" for a, d in made), made
+        # A message has 90 seconds for all its model calls: five for a bid, five for a purchase, and only the dealer reads the market.
+        assert len(made) == 10 and ("oja_steward", "website_get_market_state") not in made, made
         print("agent calls:", made)
     assert style_hashes_allowed(page), "a live <style> element is not allowed by the policy's hashes"
     violations += collect_csp(page, "index (after the full flow)")

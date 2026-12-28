@@ -1,0 +1,28 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-IY55JM
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_wQwmnR3NiOec73B5 created (3 sealed listings)
+Okapemi Provisions: ven_OmvBUpxLMps7_sGp created (4 sealed listings)
+Zuvaleko Grains: ven_0j2bk2KuS-Zs-Lrx created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_wQwmnR3NiOec73B5 unchanged (3 sealed listings)
+Okapemi Provisions: ven_OmvBUpxLMps7_sGp unchanged (4 sealed listings)
+Zuvaleko Grains: ven_0j2bk2KuS-Zs-Lrx unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== tundolari ===
+  FAIL chromium: google key (0.6 s): a Google key gets models/gemini-3.8-flash
+STOREFRONT DESIGN CHECK FAILED, chromium: 0 of 1
+  FAIL webkit: google key (1.2 s): a Google key gets models/gemini-3.8-flash
+STOREFRONT DESIGN CHECK FAILED, webkit: 0 of 1
+  FAIL firefox: google key (2.1 s): a Google key gets models/gemini-3.8-flash
+STOREFRONT DESIGN CHECK FAILED, firefox: 0 of 1
+  ok   3G: tundolari /: 59.0 of 75 KB own files, 135.1 KB chat runtime, 0.0 KB data, 45 requests; main content 0.81 s, usable 4.20 s
+LOAD CHECK OK
+
+harness results: {"seed":true,"tundolari":false}
+exit: 1

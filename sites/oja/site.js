@@ -2,6 +2,7 @@
 //   <script type="module" src="site.js"></script>
 // The page needs the mount markup from assistant-section.html.
 import { App } from "./js/market.js";
+import { watchTurns, writeNotice } from "./js/turn-notice.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -47,6 +48,8 @@ export class AssistantMount {
     try {
       // Load the runtime here, so a missing or broken runtime is reported too.
       const { boot } = await import("./runtime/index.js");
+      const { guardProviderUrl, noteFastModels, preferFastModels } = await import("./js/provider-guard.js");
+      preferFastModels();
       const booted = await boot("#agent-app", {
         originUrl: siteBase,
         sandboxWorkerUrl: new URL("./runtime/sandbox-worker.js", import.meta.url).href,
@@ -65,8 +68,11 @@ export class AssistantMount {
         AssistantMount.greet();
       }
       // The page CSP blocks a custom Provider URL; say so in the settings panel.
-      const { guardProviderUrl } = await import("./js/provider-guard.js");
       guardProviderUrl(document);
+      noteFastModels(document);
+      // When a message fails, the chat says only that. The page says what went through.
+      const notice = document.querySelector("#assistant-notice");
+      watchTurns(booted.engine.trace, () => App.page.getState(), writeNotice.bind(null, notice), () => App.page.refreshCatalog());
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.

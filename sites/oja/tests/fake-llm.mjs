@@ -24,7 +24,11 @@ function decide(messages, tools) {
     const code = (text.match(/\\*"code\\*":\s*\\*"([a-z_]+)/) || text.match(/refusal code: ([a-z_]+)/) || [])[1];
     return { text: `No agreement this time${code ? ` (refusal code: ${code})` : ""}. ${text.slice(0, 120)}` };
   };
-  const openOffer = (text) => (text.match(/"offer_id":\s*"(off_[\w-]+)"[^}]*?"state":\s*"OPEN"/) || text.match(/(off_[\w-]+)/) || [])[1];
+  /** What the market read gave this agent since the last user message. */
+  const state = () => { for (const t of toolsSinceUser) { try { const s = JSON.parse(t.content).result; if (s?.catalog) return s; } catch { /* another tool */ } } return { catalog: [], negotiations: [] }; };
+  // "2 bags of rice within 48 hours … more than 170,000 naira": the visitor's terms, from their last message that names them.
+  const asked = userTurns.map((m) => String(m.content).match(/(\d+) bags? of ([a-z]+) within (\d+) hours .*?([\d,]+) naira/i)).filter(Boolean).at(-1);
+  const money = (n) => Number(String(n).replace(/[^\d.]/g, ""));
 
   // Sprint 1 slice 3: the Tundolari storefront's agent, offered the partner tool oja_market. It reads the
   // shop's facts, asks Oja (after the visitor's card) for today's rice listing, and passes the answer on.
@@ -52,30 +56,40 @@ function decide(messages, tools) {
   if (tools.includes("website_negotiate")) {
     // The dealer: its only user message is the front agent's request.
     if (!called("website_get_market_state")) return call("website_get_market_state", {});
-    const offerId = lastUser.match(/off_[\w-]+/)?.[0];
-    if (offerId) {
-      if (!called("website_accept_offer")) return call("website_accept_offer", { offer_id: offerId });
+    // "The visitor picked the offer from <seller>: <quantity> × <item>, total <total> naira." One OPEN offer must fit.
+    const picked = lastUser.match(/picked the offer from ([^:]+): (\d+) × ([^,]+), total (\d+)/);
+    if (picked) {
+      const [, seller, quantity, item, total] = picked;
+      const fits = state().negotiations.flatMap((n) => n.offers.filter((o) => o.state === "OPEN" && o.seller === seller && o.quantity === Number(quantity) && o.total === Number(total) && `${n.terms.sku} ${o.item}`.toLowerCase().includes(item)));
+      if (!called("website_accept_offer")) return fits.length === 1 ? call("website_accept_offer", { offer_id: fits[0].offer_id }) : { text: `Nothing was accepted: ${fits.length} open offers fit.` };
       return { text: `Accepted. Receipt ${(last.content.match(/rct_[\w-]+/) || ["(none)"])[0]}; the signature was checked in the browser.` };
     }
     const max = Number(lastUser.match(/maximum (\d+)/)?.[1]);
     if (!max) return { text: "Nothing was sent: the total maximum is missing." };
-    if (!called("website_negotiate")) return call("website_negotiate", { sku: lastUser.match(/sku ([\w-]+)/)?.[1], quantity: Number(lastUser.match(/quantity (\d+)/)?.[1]), max_total: max, deliver_within_hours: Number(lastUser.match(/within (\d+) hours/)?.[1]) });
-    const offers = [...last.content.matchAll(/"seller":\s*"([^"]+)"[^}]*?"total":\s*(\d+)[^}]*?"saving":\s*(\d+)/g)];
+    if (!called("website_negotiate")) return call("website_negotiate", { sku: state().catalog.find((r) => r.sku.startsWith(lastUser.match(/Negotiate ([\w-]+)/)?.[1]))?.sku, quantity: Number(lastUser.match(/quantity (\d+)/)?.[1]), max_total: max, deliver_within_hours: Number(lastUser.match(/within (\d+) hours/)?.[1]) });
+    const offers = [...last.content.matchAll(/"seller":\s*"([^"]+)"[^}]*?"total":\s*(\d+)[^}]*?"saving":\s*(\d+)[^}]*?"delivery_hours":\s*(\d+)/g)];
     if (!offers.length) return noAgreement(String(last.content));
-    return { text: offers.map((o) => `${o[1]}: total ${o[2]}, saving ${o[3]}`).join("; ") };
+    return { text: offers.map((o) => `${o[1]}: total ${o[2]}, saving ${o[3]}, delivery ${o[4]} hours`).join("; ") };
   }
 
   if (/accept/i.test(lastUser)) {
-    if (!called("website_get_market_state")) return call("website_get_market_state", {});
-    if (!called("oja_dealer")) return call("oja_dealer", { request: `The visitor picked offer ${openOffer(toolsSinceUser.map((t) => t.content).join("\n"))}. Accept it.` });
+    // The cheapest offer of the last table it showed. A message that failed isn't in the chat's history: then the market read has the offers.
+    const table = messages.filter((m) => m.role === "assistant" && /\| Seller \|/.test(m.content ?? "")).at(-1)?.content ?? "";
+    let offers = [...table.matchAll(/^\| ([^|]+) \| (₦[\d,]+) \|/gm)].map((m) => ({ seller: m[1], quantity: Number(asked?.[1]), item: asked?.[2], total: money(m[2]) }));
+    if (!offers.length && !called("website_get_market_state")) return call("website_get_market_state", {});
+    if (!offers.length) offers = state().negotiations.slice(0, 1).flatMap((n) => n.offers.filter((o) => o.state === "OPEN").map((o) => ({ ...o, item: n.terms.sku.split("-")[0] })));
+    const best = offers.sort((a, b) => a.total - b.total)[0];
+    if (!best) return { text: "There is no open offer to accept." };
+    if (!called("oja_dealer")) return call("oja_dealer", { request: `The visitor picked the offer from ${best.seller}: ${best.quantity} × ${best.item}, total ${best.total} naira. Accept it.` });
     const receipt = (last.content.match(/rct_[\w-]+/) || ["(none)"])[0];
     return { text: `Done. Receipt ${receipt}; the arbiter's signature was checked in your browser.` };
   }
-  if (/rice/i.test(lastUser)) {
-    if (!called("oja_dealer")) return call("oja_dealer", { request: `Negotiate sku rice-50kg quantity 2, total maximum 170000 naira, within ${Number(lastUser.match(/within (\d+) hours/)?.[1] ?? 48)} hours.` });
-    const offers = [...last.content.matchAll(/([^;:"]+): total (\d+), saving (\d+)/g)];
+  if (asked && lastUser.includes(asked[0])) {
+    const [, quantity, item, within, most] = asked;
+    if (!called("oja_dealer")) return call("oja_dealer", { request: `Negotiate ${item}, quantity ${quantity}, total maximum ${money(most)} naira, within ${within} hours.` });
+    const offers = [...last.content.matchAll(/([^;:"]+): total (\d+), saving (\d+), delivery (\d+)/g)];
     if (!offers.length) return noAgreement(String(last.content));
-    return { text: `| Seller | Total | Saving |\n|---|---|---|\n${offers.map((o) => `| ${o[1].trim()} | ₦${Number(o[2]).toLocaleString()} | ₦${Number(o[3]).toLocaleString()} |`).join("\n")}\n\nWhich one would you like?` };
+    return { text: `| Seller | Total | Saving | Delivery |\n|---|---|---|---|\n${offers.map((o) => `| ${o[1].trim()} | ₦${Number(o[2]).toLocaleString()} | ₦${Number(o[3]).toLocaleString()} | ${o[4]} hours |`).join("\n")}\n\nWhich one would you like?` };
   }
   return { text: "I can find foodstuff and negotiate a fair price for you." };
 }

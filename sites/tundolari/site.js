@@ -25,6 +25,13 @@ export class AssistantMount {
   static DIALOGS = {};
 
   /**
+   * The default model for a Google AI Studio key, the same as on Oja (its js/provider-guard.js).
+   * A question to Oja runs both sites' agents within the runtime's 90 seconds for one message,
+   * and the runtime's own default thinks at length before each answer.
+   */
+  static GOOGLE_MODEL = "models/gemini-3.5-flash-lite";
+
+  /**
    * Boot the runtime and report the result in the status line.
    *
    * :return: The runtime engine, or null when boot failed.
@@ -35,6 +42,8 @@ export class AssistantMount {
     try {
       // Load the runtime here, so a missing or broken runtime is reported too.
       const { boot } = await import("./runtime/index.js");
+      const { API_KEY_PROVIDERS } = await import("./runtime/ui.js");
+      AssistantMount.preferFastModel(API_KEY_PROVIDERS);
       const booted = await boot("#agent-app", {
         originUrl: siteBase,
         sandboxWorkerUrl: new URL("./runtime/sandbox-worker.js", import.meta.url).href,
@@ -58,6 +67,20 @@ export class AssistantMount {
       status.textContent = "The assistant could not load. You can still use the page directly.";
       console.error("Assistant startup failed", error);
       return null;
+    }
+  }
+
+  /**
+   * Make GOOGLE_MODEL the default for Google keys in the runtime's provider list, which the
+   * settings panel reads when a key is entered. A setup that is already saved keeps its model.
+   *
+   * :param providers: The runtime's API_KEY_PROVIDERS.
+   */
+  static preferFastModel(providers) {
+    for (const provider of providers) {
+      if (provider.name === "Google AI Studio") {
+        provider.model = AssistantMount.GOOGLE_MODEL;
+      }
     }
   }
 
