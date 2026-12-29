@@ -2,7 +2,7 @@
 
 For the owner to review, then paste into the form. Facts come from this repository.
 
-- **[OWNER TO FILL]** or **[OWNER TO DECIDE]**: only you can answer.
+- **[OWNER TO FILL]** or **[OWNER TO CONFIRM]**: only you can answer.
 - **[AFTER THE RUN]**: true on staging today, and on production once the approved production run (#77) is done.
 - **[CHECK]**: not verified. Devpost refuses automated reading, so the requirements below are the repository's list of 27 Nov 2026. Read the rules page once more before you submit.
 
@@ -10,11 +10,7 @@ For the owner to review, then paste into the form. Facts come from this reposito
 
 **OpenArbiter and Oja**
 
-> A neutral, verifiable price-agreement service for AI agents and online marketplaces, in any currency, first proven in a Lagos market.
-
-**[OWNER TO DECIDE]** Two words go further than the facts. It works in four currencies (NGN, USD, EUR and USDC), and the Lagos market is a demo with invented sellers. This says the same and holds up:
-
-> A neutral, verifiable price-agreement service for AI agents and online marketplaces. Four currencies, first shown in a demo Lagos market.
+> A neutral, verifiable price-agreement service for AI agents and online marketplaces. Four currencies, including USDC, demonstrated in a demo Lagos market.
 
 ## The problem
 
@@ -36,7 +32,7 @@ The sellers and prices are invented, and no money moves. The pages say so.
 2. **One public rule.** The price is the middle of the range where both limits meet, placed on a price step. The same inputs give the same price every time.
 3. **A published bound on what a price gives away.** Any agreed price says something about the limits behind it. Here that is bounded: however many deals someone makes, they narrow a seller's lowest price to no less than one price step. A step is 1.25% to 2.5% of the unit's list price, and more for very cheap items. The proof and its tests are public ([ADR 0001](https://github.com/maxchichar/open-arbiter/blob/main/docs/decisions/0001-price-leakage-policy.md)).
 4. **Signed receipts.** Each deal ends in a record signed with ECDSA P-256. Oja checks it in the browser against a key pinned in the site. A command checks it offline, with no server and nothing to install but Node. Every step also goes into a log in which each entry holds the hash of the one before.
-5. **Four currencies.** Naira, US dollars, euros and USDC. Nothing is ever converted, and the receipt signs the currency's standard id.
+5. **Four currencies.** Naira, US dollars, euros and USDC. The demo market lists goods in all of them but euros. Nothing is ever converted, and the receipt signs the currency's standard id.
 6. **A person decides.** Sealing a bid and accepting an offer both open a dialog. The page's code opens it, not the model, so a model that is wrong or tricked can't buy by itself.
 
 ### What makes it different
@@ -83,9 +79,10 @@ The sellers and prices are invented, and no money moves. The pages say so.
 
 ## Pricing
 
-**[OWNER TO DECIDE]** The repository says nothing about pricing, so this is a proposal:
+> Planned; nothing is charged today. A marketplace would pay a small fixed fee for each signed receipt: $0.05, $0.50 or $5.00, by the size of the deal. The first 1,000 receipts each month are free. The size is taken from the list price of the goods, which is known before the bidding, so OpenArbiter never earns more because the agreed price is higher.
 
-> Free during the challenge. Later, a marketplace would pay a small fixed fee for each signed receipt. Buyers pay nothing, and the fee never depends on the price, so OpenArbiter gains nothing from a higher or a lower one.
+- **[OWNER TO FILL]** Where each band starts and ends. Nothing is ever converted, so each currency needs its own limits.
+- **[OWNER TO CONFIRM]** "From the list price". If the agreed price set the band, a higher price could move a deal from $0.05 to $0.50, and the last sentence would be false.
 
 ## What's next
 
@@ -96,17 +93,22 @@ From the [production plan](https://github.com/maxchichar/open-arbiter/blob/main/
 - A second seller's shop on its own address, and an MCP service for sellers
 - Oja's assistant without a key, paid for by the site within a daily limit. It is built, and not published yet
 
+## Earlier work in this repository
+
+> This repository was first used for another project of mine, a Discord bot in Python: one commit, on 21 July 2026. I deleted all seven of its files on 23 November 2026 and reused the repository. None of its code is in OpenArbiter or Oja, and the old commit is still in the public history. OpenArbiter begins with commit [`7a81755`](https://github.com/maxchichar/open-arbiter/commit/7a81755) of 23 November 2026, a first version of the service and of Oja in one import. It includes the challenge's own browser runtime, unchanged, and page files adapted from the challenge's examples (Apache 2.0). Everything since is in the commits after it.
+
+**[OWNER TO FILL]** When you began to write that first version. Git shows only when it was committed.
+
 ## Otari feedback
 
-- **Otari account email:** [OWNER TO FILL]
-- **How it is used:** Otari is the default provider in Oja's settings, with `alibaba/qwen3.8-flash`, and **Connect with Otari** signs a visitor in with nothing to copy.
-- **[CHECK]** Everything on Otari was tested with a stand-in, never with a real account or model. A real try would give better feedback than the text below.
+**[OWNER TO FILL]** after your try with a real account, once the production run is done:
 
-**Problem.** A site can't test Connect with Otari automatically. A real sign-in needs an account and makes a real key, so our browser tests copy Otari's answers from the runtime's source. If Otari changes an address or an answer, those tests still pass and visitors find out first.
+- **Otari account email:**
+- **What you tried, and what happened:**
+- **One problem:**
+- **One suggested improvement:**
 
-**Suggested improvement.** A documented test mode: a test client that signs in without a person and returns a key that can't spend credit. Or a published list of the requests, answers and errors that sites can test against.
-
-**[CHECK]** The problem was written down on 24 Nov 2026 ([log](https://github.com/maxchichar/open-arbiter/blob/main/docs/otari-feedback.md)). I found no test mode in the challenge's own Otari guide of 28 Dec, and haven't searched Otari's documentation. Ask in `#otari-ai` or look before you send it.
+Problems logged so far, found without a real account: [the log](https://github.com/maxchichar/open-arbiter/blob/main/docs/otari-feedback.md).
 
 ## Built with
 
@@ -114,6 +116,6 @@ JavaScript, Cloudflare Workers, D1, KV and Pages, Web Crypto (ECDSA P-256), MCP,
 
 ## Before you submit
 
-- [ ] Read the rules page: deadline, video, images, team, and what it says about work or repositories from before the challenge. This repository's first commit is of 21 July 2026, from another project; it was cleared and renamed on 23 Nov 2026
+- [ ] Read the rules page: deadline, video, images, team, and what it says about work or repositories from before the challenge. Compare that with "Earlier work in this repository" above
 - [ ] Replace every mark above, and open every link in a private window
 - [ ] Merge this branch first, or the links to `docs/submission/` don't work
