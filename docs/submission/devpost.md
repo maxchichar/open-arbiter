@@ -2,7 +2,7 @@
 
 For the owner to review, then paste into the form. Facts come from this repository.
 
-- **[OWNER TO FILL]** or **[OWNER TO CONFIRM]**: only you can answer.
+- **[OWNER TO FILL]**: only you can answer.
 - **[AFTER THE RUN]**: true on staging today, and on production once the approved production run (#77) is done.
 - **[CHECK]**: not verified. Devpost refuses automated reading, so the requirements below are the repository's list of 27 Nov 2026. Read the rules page once more before you submit.
 
@@ -32,7 +32,7 @@ The sellers and prices are invented, and no money moves. The pages say so.
 2. **One public rule.** The price is the middle of the range where both limits meet, placed on a price step. The same inputs give the same price every time.
 3. **A published bound on what a price gives away.** Any agreed price says something about the limits behind it. Here that is bounded: however many deals someone makes, they narrow a seller's lowest price to no less than one price step. A step is 1.25% to 2.5% of the unit's list price, and more for very cheap items. The proof and its tests are public ([ADR 0001](https://github.com/maxchichar/open-arbiter/blob/main/docs/decisions/0001-price-leakage-policy.md)).
 4. **Signed receipts.** Each deal ends in a record signed with ECDSA P-256. Oja checks it in the browser against a key pinned in the site. A command checks it offline, with no server and nothing to install but Node. Every step also goes into a log in which each entry holds the hash of the one before.
-5. **Four currencies.** Naira, US dollars, euros and USDC. The demo market lists goods in all of them but euros. Nothing is ever converted, and the receipt signs the currency's standard id.
+5. **Four currencies.** Naira, US dollars, euros and USDC. The demo market lists goods in all of them but euros. A deal's money is never converted, and the receipt signs the currency's standard id.
 6. **A person decides.** Sealing a bid and accepting an offer both open a dialog. The page's code opens it, not the model, so a model that is wrong or tricked can't buy by itself.
 
 ### What makes it different
@@ -79,10 +79,15 @@ The sellers and prices are invented, and no money moves. The pages say so.
 
 ## Pricing
 
-> Planned; nothing is charged today. A marketplace would pay a small fixed fee for each signed receipt: $0.05, $0.50 or $5.00, by the size of the deal. The first 1,000 receipts each month are free. The size is taken from the list price of the goods, which is known before the bidding, so OpenArbiter never earns more because the agreed price is higher.
+Planned; nothing is charged today, and nothing below is built ([plan](https://github.com/maxchichar/open-arbiter/blob/main/docs/production-plan.md#business-after-submission)). A marketplace would pay a small fixed fee for each signed receipt. The first 1,000 receipts a month are free.
 
-- **[OWNER TO FILL]** Where each band starts and ends. Nothing is ever converted, so each currency needs its own limits.
-- **[OWNER TO CONFIRM]** "From the list price". If the agreed price set the band, a higher price could move a deal from $0.05 to $0.50, and the last sentence would be false.
+| Size of the deal | Fee |
+| --- | --- |
+| Under $100 | $0.05 |
+| $100 to $10,000 | $0.50 |
+| Over $10,000 | $5.00 |
+
+The size is the list price times the quantity, fixed when the bid is made. So OpenArbiter never earns more because the agreed price is higher. For a deal in naira or euros, the Central Bank of Nigeria's official rates, saved once a day, choose the band. Each receipt would record the rates it used, so an invoice can be checked. The money of a deal is never converted.
 
 ## What's next
 
@@ -95,9 +100,7 @@ From the [production plan](https://github.com/maxchichar/open-arbiter/blob/main/
 
 ## Earlier work in this repository
 
-> This repository was first used for another project of mine, a Discord bot in Python: one commit, on 21 July 2026. I deleted all seven of its files on 23 November 2026 and reused the repository. None of its code is in OpenArbiter or Oja, and the old commit is still in the public history. OpenArbiter begins with commit [`7a81755`](https://github.com/maxchichar/open-arbiter/commit/7a81755) of 23 November 2026, a first version of the service and of Oja in one import. It includes the challenge's own browser runtime, unchanged, and page files adapted from the challenge's examples (Apache 2.0). Everything since is in the commits after it.
-
-**[OWNER TO FILL]** When you began to write that first version. Git shows only when it was committed.
+> This repository was first used for another project of mine, a Discord bot in Python: one commit, on 21 July 2026. I deleted all seven of its files on 23 November 2026 and reused the repository. None of its code is in OpenArbiter or Oja, and the old commit is still in the public history. OpenArbiter begins with commit [`7a81755`](https://github.com/maxchichar/open-arbiter/commit/7a81755) of 23 November 2026, a first version of the service and of Oja. It was written that day, after the challenge opened on 12 November, with AI assistance, and imported in one commit. It includes the challenge's own browser runtime, unchanged, and page files adapted from the challenge's examples (Apache 2.0). Everything since is in the commits after it. Built with AI assistance (Claude and Claude Code); all design decisions and approvals are mine.
 
 ## Otari feedback
 
@@ -116,6 +119,6 @@ JavaScript, Cloudflare Workers, D1, KV and Pages, Web Crypto (ECDSA P-256), MCP,
 
 ## Before you submit
 
-- [ ] Read the rules page: deadline, video, images, team, and what it says about work or repositories from before the challenge. Compare that with "Earlier work in this repository" above
+- [ ] Read the rules page: deadline, video, images, team, and what it says about work or repositories from before the challenge. Compare that, and the opening date of 12 November, with "Earlier work in this repository" above
 - [ ] Replace every mark above, and open every link in a private window
 - [ ] Merge this branch first, or the links to `docs/submission/` don't work

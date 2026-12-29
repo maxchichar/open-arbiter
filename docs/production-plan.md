@@ -482,3 +482,64 @@ The plan uses all 147 hours with only per-phase slack, so expect to cut. Cut sco
 | Video takes longer than planned | Medium | Medium | Draft the script in Phase 5; rehearse once in Phase 7 |
 
 **One rule above all:** at the end of every phase, production holds the last passing version. If 10 January arrives mid-phase, you submit the last tag.
+
+## Business: after submission
+
+Owner's decisions, 29 Dec 2026. None of this is built, and nothing is charged today.
+
+**What OpenArbiter is:** a neutral, verifiable price-agreement service for AI agents and online marketplaces. The buyer and the seller each seal a limit, fixed code sets the price or says that there is no agreement, and both get a signed receipt that anyone can check. The customer is the marketplace or site that uses it.
+
+### Pricing
+
+A fixed fee for each signed receipt, by the size of the deal in US dollars. The first 1,000 receipts a month are free.
+
+| Size of the deal | Fee |
+| --- | --- |
+| Under $100 | $0.05 |
+| $100 to $10,000 | $0.50 |
+| Over $10,000 | $5.00 |
+
+**Size of the deal:** list price × quantity, fixed when the bid is made. It is never the agreed price, so OpenArbiter never earns more because a price is higher. The signed receipt already holds this number (`list_total_minor`).
+
+### The daily exchange-rate snapshot
+
+Deals in other currencies are measured in dollars with rates saved once a day, never live ones. The snapshot only chooses the fee band. It never converts the money of a deal, and no price, offer or sealed limit depends on it.
+
+- **Source:** the Central Bank of Nigeria (CBN), the central rates in its [daily table](https://www.cbn.gov.ng/rates/ExchRateByCurrency.html). It lists the dollar and the euro in naira, so one source is enough: a euro deal uses the euro's rate divided by the dollar's. The European Central Bank doesn't list the naira.
+- **Naira: the official rate, not the market one.** The CBN's official rate is the weighted average of the day's trades on the official market (NFEM). The table's central dollar rate was 50 kobo below it on 23 and 24 Dec 2026, and the table has the euro too. It has a publisher and a date, so anyone can check an invoice. If a dollar costs more naira on the parallel market, a naira deal counts as larger here than it would at that rate.
+- **USDC** counts as one dollar. The CBN doesn't list it.
+- **Records:** each snapshot is stored with its date and source, and written to the audit log. A bid uses the snapshot of that moment, and its receipt records which one and the rates, so invoices stay verifiable.
+- **If the source fails:** the last snapshot stays in use for up to 3 days. Then the bands are frozen at it, and the owner gets an alert. Deals go on.
+- **If a rate moves more than 10% in a day:** the new rate is held until the owner confirms it. Until then the last snapshot stays in use.
+- **A weekend or a holiday isn't a failure.** The CBN publishes nothing then: on 29 Dec 2026 its newest rates were of 24 Dec. So the 3 days count from the first fetch without a readable answer, not from the date of the rate.
+- **Proposed, not decided:** a newest rate more than 7 days old counts as a failure too. Otherwise nobody would notice a source that keeps repeating an old one.
+
+Example, with the rates of 24 Dec 2026 ($1 = ₦1,396.96, €1 = ₦1,495.17): the limit of $100 is about ₦139,700 or €93.43. One bag of rice at ₦89,000 is $63.71, so the fee is $0.05. Two bags are $127.42, so it is $0.50.
+
+**To settle before building:** the CBN's page loads its table from an address that isn't a documented API, so read the site's terms and expect the format to change. The snapshot needs a new receipt version, which every receipt check must accept, a migration and a new kind of audit entry. That makes it critical-tier work.
+
+### What to build, in this order (about 3 to 5 weeks)
+
+The estimate is from before the daily snapshot was added.
+
+| Order | What | Why it comes here |
+| --- | --- | --- |
+| 1 | Accounts and API keys for sites | Today only sellers have keys, so a receipt can't be charged to a site |
+| 2 | Metering on signed receipts, with the daily snapshot | One receipt is one unit, counted once even when a request is repeated. Its band needs the snapshot |
+| 3 | The free tier's limit | Needs the count |
+| 4 | Usage billing through Stripe or Paystack | For the fee only: OpenArbiter never holds or moves the money of a deal |
+| 5 | A dashboard for customers | Shows receipts, bands and fees |
+
+### Before charging anyone
+
+- [ ] A company
+- [ ] Terms
+- [ ] A privacy policy
+
+### Launch
+
+1. The hackathon: submitted by 11 Jan 2027, 16:00 UTC.
+2. Show HN and Product Hunt, in the week after 11 Jan.
+3. Two write-ups.
+4. 20 direct conversations with possible customers.
+5. Paid ads only later.
