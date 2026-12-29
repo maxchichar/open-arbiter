@@ -1,4 +1,4 @@
-# Oja: the focus on the receipt and one more try when the arbiter is busy (staging done, [results](results.md); production waits for the owner)
+# Oja: the focus on the receipt and one more try when the arbiter is busy (done on staging and production, [results](results.md))
 
 One list for staging, then production, to be finished **before 7 Jan 2027**. Only Oja is deployed. The arbiter and the storefront stay as they are.
 

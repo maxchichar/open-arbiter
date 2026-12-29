@@ -4,7 +4,8 @@
 import "../../arbiter/test/isolate-git.mjs";
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { appendFileSync, cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
@@ -333,3 +334,77 @@ for (const name of Object.keys(SITES)) {
     assert.ok(busy.unfinished.length > 0 && busy.wrong.length === 0, "a refused read isn't a mix");
   });
 }
+
+// The production run of 29 Dec 2026 (L5): a time limit cut the watcher off, and it had printed nothing at all.
+const SO_FAR = /^so far: \d+ visits got the page of before, \d+ the new one, \d+ not finished; \d+ files missing or of another version$/;
+test("the watcher says each finding as it happens, once, and a summary all the while", async () => {
+  const today = version("oja", "today"), hashedOnly = version("oja", "next"), said = [];
+  hashFiles(hashedOnly, "oja");
+  let reads = 0;
+  const turns = byTurns("oja", today, hashedOnly, (k) => k % 3 === 0), slow = async (path) => { reads++; await new Promise((r) => setTimeout(r, 2)); return turns(path); };
+  const { wrong } = await watch("oja", today, slow, { gap: 0, visitors: 1, enough: 1000, limit: 1500, every: 50, say: (line) => said.push({ line, reads }) });
+  const found = said.filter(({ line }) => line.startsWith("MIXED ")), sums = said.filter(({ line }) => line.startsWith("so far"));
+  assert.ok(wrong.length > 0);
+  assert.deepEqual(found.map(({ line }) => line.slice(6)).sort(), [...wrong].sort(), "every finding");
+  assert.equal(new Set(wrong).size, wrong.length, "each only once, though visit after visit meets it");
+  assert.ok(found[0].reads < reads / 2, `the first finding after ${found[0].reads} of ${reads} reads`);
+  assert.ok(sums.length >= 5, `${sums.length} summaries`);
+  for (const { line } of sums) assert.match(line, SO_FAR);
+  assert.ok(Number(sums.at(-1).line.match(/; (\d+) files/)[1]) > 0, "the summary counts the findings");
+  const n = said.length;
+  await new Promise((r) => setTimeout(r, 150));
+  assert.equal(said.length, n, "nothing more after the end");
+});
+
+test("the watcher keeps a finding of a visit that didn't finish, and says why it didn't, once for each reason", async () => {
+  const today = version("oja", "today"), said = [], good = site("oja", today);
+  const read = async (path) => {
+    if (/styles\.css$/.test(path)) return { status: 404, type: "text/plain", policy: "", body: Buffer.from("") };
+    if (/\.js$/.test(path)) { await new Promise((r) => setTimeout(r, 5)); throw new Error("the connection was lost"); }
+    return good(path);
+  };
+  const { wrong, unfinished, before } = await watch("oja", today, read, { gap: 0, visitors: 1, limit: 200, say: (line) => said.push(line) });
+  assert.equal(before, 0);
+  assert.ok(unfinished.length > 1);
+  assert.ok(wrong.some((w) => /styles\.css: answered 404/.test(w)), JSON.stringify(wrong));
+  assert.equal(said.filter((l) => /^visit not finished: the connection was lost$/.test(l)).length, 1, said.join("; "));
+});
+
+test("the watcher's summary comes also while no visit gets an answer", async () => {
+  const today = version("oja", "today"), said = [];
+  await watch("oja", today, async (path) => { await new Promise((r) => setTimeout(r, 300)); return site("oja", today)(path); }, { gap: 0, visitors: 1, limit: 10, every: 40, say: (line) => said.push(line) });
+  assert.match(said[0] ?? "", /^so far: 0 visits got the page of before, 0 the new one, 0 not finished; 0 files/);
+});
+
+/** The command itself, in a folder with only what it needs, against a server here. `until`: end it as `timeout` does once its output has all of these. */
+async function watchCommand(live, answer, until) {
+  const repo = mkdtempSync(join(work, "command-"));
+  for (const f of ["check-served.mjs", "hashed.mjs"]) cpSync(join(REPO, "scripts", f), join(repo, "scripts", f));
+  cpSync(live, join(repo, "dist/oja-staging"), { recursive: true });
+  const server = createServer(async (req, res) => { const got = await answer(new URL(req.url, "http://site.invalid").pathname); res.writeHead(got.status, { "content-type": got.type }).end(got.body); }).listen(0, "127.0.0.1");
+  await new Promise((r) => server.once("listening", r));
+  mkdirSync(join(repo, "sites/tundolari"), { recursive: true });
+  writeFileSync(join(repo, "sites/tundolari/environments.json"), JSON.stringify({ staging: { oja_page: `http://127.0.0.1:${server.address().port}/` } }));
+  const child = spawn(process.execPath, [join(repo, "scripts/check-served.mjs"), "oja", "staging", "--watch"]), limit = setTimeout(() => child.kill("SIGTERM"), 15_000);
+  let out = "";
+  for (const from of [child.stdout, child.stderr]) from.on("data", (b) => { out += b; if (until?.every((r) => r.test(out))) child.kill("SIGTERM"); });
+  const [code, signal] = await new Promise((r) => child.on("close", (...end) => r(end)));
+  clearTimeout(limit); server.closeAllConnections(); server.close();
+  return { code, signal, out };
+}
+
+test("the command: cut off, it has printed what it saw and no result; left alone, it ends as before", async () => {
+  const today = version("oja", "today"), hashedOnly = version("oja", "next"), files = await step("oja", "next", "files", site("oja", today)), page = await step("oja", "next", "page", site("oja", files));
+  hashFiles(hashedOnly, "oja");
+  const [cut, whole] = await Promise.all([
+    watchCommand(today, byTurns("oja", today, hashedOnly, (k) => k % 3 === 0), [/MIXED /, /so far: /]),
+    watchCommand(files, byTurns("oja", files, page, (k) => k > 60)),
+  ]);
+  assert.equal(cut.signal, "SIGTERM");
+  assert.match(cut.out, /^\d\d:\d\d:\d\d MIXED \/\S+: (answered 404|another version's)$/m, cut.out);
+  assert.match(cut.out, /^\d\d:\d\d:\d\d so far: \d+ visits got the page of before, .* files missing or of another version$/m);
+  assert.doesNotMatch(cut.out, /^check-served: /m, "no result without the end");
+  assert.equal(whole.code, 0, whole.out);
+  assert.match(whole.out, /: \d+ visits got the page of before, \d+ the new one, 0 not finished; 0 files missing or of another version\ncheck-served: every page got its own files\n$/);
+  assert.doesNotMatch(whole.out, /MIXED/);
+});
