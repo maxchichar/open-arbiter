@@ -33,6 +33,8 @@ The look, the words on the page, the announcement ("Deal: … The receipt is bel
 
 The two new cases: a purchase by keyboard on a wide screen and by pointer on a phone (name, visible focus, whole receipt in view, still there after a refresh, the next Tab goes on); and a visitor who went back to the form while the arbiter was slow. The case of a failed message in the chat now also checks that the visitor stays in the chat.
 
+The check for K8 and L8 was rehearsed on a local copy in Chromium and Firefox: every line ok, the focus on the receipt and still there after 20 s, the deal announced once.
+
 **Not shown:** what a real screen reader says, and in which order: the name of the receipt may cut into the announcement of the deal.
 
 **Undo:** revert the commit; nothing else depends on it.

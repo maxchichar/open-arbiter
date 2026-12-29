@@ -1,17 +1,17 @@
-harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-henmDy
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-aNitTJ
 
 === seed ===
 floors: committed fixtures (local or staging)
-Tundolari Foodstuff: ven_g76YygJXOrRqO1zz created (3 sealed listings)
-Okapemi Provisions: ven_s3MFqrYrs9gDmU_z created (4 sealed listings)
-Zuvaleko Grains: ven_vpzcPKB4Regl7orK created (3 sealed listings)
+Tundolari Foodstuff: ven_vSCxmMIIUIoAX7UC created (3 sealed listings)
+Okapemi Provisions: ven_dPlo1e7-r9PUrEji created (4 sealed listings)
+Zuvaleko Grains: ven_nk6SMLkm7E_ar4dG created (3 sealed listings)
 seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
 
 === seed again: nothing changes ===
 floors: committed fixtures (local or staging)
-Tundolari Foodstuff: ven_g76YygJXOrRqO1zz unchanged (3 sealed listings)
-Okapemi Provisions: ven_s3MFqrYrs9gDmU_z unchanged (4 sealed listings)
-Zuvaleko Grains: ven_vpzcPKB4Regl7orK unchanged (3 sealed listings)
+Tundolari Foodstuff: ven_vSCxmMIIUIoAX7UC unchanged (3 sealed listings)
+Okapemi Provisions: ven_dPlo1e7-r9PUrEji unchanged (4 sealed listings)
+Zuvaleko Grains: ven_nk6SMLkm7E_ar4dG unchanged (3 sealed listings)
 seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
 
 === oja ===
@@ -46,7 +46,7 @@ seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0
   NOTICED  chromium: the notice after a failed message isn't announced: the notice is announced 0 times
   NOTICED  chromium: the notice stays when the next message starts: the notice about the message before is still there
   NOTICED  chromium: the page doesn't hear that a message failed: Locator expected to contain text 'your bid went through'
-  NOTICED  chromium: the offers table is cut off on a phone: 12 px of the offers table are out of view
+  NOTICED  chromium: the offers table is cut off on a phone: 17 px of the offers table are out of view
   NOTICED  chromium: a Google key gets the runtime's slower model: a Google key gets models/gemini-3.8-flash
   NOTICED  chromium: Oja doesn't ask again when the arbiter is busy: Locator expected to be visible
   NOTICED  chromium: scrolling glides for everyone: the market: scrolling glides
@@ -70,7 +70,7 @@ OJA DESIGN CONTROLS OK, chromium: 39 of 39
   NOTICED  webkit: a refresh draws the receipt again: after a refresh, the focus is on BODY , not on the receipt
   NOTICED  webkit: the receipt has no name: the receipt's name is ''
   NOTICED  webkit: the focus on the receipt can't be seen: no visible focus on the receipt
-  NOTICED  webkit: the page stays where it was: the receipt is out of view or covered (top 1173, bottom 1383 of 844, under it undefined.undefined, page at 3363)
+  NOTICED  webkit: the page stays where it was: the receipt is out of view or covered (top 945, bottom 1155 of 844, under it undefined.undefined, page at 3363)
   NOTICED  webkit: the receipt takes the focus from a field: the visitor was in the form, and the focus went to ARTICLE Receipt from Okapemi Provisions. Signature verified (dev key, not pinned)
   NOTICED  webkit: the policy doesn't allow the counter's own style: the price counts: policy violations: ['style-src-elem inline']
   NOTICED  webkit: the moving number is read out: a screen reader hears the moving number
@@ -86,7 +86,7 @@ OJA DESIGN CONTROLS OK, chromium: 39 of 39
   NOTICED  webkit: the notice after a failed message isn't announced: the notice is announced 0 times
   NOTICED  webkit: the notice stays when the next message starts: the notice about the message before is still there
   NOTICED  webkit: the page doesn't hear that a message failed: Locator expected to contain text 'your bid went through'
-  NOTICED  webkit: the offers table is cut off on a phone: 9 px of the offers table are out of view
+  NOTICED  webkit: the offers table is cut off on a phone: 14 px of the offers table are out of view
   NOTICED  webkit: a Google key gets the runtime's slower model: a Google key gets models/gemini-3.8-flash
   NOTICED  webkit: Oja doesn't ask again when the arbiter is busy: Locator expected to be visible
   NOTICED  webkit: scrolling glides for everyone: the market: scrolling glides
@@ -126,7 +126,7 @@ OJA DESIGN CONTROLS OK, webkit: 39 of 39
   NOTICED  firefox: the notice after a failed message isn't announced: the notice is announced 0 times
   NOTICED  firefox: the notice stays when the next message starts: the notice about the message before is still there
   NOTICED  firefox: the page doesn't hear that a message failed: Locator expected to contain text 'your bid went through'
-  NOTICED  firefox: the offers table is cut off on a phone: 9 px of the offers table are out of view
+  NOTICED  firefox: the offers table is cut off on a phone: 14 px of the offers table are out of view
   NOTICED  firefox: a Google key gets the runtime's slower model: a Google key gets models/gemini-3.8-flash
   NOTICED  firefox: Oja doesn't ask again when the arbiter is busy: Locator expected to be visible
   NOTICED  firefox: scrolling glides for everyone: the market: scrolling glides
@@ -135,10 +135,10 @@ OJA DESIGN CONTROLS OK, webkit: 39 of 39
   NOTICED  firefox: the badge leads somewhere else: light: the badge leads to https://example.com/
   NOTICED  firefox: the badge is dark in dark mode: dark: the badge isn't white
 OJA DESIGN CONTROLS OK, firefox: 39 of 39
-  NOTICED  nothing is compressed: oja /: 177.4 of 95 KB own files, 391.9 KB chat runtime, 1.6 KB data, 55 requests; main content 1.15 s, usable 2.27 s, assistant ready 5.70 s: 177.4 KB of own files, over the budget of 95 KB; assistant ready after 5.7 s, over 5.0 s
-  NOTICED  nothing is compressed: oja /vendor.html: 79.9 of 70 KB own files, 0.8 KB data, 8 requests; main content 0.88 s, usable 1.66 s: 79.9 KB of own files, over the budget of 70 KB
-  NOTICED  a far slower network: oja /: 86.8 of 95 KB own files, 135.1 KB chat runtime, 1.6 KB data, 55 requests; main content 3.80 s, usable 7.86 s, assistant ready 26.13 s: largest content drawn after 3.8 s, over 2.5 s; usable after 7.9 s, over 5.0 s
-  NOTICED  a far slower network: oja /vendor.html: 52.8 of 70 KB own files, 0.8 KB data, 8 requests; main content 2.92 s, usable 5.22 s: largest content drawn after 2.9 s, over 2.5 s; usable after 5.2 s, over 5.0 s
+  NOTICED  nothing is compressed: oja /: 177.4 of 95 KB own files, 391.9 KB chat runtime, 1.6 KB data, 55 requests; main content 1.14 s, usable 2.23 s, assistant ready 5.67 s: 177.4 KB of own files, over the budget of 95 KB; assistant ready after 5.7 s, over 5.0 s
+  NOTICED  nothing is compressed: oja /vendor.html: 79.9 of 70 KB own files, 0.8 KB data, 8 requests; main content 0.88 s, usable 1.67 s: 79.9 KB of own files, over the budget of 70 KB
+  NOTICED  a far slower network: oja /: 86.8 of 95 KB own files, 135.1 KB chat runtime, 1.6 KB data, 55 requests; main content 3.80 s, usable 7.85 s, assistant ready 26.11 s: largest content drawn after 3.8 s, over 2.5 s; usable after 7.8 s, over 5.0 s
+  NOTICED  a far slower network: oja /vendor.html: 52.8 of 70 KB own files, 0.8 KB data, 8 requests; main content 2.91 s, usable 5.22 s: largest content drawn after 2.9 s, over 2.5 s; usable after 5.2 s, over 5.0 s
 LOAD CONTROLS OK
 
 harness results: {"seed":true,"oja":true}
