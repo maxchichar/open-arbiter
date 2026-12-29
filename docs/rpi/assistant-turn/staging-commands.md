@@ -1,6 +1,6 @@
-# Staging: the assistant's shorter turn, and the fast Google default on both sites (approved 28 Dec 2026, not run yet)
+# Staging: the assistant's shorter turn, and the fast Google default on both sites (approved and run on 28 Dec 2026)
 
-**Approved by the owner on 28 Dec 2026**, with the storefront added so that both sites go in one run (J10 to J14; J15 to J17 were J9 to J11). Production waits for the owner's real-model run on staging.
+**Run on 28 Dec 2026, passed: [results](staging-results.md).** **Approved by the owner on 28 Dec 2026**, with the storefront added so that both sites go in one run (J10 to J14; J15 to J17 were J9 to J11). Production waits for the owner's real-model run on staging.
 
 **What ships:** this pull request, in two deploys per site (runbook R8): first **Oja**, then the **storefront**, where only `site.js` changes: a Google key gets `gemini-3.5-flash-lite` there too. The arbiter stays as it is: no file of its changes.
 

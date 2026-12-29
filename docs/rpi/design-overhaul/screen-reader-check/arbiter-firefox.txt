@@ -1,0 +1,5 @@
+  ok   firefox: keyboard, the arbiter's page: Tab reaches every control, each with a visible focus | 20 controls
+  ok   firefox: names, the arbiter's page: each of 16 buttons and links has one
+  ok   firefox: keyboard, the arbiter's page, 390 px: Tab reaches every control, each with a visible focus | 20 controls
+A11Y firefox 159.0: 3 of 3 passed
+exit: 0

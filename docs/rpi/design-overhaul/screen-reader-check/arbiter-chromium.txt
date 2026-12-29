@@ -1,0 +1,6 @@
+  ok   chromium: keyboard, the arbiter's page: Tab reaches every control, each with a visible focus | 20 controls
+  ok   chromium: names, the arbiter's page: each of 16 buttons and links has one
+  ok   chromium: names, the arbiter's page: Chromium's own accessibility tree, 16 buttons and links
+  ok   chromium: keyboard, the arbiter's page, 390 px: Tab reaches every control, each with a visible focus | 20 controls
+A11Y chromium 160.0.8195.19: 4 of 4 passed
+exit: 0
