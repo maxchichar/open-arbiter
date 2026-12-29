@@ -19,3 +19,5 @@ Request: owner, 29 Dec 2026. It replaces the owner's pass with Orca as G0's cond
 **Not shown:** what a real screen reader says and in which order, Safari, and the chat's way to a deal (these deals were made with the form).
 
 Files: [`check.py`](check.py), and its output for [Oja in Chromium](oja-chromium.txt), [Oja in Firefox](oja-firefox.txt), the arbiter's page in [Chromium](arbiter-chromium.txt) and [Firefox](arbiter-firefox.txt).
+
+**Changed after this run:** `check.py` now asks that the focus is on the receipt after confirming, and stays there ([receipt focus](../../receipt-focus/README.md)). The version that made the output above is in git, at `3e01176`.
