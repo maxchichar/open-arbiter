@@ -1,4 +1,6 @@
-# Production: the redesign and the assistant's shorter turn, together (approved, not run)
+# Production: the redesign and the assistant's shorter turn, together (run on 29 Dec 2026)
+
+**Done, G0 to G21 passed:** [results](production-results.md), with one deviation at G5, G10 and G15. The list below is as it was approved.
 
 **Approval A5, 29 Dec 2026:** the owner approved G0 to G21 as at `3baefa3`, plus the storefront's undo without the dashboard and its two added steps (below), from `C`. It starts only when the owner says "start production run". Any undo needs the owner's approval at the time.
 
@@ -8,7 +10,7 @@ One list for everything since the last production deploys. It replaces the arbit
 
 1. **Done, 28 Dec:** #78 is merged and its staging list J0 to J17 has passed ([results](../assistant-turn/staging-results.md)): staging's Oja and storefront run `C`.
 2. **Done, 29 Dec:** your own real-model run on staging finished a bid and a purchase with `models/gemini-3.5-flash-lite`, receipt verified ([record](../assistant-turn/staging-results.md)).
-3. **Still open:** your pass with Orca. On 29 Dec you replaced it with an [automated check on staging](screen-reader-check/README.md): everything passed but one point, so the run was not started. You decide on that point.
+3. **Done, 29 Dec:** in place of your pass with Orca, an [automated check on staging](screen-reader-check/README.md): everything passed but one point, which you accepted for now ("the receipt keyboard point is pre-existing and still announced").
 
 The redesign itself has passed on staging already ([results](../hashed-files/staging-results.md), `8fae1a1`). `main` stays at `C` until G21 is done: this pull request is merged afterwards, with the results. It also carries the pre-push fix and the test isolation, which no deploy uses. The steps run in the checkout `.claude/worktrees/staging-j`, which is at `C`.
 

@@ -1,6 +1,6 @@
 # Automated in place of the human screen-reader pass
 
-Request: owner, 29 Dec 2026. It replaces the owner's pass with Orca as G0's condition, if every check passes. **One doesn't, so G0's condition is not met and the production run was not started.**
+Request: owner, 29 Dec 2026. It replaces the owner's pass with Orca as G0's condition, if every check passes. **One doesn't, so the production run waited for the owner's decision.** Later the same day the owner accepted the point for now ("pre-existing and still announced"), and the run was done ([results](../production-results.md)). The focus will move to the receipt in the next Oja list.
 
 **Run:** staging, 29 Dec 2026, 19:03 to 19:09 UTC, Playwright's Chromium 160 and Firefox 159, a scripted model and no real key. Oja served exactly the files of `C` just before (160 of 160). Two simulated deals: `rct_UVLiyof9noA3Sm57` and `rct_Cx9g65umgmtHGoYn`.
 
