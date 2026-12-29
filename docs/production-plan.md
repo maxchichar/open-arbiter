@@ -507,12 +507,12 @@ Deals in other currencies are measured in dollars with rates saved once a day, n
 
 - **Source:** the Central Bank of Nigeria (CBN), the central rates in its [daily table](https://www.cbn.gov.ng/rates/ExchRateByCurrency.html). It lists the dollar and the euro in naira, so one source is enough: a euro deal uses the euro's rate divided by the dollar's. The European Central Bank doesn't list the naira.
 - **Naira: the official rate, not the market one.** The CBN's official rate is the weighted average of the day's trades on the official market (NFEM). The table's central dollar rate was 50 kobo below it on 23 and 24 Dec 2026, and the table has the euro too. It has a publisher and a date, so anyone can check an invoice. If a dollar costs more naira on the parallel market, a naira deal counts as larger here than it would at that rate.
-- **USDC** counts as one dollar. The CBN doesn't list it.
+- **USDC** counts as one dollar, for choosing the fee band only. The CBN doesn't list it. Nowhere else does OpenArbiter treat the two as equal: they stay separate currencies.
 - **Records:** each snapshot is stored with its date and source, and written to the audit log. A bid uses the snapshot of that moment, and its receipt records which one and the rates, so invoices stay verifiable.
 - **If the source fails:** the last snapshot stays in use for up to 3 days. Then the bands are frozen at it, and the owner gets an alert. Deals go on.
 - **If a rate moves more than 10% in a day:** the new rate is held until the owner confirms it. Until then the last snapshot stays in use.
-- **A weekend or a holiday isn't a failure.** The CBN publishes nothing then: on 29 Dec 2026 its newest rates were of 24 Dec. So the 3 days count from the first fetch without a readable answer, not from the date of the rate.
-- **Proposed, not decided:** a newest rate more than 7 days old counts as a failure too. Otherwise nobody would notice a source that keeps repeating an old one.
+- **A weekend or a holiday isn't a failure.** The CBN publishes nothing then: on 29 Dec 2026 its newest rates were of 24 Dec. So the 3 days count from the first fetch without a readable answer, not from the date of the rate. The date has its own limit, the next rule.
+- **A newest rate more than 7 days old is a failure too,** even if the source answers. The bands are frozen at the last snapshot at once, the owner gets an alert, and deals go on. Otherwise nobody would notice a source that keeps repeating an old rate. The holidays at the end of the year may trigger this, and that is acceptable.
 
 Example, with the rates of 24 Dec 2026 ($1 = ₦1,396.96, €1 = ₦1,495.17): the limit of $100 is about ₦139,700 or €93.43. One bag of rice at ₦89,000 is $63.71, so the fee is $0.05. Two bags are $127.42, so it is $0.50.
 
