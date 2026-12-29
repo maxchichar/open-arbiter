@@ -31,4 +31,18 @@
 - **J14 failed twice because of the script written for it** (it waited for the wrong status line, then closed the settings instead of opening them), not because of the page.
 - **The connection here dropped at times.** J3's dry runs, J8 and J10 were repeated for that. J10's failed deploy was repeated only after the deployment list showed no new version.
 
-**Not shown:** a real model. That is the owner's run.
+**Not shown by J0 to J17:** a real model. That is the owner's run, below.
+
+## The owner's real-model run on staging Oja: passed
+
+Reported by the owner on 29 Dec 2026. Google AI Studio with the owner's own key, `models/gemini-3.5-flash-lite`.
+
+| Message | Result, as reported | Time |
+| --- | --- | --- |
+| Ask for a bid | offers shown | not given yet |
+| Accept | confirmation dialog shown, receipt verified | not given yet |
+
+- **Oddities:** not stated yet.
+- **The 90 seconds:** the runtime stops a message at 90 s over all its model calls, so two finished messages were each inside that limit. How far inside isn't known without the times.
+- **What it ran on:** on 29 Dec at about 00:20 UTC staging's Oja (160 of 160 files) and storefront (142 of 142) served exactly the files of `fc8ad6b`.
+- **Not checked independently:** no receipt number was given, and the public audit checkpoint of that moment was from 27 December, before the run.

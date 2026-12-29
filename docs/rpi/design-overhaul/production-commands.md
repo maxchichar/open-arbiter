@@ -1,13 +1,14 @@
-# Production: the redesign and the assistant's shorter turn, together (draft for review, not run)
+# Production: the redesign and the assistant's shorter turn, together (final, for the owner's review; not approved, not run)
 
 One list for everything since the last production deploys. It replaces the arbiter-only draft in [`../sprint-3/production-commands.md`](../sprint-3/production-commands.md).
 
 **From:** `C` = `fc8ad6b30948e51c73c0cab68b635b7b3c2b8da6`, the head of `main` (the merge of #78).
 
 1. **Done, 28 Dec:** #78 is merged and its staging list J0 to J17 has passed ([results](../assistant-turn/staging-results.md)): staging's Oja and storefront run `C`.
-2. **Still open:** your own real-model run on staging has finished a bid and a purchase.
+2. **Done, 29 Dec:** your own real-model run on staging finished a bid and a purchase with `models/gemini-3.5-flash-lite` ([record](../assistant-turn/staging-results.md)). Its two times are still to be written there.
+3. **Still open:** your pass with Orca, or your word that you waive it.
 
-The redesign itself has passed on staging already ([results](../hashed-files/staging-results.md), `8fae1a1`). `main` stays at `C` until G21 is done: this pull request is merged afterwards, with the results.
+The redesign itself has passed on staging already ([results](../hashed-files/staging-results.md), `8fae1a1`). `main` stays at `C` until G21 is done: this pull request is merged afterwards, with the results. It also carries the pre-push fix and the test isolation, which no deploy uses. The steps run in the checkout `.claude/worktrees/staging-j`, which is at `C`.
 
 **What ships, in this order, each in two deploys (runbook R8):**
 
@@ -33,7 +34,7 @@ All three also get the smaller fonts (#71) and hashed file addresses (#75), and 
 
 | Step | Command | Effect | Expected; else |
 | --- | --- | --- | --- |
-| G0 | `git rev-parse HEAD origin/main`; `git status --porcelain`; `gh run list --commit <C> --workflow ci`; `node scripts/check-served.mjs <oja\|tundolari> staging`; `npm ci`; `npx wrangler --version`; `npm audit`; `npm run design -- --check` | read; installs packages here | HEAD = origin/main = `C`, clean, CI success; **staging's Oja and storefront serve exactly the files of `C`** (compared with `dist/` of the staging run; the arbiter there is still at `8fae1a1`: #78 changes no file of it); wrangler 4.172.1; 0 advisories. **Your real-model run on staging passed after J17, and your Orca pass is done, or you waive them.** Else stop |
+| G0 | `git rev-parse HEAD origin/main`; `git status --porcelain`; `gh run list --commit <C> --workflow ci`; `node scripts/check-served.mjs <oja\|tundolari> staging`; `npm ci`; `npx wrangler --version`; `npm audit`; `npm run design -- --check` | read; installs packages here | HEAD = origin/main = `C`, clean, CI success; **staging's Oja and storefront serve exactly the files of `C`** (compared with `dist/` of the staging run; the arbiter there is still at `8fae1a1`: #78 changes no file of it); wrangler 4.172.1; 0 advisories. **Your Orca pass is done, or you waive it** (your real-model run passed, 29 Dec). Else stop |
 | G1 | `curl -sS $A/health`; save `$A/` (as a program and as a browser), `$A/.well-known/jwks.json`, `$A/v1/catalog`, `$O/`, `$O/vendor`, `$S/`; full verify; checkpoint | read | Worker `af3841d8-5bea-4c60-a3e9-3661e69ae789`, git `eb4fec7…`, 4.0.0, 0005/0005, kid `b737437804620e87`; JSON at the root for both; 10 items; `ok`, `done`. Record the event count `n` (38 on 25 Dec) |
 | G2 | `npx wrangler deployments list --env production` in `arbiter/` and in `sites/oja/`; `npx wrangler pages deployment list --project-name tundolari-foodstuff` | read | arbiter as in G1; Oja `4e7f81ca-cd9b-4cdf-a7bf-f27977f2e0f3`; one storefront deployment, from `f4049b1`. These are the undo targets. Anything else: stop |
 | G3 | `npm run deploy:<arbiter\|oja\|tundolari> -- production --files --dry-run` | read: builds, uploads nothing | arbiter: "no page, as now", `/ui/v/5436a201222f58ce/`, the bindings as before plus `ASSETS`; Oja: 45 live files, `/v/c6129ef24c76e613/`; storefront: 40 live files, `/v/aa8354ef1d8113d6/` (both sites' names from offline builds of `C`, 28 Dec). No staging address or key in any build |
@@ -78,4 +79,4 @@ All three also get the smaller fonts (#71) and hashed file addresses (#75), and 
 
 - A deal made on production's new Oja (see above).
 - The spec §6 interoperability cases on production: they ran on staging, on the same files (H18, and J15 with #78).
-- A real model: your own run on staging is the evidence.
+- A real model on production: your own run on staging, 29 Dec, is the evidence.
