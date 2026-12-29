@@ -325,23 +325,30 @@ def receipt_gets_the_focus(v):
 
 def receipt_leaves_a_busy_visitor_alone(v):
     """The arbiter takes its time, and the visitor has gone on to the form: the receipt comes, the focus stays."""
-    page, held = market(v), []
-    page.route(f"{ARBITER}/v1/offers/*/accept", lambda route: held.append(route) if route.request.method == "POST" else route.continue_())
-    ask(page, v, ITEM_FOR_FOCUS)
-    page.locator(".offers button").first.click()
-    page.locator("#confirm").get_by_role("button", name="Accept and settle").click()
-    page.focus("#h-qty")
-    for _ in range(40):
-        if held:
-            break
-        page.wait_for_timeout(50)
-    assert len(held) == 1, f"{len(held)} purchases asked for"
-    held[0].continue_()
-    expect(page.locator(".receipt .badge")).to_contain_text("Signature verified")
-    page.wait_for_timeout(300)
-    at = page.evaluate(FOCUS)
-    assert at["id"] == "h-qty", f"the visitor was in the form, and the focus went to {at['tag']} {at['name']}"
-    v.done(page, "a visitor who went on")
+    for at_once in (False, True):
+        page, held = market(v), []
+        page.route(f"{ARBITER}/v1/offers/*/accept", lambda route: held.append(route) if route.request.method == "POST" else route.continue_())
+        ask(page, v, ITEM_FOR_FOCUS)
+        page.locator(".offers button").first.click()
+        expect(page.locator("#confirm")).to_be_visible()
+        if at_once:  # in the field before the page even hears that the box has closed
+            page.evaluate("() => { document.querySelector('#confirm button[value=confirm]').click(); document.querySelector('#h-qty').focus(); }")
+        else:
+            page.locator("#confirm").get_by_role("button", name="Accept and settle").click()
+            page.wait_for_timeout(300)
+            page.focus("#h-qty")
+        for _ in range(40):
+            if held:
+                break
+            page.wait_for_timeout(50)
+        assert len(held) == 1, f"{len(held)} purchases asked for"
+        assert page.evaluate(FOCUS)["id"] == "h-qty", "the visitor couldn't go to the form"
+        held[0].continue_()
+        expect(page.locator(".receipt .badge")).to_contain_text("Signature verified")
+        page.wait_for_timeout(300)
+        at = page.evaluate(FOCUS)
+        assert at["id"] == "h-qty", f"the visitor was in the form{' at once' if at_once else ''}, and the focus went to {at['tag']} {at['name']}"
+        v.done(page, "a visitor who went on")
 
 
 def fonts_and_banner(v):
