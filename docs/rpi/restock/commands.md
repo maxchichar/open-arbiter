@@ -14,7 +14,7 @@ Tier: critical (it writes to production's market). Request: owner, 29 Dec 2026: 
 
 **Why not `seed.mjs --expect-unchanged`:** the seed never puts sold stock back, on purpose, and with that flag it complains only after it has written. The restock script makes the same comparison before it writes anything.
 
-**Tested here:** six tests, red first ([red](red.txt), [green](green.txt)), with random sealed limits as on production; the script broken in 13 ways, each noticed ([list](controls.txt)). Not yet run against a hosted arbiter: staging comes first.
+**Tested here:** six tests, red first ([red](red.txt), [green](green.txt)), with random sealed limits as on production; the script broken in 13 ways, each noticed ([list](controls.txt)). Also run against a real Worker on this machine: a dry run, then 10 written, then 0 ([output](local.txt)). Not yet run against a hosted arbiter: staging comes first.
 
 ## Steps
 
