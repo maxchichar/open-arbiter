@@ -8,7 +8,7 @@ One list for everything since the last production deploys. It replaces the arbit
 
 1. **Done, 28 Dec:** #78 is merged and its staging list J0 to J17 has passed ([results](../assistant-turn/staging-results.md)): staging's Oja and storefront run `C`.
 2. **Done, 29 Dec:** your own real-model run on staging finished a bid and a purchase with `models/gemini-3.5-flash-lite`, receipt verified ([record](../assistant-turn/staging-results.md)).
-3. **Still open:** your pass with Orca. You do it before the run.
+3. **Still open:** your pass with Orca. On 29 Dec you replaced it with an [automated check on staging](screen-reader-check/README.md): everything passed but one point, so the run was not started. You decide on that point.
 
 The redesign itself has passed on staging already ([results](../hashed-files/staging-results.md), `8fae1a1`). `main` stays at `C` until G21 is done: this pull request is merged afterwards, with the results. It also carries the pre-push fix and the test isolation, which no deploy uses. The steps run in the checkout `.claude/worktrees/staging-j`, which is at `C`.
 
