@@ -1,0 +1,15 @@
+caught: the floor is left out
+caught: the price is lowered on the way
+caught: a dry run writes
+caught: it writes when nothing is to do
+caught: a different listing doesn't stop it
+caught: an unknown listing doesn't stop it
+caught: a missing listing is skipped
+caught: each seller is written before the next is read
+caught: the arbiter's message is printed
+caught: a change after the write isn't noticed
+caught: the floor is printed
+caught: any stock is taken
+caught: plain http to a hosted arbiter
+13 of 13 caught
+exit: 0

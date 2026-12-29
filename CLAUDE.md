@@ -38,6 +38,7 @@ cd arbiter && npx wrangler d1 migrations apply open-arbiter --local
 cd arbiter && npx wrangler dev --local --port 8787 --ip 127.0.0.1
 node arbiter/scripts/seed.mjs http://127.0.0.1:8787 dev-admin-token http://127.0.0.1:8080
 node arbiter/scripts/e2e.mjs http://127.0.0.1:8787
+SEED_KEYS_OUT=<keys file> node arbiter/scripts/restock.mjs <arbiter url> --stock 200 [--dry-run]   # stock only; seed.mjs never puts sold stock back. Hosted: approved list only
 node arbiter/scripts/verify-receipt.mjs receipt.json [--env staging | --keys jwks.json]   # offline; after a change to arbiter/public/ui/verify.js also run:
 node arbiter/test/verify-mutants.mjs       # breaks the verifier and the command 46 ways; its tests must catch each one
 # Serve the site with the skill's server (needs a clone of agentic-web):
