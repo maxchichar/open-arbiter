@@ -20,6 +20,12 @@ async function setup(db = memoryD1()) {
 const count = async (db, sql, ...a) => (await db.prepare(sql).bind(...a).first()).n;
 const forks = (db) => count(db, "SELECT COUNT(*) AS n FROM (SELECT prev_hash FROM events GROUP BY prev_hash HAVING COUNT(*) > 1)");
 
+// KNOWN TIMING SENSITIVITY (28 Dec 2026). On a busy machine this can fail, rarely, on its first assertion alone, with
+// "The arbiter's audit log is busy": one of the 36 writers lost the race for the chain's head 12 times. Seen once that day
+// with two test groups side by side; then 0 of 50 alone and 0 of 50 under load (load average 13 on 12 cores). Run it again.
+// It isn't only the test: the arbiter gives the same 503 to a real caller when enough write at once (ADR 0003, "Scaling
+// limit"). Nothing is written then. Purchases at the same moment, measured locally: 15 all went through; of 20 some were
+// refused at 50 ms per database call, of 36 some at 5 ms. A failure on the forks or on verifyChain is never timing: investigate.
 test("concurrent writes of every kind keep one linear chain", replayable(async () => {
   const { arb, db, vendor } = await setup();
   const jobs = [];

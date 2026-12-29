@@ -1,6 +1,7 @@
 // P1.1 AC-1.3: no secret value is in the repository. The scanner is scripts/secret-scan.mjs; the
 // pre-commit hook (.githooks/pre-commit) runs it on the staged content, and this test runs it on
 // every tracked file, so CI (P1.3) runs it on every push too.
+import "./isolate-git.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";

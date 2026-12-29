@@ -1,5 +1,6 @@
 // P1.4q: timing public GETs of /v1/catalog from a GitHub Actions runner (scripts/time-catalog.mjs and
 // .github/workflows/catalog-timing.yml). Public reads only: no credential, no cookie, no upload.
+import "./isolate-git.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";

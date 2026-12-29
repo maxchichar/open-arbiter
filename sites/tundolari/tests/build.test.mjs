@@ -5,6 +5,7 @@
 // the local one everywhere (config, network, manifest, CSP, page link) and checks the result.
 // Oja's bridge_callers for that environment must be exactly the storefront's address (S1-5): the
 // production-branch pages.dev address only, never a per-deploy or branch-alias address.
+import "../../../arbiter/test/isolate-git.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, readdirSync, statSync, existsSync } from "node:fs";

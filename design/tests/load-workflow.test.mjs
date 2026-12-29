@@ -1,4 +1,5 @@
 // The load check of a deployed site, on a GitHub runner, so that its times don't depend on anyone's own connection.
+import "../../arbiter/test/isolate-git.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";

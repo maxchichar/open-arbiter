@@ -2,6 +2,8 @@
 
 **Tier:** critical · **Date:** 2026-11-24 · **Branch:** `phase-1` (from `main` at `f92f0aa`, tag `v0.0`) · **State:** research only. No code was changed. Phase 1 planning waits for the owner.
 
+> Correction 29 Dec 2026: the published v0.0 tag points to 1a07f58 (local tag realigned to GitHub); f92f0aa is a later commit on main.
+
 **Upstream:** `cognizant-ai-labs/agentic-web`, pinned at `c178171`. Upstream `main` is now `d67755e762545de983e38a395ec45d89b77c9311` (2026-11-23 16:52 −0800), a fast-forward from `c178171`, 18 commits.
 
 ## 0. Problem, scope, method

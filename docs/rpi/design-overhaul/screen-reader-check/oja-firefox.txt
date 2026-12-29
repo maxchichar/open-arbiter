@@ -1,0 +1,26 @@
+  ok   firefox: keyboard, Oja's market: Tab reaches every control, each with a visible focus | 42 controls
+  ok   firefox: names, Oja's market: each of 35 buttons and links has one
+  ok   firefox: keyboard, Oja's market, the chat's settings open: Tab reaches every control, each with a visible focus | 54 controls
+  ok   firefox: names, Oja's market, the chat's settings open: each of 42 buttons and links has one
+  ok   firefox: keyboard, Oja's seller page: Tab reaches every control, each with a visible focus | 5 controls
+  ok   firefox: names, Oja's seller page: each of 4 buttons and links has one
+  ok   firefox: exactly one announcement when the offers appear | ['-0.4 s #news: 2 offers for 1 × beans-oloyin-50kg. Best: ₦107,200 from Zuvaleko Grains.']
+  ok   firefox: it names the number of offers and the best price | 2 offers, best ₦107,200 from Zuvaleko Grains
+  ok   firefox: nothing is repeated or said for 65 s; no live region changes at all | []
+  ok   firefox: every change was one that is heard (nothing changed silently)
+  ok   firefox: names, Oja with offers: each of 37 buttons and links has one
+  ok   firefox: keyboard, Oja with offers: Tab reaches every control, each with a visible focus | 44 controls
+  ok   firefox: the box has an accessible name | Accept this offer?
+  ok   firefox: the focus moves into the box | {'tag': 'BUTTON', 'text': 'Accept and settle', 'id': '', 'dialog': 'confirm'}
+  ok   firefox: the focus in the box is visible | {'name': 'Accept and settle', 'outline': 3, 'seen': True}
+  ok   firefox: names, the box open: each of 39 buttons and links has one
+  ok   firefox: Tab stays inside the box | ['Accept and settle', "Don't accept", "Don't accept", 'Demo: no real payment\n    Skip to the co']
+  ok   firefox: the box changes no live region
+  ok   firefox: the receipt is announced once, also after 65 s | ['+2.8 s #news: Deal: 1 × Oloyin beans, 50 kg bag from Zuvaleko Grains for ₦107,200. The receipt is below.']
+  FAIL firefox: the receipt can be reached with Tab | 0 of 42 Tab stops are in the receipt; after confirming, the focus is on BODY 'Demo: no real payment\n    Skip to the co'
+  ok   firefox: the receipt can be brought into view with the keyboard (Page Down)
+  ok   firefox: names, Oja with a receipt: each of 35 buttons and links has one
+  ok   firefox: keyboard, Oja with a receipt: Tab reaches every control, each with a visible focus | 42 controls
+  ok   firefox: no page error, no policy violation
+A11Y firefox 159.0: 23 of 24 passed
+exit: 1
