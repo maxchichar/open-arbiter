@@ -1,0 +1,15 @@
+✔ every listing's stock is the number asked for, and nothing else changed (96.083504ms)
+✔ a second run writes nothing; one after a sale writes only that listing (42.874662ms)
+✔ --dry-run reads and says what it would do, and writes nothing (25.64706ms)
+✔ no floor and no key is ever printed, also when something fails (46.421339ms)
+✔ nothing is written when the market isn't the one it expects, for any seller (22.663953ms)
+✔ the command line: an address and a whole number, nothing guessed (0.976773ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 343.75795
+exit: 0
