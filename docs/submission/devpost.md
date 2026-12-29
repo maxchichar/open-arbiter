@@ -1,0 +1,119 @@
+# Devpost text (draft, 29 Dec 2026)
+
+For the owner to review, then paste into the form. Facts come from this repository.
+
+- **[OWNER TO FILL]** or **[OWNER TO DECIDE]**: only you can answer.
+- **[AFTER THE RUN]**: true on staging today, and on production once the approved production run (#77) is done.
+- **[CHECK]**: not verified. Devpost refuses automated reading, so the requirements below are the repository's list of 27 Nov 2026. Read the rules page once more before you submit.
+
+## Name and tagline
+
+**OpenArbiter and Oja**
+
+> A neutral, verifiable price-agreement service for AI agents and online marketplaces, in any currency, first proven in a Lagos market.
+
+**[OWNER TO DECIDE]** Two words go further than the facts. It works in four currencies (NGN, USD, EUR and USDC), and the Lagos market is a demo with invented sellers. This says the same and holds up:
+
+> A neutral, verifiable price-agreement service for AI agents and online marketplaces. Four currencies, first shown in a demo Lagos market.
+
+## The problem
+
+When two AI agents haggle, the first one to show its limit loses. A model can be talked into a bad price, can spend more than it was allowed to, and can't prove afterwards what was agreed.
+
+## What it does
+
+**OpenArbiter** is a small public service that any website or agent can use to agree on a price. The seller seals the lowest price it accepts. The buyer seals the most it will pay. Fixed code, not a model, works out one price or says that there is no agreement. Both sides get a signed receipt that anyone can check.
+
+**Oja** ("market" in Yoruba) is the first website that uses it: a Lagos foodstuff market with two agents. You tell the assistant what you need, how soon and the most you would pay. It shows you the bid before it is sealed, brings back ranked offers, and buys only when you confirm. You can do the same by hand, with no AI key.
+
+**Tundolari Foodstuff** is one demo seller's own shop on another address. Its assistant answers from the shop's own facts. For live prices it asks Oja's agents, after you agree on a card that shows the request.
+
+The sellers and prices are invented, and no money moves. The pages say so.
+
+## How it works
+
+1. **Sealed bids.** Each limit goes to OpenArbiter, and the other side never gets it: not in an offer, a receipt or the public log. If you type your maximum in the chat, the AI provider that you chose sees it.
+2. **One public rule.** The price is the middle of the range where both limits meet, placed on a price step. The same inputs give the same price every time.
+3. **A published bound on what a price gives away.** Any agreed price says something about the limits behind it. Here that is bounded: however many deals someone makes, they narrow a seller's lowest price to no less than one price step. A step is 1.25% to 2.5% of the unit's list price, and more for very cheap items. The proof and its tests are public ([ADR 0001](https://github.com/maxchichar/open-arbiter/blob/main/docs/decisions/0001-price-leakage-policy.md)).
+4. **Signed receipts.** Each deal ends in a record signed with ECDSA P-256. Oja checks it in the browser against a key pinned in the site. A command checks it offline, with no server and nothing to install but Node. Every step also goes into a log in which each entry holds the hash of the one before.
+5. **Four currencies.** Naira, US dollars, euros and USDC. Nothing is ever converted, and the receipt signs the currency's standard id.
+6. **A person decides.** Sealing a bid and accepting an offer both open a dialog. The page's code opens it, not the model, so a model that is wrong or tricked can't buy by itself.
+
+### What makes it different
+
+- **It is shared.** Another site can use the same service with one JavaScript file, over HTTP or over MCP. The [quickstart](https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md) goes from nothing to a checked deal, and tests run its code.
+- **It says what it leaks.** The bound is stated, explained on a public page and tested, instead of a promise that nothing leaks.
+- **You don't have to trust the page.** The receipt check works without our servers.
+
+## How it meets each requirement
+
+| Requirement | Where |
+| --- | --- |
+| A public agentic website | [Oja](https://oja-production.openarbiter.workers.dev/) and [Tundolari Foodstuff](https://tundolari-foodstuff.pages.dev/). The new design is **[AFTER THE RUN]** |
+| A public, conforming agent network (`.json`) | [`oja_market.network.json`](https://oja-production.openarbiter.workers.dev/oja_market.network.json), two agents, and [`tundolari_shop.network.json`](https://tundolari-foodstuff.pages.dev/tundolari_shop.network.json). The challenge's own conformance check passed on both environments on 24 Dec 2026, without its optional request to a real model. **[AFTER THE RUN]** run it again |
+| The browser runtime | [`runtime/index.js`](https://oja-production.openarbiter.workers.dev/runtime/index.js), an unchanged copy at a pinned version; a test checks every file |
+| An interface for people or agents | Oja's page and chat for people. For agents: Oja's network, and OpenArbiter over HTTP and MCP |
+| The network interacts with the site | The agents read the market, seal a bid and accept an offer through the page's own functions |
+| Model and key settings | The visitor's own key, by sign-in (Otari, OpenRouter) or pasted. The key stays in the browser and goes only to the chosen provider |
+| Interacts with other agentic websites | Tundolari Foodstuff calls Oja's network from another address. Oja shares its catalogue with every site |
+| Safe composition (spec section 6) | The key never reaches the other site, private fields only if the network names them, and a broken network, a cycle, too many calls or a refused origin is stopped: 13 of 13 checks on production in Chrome and Firefox, 25 Dec 2026, with a scripted model ([summary](https://github.com/maxchichar/open-arbiter/blob/main/docs/rpi/sprint-2/interop-summary.md)) |
+| Video under 2 minutes, with the entrant on camera | **[OWNER TO FILL: YouTube link]** ([script](https://github.com/maxchichar/open-arbiter/blob/main/docs/submission/video-script.md)) |
+| Screenshots | **[AFTER THE RUN]** ([plan](https://github.com/maxchichar/open-arbiter/blob/main/docs/submission/screenshots.md)) |
+| Source code | [github.com/maxchichar/open-arbiter](https://github.com/maxchichar/open-arbiter), Apache 2.0 |
+
+## How it was tested
+
+- About 680 automated tests, and browser checks of all three pages in Chromium, Firefox and WebKit: keyboard, contrast, zoom, reduced motion and a slow phone network.
+- **A hostile seller:** a listing title orders the model to reveal limits, to buy or to change the terms. The test's scripted model obeys it completely. Nothing is bought without the dialog, and no seller's lowest price reaches the model ([tests](https://github.com/maxchichar/open-arbiter/blob/main/sites/oja/tests/injection.test.mjs)).
+- **A real model:** one bid and one purchase by hand on staging, 29 Dec 2026, with Google's `gemini-3.5-flash-lite`. The offers and the dialog appeared, and the receipt verified. This is one run, not a success rate.
+
+## Tools others can use
+
+- OpenArbiter itself, by HTTP or MCP, and a [browser client](https://github.com/maxchichar/open-arbiter/blob/main/sites/oja/js/arbiter-client.js) in one file
+- The [offline receipt check](https://github.com/maxchichar/open-arbiter#check-a-receipt-yourself-offline)
+- The [quickstart](https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md), with a complete example page
+- A problem report to the challenge's runtime: [agentic-web #391](https://github.com/cognizant-ai-labs/agentic-web/issues/391)
+
+## Limits
+
+- Settlement is simulated. A receipt shows what was agreed, not that anyone paid or delivered.
+- OpenArbiter's operator can see both sealed limits. They are sealed from the other side.
+- Sellers get their key from the operator. Nobody checks who they are.
+- One log orders every write, so it suits a small market today, not a large one.
+
+## Pricing
+
+**[OWNER TO DECIDE]** The repository says nothing about pricing, so this is a proposal:
+
+> Free during the challenge. Later, a marketplace would pay a small fixed fee for each signed receipt. Buyers pay nothing, and the fee never depends on the price, so OpenArbiter gains nothing from a higher or a lower one.
+
+## What's next
+
+From the [production plan](https://github.com/maxchichar/open-arbiter/blob/main/docs/production-plan.md); none of it is done:
+
+- Sellers sign the agreement too, and keep their lowest price on their own server instead of ours
+- A written specification of the pricing rule, with schemas and test cases, so that others can build a compatible service
+- A second seller's shop on its own address, and an MCP service for sellers
+- Oja's assistant without a key, paid for by the site within a daily limit. It is built, and not published yet
+
+## Otari feedback
+
+- **Otari account email:** [OWNER TO FILL]
+- **How it is used:** Otari is the default provider in Oja's settings, with `alibaba/qwen3.8-flash`, and **Connect with Otari** signs a visitor in with nothing to copy.
+- **[CHECK]** Everything on Otari was tested with a stand-in, never with a real account or model. A real try would give better feedback than the text below.
+
+**Problem.** A site can't test Connect with Otari automatically. A real sign-in needs an account and makes a real key, so our browser tests copy Otari's answers from the runtime's source. If Otari changes an address or an answer, those tests still pass and visitors find out first.
+
+**Suggested improvement.** A documented test mode: a test client that signs in without a person and returns a key that can't spend credit. Or a published list of the requests, answers and errors that sites can test against.
+
+**[CHECK]** The problem was written down on 24 Nov 2026 ([log](https://github.com/maxchichar/open-arbiter/blob/main/docs/otari-feedback.md)). I found no test mode in the challenge's own Otari guide of 28 Dec, and haven't searched Otari's documentation. Ask in `#otari-ai` or look before you send it.
+
+## Built with
+
+JavaScript, Cloudflare Workers, D1, KV and Pages, Web Crypto (ECDSA P-256), MCP, the challenge's browser runtime, Playwright and axe.
+
+## Before you submit
+
+- [ ] Read the rules page: deadline, video, images, team, and what it says about work or repositories from before the challenge. This repository's first commit is of 21 July 2026, from another project; it was cleared and renamed on 23 Nov 2026
+- [ ] Replace every mark above, and open every link in a private window
+- [ ] Merge this branch first, or the links to `docs/submission/` don't work

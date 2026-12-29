@@ -453,9 +453,9 @@ Every Devpost requirement mapped to the task that satisfies it. Checked 27 Nov.
 | Optional LLM and key settings | Runtime panel, Connect with Otari | Done |
 | Network interacts with the site | Site actions | Done |
 | Interacts with or is called by other agentic sites | Bridge (done); P4.5, P5.2 | One supplier site calling Oja by ~20 Dec |
-| Text description | P8.8 | Later |
-| Video under 2 min, you on camera, public on YouTube, no third-party trademarks or music | P8.7 | Later; keep demo brands fictional |
-| Screenshots | P8.6 | Later |
+| Text description | P8.8 | [Draft](submission/devpost.md), 29 Dec |
+| Video under 2 min, you on camera, public on YouTube, no third-party trademarks or music | P8.7 | [Script](submission/video-script.md), 29 Dec; keep demo brands fictional |
+| Screenshots | P8.6 | [Plan](submission/screenshots.md), 29 Dec; none captured |
 | Otari account email and one problem with a suggested improvement | `docs/otari-feedback.md`, kept from 27 Nov | Started |
 | Extra tools shared (Potential Impact) | Arbiter, client SDK, P3.6 verifier, P3.10 vectors, P4.2 adapter template, P8.5 upstream issues | Planned |
 

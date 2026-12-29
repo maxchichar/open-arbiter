@@ -6,6 +6,42 @@
 
 It implements the pattern in Cognizant AI Lab's [How AI Agents Can Negotiate and Transact on the Open Agentic Web](https://www.cognizant.com/us/en/ai-lab/blog/ai-agent-negotiation-open-agentic-web): agents discover and coordinate, deterministic code decides.
 
+## Try it in two minutes
+
+| Page | What it is |
+| --- | --- |
+| [Oja](https://oja-production.openarbiter.workers.dev/) | The market: two agents, or by hand |
+| [Tundolari Foodstuff](https://tundolari-foodstuff.pages.dev/) | A seller's own shop, whose assistant asks Oja's agents |
+| [OpenArbiter](https://open-arbiter-production.openarbiter.workers.dev/) | The service that sets the price and signs the receipt |
+
+The sellers and prices are invented, and no money moves.
+
+**1. Make a deal without a key.** On Oja, under **Haggle by hand**, choose "Ofada rice (rice-50kg)": **1** bag, within **48** hours, at most **85,000** naira. Press **Seal and negotiate**. You get two offers, between ₦78,400 and ₦84,800. Press **Accept**, then **Accept and settle**. The receipt says "Signature verified".
+
+**2. Let the agents do it.** Under **AI model settings**, paste a key from [Google AI Studio](https://aistudio.google.com/apikey). The page fills in a fast model, `gemini-3.5-flash-lite`. Then type:
+
+> I need 2 bags of rice within 48 hours and won't pay more than 170,000 naira in total.
+
+- After perhaps 20 to 30 seconds a dialog asks "Send this sealed bid to the arbiter?" Press **Seal and negotiate**.
+- Two offers come back, between ₦156,800 and ₦169,600. Type "Accept the cheapest offer."
+- The next dialog asks "Accept this offer?" Press **Accept and settle** for the signed receipt.
+
+Your key stays in your browser and goes only to the provider you chose, which also sees what you type. A message has 90 seconds, so a slow model may not finish. If a message fails, the page says whether your bid or purchase went through.
+
+**3. Let another site ask.** On Tundolari Foodstuff, with your key there too, type "What does rice cost on Oja today?" A card shows what will be sent. Oja's agents answer only if you allow it.
+
+**4. Check a receipt without us.** You need git and Node 22 or later, and nothing to install. Use your own receipt's number, or this one:
+
+```shell
+git clone https://github.com/maxchichar/open-arbiter && cd open-arbiter
+curl -s https://open-arbiter-production.openarbiter.workers.dev/v1/receipts/rct_VJXtQOeDgBoOXDVB > receipt.json
+node arbiter/scripts/verify-receipt.mjs receipt.json
+```
+
+The last command uses no network. It prints `VALID`, the seller, the item and the total. Change one digit in `receipt.json` and it prints `NOT VALID`.
+
+**If something is refused:** the same item, quantity and time can be negotiated only once from one address, so change the quantity or the hours, not only the maximum. A seller that has sold out makes no offer.
+
 ## Why
 
 Letting two LLMs haggle leaks private limits, accepts bad prices and exceeds authority. Here:
