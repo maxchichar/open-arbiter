@@ -47,6 +47,12 @@ const nameActions = (dir) => {
   writeFileSync(join(dir, "page-actions.js"), PAGE_ACTIONS);
 };
 
+/**
+ * What a first step (--files) leaves out because the live site doesn't have it yet: it comes with the page. Written beside
+ * the build, never in it, for check-headers.mjs; a second step or a new build removes it.
+ */
+export const firstStepRecord = (dir) => `${dir.replace(/\/+$/, "")}.first-step.json`;
+
 const FOLDER = /^\/(?:ui\/)?v\/[0-9a-f]{16}\//;
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 export const walk = (dir) => (statSync(dir).isDirectory() ? readdirSync(dir).sort().flatMap((n) => walk(join(dir, n))) : [dir]);
@@ -66,6 +72,7 @@ export function loads(address, text) {
 
 /** Moves a built site's files into /v/<hash>/ and points its pages there. Returns the folder's address. */
 export function hashFiles(dir, name) {
+  rmSync(firstStepRecord(dir), { force: true });
   const { under, own, plain, fixed, pages } = SITES[name], root = join(dir, under);
   const files = own.flatMap((entry) => walk(join(root, entry))).map((p) => [relative(root, p).split("\\").join("/"), readFileSync(p)]);
   const folder = `/${under}v/${nameOf(files)}/`, moved = new Set(files.map(([path]) => `/${under}${path}`));
@@ -159,15 +166,19 @@ export async function prepare(dir, name, folder, step, read, { times = 10, gap =
   for (const kept of new Set([...files.keys()].map((path) => path.match(FOLDER)?.[0]).filter(Boolean))) ruleForWorker(dir, kept);
   if (step === "files") {
     if (policy && pages.some((p) => p.policy !== policy)) fail("the Worker's policy changed, so the live page would get the new one");
-    const left = walk(dir).map((p) => `/${relative(dir, p).split("\\").join("/")}`).filter((path) => !path.startsWith(folder) && !files.has(path) && !HIDDEN.has(path));
+    const leftOut = [], left = walk(dir).map((p) => `/${relative(dir, p).split("\\").join("/")}`).filter((path) => !path.startsWith(folder) && !files.has(path) && !HIDDEN.has(path));
     await Promise.all(Array.from({ length: 6 }, async () => {
       for (let path; (path = left.shift());) {
         const page = SITES[name].pages.find((p) => `/${p.file}` === path), got = page && !pages.some((p) => p.file === page.file) ? { status: 404 } : await read(page?.at ?? path);
         if (![200, 404].includes(got.status)) fail(`${path} answered ${got.status}`);
         if (got.body && got.status === (page?.status ?? 200)) writeFileSync(join(dir, path), got.body);
-        else rmSync(join(dir, path));
+        else {
+          rmSync(join(dir, path));
+          leftOut.push(path);
+        }
       }
     }));
+    writeFileSync(firstStepRecord(dir), `${JSON.stringify({ folder, left_out: leftOut.sort() }, null, 2)}\n`);
     // One change to what is live: its manifest already names page-actions.js, so that the next step finds it in both versions.
     if (SITES[name].actions && existsSync(join(dir, "agent-manifest.json"))) nameActions(dir);
     for (const rule of policies(dir)) {
@@ -175,7 +186,7 @@ export async function prepare(dir, name, folder, step, read, { times = 10, gap =
       const got = await read(rule.replace("*", "action-bridge.html"));
       if (got.status === 200) setPolicy(dir, rule, got.policy);
     }
-    return { said: `${pages.length ? `the live ${pages.map((p) => p.file).join(" and ")}, unchanged` : "no page, as now"}; its ${files.size} files; the new files in ${folder}` };
+    return { said: `${pages.length ? `the live ${pages.map((p) => p.file).join(" and ")}, unchanged` : "no page, as now"}; its ${files.size} files; the new files in ${folder}${leftOut.length ? `; left out until the page comes: ${leftOut.join(", ")}` : ""}` };
   }
   const sheet = walk(join(dir, folder)).map((p) => `/${relative(dir, p).split("\\").join("/")}`).find((p) => p.endsWith(".css")), want = readFileSync(join(dir, sheet));
   for (let k = 0; k < times; k++) {
