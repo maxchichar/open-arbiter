@@ -1,0 +1,1538 @@
+{
+  ts: '2026-12-29T00:53:53.637Z',
+  level: 'info',
+  request_id: 'c866a169e28770f5d413d2d972a3baec',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 12
+}
+{
+  ts: '2026-12-29T00:53:53.643Z',
+  level: 'info',
+  request_id: '79dfb6bab43260934c90462db353354d',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 4
+}
+{
+  ts: '2026-12-29T00:53:53.646Z',
+  level: 'info',
+  request_id: 'afc64c06cffb526d9b3c151efe00fcdb',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-29T00:53:53.652Z',
+  level: 'info',
+  request_id: '6b06baa7d313eab3366af555b149c563',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-29T00:53:53.657Z',
+  level: 'info',
+  request_id: '1b8be923aab441f98ccba5e92c3242d9',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 4
+}
+{
+  ts: '2026-12-29T00:53:53.662Z',
+  level: 'info',
+  request_id: 'f8984e2b331152c15654ec6aec0b5d1a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/mandates/:id',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+✖ a purchase answered busy once goes through by itself: one deal, one receipt, the stock taken once (110.779069ms)
+{
+  ts: '2026-12-29T00:53:53.674Z',
+  level: 'info',
+  request_id: '5dc47e0414c8d7f72ddd5295a6e653d8',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-29T00:53:53.676Z',
+  level: 'info',
+  request_id: '955d3801993501fe22a9fe1f634646ce',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-29T00:53:53.678Z',
+  level: 'info',
+  request_id: 'ac5334afdbaa2c69c576ddc19c66c793',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-29T00:53:53.681Z',
+  level: 'info',
+  request_id: 'e037177c3bede9088df47fbbe582ae22',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-29T00:53:53.684Z',
+  level: 'info',
+  request_id: '27f1116c35f0fdbd466c77b275ea3b96',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-29T00:53:53.686Z',
+  level: 'info',
+  request_id: '3397bd0fff224ef7844473570ba744c0',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/mandates/:id',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✖ a purchase answered busy twice: the arbiter's message as before, nothing bought, and the visitor can try again (23.203371ms)
+{
+  ts: '2026-12-29T00:53:53.700Z',
+  level: 'info',
+  request_id: '867431841043e5f1aed236669fc7bde1',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-29T00:53:53.702Z',
+  level: 'info',
+  request_id: 'd1b8c9b0fcc01594149e635124fa2539',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-29T00:53:53.703Z',
+  level: 'info',
+  request_id: '109d280921035f203da364e3a09669fb',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-29T00:53:53.707Z',
+  level: 'info',
+  request_id: '68eb6fb5719b7759fb21636c48476857',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-29T00:53:53.710Z',
+  level: 'info',
+  request_id: '3ff92f8aa30be2f9ac1ee229937faf55',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-29T00:53:53.713Z',
+  level: 'info',
+  request_id: '5e4965ca0a57c450617a5b881f4f211a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/mandates/:id',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✖ a purchase answered busy, then the second answer is lost: unknown, not sent a third time (24.617305ms)
+{
+  ts: '2026-12-29T00:53:53.733Z',
+  level: 'info',
+  request_id: '1638da707ca3f6819514f8327a546b1a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 13
+}
+{
+  ts: '2026-12-29T00:53:53.736Z',
+  level: 'info',
+  request_id: '8e98ab4b38a46e41cd134e07b8aa7947',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 4
+}
+{
+  ts: '2026-12-29T00:53:53.738Z',
+  level: 'info',
+  request_id: 'dc0cfa807e295b5afb4be810f3002750',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✖ a bid whose create is answered busy once goes through by itself: one negotiation, the same request (25.626955ms)
+{
+  ts: '2026-12-29T00:53:53.749Z',
+  level: 'info',
+  request_id: 'cdbccbf99ee59842245c90172306bce4',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-29T00:53:53.751Z',
+  level: 'info',
+  request_id: '7fd775fb40a0465cade967425a6adbd4',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-29T00:53:53.753Z',
+  level: 'info',
+  request_id: '6a3d4f50ba6c1532fbad1c363d5779ad',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✖ a bid whose create is answered busy twice: the arbiter's message, and the same bid again works (15.10155ms)
+{
+  ts: '2026-12-29T00:53:53.765Z',
+  level: 'info',
+  request_id: 'adcec8602ca5cf2fe3b9658e226d7835',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-29T00:53:53.767Z',
+  level: 'info',
+  request_id: '91bc35592640df8e14b9bd2164484304',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-29T00:53:53.768Z',
+  level: 'info',
+  request_id: '8a3d00cd68900dcc53625b1d50bfad26',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-29T00:53:53.773Z',
+  level: 'info',
+  request_id: 'e6744343b58b27c62b3db6db1c188959',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+✖ a bid whose resolve is answered busy once goes through by itself: one negotiation, the same request (19.13638ms)
+{
+  ts: '2026-12-29T00:53:53.786Z',
+  level: 'info',
+  request_id: '72f724e863d76480fd863d1c27465302',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 5
+}
+{
+  ts: '2026-12-29T00:53:53.787Z',
+  level: 'info',
+  request_id: '81df3ff0b894e697a4abb73166ce699c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-29T00:53:53.788Z',
+  level: 'info',
+  request_id: '817f77fd8b7cbe386d86913d3ad732b2',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-29T00:53:53.793Z',
+  level: 'info',
+  request_id: '6d9faf705bf16670a0fba6326ee39911',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 4
+}
+✖ a bid whose resolve is answered busy twice: the arbiter's message, and the same bid again works (19.298226ms)
+{
+  ts: '2026-12-29T00:53:53.804Z',
+  level: 'info',
+  request_id: 'ee925b398b5f6b098ddc1c43e08bb47c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-29T00:53:53.807Z',
+  level: 'info',
+  request_id: '166cf0b1fcca6d6a741f1f7349d60a8e',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-29T00:53:53.810Z',
+  level: 'info',
+  request_id: 'dd15bcc33b1be65323bcfebe67579452',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-29T00:53:53.813Z',
+  level: 'info',
+  request_id: '4f0a3237a3111ff8a2bee2b0ffd0435c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-29T00:53:53.817Z',
+  level: 'info',
+  request_id: '486be69c6a853e967f6a0de96013d1db',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 409,
+  code: 'identical_terms',
+  duration_ms: 2
+}
+✖ a bid whose first answer is lost and whose second is busy keeps its secret: asking again finds the same negotiation (23.777257ms)
+{
+  ts: '2026-12-29T00:53:53.826Z',
+  level: 'info',
+  request_id: 'e5e530cf3c895734d039a9c2c4add207',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-29T00:53:53.829Z',
+  level: 'info',
+  request_id: 'd18ff781a3f82a9e676a60506b79e235',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-29T00:53:53.831Z',
+  level: 'info',
+  request_id: '6ebd050f3c15b8f243f170aa0514ed0a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-29T00:53:53.836Z',
+  level: 'info',
+  request_id: '8b93b560aa112b8ef1f93de0dc6c9e41',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-29T00:53:53.838Z',
+  level: 'info',
+  request_id: '60248070c766bb5a4257482fe9da09bc',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-29T00:53:53.840Z',
+  level: 'info',
+  request_id: 'd987adc9b2651335284052627078e571',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/mandates/:id',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ no other answer to a purchase is repeated: out of stock (23.50417ms)
+{
+  ts: '2026-12-29T00:53:53.852Z',
+  level: 'info',
+  request_id: '4778d4e96df10d36f8b745f69fe11f19',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-29T00:53:53.853Z',
+  level: 'info',
+  request_id: '6796af5d9ddc9465a8ae88bd108d098e',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-29T00:53:53.855Z',
+  level: 'info',
+  request_id: '2d4c3bfde442697aeb8169a4f129cdc1',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-29T00:53:53.858Z',
+  level: 'info',
+  request_id: 'e61a2078294b61eec28258d93d4382f5',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-29T00:53:53.860Z',
+  level: 'info',
+  request_id: '48644eefa97407f577b23b6751e1f2e9',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-29T00:53:53.862Z',
+  level: 'info',
+  request_id: '9d36bc07b9abc1065ff1e868adf35fef',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/mandates/:id',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ no other answer to a purchase is repeated: address limit (20.950501ms)
+{
+  ts: '2026-12-29T00:53:53.871Z',
+  level: 'info',
+  request_id: 'c9e840646befeba99a65b416a19bbdfd',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-29T00:53:53.873Z',
+  level: 'info',
+  request_id: '4f504147ad1522b02107857290a649ac',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-29T00:53:53.874Z',
+  level: 'info',
+  request_id: 'd78976cecc2144e5c5a345ed02e4814d',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-29T00:53:53.878Z',
+  level: 'info',
+  request_id: 'b7079de9388b7fdb7a341c79cd8e10c3',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-29T00:53:53.881Z',
+  level: 'info',
+  request_id: '41d2981b8eb59d44185a753a0fe062d8',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 3
+}
+✔ no other answer to a purchase is repeated: a platform 503 page (19.8769ms)
+{
+  ts: '2026-12-29T00:53:53.891Z',
+  level: 'info',
+  request_id: '9109f76e079fa6f765fc39448a871224',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-29T00:53:53.898Z',
+  level: 'info',
+  request_id: '986db70b4665a56613d70d1e2ebfe7b4',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 6
+}
+{
+  ts: '2026-12-29T00:53:53.899Z',
+  level: 'info',
+  request_id: '6558f347fd3185db457229df1e4de9dc',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-29T00:53:53.902Z',
+  level: 'info',
+  request_id: '49e3856b010cb973ce6476b00ea0b87c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-29T00:53:53.905Z',
+  level: 'info',
+  request_id: '740cfd761ab2aecedafe6d9e5fa03515',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+✔ no other answer to a purchase is repeated: a 503 that only says busy in its text (23.401095ms)
+{
+  ts: '2026-12-29T00:53:53.917Z',
+  level: 'info',
+  request_id: '2d8eb6f242f7faeaf825a665b6d1e9d1',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-29T00:53:53.920Z',
+  level: 'info',
+  request_id: '570036e2f377329e4cc1989b9bfb7565',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2026-12-29T00:53:53.922Z',
+  level: 'info',
+  request_id: '7057731ef75bc6212f407022a669f321',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-29T00:53:53.925Z',
+  level: 'info',
+  request_id: '6486579313f1c0f53a9d47f6ab151933',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-29T00:53:53.931Z',
+  level: 'info',
+  request_id: '8133c3f05c137150d8e22bb0fd4dba0c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 5
+}
+{
+  ts: '2026-12-29T00:53:53.933Z',
+  level: 'info',
+  request_id: 'f1a3b3a0582fcb9d1badded13c35d35c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/mandates/:id',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ stopped during the wait, a purchase isn't sent again, and the answer is the definite "busy" (26.943374ms)
+{
+  ts: '2026-12-29T00:53:53.947Z',
+  level: 'info',
+  request_id: '8ecab7e6201a731dc36bbc61635aa291',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 5
+}
+{
+  ts: '2026-12-29T00:53:53.952Z',
+  level: 'info',
+  request_id: '9795dc8a30f3315c608cc3d724814bb0',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 4
+}
+{
+  ts: '2026-12-29T00:53:53.953Z',
+  level: 'info',
+  request_id: '5047acafae0eb3f3dc0029afff01f21f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-29T00:53:53.956Z',
+  level: 'info',
+  request_id: '8aac0f2ccbbb34508c4209efd12541ec',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-29T00:53:53.959Z',
+  level: 'info',
+  request_id: '89be1241260c395279f7916bf97873a8',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 3
+}
+✔ stopped during the wait, a bid isn't sent again, and the answer is the definite "busy" (26.370671ms)
+{
+  ts: '2026-12-29T00:53:54.019Z',
+  level: 'info',
+  request_id: '56757ca82f1b543de49ca25b93f1ed69',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 51
+}
+{
+  ts: '2026-12-29T00:53:54.021Z',
+  level: 'info',
+  request_id: '9db01e567057a68c724f9afe11d4583b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 48
+}
+{
+  ts: '2026-12-29T00:53:54.021Z',
+  level: 'info',
+  request_id: 'a28fe9994fc099fd69a8af26db57000b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 43
+}
+{
+  ts: '2026-12-29T00:53:54.022Z',
+  level: 'info',
+  request_id: '888108d189310d6461aaf8599ddcaedd',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 40
+}
+{
+  ts: '2026-12-29T00:53:54.023Z',
+  level: 'info',
+  request_id: '222a4a7754aebbedb6a61c1057c724bd',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 37
+}
+{
+  ts: '2026-12-29T00:53:54.023Z',
+  level: 'info',
+  request_id: '0fc7428217dabe40f05cb6adb850fbe0',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 33
+}
+{
+  ts: '2026-12-29T00:53:54.024Z',
+  level: 'info',
+  request_id: '8250f285b7d570bef888ae649db7b683',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 30
+}
+{
+  ts: '2026-12-29T00:53:54.025Z',
+  level: 'info',
+  request_id: '116b90cdf5d10affe3110d657a486926',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 27
+}
+{
+  ts: '2026-12-29T00:53:54.026Z',
+  level: 'info',
+  request_id: '89d7bc803f28cdb72605021ba0894019',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 25
+}
+{
+  ts: '2026-12-29T00:53:54.026Z',
+  level: 'info',
+  request_id: '4346db1a32c644df82b1f8b0c2245669',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 21
+}
+{
+  ts: '2026-12-29T00:53:54.027Z',
+  level: 'info',
+  request_id: '5037bad9852d36e5b8cb89d7964c6c7a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 18
+}
+{
+  ts: '2026-12-29T00:53:54.028Z',
+  level: 'info',
+  request_id: '5f8d53996860265a9f40beff0742cb46',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/vendors',
+  status: 201,
+  code: null,
+  duration_ms: 16
+}
+{
+  ts: '2026-12-29T00:53:54.038Z',
+  level: 'info',
+  request_id: '4607dff834f2b287ec3d60cb2a6d1774',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 18
+}
+{
+  ts: '2026-12-29T00:53:54.039Z',
+  level: 'info',
+  request_id: 'e2ea0811680199ec4d810ab462d7c261',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 18
+}
+{
+  ts: '2026-12-29T00:53:54.040Z',
+  level: 'info',
+  request_id: '66cc9b7ee3c8c8eb9fe02923f0ad4e0f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 18
+}
+{
+  ts: '2026-12-29T00:53:54.041Z',
+  level: 'info',
+  request_id: 'a9d8e89fff9f597df75c4a1814eed7a5',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 19
+}
+{
+  ts: '2026-12-29T00:53:54.042Z',
+  level: 'info',
+  request_id: '4a0583434f851db02b8749ff4063fdaf',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 19
+}
+{
+  ts: '2026-12-29T00:53:54.043Z',
+  level: 'info',
+  request_id: 'caa4260e9b0a349567e51c4284376a01',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 19
+}
+{
+  ts: '2026-12-29T00:53:54.045Z',
+  level: 'info',
+  request_id: '800183c69cbab147067152c42e4b4ec7',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 20
+}
+{
+  ts: '2026-12-29T00:53:54.046Z',
+  level: 'info',
+  request_id: '7c33af95289dbf7cba368f3651b72d28',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 21
+}
+{
+  ts: '2026-12-29T00:53:54.048Z',
+  level: 'info',
+  request_id: '2285d50a189d59354852a438f4534e9b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 22
+}
+{
+  ts: '2026-12-29T00:53:54.050Z',
+  level: 'info',
+  request_id: '37a08c6a6174acdbc2347269853e0cd0',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 23
+}
+{
+  ts: '2026-12-29T00:53:54.051Z',
+  level: 'info',
+  request_id: 'ac021b82e72f0713567b4c5dc58de338',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 23
+}
+{
+  ts: '2026-12-29T00:53:54.052Z',
+  level: 'info',
+  request_id: '0379a44595dfdf440de1c442927e003c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'PUT',
+  route: '/v1/listings',
+  status: 200,
+  code: null,
+  duration_ms: 24
+}
+{
+  ts: '2026-12-29T00:53:54.053Z',
+  level: 'info',
+  request_id: '9d9c6edbc7ea986a493705230ecb116e',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 14
+}
+{
+  ts: '2026-12-29T00:53:54.055Z',
+  level: 'info',
+  request_id: '77f5ecf5cd486886f3eb9dfa8d11e0be',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 15
+}
+{
+  ts: '2026-12-29T00:53:54.056Z',
+  level: 'info',
+  request_id: '4d43d34e245686499005d30a5167889f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 16
+}
+{
+  ts: '2026-12-29T00:53:54.057Z',
+  level: 'info',
+  request_id: '3de6dc719af841299ab945bd48acab70',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 16
+}
+{
+  ts: '2026-12-29T00:53:54.059Z',
+  level: 'info',
+  request_id: '605247efc4ac2a0c249a8305697856d7',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 17
+}
+{
+  ts: '2026-12-29T00:53:54.059Z',
+  level: 'info',
+  request_id: '2638f6557e335acd7b4f9da434940eb2',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 16
+}
+{
+  ts: '2026-12-29T00:53:54.061Z',
+  level: 'info',
+  request_id: 'b3d3b5b574aa05c4e6822945b8518146',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 429,
+  code: 'rate_limited_ip',
+  duration_ms: 15,
+  reason: 'ip_limit_instance'
+}
+✖ the wait is random and short: 250 to 750 ms unless set otherwise (101.473763ms)
+{
+  ts: '2026-12-29T00:53:54.063Z',
+  level: 'info',
+  request_id: '0e37b6918b9f60eb495d2a5dc291991a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 429,
+  code: 'rate_limited_ip',
+  duration_ms: 16,
+  reason: 'ip_limit_instance'
+}
+{
+  ts: '2026-12-29T00:53:54.064Z',
+  level: 'info',
+  request_id: 'b3dbeb38575a7f31c58e4c66509f7612',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 429,
+  code: 'rate_limited_ip',
+  duration_ms: 15,
+  reason: 'ip_limit_instance'
+}
+{
+  ts: '2026-12-29T00:53:54.065Z',
+  level: 'info',
+  request_id: 'fd365147ff9cc8da737fd8374f894e03',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 429,
+  code: 'rate_limited_ip',
+  duration_ms: 15,
+  reason: 'ip_limit_instance'
+}
+{
+  ts: '2026-12-29T00:53:54.065Z',
+  level: 'info',
+  request_id: '2e55fa8d24060bac0a163ce6bb9ca3fa',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 429,
+  code: 'rate_limited_ip',
+  duration_ms: 14,
+  reason: 'ip_limit_instance'
+}
+{
+  ts: '2026-12-29T00:53:54.066Z',
+  level: 'info',
+  request_id: '9afe1fdaa8e9c8ecd32a49fc111f1e11',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 429,
+  code: 'rate_limited_ip',
+  duration_ms: 14,
+  reason: 'ip_limit_instance'
+}
+{
+  ts: '2026-12-29T00:53:54.069Z',
+  level: 'info',
+  request_id: '4aa103cd4de725f73f5bdb6f48d499b6',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 429,
+  code: 'rate_limited_ip',
+  duration_ms: 3,
+  reason: 'ip_limit_instance'
+}
+{
+  ts: '2026-12-29T00:53:54.069Z',
+  level: 'info',
+  request_id: '77d81f79f5eaf2b7c17b4c21089c3084',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 429,
+  code: 'rate_limited_ip',
+  duration_ms: 2,
+  reason: 'ip_limit_instance'
+}
+{
+  ts: '2026-12-29T00:53:54.070Z',
+  level: 'info',
+  request_id: 'b06a1a9229b9870821532b9f2554ad25',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 429,
+  code: 'rate_limited_ip',
+  duration_ms: 3,
+  reason: 'ip_limit_instance'
+}
+{
+  ts: '2026-12-29T00:53:54.072Z',
+  level: 'info',
+  request_id: '1553a38c95d058c9df396e6fb79d49b4',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 429,
+  code: 'rate_limited_ip',
+  duration_ms: 4,
+  reason: 'ip_limit_instance'
+}
+{
+  ts: '2026-12-29T00:53:54.073Z',
+  level: 'info',
+  request_id: '3f1a36667a5b7b42586d977ed5a9e2e7',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 429,
+  code: 'rate_limited_ip',
+  duration_ms: 5,
+  reason: 'ip_limit_instance'
+}
+{
+  ts: '2026-12-29T00:53:54.073Z',
+  level: 'info',
+  request_id: 'cbc7455e9cc21e85fe3ef4e359e85fa1',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 429,
+  code: 'rate_limited_ip',
+  duration_ms: 5,
+  reason: 'ip_limit_instance'
+}
+ℹ tests 15
+ℹ suites 0
+ℹ pass 6
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 706.079563
+
+✖ failing tests:
+
+test at sites/oja/tests/busy-retry.test.mjs:52:1
+✖ a purchase answered busy once goes through by itself: one deal, one receipt, the stock taken once (110.779069ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"reason":"The arbiter's audit log is busy. Try again in a moment.","code":"busy"}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:55:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/busy-retry.test.mjs:64:1
+✖ a purchase answered busy twice: the arbiter's message as before, nothing bought, and the visitor can try again (23.203371ms)
+  AssertionError [ERR_ASSERTION]: never a third time by itself
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:68:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/busy-retry.test.mjs:75:1
+✖ a purchase answered busy, then the second answer is lost: unknown, not sent a third time (24.617305ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:77:3)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /unknown/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/busy-retry.test.mjs:86:3
+✖ a bid whose create is answered busy once goes through by itself: one negotiation, the same request (25.626955ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"reason":"The arbiter's audit log is busy. Try again in a moment.","code":"busy"}
+  
+  false !== true
+  
+      at bid (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:49:77)
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:88:5)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/busy-retry.test.mjs:95:3
+✖ a bid whose create is answered busy twice: the arbiter's message, and the same bid again works (15.10155ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:101:12)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/busy-retry.test.mjs:86:3
+✖ a bid whose resolve is answered busy once goes through by itself: one negotiation, the same request (19.13638ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"reason":"The arbiter's audit log is busy. Try again in a moment.","code":"busy"}
+  
+  false !== true
+  
+      at bid (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:49:77)
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:88:5)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/busy-retry.test.mjs:95:3
+✖ a bid whose resolve is answered busy twice: the arbiter's message, and the same bid again works (19.298226ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:101:12)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/busy-retry.test.mjs:107:1
+✖ a bid whose first answer is lost and whose second is busy keeps its secret: asking again finds the same negotiation (23.777257ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"code":"identical_terms","reason":"You have already negotiated these exact terms (item, quantity, deadline and sellers). To negotiate again, change the quantity, the deadline or the sellers. A different maximum alone is refused, so repeated bids cannot be used to probe prices."}
+  
+  false !== true
+  
+      at bid (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:49:77)
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:112:3)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/busy-retry.test.mjs:138:1
+✖ the wait is random and short: 250 to 750 ms unless set otherwise (101.473763ms)
+  AssertionError [ERR_ASSERTION]: {"ok":false,"reason":"No seller lists \"rice-50kg\". Pick an item from the catalogue.","field":"sku"}
+  
+  false !== true
+  
+      at bid (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:49:77)
+      at async file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:141:44
+      at async Promise.all (index 6)
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:139:17)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit: 1
