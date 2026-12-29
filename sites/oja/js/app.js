@@ -105,7 +105,7 @@ function renderNegotiations(m) {
           el("span", { class: "save" }, ` save ${formatAmount(o.saving, o.currency)}`),
           el("div", { class: "muted small" }, `list ${formatAmount(o.list_total, o.currency)} · delivers within ${dur(o.delivery_hours)} · ${o.state === "OPEN" ? `open until ${new Date(o.expires_at).toLocaleTimeString()}` : o.state.toLowerCase()}`)),
         o.state === "OPEN" && n.state !== "SETTLED"
-          ? el("button", { type: "button", onclick: () => manualAccept(o.offer_id) }, "Accept")
+          ? el("button", { type: "button", onclick: (ev) => manualAccept(o.offer_id, ev.currentTarget) }, "Accept")
           : null))) : null));
   }
 }
@@ -133,14 +133,14 @@ function renderReceipts(m) {
 }
 
 /** The button that was pressed is gone after a deal, so the visitor would be nowhere. Someone who went on to a field stays there. */
-function focusReceipt(id, from) {
+function focusReceipt(id, button) {
   const at = document.activeElement, card = cards.get(id)?.card;
-  if (!card || (at && at !== document.body && at !== from)) return;
+  if (!card || (at && at !== document.body && at !== button)) return;
   card.focus({ preventScroll: true });
   card.scrollIntoView({ block: "nearest" }); // all of it: Firefox's own scroll stops at the top edge
 }
 
-async function manualAccept(offerId) {
+async function manualAccept(offerId, button) {
   const check = App.page.checkAccept({ offer_id: offerId });
   if (!check.ok) { flash(check.reason, true); return; }
   const dlg = $("#confirm");
@@ -149,11 +149,10 @@ async function manualAccept(offerId) {
   dlg.showModal();
   dlg.addEventListener("close", async () => {
     if (dlg.returnValue !== "confirm") return;
-    const from = document.activeElement;
     try {
       const r = await App.page.acceptOffer({ offer_id: offerId });
       flash(r.ok ? `Deal settled with ${r.seller}. Receipt ${r.receipt_id}.` : r.reason, !r.ok);
-      if (r.ok) focusReceipt(r.receipt_id, from);
+      if (r.ok) focusReceipt(r.receipt_id, button);
     } catch (error) {
       // Outcome unknown (the arbiter's answer was lost). Never retried; the next refresh shows the truth.
       flash(error.message, true);

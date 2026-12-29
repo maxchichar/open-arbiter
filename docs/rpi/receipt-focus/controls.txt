@@ -1,17 +1,17 @@
-harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-aNitTJ
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-VNjERr
 
 === seed ===
 floors: committed fixtures (local or staging)
-Tundolari Foodstuff: ven_vSCxmMIIUIoAX7UC created (3 sealed listings)
-Okapemi Provisions: ven_dPlo1e7-r9PUrEji created (4 sealed listings)
-Zuvaleko Grains: ven_nk6SMLkm7E_ar4dG created (3 sealed listings)
+Tundolari Foodstuff: ven_xBRFGQcLU8Are8Yx created (3 sealed listings)
+Okapemi Provisions: ven_UWrNzUdyKSynWeV1 created (4 sealed listings)
+Zuvaleko Grains: ven_hXf4WhqzGvS_0XB6 created (3 sealed listings)
 seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
 
 === seed again: nothing changes ===
 floors: committed fixtures (local or staging)
-Tundolari Foodstuff: ven_vSCxmMIIUIoAX7UC unchanged (3 sealed listings)
-Okapemi Provisions: ven_dPlo1e7-r9PUrEji unchanged (4 sealed listings)
-Zuvaleko Grains: ven_nk6SMLkm7E_ar4dG unchanged (3 sealed listings)
+Tundolari Foodstuff: ven_xBRFGQcLU8Are8Yx unchanged (3 sealed listings)
+Okapemi Provisions: ven_UWrNzUdyKSynWeV1 unchanged (4 sealed listings)
+Zuvaleko Grains: ven_hXf4WhqzGvS_0XB6 unchanged (3 sealed listings)
 seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
 
 === oja ===
@@ -32,6 +32,7 @@ seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0
   NOTICED  chromium: the focus on the receipt can't be seen: no visible focus on the receipt
   NOTICED  chromium: the page stays where it was: the receipt is out of view or covered (top 1060, bottom 1270 of 844, under it undefined.undefined, page at 3359)
   NOTICED  chromium: the receipt takes the focus from a field: the visitor was in the form, and the focus went to ARTICLE Receipt from Zuvaleko Grains. Signature verified (dev key, not pinned)
+  NOTICED  chromium: the page looks where the visitor is only after the box has closed: the visitor was in the form at once, and the focus went to ARTICLE Receipt from Zuvaleko Grains. Signature verified (dev key, not pinned)
   NOTICED  chromium: the policy doesn't allow the counter's own style: the price counts: policy violations: ['style-src-elem inline']
   NOTICED  chromium: the moving number is read out: a screen reader hears the moving number
   NOTICED  chromium: the price counts again at every redraw: 3 counts for two negotiations
@@ -54,7 +55,7 @@ seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0
   NOTICED  chromium: the seller's table can't scroll inside itself: the seller page, light, 390 px, signed in: scrolls sideways by 154px
   NOTICED  chromium: the badge leads somewhere else: light: the badge leads to https://example.com/
   NOTICED  chromium: the badge is dark in dark mode: dark: the badge isn't white
-OJA DESIGN CONTROLS OK, chromium: 39 of 39
+OJA DESIGN CONTROLS OK, chromium: 40 of 40
   NOTICED  webkit: the policy doesn't allow the page's own fonts: fonts: ['Bricolage Grotesque unloaded', 'Inter unloaded']
   NOTICED  webkit: the demo banner scrolls out of view: market, 1280 px: the demo banner is out of view, scrolled to document.documentElement.scrollHeight / 2
   NOTICED  webkit: secondary text is too pale in light mode: the market, light, 1280 px: ['color-contrast: a[href$="#catalog"],nav > a[href$="#haggle"],nav > a[href$="#assistant"]']
@@ -72,6 +73,7 @@ OJA DESIGN CONTROLS OK, chromium: 39 of 39
   NOTICED  webkit: the focus on the receipt can't be seen: no visible focus on the receipt
   NOTICED  webkit: the page stays where it was: the receipt is out of view or covered (top 945, bottom 1155 of 844, under it undefined.undefined, page at 3363)
   NOTICED  webkit: the receipt takes the focus from a field: the visitor was in the form, and the focus went to ARTICLE Receipt from Okapemi Provisions. Signature verified (dev key, not pinned)
+  NOTICED  webkit: the page looks where the visitor is only after the box has closed: the visitor was in the form at once, and the focus went to ARTICLE Receipt from Okapemi Provisions. Signature verified (dev key, not pinned)
   NOTICED  webkit: the policy doesn't allow the counter's own style: the price counts: policy violations: ['style-src-elem inline']
   NOTICED  webkit: the moving number is read out: a screen reader hears the moving number
   NOTICED  webkit: the price counts again at every redraw: 3 counts for two negotiations
@@ -94,7 +96,7 @@ OJA DESIGN CONTROLS OK, chromium: 39 of 39
   NOTICED  webkit: the seller's table can't scroll inside itself: the seller page, light, 390 px, signed in: scrolls sideways by 147px
   NOTICED  webkit: the badge leads somewhere else: light: the badge leads to https://example.com/
   NOTICED  webkit: the badge is dark in dark mode: dark: the badge isn't white
-OJA DESIGN CONTROLS OK, webkit: 39 of 39
+OJA DESIGN CONTROLS OK, webkit: 40 of 40
   NOTICED  firefox: the policy doesn't allow the page's own fonts: fonts: ['Bricolage Grotesque error', 'Inter error']
   NOTICED  firefox: the demo banner scrolls out of view: market, 1280 px: the demo banner is out of view, scrolled to document.documentElement.scrollHeight / 2
   NOTICED  firefox: secondary text is too pale in light mode: the market, light, 1280 px: ['color-contrast: a[href$="#catalog"],nav > a[href$="#haggle"],nav > a[href$="#assistant"]']
@@ -112,6 +114,7 @@ OJA DESIGN CONTROLS OK, webkit: 39 of 39
   NOTICED  firefox: the focus on the receipt can't be seen: no visible focus on the receipt
   NOTICED  firefox: the page stays where it was: the receipt is out of view or covered (top 688, bottom 898 of 844, under it ARTICLE.receipt, page at 3755)
   NOTICED  firefox: the receipt takes the focus from a field: the visitor was in the form, and the focus went to ARTICLE Receipt from Zuvaleko Grains. Signature verified (dev key, not pinned)
+  NOTICED  firefox: the page looks where the visitor is only after the box has closed: the visitor was in the form at once, and the focus went to ARTICLE Receipt from Zuvaleko Grains. Signature verified (dev key, not pinned)
   NOTICED  firefox: the policy doesn't allow the counter's own style: the price counts: policy violations: ['style-src-elem inline']
   NOTICED  firefox: the moving number is read out: a screen reader hears the moving number
   NOTICED  firefox: the price counts again at every redraw: 3 counts for two negotiations
@@ -134,10 +137,10 @@ OJA DESIGN CONTROLS OK, webkit: 39 of 39
   NOTICED  firefox: the seller's table can't scroll inside itself: the seller page, light, 390 px, signed in: scrolls sideways by 147px
   NOTICED  firefox: the badge leads somewhere else: light: the badge leads to https://example.com/
   NOTICED  firefox: the badge is dark in dark mode: dark: the badge isn't white
-OJA DESIGN CONTROLS OK, firefox: 39 of 39
-  NOTICED  nothing is compressed: oja /: 177.4 of 95 KB own files, 391.9 KB chat runtime, 1.6 KB data, 55 requests; main content 1.14 s, usable 2.23 s, assistant ready 5.67 s: 177.4 KB of own files, over the budget of 95 KB; assistant ready after 5.7 s, over 5.0 s
-  NOTICED  nothing is compressed: oja /vendor.html: 79.9 of 70 KB own files, 0.8 KB data, 8 requests; main content 0.88 s, usable 1.67 s: 79.9 KB of own files, over the budget of 70 KB
-  NOTICED  a far slower network: oja /: 86.8 of 95 KB own files, 135.1 KB chat runtime, 1.6 KB data, 55 requests; main content 3.80 s, usable 7.85 s, assistant ready 26.11 s: largest content drawn after 3.8 s, over 2.5 s; usable after 7.8 s, over 5.0 s
+OJA DESIGN CONTROLS OK, firefox: 40 of 40
+  NOTICED  nothing is compressed: oja /: 177.4 of 95 KB own files, 391.9 KB chat runtime, 1.6 KB data, 55 requests; main content 1.15 s, usable 2.22 s, assistant ready 5.64 s: 177.4 KB of own files, over the budget of 95 KB; assistant ready after 5.6 s, over 5.0 s
+  NOTICED  nothing is compressed: oja /vendor.html: 79.9 of 70 KB own files, 0.8 KB data, 8 requests; main content 0.89 s, usable 1.67 s: 79.9 KB of own files, over the budget of 70 KB
+  NOTICED  a far slower network: oja /: 86.8 of 95 KB own files, 135.1 KB chat runtime, 1.6 KB data, 55 requests; main content 3.81 s, usable 7.87 s, assistant ready 26.15 s: largest content drawn after 3.8 s, over 2.5 s; usable after 7.9 s, over 5.0 s
   NOTICED  a far slower network: oja /vendor.html: 52.8 of 70 KB own files, 0.8 KB data, 8 requests; main content 2.91 s, usable 5.22 s: largest content drawn after 2.9 s, over 2.5 s; usable after 5.2 s, over 5.0 s
 LOAD CONTROLS OK
 

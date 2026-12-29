@@ -23,7 +23,7 @@ No migration, listing, secret, key or KV change. No change to the policy, `runti
 | --- | --- | --- | --- |
 | K0 | `git rev-parse HEAD origin/main`; `git status --porcelain`; CI of `D`; `npm ci`; `npx wrangler --version`; `npm audit`; `npm run design -- --check` | read; installs packages here | `D`, clean, green; wrangler 4.172.1; 0 advisories |
 | K1 | `$A/health`; save `$O/`, `$O/vendor`; full verify; `npx wrangler deployments list --env staging` in `sites/oja/` | read | arbiter healthy at `8fae1a1`; `ok`, event count `n`; Oja `30705b2a-a5ad-43b9-8295-7e3b788d4522`, the undo target |
-| K2 | `npm run deploy:oja -- staging --files --dry-run` | read: builds, uploads nothing | the new folder is `/v/49dddc03929bc86e/`; no production address or key in the build |
+| K2 | `npm run deploy:oja -- staging --files --dry-run` | read: builds, uploads nothing | the new folder is `/v/6370dbe55c249cbb/`; no production address or key in the build |
 | **K3** | `npm run deploy:oja -- staging --files` | **changes state**: the old pages with the new files | record the version |
 | K4 | `node scripts/check-served.mjs oja staging`; K1's two pages with `cmp`; `node scripts/check-headers.mjs $O dist/oja-staging/_headers`. **At least 60 s after K3** | read | every file as built; both pages the same; **no finding at all** |
 | **K5** | together: `node scripts/check-served.mjs oja staging --watch`, and 5 s later `npm run deploy:oja -- staging` | **changes state**: the new pages | record the version; no file missing or of another version |
@@ -42,7 +42,7 @@ A short report follows. Production starts only when you say so.
 | --- | --- | --- | --- |
 | L0 | as K0; staging's Oja still serves exactly the files of `D` | read | as K0 |
 | L1 | `$A/health`; save `$O/`, `$O/vendor`, `$A/v1/catalog`; full verify; Oja's deployments list | read | arbiter `67af4037-f441-4344-97d2-7867b31667ac`; `ok`, event count `n` (38 on 29 Dec, more after the [restock](../restock/commands.md)); Oja `41273f1d-17f5-4544-96eb-80d6d143ce7b`, the undo target |
-| L2 | `npm run deploy:oja -- production --files --dry-run` | read | the new folder is `/v/6f0c043220dce362/`; no staging address or key in the build |
+| L2 | `npm run deploy:oja -- production --files --dry-run` | read | the new folder is `/v/24aaf6412c0150b4/`; no staging address or key in the build |
 | **L3** | `npm run deploy:oja -- production --confirm-production --files` | **changes state**: the old pages with the new files | record the version |
 | L4 | as K4, on production. **At least 60 s after L3** | read | as K4: **no finding at all** |
 | **L5** | together: the watch, and 5 s later `npm run deploy:oja -- production --confirm-production` | **changes state**: the new pages | as K5 |
