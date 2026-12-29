@@ -345,7 +345,8 @@ test("the watcher says each finding as it happens, once, and a summary all the w
   const { wrong } = await watch("oja", today, slow, { gap: 0, visitors: 1, enough: 1000, limit: 1500, every: 50, say: (line) => said.push({ line, reads }) });
   const found = said.filter(({ line }) => line.startsWith("MIXED ")), sums = said.filter(({ line }) => line.startsWith("so far"));
   assert.ok(wrong.length > 0);
-  assert.deepEqual(found.map(({ line }) => line.slice(6)).sort(), [...wrong].sort(), "every finding, each once");
+  assert.deepEqual(found.map(({ line }) => line.slice(6)).sort(), [...wrong].sort(), "every finding");
+  assert.equal(new Set(wrong).size, wrong.length, "each only once, though visit after visit meets it");
   assert.ok(found[0].reads < reads / 2, `the first finding after ${found[0].reads} of ${reads} reads`);
   assert.ok(sums.length >= 5, `${sums.length} summaries`);
   for (const { line } of sums) assert.match(line, SO_FAR);

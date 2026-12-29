@@ -1,0 +1,47 @@
+✔ oja: in every state of a deploy a page gets exactly its own files (1021.126846ms)
+✔ oja: this test notices today's way, and hashed names without the first step (97.456285ms)
+✔ oja: the new page can't go out before its files (107.345141ms)
+✔ oja: built pages name only hashed files, nothing else of theirs is published, and no file is changed (60.323387ms)
+✔ tundolari: in every state of a deploy a page gets exactly its own files (686.784426ms)
+✔ tundolari: this test notices today's way, and hashed names without the first step (93.548866ms)
+✔ tundolari: the new page can't go out before its files (87.371138ms)
+✔ tundolari: built pages name only hashed files, nothing else of theirs is published, and no file is changed (60.461456ms)
+✔ arbiter: in every state of a deploy a page gets exactly its own files (68.019418ms)
+✔ arbiter: this test notices today's way, and hashed names without the first step (7.631921ms)
+✔ arbiter: the new page can't go out before its files (12.424428ms)
+✔ arbiter: built pages name only hashed files, nothing else of theirs is published, and no file is changed (6.671751ms)
+✔ oja: no policy gets wider; the sandbox worker keeps its own at both addresses, for each kept version (130.494642ms)
+✔ tundolari: no policy gets wider; the sandbox worker keeps its own at both addresses, for each kept version (120.923845ms)
+✔ the assistant's actions are always the page's own, whichever version's manifest it gets (283.700768ms)
+✔ Oja's shared actions load their scripts from the folder; the bridge page itself isn't changed (15.92576ms)
+✔ after a deploy, check-headers asks for every kept version's files, and for no page while there is none (175.90084ms)
+✔ arbiter: after a first step, check-headers knows which files that step leaves out (168.618729ms)
+✔ arbiter: with the page, or without a first step's record, every file must be served (85.158877ms)
+✔ oja: after a first step, check-headers knows which files that step leaves out (130.54148ms)
+✔ oja: with the page, or without a first step's record, every file must be served (248.546602ms)
+✔ tundolari: after a first step, check-headers knows which files that step leaves out (100.968488ms)
+✔ tundolari: with the page, or without a first step's record, every file must be served (232.149243ms)
+✔ a first deploy ever: check-headers expects no page yet, and the record is never published (85.508486ms)
+✔ a file without a hash that differs from the live one stops the deploy (34.113886ms)
+✔ a site without a page yet: the files go first, alone, then the page (117.748858ms)
+✔ a changed policy of the arbiter's page isn't given to the page that is live (3.861361ms)
+✔ a site that can't be read is an error, never a site without a page; one failed read is tried again (16.824284ms)
+✔ oja: check-served waits for the new version and names each file that isn't as built (163.673013ms)
+✔ oja: a visitor during a real deploy: check-served sees both versions and no mix, and notices one (552.387336ms)
+✔ tundolari: check-served waits for the new version and names each file that isn't as built (130.099336ms)
+✔ tundolari: a visitor during a real deploy: check-served sees both versions and no mix, and notices one (569.696725ms)
+✔ arbiter: check-served waits for the new version and names each file that isn't as built (34.740166ms)
+✔ arbiter: a visitor during a real deploy: check-served sees both versions and no mix, and notices one (301.146054ms)
+✔ the watcher says each finding as it happens, once, and a summary all the while (1683.623826ms)
+✔ the watcher keeps a finding of a visit that didn't finish, and says why it didn't, once for each reason (218.967397ms)
+✔ the watcher's summary comes also while no visit gets an answer (1836.848387ms)
+✔ the command: cut off, it has printed what it saw and no result; left alone, it ends as before (7208.535087ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18941.79247
+exit: 0
