@@ -35,14 +35,14 @@
 
 ## The owner's real-model run on staging Oja: passed
 
-Reported as passed by the owner on 29 Dec 2026. Google AI Studio with the owner's own key, `models/gemini-3.5-flash-lite`. **The details are not confirmed:** in both reports of that day their fields were still open (`[N] s`, `[yes/no]`).
+Reported as passed by the owner on 29 Dec 2026. Google AI Studio with the owner's own key, `models/gemini-3.5-flash-lite`. The details below are the owner's answers of the same day.
 
-| Message | To confirm | Time |
+| Message | Result, as reported | Time |
 | --- | --- | --- |
-| Ask for a bid | offers shown? | not given |
-| Accept | confirmation dialog shown? receipt verified? | not given |
+| Ask for a bid | offers shown | not timed; felt like about 20 to 30 s |
+| Accept | confirmation dialog appeared, receipt verified | not timed; felt like about 20 to 30 s |
 
-- **Oddities:** not stated.
-- **The 90 seconds:** the runtime stops a message at 90 s over all its model calls, so if both messages finished, each was inside that limit. How far inside isn't known without the times.
+- **Oddities:** none.
+- **The 90 seconds:** the runtime stops a message at 90 s over all its model calls, so both messages were inside that limit. How far inside was felt, not measured.
 - **What it ran on:** on 29 Dec at about 00:20 UTC staging's Oja (160 of 160 files) and storefront (142 of 142) served exactly the files of `fc8ad6b`.
 - **Not checked independently:** no receipt number was given, and the public audit checkpoint of that moment was from 27 December, before the run.

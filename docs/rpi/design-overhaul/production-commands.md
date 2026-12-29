@@ -1,14 +1,14 @@
 # Production: the redesign and the assistant's shorter turn, together (approved, not run)
 
-**Approval A5, 29 Dec 2026:** the owner approved G0 to G21 as at `3baefa3`, plus the storefront's undo without the dashboard (below), from `C`. It starts only when the owner says "start production run". Any undo needs the owner's approval at the time.
+**Approval A5, 29 Dec 2026:** the owner approved G0 to G21 as at `3baefa3`, plus the storefront's undo without the dashboard and its two added steps (below), from `C`. It starts only when the owner says "start production run". Any undo needs the owner's approval at the time.
 
 One list for everything since the last production deploys. It replaces the arbiter-only draft in [`../sprint-3/production-commands.md`](../sprint-3/production-commands.md).
 
 **From:** `C` = `fc8ad6b30948e51c73c0cab68b635b7b3c2b8da6`, the head of `main` (the merge of #78).
 
 1. **Done, 28 Dec:** #78 is merged and its staging list J0 to J17 has passed ([results](../assistant-turn/staging-results.md)): staging's Oja and storefront run `C`.
-2. **Done, 29 Dec:** your own real-model run on staging is reported as passed, with `models/gemini-3.5-flash-lite` ([record](../assistant-turn/staging-results.md)). Its details are still to be confirmed there.
-3. **Still open:** your pass with Orca, or your word that you waive it.
+2. **Done, 29 Dec:** your own real-model run on staging finished a bid and a purchase with `models/gemini-3.5-flash-lite`, receipt verified ([record](../assistant-turn/staging-results.md)).
+3. **Still open:** your pass with Orca. You do it before the run.
 
 The redesign itself has passed on staging already ([results](../hashed-files/staging-results.md), `8fae1a1`). `main` stays at `C` until G21 is done: this pull request is merged afterwards, with the results. It also carries the pre-push fix and the test isolation, which no deploy uses. The steps run in the checkout `.claude/worktrees/staging-j`, which is at `C`.
 
@@ -74,7 +74,7 @@ All three also get the smaller fonts (#71) and hashed file addresses (#75), and 
 | G9 | `4e7f81ca-cd9b-4cdf-a7bf-f27977f2e0f3` | `(cd sites/oja && npx wrangler rollback <version> --env production -m "undo G9" -y)` |
 | G11 | G9's version: the old pages with both pages' files | the same command |
 | G14 | G2's deployment: the old page | in the Cloudflare dashboard, roll the project back. **Or, without the dashboard:** `npx wrangler pages deploy $U/f4049b1 --project-name tundolari-foodstuff --branch main --commit-hash f4049b1ea6b67aefa5a822aa9c6a012babdf20c9 --commit-dirty=false` |
-| G16 | G14's deployment: the old page with both pages' files | in the dashboard, as for G14. **Or, without it:** the same command with `$U/g14` and `--commit-hash <C>`. Only then, at least 60 s later and if wanted, `$U/f4049b1` as for G14 |
+| G16 | G14's deployment: the old page with both pages' files | in the dashboard, as for G14. **Or, without it:** the same command with `$U/g14` and `--commit-hash <C>`. After that, `$U/f4049b1` as for G14 only if the owner asks for it, at least 60 s later |
 
 **Never past the first step's version in one go**, and **the sites before the arbiter**: once a badge is live, the arbiter's page must stay. No step changes data, so there is nothing else to undo.
 
