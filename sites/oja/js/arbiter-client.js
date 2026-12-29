@@ -58,18 +58,20 @@ export class ArbiterClient {
   /**
    * @param baseUrl the arbiter's origin, such as https://arbiter.example
    * @param opts.timeoutMs how long to wait for an answer (default 20 s, under the runtime's own limit)
+   * @param opts.busyWaitMs the shortest and longest wait before asking once more after a "busy" answer
    * @param opts.pinnedKeys public JWKs (with kid) receipts must be signed with. Required for an
    *   arbiter that is not on this machine; without them its receipts are reported as not verified.
    */
-  constructor(baseUrl, { fetchImpl, timeoutMs = 20_000, pinnedKeys = [] } = {}) {
+  constructor(baseUrl, { fetchImpl, timeoutMs = 20_000, busyWaitMs = [250, 750], pinnedKeys = [] } = {}) {
     this.baseUrl = baseUrl.replace(/\/+$/, "");
     this.fetch = fetchImpl || globalThis.fetch.bind(globalThis);
     this.timeoutMs = timeoutMs;
+    this.busyWaitMs = busyWaitMs;
     this.#pinned = pinnedKeys.map((k) => ({ ...k }));
   }
 
   /**
-   * One request, never retried. With `binding: true` (accepting an offer), a request that may have
+   * One request, never retried here. With `binding: true` (accepting an offer), a request that may have
    * reached the arbiter but got no answer (timeout, network error, unreadable reply) has an UNKNOWN
    * outcome: it returns { ok: false, unknown: true }, never a "nothing changed" refusal.
    */
@@ -109,6 +111,20 @@ export class ArbiterClient {
     return { ok: true, data };
   }
 
+  /**
+   * The arbiter answers "busy" (503) when too many wrote at once: nothing of this request was written, so it may be sent
+   * once more. The wait is random, so that callers who collided don't collide again. False if `signal` ended it.
+   */
+  #busyWait(signal) {
+    const [min, max] = this.busyWaitMs;
+    return new Promise((done) => {
+      if (signal?.aborted) return done(false);
+      const stop = () => { clearTimeout(timer); done(false); };
+      const timer = setTimeout(() => { signal?.removeEventListener("abort", stop); done(true); }, min + Math.random() * (max - min));
+      signal?.addEventListener("abort", stop, { once: true });
+    });
+  }
+
   /** Public catalogue in major units. */
   async catalog(sku) {
     const r = await this.#call("GET", `/v1/catalog${sku ? `?sku=${encodeURIComponent(sku)}` : ""}`);
@@ -123,10 +139,11 @@ export class ArbiterClient {
    *
    * The secret is made here and only its hash is sent, so creating the mandate can be retried
    * safely: the arbiter answers a repeat with the mandate it already made. A create whose answer
-   * is lost is sent once more; if that is lost too, the secret is kept for these exact terms and
-   * budget, so asking again later recovers the same negotiation instead of using another attempt.
+   * is lost or "busy" is sent once more; if that fails the same way, the secret is kept for these
+   * exact terms and budget, so asking again later recovers the same negotiation instead of using
+   * another attempt. `signal` ends the wait after "busy", never a request.
    */
-  async negotiate({ sku, quantity, currency, maxTotal, deliverWithinHours, vendorIds }) {
+  async negotiate({ sku, quantity, currency, maxTotal, deliverWithinHours, vendorIds }, { signal } = {}) {
     const maxTotalCents = toMinor(maxTotal, currency);
     if (maxTotalCents === null) return { ok: false, reason: `The maximum must be a positive amount in ${currency ?? "NGN"} with at most its decimal places.`, field: "max_total" };
     const body = {
@@ -143,13 +160,14 @@ export class ArbiterClient {
     let created;
     for (let attempt = 0; attempt < 2; attempt++) {
       created = await this.#call("POST", "/v1/mandates", { body: request, binding: true });
-      if (!created.unknown) break;
+      const again = created.unknown || (created.code === "busy" && attempt === 0 && await this.#busyWait(signal));
+      if (!again) break;
     }
     if (created.unknown) {
       return { ok: false, unknown: true, reason: `${created.cause}. Nothing is lost: asking again with the same terms and maximum picks up the same negotiation without using another attempt.` };
     }
     if (!created.ok) {
-      this.#pending.delete(key); // refused: nothing was made with this secret
+      if (created.code !== "busy") this.#pending.delete(key); // refused: nothing was made with this secret
       return created;
     }
     const { mandate_id } = created.data;
@@ -157,7 +175,8 @@ export class ArbiterClient {
     let resolved;
     for (let attempt = 0; attempt < 2; attempt++) { // resolve is idempotent: a repeat returns the stored outcome
       resolved = await this.#call("POST", `/v1/mandates/${mandate_id}/resolve`, { token });
-      if (resolved.ok || resolved.code) break;
+      const again = resolved.code ? resolved.code === "busy" && attempt === 0 && await this.#busyWait(signal) : !resolved.ok;
+      if (!again) break;
     }
     if (!resolved.ok) return resolved; // the secret stays pending: asking again resumes this mandate
     this.#pending.delete(key);
@@ -174,14 +193,17 @@ export class ArbiterClient {
   }
 
   /**
-   * Accept one offer. Binding: reserves stock and returns a signed receipt. Sent once, never retried;
-   * a lost answer is { ok: false, unknown: true }.
+   * Accept one offer. Binding: reserves stock and returns a signed receipt. Sent once; only after a
+   * "busy" answer, which means that nothing was written, once more. A lost answer is never retried:
+   * it is { ok: false, unknown: true }.
    */
   async accept(offerId, { signal } = {}) {
     const mandateId = this.#offerToMandate.get(offerId);
     const token = mandateId && this.#tokens.get(mandateId);
     if (!token) return { ok: false, reason: "That offer did not come from a negotiation on this page." };
-    const r = await this.#call("POST", `/v1/offers/${offerId}/accept`, { token, binding: true, signal });
+    const send = () => this.#call("POST", `/v1/offers/${offerId}/accept`, { token, binding: true, signal });
+    let r = await send();
+    if (r.code === "busy" && await this.#busyWait(signal)) r = await send();
     return r.ok ? { ok: true, ...r.data } : r;
   }
 

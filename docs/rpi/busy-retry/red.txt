@@ -1386,7 +1386,7 @@ test at sites/oja/tests/busy-retry.test.mjs:52:1
   
   false !== true
   
-      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:55:10)
+      at TestContext.<anonymous> (file://<repo>/sites/oja/tests/busy-retry.test.mjs:55:10)
       at async Test.run (node:internal/test_runner/test:1453:7)
       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
     generatedMessage: false,
@@ -1403,7 +1403,7 @@ test at sites/oja/tests/busy-retry.test.mjs:64:1
   
   1 !== 2
   
-      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:68:10)
+      at TestContext.<anonymous> (file://<repo>/sites/oja/tests/busy-retry.test.mjs:68:10)
       at async Test.run (node:internal/test_runner/test:1453:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
     generatedMessage: false,
@@ -1417,7 +1417,7 @@ test at sites/oja/tests/busy-retry.test.mjs:64:1
 test at sites/oja/tests/busy-retry.test.mjs:75:1
 ✖ a purchase answered busy, then the second answer is lost: unknown, not sent a third time (24.617305ms)
   AssertionError [ERR_ASSERTION]: Missing expected rejection.
-      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:77:3)
+      at async TestContext.<anonymous> (file://<repo>/sites/oja/tests/busy-retry.test.mjs:77:3)
       at async Test.run (node:internal/test_runner/test:1453:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
     generatedMessage: false,
@@ -1434,8 +1434,8 @@ test at sites/oja/tests/busy-retry.test.mjs:86:3
   
   false !== true
   
-      at bid (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:49:77)
-      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:88:5)
+      at bid (file://<repo>/sites/oja/tests/busy-retry.test.mjs:49:77)
+      at async TestContext.<anonymous> (file://<repo>/sites/oja/tests/busy-retry.test.mjs:88:5)
       at async Test.run (node:internal/test_runner/test:1453:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
     generatedMessage: false,
@@ -1452,7 +1452,7 @@ test at sites/oja/tests/busy-retry.test.mjs:95:3
   
   1 !== 2
   
-      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:101:12)
+      at TestContext.<anonymous> (file://<repo>/sites/oja/tests/busy-retry.test.mjs:101:12)
       at async Test.run (node:internal/test_runner/test:1453:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
     generatedMessage: true,
@@ -1469,8 +1469,8 @@ test at sites/oja/tests/busy-retry.test.mjs:86:3
   
   false !== true
   
-      at bid (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:49:77)
-      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:88:5)
+      at bid (file://<repo>/sites/oja/tests/busy-retry.test.mjs:49:77)
+      at async TestContext.<anonymous> (file://<repo>/sites/oja/tests/busy-retry.test.mjs:88:5)
       at async Test.run (node:internal/test_runner/test:1453:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
     generatedMessage: false,
@@ -1487,7 +1487,7 @@ test at sites/oja/tests/busy-retry.test.mjs:95:3
   
   1 !== 2
   
-      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:101:12)
+      at TestContext.<anonymous> (file://<repo>/sites/oja/tests/busy-retry.test.mjs:101:12)
       at async Test.run (node:internal/test_runner/test:1453:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
     generatedMessage: true,
@@ -1504,8 +1504,8 @@ test at sites/oja/tests/busy-retry.test.mjs:107:1
   
   false !== true
   
-      at bid (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:49:77)
-      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:112:3)
+      at bid (file://<repo>/sites/oja/tests/busy-retry.test.mjs:49:77)
+      at async TestContext.<anonymous> (file://<repo>/sites/oja/tests/busy-retry.test.mjs:112:3)
       at async Test.run (node:internal/test_runner/test:1453:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
     generatedMessage: false,
@@ -1522,10 +1522,10 @@ test at sites/oja/tests/busy-retry.test.mjs:138:1
   
   false !== true
   
-      at bid (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:49:77)
-      at async file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:141:44
+      at bid (file://<repo>/sites/oja/tests/busy-retry.test.mjs:49:77)
+      at async file://<repo>/sites/oja/tests/busy-retry.test.mjs:141:44
       at async Promise.all (index 6)
-      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/busy-retry.test.mjs:139:17)
+      at async TestContext.<anonymous> (file://<repo>/sites/oja/tests/busy-retry.test.mjs:139:17)
       at async Test.run (node:internal/test_runner/test:1453:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
     generatedMessage: false,

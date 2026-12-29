@@ -32,6 +32,7 @@ Before slice 2, the head was read and the event appended in separate steps, outs
 - D1 already runs one writer per database, so the chain does not create the serialization. It adds the read-then-write round trip and the wasted retries on top of it.
 - **No throughput was measured.** The local tests show correctness at 20 to 36 concurrent writers, not capacity. Hosted D1 latency is unknown until a deploy (plan risk R3).
 - The demo load (a handful of buyers) is far below the limit. A real market is not.
+- Since P7.8 the browser client asks once more by itself after `busy`. Measured locally, that covers up to about 36 purchases at the same moment, not a market of 100 ([record](../rpi/busy-retry/README.md)).
 
 **Scaling path (none built):**
 

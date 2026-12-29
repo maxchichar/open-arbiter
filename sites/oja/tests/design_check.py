@@ -101,6 +101,31 @@ def deal_in_dark_on_a_phone(v):
     a_deal(v, "dark", PHONE)
 
 
+def busy_arbiter(v):
+    """The arbiter is busy once for the bid and once for the purchase: both go through by themselves (P7.8)."""
+    page, asked = market(v), {"mandates": 0, "accept": 0}
+
+    def once(route):
+        if route.request.method != "POST":
+            return route.continue_()
+        step = "accept" if route.request.url.endswith("/accept") else "mandates"
+        asked[step] += 1
+        if asked[step] > 1:
+            return route.continue_()
+        route.fulfill(status=503, headers={"access-control-allow-origin": "*", "content-type": "application/json"},
+                      body=json.dumps({"error": "busy", "message": "The arbiter's audit log is busy. Try again in a moment."}))
+
+    page.route(f"{ARBITER}/v1/mandates", once)
+    page.route(f"{ARBITER}/v1/offers/*/accept", once)
+    ask(page, v)
+    page.locator(".offers button").first.click()
+    page.locator("#confirm").get_by_role("button", name="Accept and settle").click()
+    expect(page.locator(".receipt .badge")).to_contain_text("Signature verified")
+    assert asked == {"mandates": 2, "accept": 2}, f"asked the arbiter {asked}"
+    assert page.locator(".receipt").count() == 1, "more than one receipt"
+    v.done(page, "a deal with a busy arbiter")
+
+
 def a_chat(v, scheme, size, send):
     where = f"{scheme}, {size[0]} px"
     page = market(v, assistant=True, scheme=scheme, size=size)
@@ -399,7 +424,7 @@ def narrow_and_zoomed(v):
             v.done(page, "zoomed")
 
 
-CASES = [market_page, deal_in_light, deal_in_dark_on_a_phone, chat_in_light_on_a_phone, chat_in_dark, offers_in_the_chat_on_a_phone, failed_message, failed_message_in_dark_on_a_phone, google_key, seller_page, keyboard_walk, confirm_by_keyboard,
+CASES = [market_page, deal_in_light, deal_in_dark_on_a_phone, busy_arbiter, chat_in_light_on_a_phone, chat_in_dark, offers_in_the_chat_on_a_phone, failed_message, failed_message_in_dark_on_a_phone, google_key, seller_page, keyboard_walk, confirm_by_keyboard,
          fonts_and_banner, arbiter_badge, price_counts_once, price_without_the_counter, announces_only_news, reduced_motion, narrow_and_zoomed]
 
 
@@ -436,6 +461,7 @@ CONTROL_CASES = [
     ("the page doesn't hear that a message failed", "expected to contain text 'your bid went through'", failed_message, change("/js/turn-notice.js", ('status === "error"', 'status === "never"'))),
     ("the offers table is cut off on a phone", "of the offers table are out of view", offers_in_the_chat_on_a_phone, change("/styles.css", ("#agent-app .ns-msg:has(table){max-width:100%}", ""))),
     ("a Google key gets the runtime's slower model", "a Google key gets models/gemini-3.8-flash", google_key, change("/site.js", ("preferFastModels();", ""))),
+    ("Oja doesn't ask again when the arbiter is busy", "expected to be visible", busy_arbiter, change("/js/arbiter-client.js", ('created.code === "busy" && attempt === 0', "false"))),
     ("scrolling glides for everyone", "scrolling glides", reduced_motion, change("/styles.css", ("@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}", "@media all{html{scroll-behavior:smooth}"))),
     ("the cards don't shrink on a small phone", "scrolls sideways", narrow_and_zoomed, change("/styles.css", ("minmax(min(100%,19rem),1fr)", "minmax(19rem,1fr)"))),
     ("the seller's table can't scroll inside itself", "scrolls sideways", seller_page, change("/styles.css", (".scroll{overflow-x:auto}", ""))),

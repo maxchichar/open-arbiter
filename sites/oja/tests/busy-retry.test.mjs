@@ -24,7 +24,7 @@ const PATH = { create: /^\/v1\/mandates$/, resolve: /^\/v1\/mandates\/[^/]+\/res
 async function setup(script, options = { busyWaitMs: [1, 5] }) {
   const { privateJwk, publicJwk } = await generateSigningKey();
   const pub = { kid: await keyId(publicJwk), kty: publicJwk.kty, crv: publicJwk.crv, x: publicJwk.x, y: publicJwk.y };
-  const env = { DB: memoryD1(), ADMIN_TOKEN: "admin", ARBITER_SIGNING_JWK: JSON.stringify(privateJwk) };
+  const env = { DB: memoryD1(), ADMIN_TOKEN: "admin", IP_LIMIT_PER_60S: "1000", ARBITER_SIGNING_JWK: JSON.stringify(privateJwk) };
   const sent = { create: [], resolve: [], accept: [] };
   const fetchImpl = async (url, init = {}) => {
     const step = init.method === "POST" && Object.keys(PATH).find((k) => PATH[k].test(new URL(url).pathname));
@@ -109,6 +109,15 @@ test("a bid whose first answer is lost and whose second is busy keeps its secret
   const r = await s.market.negotiate(ARGS);
   assert.equal(r.code, "busy", JSON.stringify(r));
   assert.equal(s.sent.create.length, 2, "one repeat in all, whatever the reason");
+  await bid(s);
+  assert.equal(await s.count("mandates"), 1);
+});
+
+test("a bid answered busy, then the second answer is lost: unknown, two requests in all, and asking again finds the same negotiation", LIMIT, async () => {
+  const s = await setup({ create: ["busy", "lost"] });
+  const r = await s.market.negotiate(ARGS);
+  assert.equal(r.unknown, true, JSON.stringify(r));
+  assert.equal(s.sent.create.length, 2);
   await bid(s);
   assert.equal(await s.count("mandates"), 1);
 });
