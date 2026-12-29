@@ -1,0 +1,32 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-rM5zs4
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_IxPVOATSNSaplh9B created (3 sealed listings)
+Okapemi Provisions: ven_uHQmFvvmxIKu6YaT created (4 sealed listings)
+Zuvaleko Grains: ven_hKwrAVmjr3vCqlER created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_IxPVOATSNSaplh9B unchanged (3 sealed listings)
+Okapemi Provisions: ven_uHQmFvvmxIKu6YaT unchanged (4 sealed listings)
+Zuvaleko Grains: ven_hKwrAVmjr3vCqlER unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== oja ===
+  FAIL chromium: receipt gets the focus (2.1 s): after confirming, the focus is on BODY , not on the receipt
+  ok   chromium: receipt leaves a busy visitor alone (1.1 s)
+OJA DESIGN CHECK FAILED, chromium: 1 of 2
+  FAIL webkit: receipt gets the focus (2.6 s): after confirming, the focus is on BODY , not on the receipt
+  ok   webkit: receipt leaves a busy visitor alone (1.9 s)
+OJA DESIGN CHECK FAILED, webkit: 1 of 2
+  FAIL firefox: receipt gets the focus (4.5 s): after confirming, the focus is on BODY , not on the receipt
+  ok   firefox: receipt leaves a busy visitor alone (1.9 s)
+OJA DESIGN CHECK FAILED, firefox: 1 of 2
+  ok   3G: oja /: 86.4 of 95 KB own files, 135.1 KB chat runtime, 1.6 KB data, 55 requests; main content 0.87 s, usable 1.70 s, assistant ready 4.60 s
+  ok   3G: oja /vendor.html: 52.8 of 70 KB own files, 0.8 KB data, 8 requests; main content 0.78 s, usable 1.66 s
+LOAD CHECK OK
+
+harness results: {"seed":true,"oja":false}
+exit: 1

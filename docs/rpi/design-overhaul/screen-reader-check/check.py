@@ -58,7 +58,7 @@ def walk(page, where):
     page.evaluate(FROM_TOP)
     try: check(True, f"keyboard, {where}: Tab reaches every control, each with a visible focus", f"{design.keyboard_walk(page, where)} controls")
     except AssertionError as e: check(False, f"keyboard, {where}", str(e)[:300])
-ACTIVE = "() => { const e = document.activeElement; return { tag: e.tagName, text: e.textContent.trim().slice(0, 40), id: e.id, dialog: e.closest('dialog')?.id ?? null }; }"
+ACTIVE = "() => { const e = document.activeElement; return { tag: e.tagName, text: e.textContent.trim().slice(0, 40), id: e.id, dialog: e.closest('dialog')?.id ?? null, receipt: e.matches('.receipt'), name: e.getAttribute('aria-label') ?? '' }; }"
 
 # What is broken, the check that must then fail, the change.
 CONTROLS = [
@@ -146,25 +146,21 @@ def oja(browser):
     quiet_box, _ = take(page); check(quiet_box == [], "the box changes no live region", quiet_box or "")
     pressed = page.evaluate("performance.now()"); page.keyboard.press("Enter")
     expect(page.locator(".receipt .badge").first).to_contain_text("Signature verified", timeout=20_000)
-    after = page.evaluate(ACTIVE)
+    page.wait_for_timeout(500)
+    after, ring = page.evaluate(ACTIVE), page.evaluate(design.FOCUSED)
+    check(after["receipt"] and after["name"].startswith(f"Receipt from {seller}") and "Signature verified" in after["name"], "after confirming, the focus is on the receipt, which has a name", f"{after['tag']} {after['name']!r}")
+    check(ring and ring["outline"] >= 2 and ring["seen"], "the focus on the receipt is visible", ring and {k: ring[k] for k in ("outline", "seen")})
     page.wait_for_timeout(QUIET * 1000)
+    check(page.evaluate(ACTIVE)["receipt"], f"it is still there after {QUIET} s")
     changes, heard = take(page)
     receipt = page.locator(".receipt").first.inner_text().replace("\n", " ")
     facts["accepting"] = {"receipt": re.search(r"rct_[\w-]+", receipt).group(0), "text": receipt, "listened_s": QUIET, "focus_after": after, "changes": changes}
     check(len(heard) == 1 and heard[0]["text"].startswith("Deal: ") and best in heard[0]["text"] and seller in heard[0]["text"], f"the receipt is announced once, also after {QUIET} s", [f"+{round((c['t'] - pressed) / 1000, 1)} s {c['region']}: {c['text']}" for c in heard])
-    # Can the keyboard get to the receipt? By Tab, and by scrolling with the keys.
-    page.evaluate(FROM_TOP); inside, count = [], 0
-    for _ in range(page.evaluate(design.REACHABLE) + 3):
-        page.evaluate("new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))"); page.keyboard.press("Tab")
-        e = page.evaluate("() => { const e = document.activeElement; return e === document.body ? null : { name: e.textContent.trim().slice(0, 40), receipt: !!e.closest('.receipt') || !!e.closest('#receipts') }; }")
-        if e is None: break
-        count += 1; inside += [e["name"]] if e["receipt"] else []
     page.evaluate(FROM_TOP); seen_by_keys = False
     for _ in range(40):
         page.keyboard.press("PageDown"); page.wait_for_timeout(250)
         if page.locator(".receipt").first.evaluate("(e) => { const q = e.getBoundingClientRect(); return q.top >= 0 && q.bottom <= innerHeight; }"): seen_by_keys = True; break
-    facts["reach"] = {"tab_stops_in_receipt": inside, "tab_stops_seen": count, "page_down_brings_it_into_view": seen_by_keys}
-    check(inside, "the receipt can be reached with Tab", f"{len(inside)} of {count} Tab stops are in the receipt; after confirming, the focus is on {after['tag']} {after['text']!r}")
+    facts["reach"] = {"page_down_brings_it_into_view": seen_by_keys}
     check(seen_by_keys, "the receipt can be brought into view with the keyboard (Page Down)")
     names(page, "Oja with a receipt"); walk(page, "Oja with a receipt")
     check(page.problems == [] and page.evaluate("window.__csp") == [], "no page error, no policy violation", page.problems or "")
