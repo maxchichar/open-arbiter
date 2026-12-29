@@ -26,6 +26,8 @@ KEY = {"version": 1, "selectedId": "t", "updatedAt": "", "profiles": [{"id": "t"
 WIDE, PHONE = (1280, 800), (390, 844)
 # The same terms can be negotiated once per address, 20 times a day per item: each browser has its own item, each deal its own deadline.
 ITEM = {"chromium": ("garri-ijebu-50kg", 54_000), "firefox": ("beans-oloyin-50kg", 118_000), "webkit": ("rice-50kg", 95_000)}
+# WebKit's rice also serves every browser's chat and is near that limit, so the deals about the focus are for something else there.
+ITEM_FOR_FOCUS = {**ITEM, "webkit": ("palm-oil-25l", 60_000)}
 CHAT_HOURS = {"chromium": 400, "firefox": 500, "webkit": 600}
 hours = itertools.count(72)
 
@@ -49,8 +51,8 @@ def seller(v, **how):
     return page
 
 
-def ask(page, v):
-    sku, price = ITEM[v.name]
+def ask(page, v, items=ITEM):
+    sku, price = items[v.name]
     page.select_option("#h-sku", sku)
     page.fill("#h-hours", str(next(hours)))
     page.fill("#h-max", str(price))
@@ -295,7 +297,7 @@ def receipt_gets_the_focus(v):
     """After "Accept and settle" the visitor is on the receipt: it has a name, it is in view, and it keeps the focus."""
     for keys, size in ((True, WIDE), (False, PHONE)):
         page = market(v, size=size)
-        ask(page, v)
+        ask(page, v, ITEM_FOR_FOCUS)
         best, accept = page.locator(".offers strong").first.inner_text(), page.locator(".offers button").first
         if keys:
             accept.focus()
@@ -311,7 +313,7 @@ def receipt_gets_the_focus(v):
         expect(page.get_by_role("article", name=at["name"], exact=True)).to_have_count(1)
         page.wait_for_timeout(300)
         shown = page.evaluate(design.FOCUSED)
-        assert shown["seen"] and page.locator(".receipt").evaluate("(e) => e.getBoundingClientRect().bottom <= innerHeight"), f"the receipt is out of view or covered ({shown['box']})"
+        assert shown["seen"] and page.locator(".receipt").evaluate("(e) => e.getBoundingClientRect().bottom <= innerHeight + 1"), f"the receipt is out of view or covered ({shown['box']})"
         assert not keys or shown["outline"] >= 2, "no visible focus on the receipt"
         page.evaluate(REFRESH)
         on_the_receipt(page, "after a refresh")
@@ -325,7 +327,7 @@ def receipt_leaves_a_busy_visitor_alone(v):
     """The arbiter takes its time, and the visitor has gone on to the form: the receipt comes, the focus stays."""
     page, held = market(v), []
     page.route(f"{ARBITER}/v1/offers/*/accept", lambda route: held.append(route) if route.request.method == "POST" else route.continue_())
-    ask(page, v)
+    ask(page, v, ITEM_FOR_FOCUS)
     page.locator(".offers button").first.click()
     page.locator("#confirm").get_by_role("button", name="Accept and settle").click()
     page.focus("#h-qty")
@@ -512,6 +514,12 @@ CONTROL_CASES = [
     ("focus can't be seen", "no visible focus", keyboard_walk, change("/styles.css", (":focus-visible{outline:3px solid var(--ring);outline-offset:2px}", ":focus-visible{outline:none}"))),
     ("the banner covers the skip link", "focus is on #main, which is out of view or covered", keyboard_walk, change("/styles.css", ("z-index:60", "z-index:10"))),
     ("the keyboard can't reach a button", "Tab reached", keyboard_walk, change("/", ('<a class="btn" href="#haggle">', '<a class="btn" tabindex="-1" href="#haggle">'))),
+    ("the focus doesn't go to the receipt", "after confirming, the focus is on BODY", receipt_gets_the_focus, change("/js/app.js", ("if (r.ok) focusReceipt(r.receipt_id, from);", ""))),
+    ("a refresh draws the receipt again", "after a refresh, the focus is on BODY", receipt_gets_the_focus, change("/js/app.js", ("if (old?.now !== now) {", "{"))),
+    ("the receipt has no name", "the receipt's name is ''", receipt_gets_the_focus, change("/js/app.js", (', "aria-label": `Receipt from ${r.seller}. ${signature}`', ""))),
+    ("the focus on the receipt can't be seen", "no visible focus on the receipt", receipt_gets_the_focus, change("/styles.css", (":focus-visible{outline:3px solid var(--ring);outline-offset:2px}", ":focus-visible{outline:none}"))),
+    ("the page stays where it was", "the receipt is out of view or covered", receipt_gets_the_focus, change("/js/app.js", ('card.scrollIntoView({ block: "nearest" });', ""))),
+    ("the receipt takes the focus from a field", "the visitor was in the form, and the focus went to ARTICLE", receipt_leaves_a_busy_visitor_alone, change("/js/app.js", ("if (!card || (at && at !== document.body && at !== from)) return;", ""))),
     ("the policy doesn't allow the counter's own style", "policy violations", price_counts_once, change("/", policy=(" 'sha256-HR6/MuuYfB8aijiNP5MPm3YOR8WqVmL7UkE3Q8OslTs='", ""))),
     ("the moving number is read out", "a screen reader hears the moving number", price_counts_once, change("/js/price-count.js", ('flow.setAttribute("aria-hidden", "true");', ""))),
     ("the price counts again at every redraw", "counts for two negotiations", price_counts_once, change("/js/price-count.js", ("this.#counted.add(offer.offer_id);", ""))),

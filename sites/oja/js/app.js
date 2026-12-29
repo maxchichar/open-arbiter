@@ -110,16 +110,34 @@ function renderNegotiations(m) {
   }
 }
 
+function receiptCard(r) {
+  const signature = !r.signature_verified_in_browser ? "Signature NOT verified" : r.verified_with === "pinned key" ? "Signature verified" : "Signature verified (dev key, not pinned)";
+  return el("article", { class: "receipt", tabindex: "-1", "aria-label": `Receipt from ${r.seller}. ${signature}` },
+    el("header", {}, el("strong", {}, r.seller), el("span", { class: `badge ${r.signature_verified_in_browser ? "settled" : "no_agreement"}`, title: `Checked in this browser with: ${r.verified_with}` }, signature)),
+    el("p", {}, `${r.quantity} × ${r.item}: ${formatAmount(r.total, r.currency)} (list ${formatAmount(r.list_total, r.currency)})`),
+    el("p", { class: "muted small" }, `Receipt ${r.receipt_id} · settlement ${r.settlement} · delivers within ${dur(r.delivery_hours)}`));
+}
+
+const cards = new Map(); // by receipt id. A receipt is drawn again only if it changed, so it keeps the focus
 function renderReceipts(m) {
   const box = $("#receipts");
-  box.replaceChildren();
-  for (const r of m.getState().receipts) {
-    box.append(el("article", { class: "receipt" },
-      el("header", {}, el("strong", {}, r.seller), el("span", { class: `badge ${r.signature_verified_in_browser ? "settled" : "no_agreement"}`, title: `Checked in this browser with: ${r.verified_with}` },
-        r.signature_verified_in_browser ? (r.verified_with === "pinned key" ? "Signature verified" : "Signature verified (dev key, not pinned)") : "Signature NOT verified")),
-      el("p", {}, `${r.quantity} × ${r.item}: ${formatAmount(r.total, r.currency)} (list ${formatAmount(r.list_total, r.currency)})`),
-      el("p", { class: "muted small" }, `Receipt ${r.receipt_id} · settlement ${r.settlement} · delivers within ${dur(r.delivery_hours)}`)));
-  }
+  m.getState().receipts.forEach((r, i) => {
+    const now = JSON.stringify(r), old = cards.get(r.receipt_id);
+    if (old?.now !== now) {
+      old?.card.remove();
+      cards.set(r.receipt_id, { now, card: receiptCard(r) });
+    }
+    const { card } = cards.get(r.receipt_id);
+    if (box.children[i] !== card) box.insertBefore(card, box.children[i] ?? null);
+  });
+}
+
+/** The button that was pressed is gone after a deal, so the visitor would be nowhere. Someone who went on to a field stays there. */
+function focusReceipt(id, from) {
+  const at = document.activeElement, card = cards.get(id)?.card;
+  if (!card || (at && at !== document.body && at !== from)) return;
+  card.focus({ preventScroll: true });
+  card.scrollIntoView({ block: "nearest" }); // all of it: Firefox's own scroll stops at the top edge
 }
 
 async function manualAccept(offerId) {
@@ -131,9 +149,11 @@ async function manualAccept(offerId) {
   dlg.showModal();
   dlg.addEventListener("close", async () => {
     if (dlg.returnValue !== "confirm") return;
+    const from = document.activeElement;
     try {
       const r = await App.page.acceptOffer({ offer_id: offerId });
       flash(r.ok ? `Deal settled with ${r.seller}. Receipt ${r.receipt_id}.` : r.reason, !r.ok);
+      if (r.ok) focusReceipt(r.receipt_id, from);
     } catch (error) {
       // Outcome unknown (the arbiter's answer was lost). Never retried; the next refresh shows the truth.
       flash(error.message, true);
