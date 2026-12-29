@@ -214,6 +214,7 @@ def failed_message(v, scheme="light", size=WIDE):
     expect(notice).to_contain_text("your purchase went through", timeout=15_000)
     expect(last).to_contain_text("HTTP 503")
     expect(page.locator(".receipt .badge").first).to_contain_text("Signature verified")
+    assert not page.evaluate(FOCUS)["receipt"], "a purchase in the chat took the visitor out of the chat"
     v.done(page, where, f"oja-failed-{scheme}-{size[0]}")
 
 
@@ -274,6 +275,71 @@ def confirm_by_keyboard(v):
     assert page.locator(".receipt").count() == 0, "Escape accepted the offer"
     assert page.evaluate("document.activeElement.textContent") == "Accept", "focus isn't back on the button"
     v.done(page, "the confirm box by keyboard")
+
+
+FOCUS = "() => { const e = document.activeElement; return { tag: e.tagName, id: e.id, name: e.getAttribute('aria-label') ?? '', receipt: e.matches('.receipt') }; }"
+REFRESH = """async () => { const at = document.querySelector('script[type="module"][src$="site.js"]').src;
+  await (await import(new URL('js/market.js', at).href)).App.page.refreshCatalog(); }"""
+
+
+def on_the_receipt(page, when):
+    for _ in range(20):
+        at = page.evaluate(FOCUS)
+        if at["receipt"]:
+            return at
+        page.wait_for_timeout(50)
+    raise AssertionError(f"{when}, the focus is on {at['tag']} {at['id']}, not on the receipt")
+
+
+def receipt_gets_the_focus(v):
+    """After "Accept and settle" the visitor is on the receipt: it has a name, it is in view, and it keeps the focus."""
+    for keys, size in ((True, WIDE), (False, PHONE)):
+        page = market(v, size=size)
+        ask(page, v)
+        best, accept = page.locator(".offers strong").first.inner_text(), page.locator(".offers button").first
+        if keys:
+            accept.focus()
+            page.keyboard.press("Enter")
+            expect(page.locator("#confirm")).to_be_visible()
+            page.keyboard.press("Enter")  # the box opens on "Accept and settle"
+        else:
+            accept.click()
+            page.locator("#confirm").get_by_role("button", name="Accept and settle").click()
+        expect(page.locator(".receipt .badge")).to_contain_text("Signature verified")
+        at = on_the_receipt(page, "after confirming")
+        assert at["name"].startswith(f"Receipt from {best}") and "Signature verified" in at["name"], f"the receipt's name is {at['name']!r}"
+        expect(page.get_by_role("article", name=at["name"], exact=True)).to_have_count(1)
+        page.wait_for_timeout(300)
+        shown = page.evaluate(design.FOCUSED)
+        assert shown["seen"] and page.locator(".receipt").evaluate("(e) => e.getBoundingClientRect().bottom <= innerHeight"), f"the receipt is out of view or covered ({shown['box']})"
+        assert not keys or shown["outline"] >= 2, "no visible focus on the receipt"
+        page.evaluate(REFRESH)
+        on_the_receipt(page, "after a refresh")
+        page.keyboard.press("Tab")
+        assert page.evaluate("document.querySelector('.receipt').compareDocumentPosition(document.activeElement) & Node.DOCUMENT_POSITION_FOLLOWING"), "Tab doesn't go on from the receipt"
+        design.axe(page, f"a receipt with the focus, {size[0]} px")
+        v.done(page, f"the receipt gets the focus, {size[0]} px")
+
+
+def receipt_leaves_a_busy_visitor_alone(v):
+    """The arbiter takes its time, and the visitor has gone on to the form: the receipt comes, the focus stays."""
+    page, held = market(v), []
+    page.route(f"{ARBITER}/v1/offers/*/accept", lambda route: held.append(route) if route.request.method == "POST" else route.continue_())
+    ask(page, v)
+    page.locator(".offers button").first.click()
+    page.locator("#confirm").get_by_role("button", name="Accept and settle").click()
+    page.focus("#h-qty")
+    for _ in range(40):
+        if held:
+            break
+        page.wait_for_timeout(50)
+    assert len(held) == 1, f"{len(held)} purchases asked for"
+    held[0].continue_()
+    expect(page.locator(".receipt .badge")).to_contain_text("Signature verified")
+    page.wait_for_timeout(300)
+    at = page.evaluate(FOCUS)
+    assert at["id"] == "h-qty", f"the visitor was in the form, and the focus went to {at['tag']} {at['name']}"
+    v.done(page, "a visitor who went on")
 
 
 def fonts_and_banner(v):
@@ -425,6 +491,7 @@ def narrow_and_zoomed(v):
 
 
 CASES = [market_page, deal_in_light, deal_in_dark_on_a_phone, busy_arbiter, chat_in_light_on_a_phone, chat_in_dark, offers_in_the_chat_on_a_phone, failed_message, failed_message_in_dark_on_a_phone, google_key, seller_page, keyboard_walk, confirm_by_keyboard,
+         receipt_gets_the_focus, receipt_leaves_a_busy_visitor_alone,
          fonts_and_banner, arbiter_badge, price_counts_once, price_without_the_counter, announces_only_news, reduced_motion, narrow_and_zoomed]
 
 
