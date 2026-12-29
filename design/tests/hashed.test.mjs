@@ -10,12 +10,12 @@ import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildOja, parseHeaders } from "../../scripts/build-oja.mjs";
-import { expectedHeaders, sitePaths } from "../../scripts/check-headers.mjs";
+import { checkHeaders, expectedHeaders, sitePaths } from "../../scripts/check-headers.mjs";
 import { buildTundolari } from "../../scripts/build-tundolari.mjs";
 import { buildArbiter } from "../../arbiter/scripts/deploy.mjs";
 import { PAGE_HEADERS } from "../../arbiter/src/page.js";
 import { differences, settled, watch } from "../../scripts/check-served.mjs";
-import { PAGE_ACTIONS, SITES, hashFiles, livePages, loads, prepare, readLive } from "../../scripts/hashed.mjs";
+import { HIDDEN, PAGE_ACTIONS, SITES, hashFiles, livePages, loads, prepare, readLive } from "../../scripts/hashed.mjs";
 
 const REPO = fileURLToPath(new URL("../../", import.meta.url)), work = mkdtempSync(join(tmpdir(), "hashed-")), plain = {};
 const POLICY = PAGE_HEADERS["content-security-policy"], QUICK = { times: 3, gap: 0 };
@@ -49,7 +49,7 @@ const site = (name, dir) => async (path) => {
   const policy = name === "arbiter" ? POLICY : expectedHeaders(rules, path)["content-security-policy"] ?? "";
   const file = join(dir, page ? page.file : path);
   if (existsSync(file) && statSync(file).isFile()) return { status: page?.status ?? 200, type: page ? "text/html; charset=utf-8" : "text/plain", policy, body: readFileSync(file) };
-  if (page && name === "arbiter") return { status: 200, type: "application/json", policy: "", body: Buffer.from("{}") };
+  if (path === page?.at && name === "arbiter") return { status: 200, type: "application/json", policy: "", body: Buffer.from("{}") };
   return { status: 404, type: "text/plain", policy: "", body: Buffer.from("not found") };
 };
 
@@ -181,6 +181,78 @@ test("after a deploy, check-headers asks for every kept version's files, and for
   }
   const none = await step("arbiter", "one", "files", site("arbiter", join(work, "nothing")));
   assert.equal(sitePaths("arbiter", none).page.none, true);
+});
+
+/** What check-headers finds on a server that answers as Cloudflare does for that build, but for `change`: { path: another answer }. */
+async function headersCheck(name, dir, change = {}) {
+  const rules = readFileSync(join(dir, "_headers"), "utf8"), answer = site(name, dir);
+  const server = createServer(async (req, res) => {
+    const path = new URL(req.url, "http://site.invalid").pathname, page = name === "arbiter" && path === "/";
+    if (HIDDEN.has(path)) return res.writeHead(404).end();
+    if (page && (!/html/.test(req.headers.accept ?? "") || (await answer(path)).type === "application/json")) return res.writeHead(200, { "content-type": "application/json" }).end("{}");
+    const got = change[path] ?? await answer(path);
+    res.writeHead(got.status, got.status === 200 ? { ...expectedHeaders(rules, page ? "/ui/page.html" : path), "content-type": got.type, ...(page && { vary: "Accept" }) } : {}).end(got.body);
+  }).listen(0, "127.0.0.1");
+  await new Promise((r) => server.once("listening", r));
+  try { return await checkHeaders(`http://127.0.0.1:${server.address().port}`, rules, sitePaths(name, dir)); } finally { server.close(); }
+}
+const GONE = { status: 404, body: Buffer.from("") }, THERE = { status: 200, type: "text/plain", body: Buffer.from("x") };
+
+// The production run of 29 Dec 2026 (G5, G10, G15): the live sites lacked these files, so the first step left them out.
+const NEW_WITH_PAGE = {
+  arbiter: ["/ui/favicon.svg", "/ui/openarbiter-seal-dark.svg", "/ui/openarbiter-seal.svg", "/ui/page.html"],
+  oja: ["/brand/openarbiter-seal.svg"], tundolari: ["/brand/openarbiter-seal.svg"],
+};
+for (const [name, files] of Object.entries(NEW_WITH_PAGE)) {
+  const olderSite = () => {
+    const dir = version(name, "today");
+    for (const path of files) rmSync(join(dir, path));
+    return dir;
+  };
+
+  test(`${name}: after a first step, check-headers knows which files that step leaves out`, async () => {
+    const dir = await step(name, "next", "files", site(name, olderSite()));
+    const { problems, lines } = await headersCheck(name, dir);
+    assert.deepEqual(problems, []);
+    assert.deepEqual(lines.filter((l) => /left out by this step/.test(l)).map((l) => l.split(" ")[1].replace(/:$/, "")).sort(), files);
+    // Those files and no others: anything else that is missing is still found, and so is one of them that is served.
+    const other = `${SITES[name].under ? "/ui" : ""}/v/${readdirSync(join(dir, SITES[name].under, "v"))[0]}/${name === "arbiter" ? "page.css" : "styles.css"}`;
+    assert.deepEqual((await headersCheck(name, dir, { [other]: GONE })).problems.filter((p) => /answered/.test(p)), [`${other}: answered 404`]);
+    if (name !== "arbiter") assert.deepEqual((await headersCheck(name, dir, { "/links.json": GONE })).problems.filter((p) => /answered/.test(p)), ["/links.json: answered 404"]);
+    for (const path of files) assert.deepEqual((await headersCheck(name, dir, { [path]: THERE })).problems, [`${path}: served (200), but this step leaves it out`]);
+  });
+
+  test(`${name}: with the page, or without a first step's record, every file must be served`, async () => {
+    const first = await step(name, "next", "files", site(name, olderSite())), page = await step(name, "next", "page", site(name, first));
+    assert.deepEqual((await headersCheck(name, page)).problems, []);
+    const seal = files.find((path) => /seal\.svg$/.test(path)), missing = async (dir) => (await headersCheck(name, dir, { [seal]: GONE })).problems.filter((p) => /answered/.test(p));
+    assert.deepEqual(await missing(page), [`${seal}: answered 404`]);
+    // A record left over from the first step excuses nothing that the build has.
+    cpSync(`${first}.first-step.json`, `${page}.first-step.json`);
+    assert.deepEqual(await missing(page), [`${seal}: answered 404`]);
+    // The second step, made in the same folder as the first (as the deploy commands do), removes the record.
+    const folder = join(work, `${name}-same-folder`);
+    for (const which of ["files", "page"]) {
+      const built = version(name, "next");
+      rmSync(folder, { recursive: true, force: true });
+      cpSync(built, folder, { recursive: true });
+      await prepare(folder, name, hashFiles(folder, name), which, site(name, which === "files" ? olderSite() : first), { ...QUICK, policy: name === "arbiter" ? POLICY : undefined });
+      assert.equal(existsSync(`${folder}.first-step.json`), which === "files", which);
+    }
+    // A build that lacks a file, with no record that a first step left it out.
+    const lost = version(name, "next");
+    hashFiles(lost, name);
+    rmSync(join(lost, seal));
+    assert.deepEqual((await headersCheck(name, lost)).problems.filter((p) => /answered/.test(p)), [`${seal}: answered 404`]);
+  });
+}
+
+test("a first deploy ever: check-headers expects no page yet, and the record is never published", async () => {
+  for (const name of Object.keys(SITES)) {
+    const dir = await step(name, "first", "files", site(name, join(work, "nothing")));
+    assert.deepEqual((await headersCheck(name, dir)).problems, [], name);
+    assert.ok(!served(dir).some((path) => /first-step/.test(path)), "beside the folder, not in it");
+  }
 });
 
 test("a file without a hash that differs from the live one stops the deploy", async () => {
