@@ -52,7 +52,7 @@
 | **F13** | together: `node scripts/check-served.mjs oja staging --watch` **without a time limit around it**, and 5 s later `npm run deploy:oja -- staging` | **changes state**: the new pages | record the version; no file missing or of another version |
 | F14 | at least 60 s after F13: as F12, without comparing the pages | read | as F12; `$L` is in the policy of the page with the chat, and of no other |
 | F15 | `FREE_MODEL=off SITE_URL=$O python3 sites/oja/tests/free_model_check.py` | read; three messages, each refused before Google | in Chromium, Firefox and WebKit the chat says that the free model is off and how to go on with a key; 0 policy violations. **The kill switch, seen from the page** |
-| F16 | `VERIFY_ONLY=1 VERIFY_RECEIPTS=<the 21 of [the last run](../receipt-focus/results.md)> OJA_URL=$O OJA_DIST=dist/oja-staging python3 sites/oja/tests/browser_check.py` | read | all valid; 0 policy violations |
+| F16 | `VERIFY_ONLY=1 VERIFY_RECEIPTS=$R OJA_URL=$O OJA_DIST=dist/oja-staging python3 sites/oja/tests/browser_check.py` | read | all valid; 0 policy violations |
 | **F17** | `npm run deploy:llm -- staging`; at least 60 s later `node docs/rpi/llm-proxy/refusals.mjs $L $O on`, then **the count** below | **changes state**: switched on. The requests are refused before Google | `REFUSALS OK`; 0 calls, unless somebody else has used the chat |
 | F18 | **the live log** (below), running until F20 | read | connected |
 | **F19** | **You**, in a private window at `$O/#assistant`: "I need 1 bag of beans within 120 hours and won't pay more than 118,000 naira in total.", confirm; then "Accept the cheapest offer.", confirm | **changes data**: about 10 calls on your key, one simulated deal | offers, two dialogs, a receipt with "Signature verified". Read the note beside the chat: it tells visitors who sees what they type. Tell me the times and anything odd |
@@ -61,6 +61,12 @@
 | F22 | together: `cross-site.yml`, `load-check.yml -f where=staging`, `conformance.yml`, all with `--ref main` | read | green; X5b is the known gap; Oja's page within 95 KB (89.5 on 29 Dec) |
 | F23 | full verify; `check-receipts.mjs staging` with the five new receipts | read | `ok`, `n + 20` events unless somebody dealt meanwhile; five valid |
 | **F24** | `npm run deploy:llm -- staging --off`; at least 60 s later `refusals.mjs $L $O off` | **changes state**: switched off again | `REFUSALS OK`. I recommend this: staging is public, so anybody could spend up to $2 a day there, from the balance that production will share. Strike it if you want to go on trying |
+
+**The earlier receipts** (`R`): the 21 that were valid in the last staging run, from its saved output.
+
+```shell
+R=$(cat ~/oa-evidence/oja-focus-busy/{K7,K11-receipts}.txt | grep -ohE 'rct_[A-Za-z0-9_-]{16}' | sort -u | paste -sd,)
+```
 
 **The count**, in `llm-proxy/`: no address and no hash in it.
 
