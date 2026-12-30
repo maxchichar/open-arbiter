@@ -121,3 +121,18 @@ At the owner's request, `6afbb58` takes in #89 (at most ten units per bid; five 
 Every suite passed again on `6afbb58`, exit 0 each: `npm test` 758 of 758, `test:m2`, `test:migrations-d1`, `test:worker`, the upstream tests, the runtime's diff, the guards, the network check, the design build, the history secret scan, and `page` (with the read-only rehearsal), `browser`, `crosssite`, `interop`, `quickstart`, `oja` and `tundolari`, with the deliberate breakages of those that have them.
 
 Nothing was deployed: staging still runs `95318ab`, without #89. From here the main session does all deployments, and #91 stays a draft until the owner's own test.
+
+# "One call away": the owner's notes (30 Dec 2026)
+
+1. **A comment above each example** says whose goods they are: "Catalogue: Oja’s demo market. Any site can list its own goods." It stands in the block but isn't copied, because the MCP settings are JSON, which has no comments. That sellers need a key from the operator stays in the fine print.
+2. **JavaScript and HTTP ask for the same thing:** 2 bags of rice, at most ₦176,000, with the unit beside the number (naira in one, kobo in the other). **Only the hours differ, 48 and 72:** the arbiter answers the same question from one address once (409 `identical_terms`), so a visitor who tried both would get an error on the second. Each example says how to ask again.
+3. **The public production arbiter** is the address in every example, and "or run your own" the link under them. The fine print says what that costs: asking uses no stock but stays in the log for good; 10 units a bid, 5 bids per item a day. A test reads both numbers from production's settings. They become true on production with the next deploy.
+4. **No line is broken.** Every line is at most 66 characters, so on a wide screen nothing scrolls; on a phone each block scrolls by itself, by keyboard too.
+
+**The quickstart changed with it,** because its blocks are the ones that tests run against a local arbiter, and the page's must be the same but for the address.
+
+**Size:** 77.1 KB of 80 for a first visit in the load check here, against 76.7 before.
+
+**Found on the way:** a command wider than its box left axe unable to measure its contrast ([red](evidence/one-call-page-red.txt)). The box has its own background now, of the same colour; tried with a colour that is too light, axe reports it in all three browsers. An older breakage looked for a sentence that is gone, and two new ones were wrong at first; each now fails for the reason it names.
+
+**Evidence:** [red tests](evidence/one-call-red.txt), [the page in three browsers](evidence/one-call-page.txt), 49 of 49 each.
