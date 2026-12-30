@@ -402,10 +402,13 @@ def code_scrolls(r):
         for i, name in enumerate(("JavaScript", "HTTP", "MCP")):
             page.get_by_role("tab", name=name).click()
             block = page.locator("#ways .way").nth(i).locator("pre")
+            assert not block.locator("code").evaluate(WRAPS), f"{width} px, {name}: a line is broken"
             wide = block.evaluate("(e) => e.scrollWidth - e.clientWidth")
             assert wide <= 0 if width == 1280 else wide > 0, f"{width} px, {name}: {wide} px to scroll"
             rows = block.locator(".note").evaluate("(e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight))")
             assert rows == 1 if width == 1280 else rows <= 3, f"{width} px, {name}: the comment above takes {rows} lines"
+            # Said by us and not left to the browser: Firefox and Chromium let Tab reach a scrolling box by themselves, Safari doesn't.
+            assert block.evaluate("(e) => e.getAttribute('tabindex') === '0' && e.getAttribute('role') === 'group' && !!e.getAttribute('aria-label')"), f"{name}: the keyboard can't reach the block"
             if width == 390:
                 block.focus()
                 page.keyboard.press("ArrowRight")
@@ -1295,8 +1298,8 @@ CONTROL_CASES = [
     ("a checkpoint that doesn't verify is drawn", "is drawn", log_marks, change("/ui/page.js", ('if (!v.valid) return box.replaceChildren(...parts, el("p", "✗ The latest', 'if (!v.valid) drawLog(9); if (!v.valid) return box.replaceChildren(...parts, el("p", "✗ The latest'))),
     ("a copy button changes its width", "changes its width", copy_buttons, change("/ui/page.js", ("b.dataset.done = done;", "b.dataset.done = done; b.style.paddingInline = '3rem';"))),
     ("the arrow keys don't change the tab", "ArrowRight", three_ways, change("/ui/page.js", ("pick(to); all[to].focus();", "all[to].focus();"))),
-    ("a command's long lines are broken", "a line is broken", code_scrolls, change("/ui/page.css", (".code pre{", ".code pre code{white-space:pre-wrap}.code pre{"))),
-    ("a command can't be scrolled by keyboard", "scrollLeft", code_scrolls, change("/ui/page.js", ("pre.tabIndex = 0;", ""))),
+    ("a command's long lines are broken", "a line is broken", code_scrolls, change("/ui/page.css", (".code pre{padding", ".code pre code{white-space:pre-wrap}.code pre{padding"))),
+    ("a command can't be scrolled by keyboard", "the keyboard can't reach the block", code_scrolls, change("/ui/page.js", ("pre.tabIndex = 0;", ""))),
     ("the button doesn't stop the name", "frames are still drawn after the movement was paused", the_name_parts_and_sleeps, change("/ui/name.js", ('flowing = seen && pause.getAttribute("aria-pressed") === "false"', "flowing = seen"))),
     ("the squares don't part", "don't part under the pointer", the_name_parts_and_sleeps, change("/ui/name.js", ("if (far < reach) {", "if (false) {"))),
     ("a press does nothing", "a press sends no ring", the_name_parts_and_sleeps, change("/ui/name.js", ("if (near > 0) {", "if (false) {"))),
@@ -1325,7 +1328,7 @@ CONTROL_CASES = [
     ("the hunt goes on for a limit that has moved", "goes on for", the_hunt, change("/ui/deal.js", ("if (kobo !== given) seal(given = kobo, false);", "if (given === null) seal(given = kobo, false);"))),
     ("the buttons move under the finger", "moves the hunt under the finger", the_hunt_stays_in_place, change("/ui/page.css", ("[data-open] [data-show]{visibility:hidden}", "[data-open] [data-show]{display:none}"))),
     ("a sentence too many", "words show", few_words, change("/", ("<h2 id=\"cover-h\">", "<p>" + "One word more. " * 30 + "</p><h2 id=\"cover-h\">"))),
-    ("a size of text between the three", "text of 18", three_sizes_of_text, change("/", ("<p>First, <a", "<p class=\"lead\">First, <a"))),
+    ("a size of text between the three", "text of 18", three_sizes_of_text, change("/", ("<p>These ask the public arbiter, <a", "<p class=\"lead\">These ask the public arbiter, <a"))),
     ("a key that can't be used is only in the fine print", "expected to be visible", a_problem_with_a_key_is_never_folded_mocked, change("/ui/page.js", ("if (unusable.length) trouble(", "if (false) trouble("))),
     ("the foot doesn't show the focus", "doesn't show the focus", a_foot_shows_the_focus, change("/ui/page.css", (".hold{stroke:var(--ring)}", ".hold{--x:0}"))),
     ("the example isn't fetched and checked", "no such record", the_example, change("/ui/page.js", ('$("receipt").value = e.currentTarget.value;\n  $("check-form").requestSubmit();', '$("receipt").value = e.currentTarget.value;'))),

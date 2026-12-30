@@ -1,0 +1,588 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-5ROUy2
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_ZpiGdTXeKC1ilwcb created (3 sealed listings)
+Okapemi Provisions: ven_Op4mkgwgdz-_FpKP created (4 sealed listings)
+Zuvaleko Grains: ven_KWNALLzIABG4TQG8 created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_ZpiGdTXeKC1ilwcb unchanged (3 sealed listings)
+Okapemi Provisions: ven_Op4mkgwgdz-_FpKP unchanged (4 sealed listings)
+Zuvaleko Grains: ven_KWNALLzIABG4TQG8 unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== page ===
+200 /: the page to a browser, application/json; charset=utf-8 to a program
+200 /ui/page.html: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/favicon.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/openarbiter-seal.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/openarbiter-seal-dark.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/1528b78f39ff6d0a/page.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/1528b78f39ff6d0a/page.css: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/1528b78f39ff6d0a/verify.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/1528b78f39ff6d0a/deal.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/1528b78f39ff6d0a/mechanism.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/1528b78f39ff6d0a/name.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/1528b78f39ff6d0a/fonts/Inter.woff2: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/1528b78f39ff6d0a/fonts/SpaceGrotesk.woff2: content-security-policy, x-content-type-options, referrer-policy
+404 /_headers: must be absent
+404 /ui/_headers: must be absent
+404 /ui/: must be absent
+404 /ui/page: must be absent
+404 /index.html: must be absent
+404 /wrangler.toml: must be absent
+404 /src/index.js: must be absent
+404 /public/ui/page.js: must be absent
+check-headers: every rule is served
+  NOTICED  chromium: the signature result is ignored: Locator expected to contain text 'signature doesn't match'
+  NOTICED  chromium: the page is served without its policy: an inline script ran
+  NOTICED  chromium: another site may frame the page: the page loaded inside another site's frame
+  NOTICED  chromium: a pasted receipt is sent to the server: checking a pasted receipt made requests: [('POST', 'http://127.0.0.1:8787/v1/receipts/verify', '{"receipt": {"type": "open-arbiter/receipt", "version": 2, "receipt_id": "rct_H2XY9jP_5gXMao0S", "mandate_id": "man_wY7mGFYb
+  NOTICED  chromium: a changed digit isn't checked again: Locator expected to have attribute 'invalid'
+  NOTICED  chromium: a checkpoint that doesn't verify is drawn: a checkpoint that doesn't verify is drawn
+  NOTICED  chromium: a copy button changes its width: the button changes its width
+  NOTICED  chromium: the arrow keys don't change the tab: ArrowRight: [['false', -1, False], ['false', -1, False], ['true', 0, True]]
+Error occurred in event listener
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/event_emitter.py", line 111, in on_done
+    self._handle_listener_error(type, e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/event_emitter.py", line 120, in _handle_listener_error
+    raise error
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/page.py", line 348, in _on_route
+    handled = await route_handler.handle(route)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1273, in handle
+    return await self._saved_zone.run_async(lambda: self._handle_impl(route))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1294, in _handle_impl
+    raise e
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1279, in _handle_impl
+    return await self._handle_internal(route)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1330, in _handle_internal
+    result = await run_in_greenlet(
+             ^^^^^^^^^^^^^^^^^^^^^^
+        RouteGreenlet, lambda: handler(route, route.request)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_greenlets.py", line 82, in body
+    future.set_result(func())
+                      ~~~~^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1331, in <lambda>
+    RouteGreenlet, lambda: handler(route, route.request)
+                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_impl_to_api_mapping.py", line 141, in wrapper_func
+    return handler(
+        *list(map(lambda a: self.from_maybe_impl(a), args))[:arg_count]
+    )
+  File "/home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/../../design/tests/page_checks.py", line 236, in go
+    assert text.count(a) == 1, f"control is stale: {a!r}"
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: control is stale: '.code pre{'
+Traceback (most recent call last):
+  File "/home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/page_check.py", line 1374, in <module>
+    main()
+    ~~~~^^
+  File "/home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/page_check.py", line 1371, in main
+    sys.exit(1 if design.run(label, BROWSERS, LIVE_CASES if LIVE else CASES, lambda browser, alter: Run(browser, deal, alter), CONTROL_CASES if CONTROLS else None, ONLY) else 0)
+                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/../../design/tests/page_checks.py", line 275, in run
+    r.close()
+    ~~~~~~~^^
+  File "/home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/page_check.py", line 66, in close
+    context.close()
+    ~~~~~~~~~~~~~^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/sync_api/_generated.py", line 2207, in close
+    self._sync(self._impl_obj.close(reason=reason))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/browser_context.py", line 810, in close
+    await self.request.dispose(reason=reason)
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/fetch.py", line 237, in dispose
+    raise e
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/fetch.py", line 233, in dispose
+    await self._channel.dispose(reason=reason, timeout=NO_TIMEOUT)
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 159, in _call
+    result = owner._wrap_api_call(func, ApiCallOptions(internal=is_internal))
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 348, in _wrap_api_call
+    awaitable = zone.run(lambda: func(api_zone))
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/utils/zones.py", line 49, in run
+    return func()
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 348, in <lambda>
+    awaitable = zone.run(lambda: func(api_zone))
+                                 ~~~~^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 150, in func
+    return owner._connection.send_message_to_server(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        owner, method, validated_params, {"internal": True, "timeout": timeout}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/connection.py", line 223, in send_message_to_server
+    raise error
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/event_emitter.py", line 111, in on_done
+    self._handle_listener_error(type, e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/event_emitter.py", line 120, in _handle_listener_error
+    raise error
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/page.py", line 348, in _on_route
+    handled = await route_handler.handle(route)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1273, in handle
+    return await self._saved_zone.run_async(lambda: self._handle_impl(route))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1294, in _handle_impl
+    raise e
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1279, in _handle_impl
+    return await self._handle_internal(route)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1330, in _handle_internal
+    result = await run_in_greenlet(
+             ^^^^^^^^^^^^^^^^^^^^^^
+        RouteGreenlet, lambda: handler(route, route.request)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_greenlets.py", line 82, in body
+    future.set_result(func())
+                      ~~~~^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1331, in <lambda>
+    RouteGreenlet, lambda: handler(route, route.request)
+                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_impl_to_api_mapping.py", line 141, in wrapper_func
+    return handler(
+        *list(map(lambda a: self.from_maybe_impl(a), args))[:arg_count]
+    )
+  File "/home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/../../design/tests/page_checks.py", line 236, in go
+    assert text.count(a) == 1, f"control is stale: {a!r}"
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: control is stale: '.code pre{'
+  NOTICED  firefox: the signature result is ignored: Locator expected to contain text 'signature doesn't match'
+  NOTICED  firefox: the page is served without its policy: an inline script ran
+  NOTICED  firefox: another site may frame the page: the page loaded inside another site's frame
+  NOTICED  firefox: a pasted receipt is sent to the server: checking a pasted receipt made requests: [('POST', 'http://127.0.0.1:8787/v1/receipts/verify', '{"receipt": {"type": "open-arbiter/receipt", "version": 2, "receipt_id": "rct_H2XY9jP_5gXMao0S", "mandate_id": "man_wY7mGFYb
+  NOTICED  firefox: a changed digit isn't checked again: Locator expected to have attribute 'invalid'
+  NOTICED  firefox: a checkpoint that doesn't verify is drawn: a checkpoint that doesn't verify is drawn
+  NOTICED  firefox: a copy button changes its width: the button changes its width
+  NOTICED  firefox: the arrow keys don't change the tab: ArrowRight: [['false', -1, False], ['false', -1, False], ['true', 0, True]]
+Error occurred in event listener
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/event_emitter.py", line 111, in on_done
+    self._handle_listener_error(type, e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/event_emitter.py", line 120, in _handle_listener_error
+    raise error
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/page.py", line 348, in _on_route
+    handled = await route_handler.handle(route)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1273, in handle
+    return await self._saved_zone.run_async(lambda: self._handle_impl(route))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1294, in _handle_impl
+    raise e
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1279, in _handle_impl
+    return await self._handle_internal(route)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1330, in _handle_internal
+    result = await run_in_greenlet(
+             ^^^^^^^^^^^^^^^^^^^^^^
+        RouteGreenlet, lambda: handler(route, route.request)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_greenlets.py", line 82, in body
+    future.set_result(func())
+                      ~~~~^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1331, in <lambda>
+    RouteGreenlet, lambda: handler(route, route.request)
+                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_impl_to_api_mapping.py", line 141, in wrapper_func
+    return handler(
+        *list(map(lambda a: self.from_maybe_impl(a), args))[:arg_count]
+    )
+  File "/home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/../../design/tests/page_checks.py", line 236, in go
+    assert text.count(a) == 1, f"control is stale: {a!r}"
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: control is stale: '.code pre{'
+  MISSED   firefox: a command's long lines are broken: Page.goto: Timeout 8000ms exceeded. (expected: a line is broken)
+  MISSED   firefox: a command can't be scrolled by keyboard
+  NOTICED  firefox: the button doesn't stop the name: frames are still drawn after the movement was paused
+  NOTICED  firefox: the squares don't part: the squares don't part under the pointer: 626 pixels, then 626
+  NOTICED  firefox: a press does nothing: a press sends no ring
+  NOTICED  firefox: a pull past the end does nothing: pulling past the end doesn't stretch the letters
+  NOTICED  firefox: the name moves for everyone: the name moves for a visitor who asked for less motion
+  NOTICED  firefox: a name that can't be drawn leaves nothing: the plain name doesn't show when the squares can't be made
+  NOTICED  firefox: the name takes the finger: the name keeps the page from scrolling: ['touchmove']
+  NOTICED  firefox: the name moves where nobody sees it: the name moves while nobody can see it
+  NOTICED  firefox: the seal is shown for any answer: a receipt that isn't valid shows a seal or its contents
+  NOTICED  firefox: the answer's receipt number isn't compared: Locator expected to contain text 'Not the receipt you asked for'
+  NOTICED  firefox: a rewound log isn't mentioned: Locator expected to contain text 'log went backwards'
+  NOTICED  firefox: an old answer replaces a newer one: Locator expected to have attribute 'invalid'
+  NOTICED  firefox: the policy doesn't allow the page's own fonts: fonts: ['Inter error', 'Space Grotesk error']
+  NOTICED  firefox: the demo banner scrolls out of view: 1280 px: the demo banner is out of view, scrolled to document.documentElement.scrollHeight / 2
+  NOTICED  firefox: secondary text is too pale in light mode: 1280 px, a receipt that is unchecked: ['color-contrast: .first > details > summary,#hunt > .limits,#find > details > summary']
+  NOTICED  firefox: links are the light mode's purple in dark mode: 1280 px, a receipt that is unchecked: ['color-contrast: #use > p:nth-child(4) > a']
+  NOTICED  firefox: the line in the drawing is too pale: .base in the drawing has 1.27:1
+  NOTICED  firefox: a foot trails the finger: the foot is 9.5 px from the finger
+  NOTICED  firefox: the price follows every movement: ₦83,200 to ₦82,300, changed at [3, 8, 13, 18, 23, 28, 33, 38, 44, 49, 54, 59, 64, 69, 74, 79, 84, 89] px
+  NOTICED  firefox: the page has a price rule of its own: the seller's limit at 78400: ₦82,400, expected ₦81,600
+  NOTICED  firefox: the closed ring stands where the limit is: the page tells sealed limits apart, after 0 deals: with 72100 the page has "8M960 316v28"></path>
+  NOTICED  firefox: the sealed limit is kept on an element: the page tells sealed limits apart, after 0 deals: with 72100 the page has "e buyer’s side: where the seller’s lowest could be" data-ready="" data-limit="7210000">
+  NOTICED  firefox: the label says more than the buyer has: the page tells sealed limits apart, after 0 deals: with 72100 the page has "spectRatio="none" role="img" aria-label="The seller’s lowest is at most ₦89,600.">
+  NOTICED  firefox: the band moves in from the limit: a frame of the movement tells 78500 and 80000 apart (72 and 80 frames), or the check is blind
+  NOTICED  firefox: the band is narrower than one step: {'from': 346.66666666666663, 'wide': 76.66666666666674, 'ring': [500, 60], 'hole': 'rgba(0, 0, 0, 0)', 'price': '₦1,600', 'range': 'above ₦78,400, at most ₦80,000', 'count': '1 deal. Down to ₦1,600.', 'enough': '', 'labe
+  NOTICED  firefox: the hunt goes on for a limit that has moved: the hunt goes on for a limit that has moved
+  NOTICED  firefox: the buttons move under the finger: 320 px: opening the limit moves the hunt under the finger
+  NOTICED  firefox: a sentence too many: 390 px, at the start: 199 words show: Agree on a price. Keep your limit sealed. Settlement is simulated. No money moves here. Drag a limit. The fine print Now try to find it. Seller’s lowest at most The fine print One wo
+Error occurred in event listener
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/event_emitter.py", line 111, in on_done
+    self._handle_listener_error(type, e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/event_emitter.py", line 120, in _handle_listener_error
+    raise error
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/page.py", line 348, in _on_route
+    handled = await route_handler.handle(route)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1273, in handle
+    return await self._saved_zone.run_async(lambda: self._handle_impl(route))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1294, in _handle_impl
+    raise e
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1279, in _handle_impl
+    return await self._handle_internal(route)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1330, in _handle_internal
+    result = await run_in_greenlet(
+             ^^^^^^^^^^^^^^^^^^^^^^
+        RouteGreenlet, lambda: handler(route, route.request)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_greenlets.py", line 82, in body
+    future.set_result(func())
+                      ~~~~^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1331, in <lambda>
+    RouteGreenlet, lambda: handler(route, route.request)
+                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_impl_to_api_mapping.py", line 141, in wrapper_func
+    return handler(
+        *list(map(lambda a: self.from_maybe_impl(a), args))[:arg_count]
+    )
+  File "/home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/../../design/tests/page_checks.py", line 236, in go
+    assert text.count(a) == 1, f"control is stale: {a!r}"
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: control is stale: '<p>First, <a'
+Traceback (most recent call last):
+  File "/home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/page_check.py", line 1374, in <module>
+    main()
+    ~~~~^^
+  File "/home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/page_check.py", line 1371, in main
+    sys.exit(1 if design.run(label, BROWSERS, LIVE_CASES if LIVE else CASES, lambda browser, alter: Run(browser, deal, alter), CONTROL_CASES if CONTROLS else None, ONLY) else 0)
+                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/../../design/tests/page_checks.py", line 275, in run
+    r.close()
+    ~~~~~~~^^
+  File "/home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/page_check.py", line 66, in close
+    context.close()
+    ~~~~~~~~~~~~~^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/sync_api/_generated.py", line 2207, in close
+    self._sync(self._impl_obj.close(reason=reason))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/browser_context.py", line 810, in close
+    await self.request.dispose(reason=reason)
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/fetch.py", line 237, in dispose
+    raise e
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/fetch.py", line 233, in dispose
+    await self._channel.dispose(reason=reason, timeout=NO_TIMEOUT)
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 159, in _call
+    result = owner._wrap_api_call(func, ApiCallOptions(internal=is_internal))
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 348, in _wrap_api_call
+    awaitable = zone.run(lambda: func(api_zone))
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/utils/zones.py", line 49, in run
+    return func()
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 348, in <lambda>
+    awaitable = zone.run(lambda: func(api_zone))
+                                 ~~~~^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 150, in func
+    return owner._connection.send_message_to_server(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        owner, method, validated_params, {"internal": True, "timeout": timeout}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/connection.py", line 223, in send_message_to_server
+    raise error
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/event_emitter.py", line 111, in on_done
+    self._handle_listener_error(type, e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/event_emitter.py", line 120, in _handle_listener_error
+    raise error
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/page.py", line 348, in _on_route
+    handled = await route_handler.handle(route)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1273, in handle
+    return await self._saved_zone.run_async(lambda: self._handle_impl(route))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1294, in _handle_impl
+    raise e
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1279, in _handle_impl
+    return await self._handle_internal(route)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1330, in _handle_internal
+    result = await run_in_greenlet(
+             ^^^^^^^^^^^^^^^^^^^^^^
+        RouteGreenlet, lambda: handler(route, route.request)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_greenlets.py", line 82, in body
+    future.set_result(func())
+                      ~~~~^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1331, in <lambda>
+    RouteGreenlet, lambda: handler(route, route.request)
+                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_impl_to_api_mapping.py", line 141, in wrapper_func
+    return handler(
+        *list(map(lambda a: self.from_maybe_impl(a), args))[:arg_count]
+    )
+  File "/home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/../../design/tests/page_checks.py", line 236, in go
+    assert text.count(a) == 1, f"control is stale: {a!r}"
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: control is stale: '<p>First, <a'
+  NOTICED  webkit: the signature result is ignored: Locator expected to contain text 'signature doesn't match'
+  NOTICED  webkit: the page is served without its policy: an inline script ran
+  NOTICED  webkit: another site may frame the page: the page loaded inside another site's frame
+  NOTICED  webkit: a pasted receipt is sent to the server: checking a pasted receipt made requests: [('POST', 'http://127.0.0.1:8787/v1/receipts/verify', '{"receipt": {"type": "open-arbiter/receipt", "version": 2, "receipt_id": "rct_H2XY9jP_5gXMao0S", "mandate_id": "man_wY7mGFYb
+  NOTICED  webkit: a changed digit isn't checked again: Locator expected to have attribute 'invalid'
+  NOTICED  webkit: a checkpoint that doesn't verify is drawn: a checkpoint that doesn't verify is drawn
+  NOTICED  webkit: a copy button changes its width: the button changes its width
+  NOTICED  webkit: the arrow keys don't change the tab: ArrowRight: [['false', -1, False], ['false', -1, False], ['true', 0, True]]
+Error occurred in event listener
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/event_emitter.py", line 111, in on_done
+    self._handle_listener_error(type, e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/event_emitter.py", line 120, in _handle_listener_error
+    raise error
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/page.py", line 348, in _on_route
+    handled = await route_handler.handle(route)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1273, in handle
+    return await self._saved_zone.run_async(lambda: self._handle_impl(route))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1294, in _handle_impl
+    raise e
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1279, in _handle_impl
+    return await self._handle_internal(route)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1330, in _handle_internal
+    result = await run_in_greenlet(
+             ^^^^^^^^^^^^^^^^^^^^^^
+        RouteGreenlet, lambda: handler(route, route.request)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_greenlets.py", line 82, in body
+    future.set_result(func())
+                      ~~~~^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1331, in <lambda>
+    RouteGreenlet, lambda: handler(route, route.request)
+                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_impl_to_api_mapping.py", line 141, in wrapper_func
+    return handler(
+        *list(map(lambda a: self.from_maybe_impl(a), args))[:arg_count]
+    )
+  File "/home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/../../design/tests/page_checks.py", line 236, in go
+    assert text.count(a) == 1, f"control is stale: {a!r}"
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: control is stale: '.code pre{'
+  MISSED   webkit: a command's long lines are broken: Page.goto: Timeout 8000ms exceeded. (expected: a line is broken)
+  MISSED   webkit: a command can't be scrolled by keyboard: Page.wait_for_function: Timeout 3000ms exceeded. (expected: scrollLeft)
+  NOTICED  webkit: the button doesn't stop the name: frames are still drawn after the movement was paused
+  NOTICED  webkit: the squares don't part: the squares don't part under the pointer: 625 pixels, then 625
+  NOTICED  webkit: a press does nothing: a press sends no ring
+  NOTICED  webkit: a pull past the end does nothing: pulling past the end doesn't stretch the letters
+  NOTICED  webkit: the name moves for everyone: the name moves for a visitor who asked for less motion
+  NOTICED  webkit: a name that can't be drawn leaves nothing: the plain name doesn't show when the squares can't be made
+  NOTICED  webkit: the name takes the finger: the name keeps the page from scrolling: ['touchmove']
+  NOTICED  webkit: the name moves where nobody sees it: the name moves while nobody can see it
+  NOTICED  webkit: the seal is shown for any answer: a receipt that isn't valid shows a seal or its contents
+  NOTICED  webkit: the answer's receipt number isn't compared: Locator expected to contain text 'Not the receipt you asked for'
+  NOTICED  webkit: a rewound log isn't mentioned: Locator expected to contain text 'log went backwards'
+  NOTICED  webkit: an old answer replaces a newer one: Locator expected to have attribute 'invalid'
+  NOTICED  webkit: the policy doesn't allow the page's own fonts: fonts: ['Inter unloaded', 'Space Grotesk error']
+  NOTICED  webkit: the demo banner scrolls out of view: 1280 px: the demo banner is out of view, scrolled to document.documentElement.scrollHeight / 2
+  NOTICED  webkit: secondary text is too pale in light mode: 1280 px, a receipt that is unchecked: ['color-contrast: label[for="floor"],label[for="max"],.first > details > summary']
+  NOTICED  webkit: links are the light mode's purple in dark mode: 1280 px, a receipt that is unchecked: ['color-contrast: #use > p:nth-child(4) > a']
+  NOTICED  webkit: the line in the drawing is too pale: .base in the drawing has 1.27:1
+  NOTICED  webkit: a foot trails the finger: the foot is 9.5 px from the finger
+  NOTICED  webkit: the price follows every movement: ₦83,200 to ₦82,300, changed at [3, 8, 13, 18, 23, 28, 33, 38, 44, 49, 54, 59, 64, 69, 74, 79, 84, 89] px
+  NOTICED  webkit: the page has a price rule of its own: the seller's limit at 78400: ₦82,400, expected ₦81,600
+  NOTICED  webkit: the closed ring stands where the limit is: the page tells sealed limits apart, after 0 deals: with 72100 the page has "8M960 316v28"></path>
+  NOTICED  webkit: the sealed limit is kept on an element: the page tells sealed limits apart, after 0 deals: with 72100 the page has "e buyer’s side: where the seller’s lowest could be" data-ready="" data-limit="7210000">
+  NOTICED  webkit: the label says more than the buyer has: the page tells sealed limits apart, after 0 deals: with 72100 the page has "spectRatio="none" role="img" aria-label="The seller’s lowest is at most ₦89,600.">
+  NOTICED  webkit: the band moves in from the limit: a frame of the movement tells 78500 and 80000 apart (72 and 80 frames), or the check is blind
+  NOTICED  webkit: the band is narrower than one step: {'from': 346.66666666666663, 'wide': 76.66666666666674, 'ring': [500, 60], 'hole': 'rgba(0, 0, 0, 0)', 'price': '₦1,600', 'range': 'above ₦78,400, at most ₦80,000', 'count': '1 deal. Down to ₦1,600.', 'enough': '', 'labe
+  NOTICED  webkit: the hunt goes on for a limit that has moved: the hunt goes on for a limit that has moved
+  NOTICED  webkit: the buttons move under the finger: 320 px: opening the limit moves the hunt under the finger
+  NOTICED  webkit: a sentence too many: 390 px, at the start: 199 words show: Agree on a price. Keep your limit sealed. Settlement is simulated. No money moves here. Drag a limit. The fine print Now try to find it. Seller’s lowest at most The fine print One wo
+Error occurred in event listener
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/event_emitter.py", line 111, in on_done
+    self._handle_listener_error(type, e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/event_emitter.py", line 120, in _handle_listener_error
+    raise error
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/page.py", line 348, in _on_route
+    handled = await route_handler.handle(route)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1273, in handle
+    return await self._saved_zone.run_async(lambda: self._handle_impl(route))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1294, in _handle_impl
+    raise e
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1279, in _handle_impl
+    return await self._handle_internal(route)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1330, in _handle_internal
+    result = await run_in_greenlet(
+             ^^^^^^^^^^^^^^^^^^^^^^
+        RouteGreenlet, lambda: handler(route, route.request)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_greenlets.py", line 82, in body
+    future.set_result(func())
+                      ~~~~^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1331, in <lambda>
+    RouteGreenlet, lambda: handler(route, route.request)
+                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_impl_to_api_mapping.py", line 141, in wrapper_func
+    return handler(
+        *list(map(lambda a: self.from_maybe_impl(a), args))[:arg_count]
+    )
+  File "/home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/../../design/tests/page_checks.py", line 236, in go
+    assert text.count(a) == 1, f"control is stale: {a!r}"
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: control is stale: '<p>First, <a'
+Traceback (most recent call last):
+  File "/home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/page_check.py", line 1374, in <module>
+    main()
+    ~~~~^^
+  File "/home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/page_check.py", line 1371, in main
+    sys.exit(1 if design.run(label, BROWSERS, LIVE_CASES if LIVE else CASES, lambda browser, alter: Run(browser, deal, alter), CONTROL_CASES if CONTROLS else None, ONLY) else 0)
+                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/../../design/tests/page_checks.py", line 275, in run
+    r.close()
+    ~~~~~~~^^
+  File "/home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/page_check.py", line 66, in close
+    context.close()
+    ~~~~~~~~~~~~~^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/sync_api/_generated.py", line 2207, in close
+    self._sync(self._impl_obj.close(reason=reason))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/browser_context.py", line 810, in close
+    await self.request.dispose(reason=reason)
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/fetch.py", line 237, in dispose
+    raise e
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/fetch.py", line 233, in dispose
+    await self._channel.dispose(reason=reason, timeout=NO_TIMEOUT)
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 159, in _call
+    result = owner._wrap_api_call(func, ApiCallOptions(internal=is_internal))
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 348, in _wrap_api_call
+    awaitable = zone.run(lambda: func(api_zone))
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/utils/zones.py", line 49, in run
+    return func()
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 348, in <lambda>
+    awaitable = zone.run(lambda: func(api_zone))
+                                 ~~~~^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 150, in func
+    return owner._connection.send_message_to_server(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        owner, method, validated_params, {"internal": True, "timeout": timeout}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/connection.py", line 223, in send_message_to_server
+    raise error
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/event_emitter.py", line 111, in on_done
+    self._handle_listener_error(type, e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/event_emitter.py", line 120, in _handle_listener_error
+    raise error
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/page.py", line 348, in _on_route
+    handled = await route_handler.handle(route)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1273, in handle
+    return await self._saved_zone.run_async(lambda: self._handle_impl(route))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1294, in _handle_impl
+    raise e
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1279, in _handle_impl
+    return await self._handle_internal(route)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1330, in _handle_internal
+    result = await run_in_greenlet(
+             ^^^^^^^^^^^^^^^^^^^^^^
+        RouteGreenlet, lambda: handler(route, route.request)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_greenlets.py", line 82, in body
+    future.set_result(func())
+                      ~~~~^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/network.py", line 1331, in <lambda>
+    RouteGreenlet, lambda: handler(route, route.request)
+                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/344072228546/scratchpad/venv/lib/python3.14/site-packages/playwright/_impl/_impl_to_api_mapping.py", line 141, in wrapper_func
+    return handler(
+        *list(map(lambda a: self.from_maybe_impl(a), args))[:arg_count]
+    )
+  File "/home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/../../design/tests/page_checks.py", line 236, in go
+    assert text.count(a) == 1, f"control is stale: {a!r}"
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: control is stale: '<p>First, <a'
+  NOTICED  nothing is compressed: arbiter /: 156.2 of 80 KB own files, 2.0 KB data, 14 requests; main content 1.18 s, usable 1.69 s: 156.2 KB of own files, over the budget of 80 KB
+  NOTICED  a far slower network: arbiter /: 77.1 of 80 KB own files, 1.7 KB data, 14 requests; main content 4.96 s, usable 7.80 s: largest content drawn after 5.0 s, over 2.5 s; usable after 7.8 s, over 5.0 s
+LOAD CONTROLS OK
+
+harness results: {"seed":true,"page":false}
+exit: 1
