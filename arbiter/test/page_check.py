@@ -470,7 +470,7 @@ def small_screen_and_keyboard(r):
     wide = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
     assert wide <= 0, f"the page scrolls sideways by {wide}px at 340px"
     unnamed = page.evaluate("[...document.querySelectorAll('input, textarea')].filter((e) => !e.labels.length).length")
-    assert unnamed == 0
+    assert unnamed == 0, f"{unnamed} fields have no label (axe takes a placeholder for one)"
     assert page.locator("#result").get_attribute("role") == "status"
     r.clean(page, "-340")
 
@@ -933,12 +933,12 @@ CONTROL_CASES = [
     ("the drawing glides after a key", "glides after a key", instrument_by_keyboard, change("/ui/deal.js", ("shift(input, !byKey)", "shift(input, true)"))),
     ("a screen reader hears a bare number", "a screen reader hears", instrument_by_keyboard, change("/ui/deal.js", ('input.setAttribute("aria-valuetext", naira(value));', ""))),
     ("the sliders have another scale than the line", "from its foot", thumbs_under_feet, change("/ui/page.css", ("margin-left:calc(4% - var(--thumb) / 2)", "margin-left:0"))),
-    ("the drawing starts below a phone's first screen", "below a phone's first screen", first_screen_on_a_phone, change("/ui/page.css", (".stage{height:", ".stage{top:400px;height:"))),
+    ("the drawing starts below a phone's first screen", "below a phone's first screen", first_screen_on_a_phone, change("/ui/page.css", ("height:clamp(15rem,", "top:400px;height:clamp(15rem,"))),
     ("the price runs off the edge", "leaves the edge", first_screen_on_a_phone, change("/ui/deal.js", ("Math.max(half, Math.min(wide - half, (p / 1000) * wide))", "(p / 1000) * wide"))),
     ("the pin overshoots", "past its end, or backwards", movement_settles_and_stops, change("/ui/deal.js", ("value = to + (d + k * dt) * e;", "value = to - (d + k * dt) * e;"))),
     ("frames are drawn for ever", "frames are still drawn", movement_settles_and_stops, change("/ui/deal.js", ("raf = moving ? requestAnimationFrame(frame) : 0;", "raf = requestAnimationFrame(frame);"))),
     ("the page needs its script to draw the deal", "isn't drawn without JavaScript", without_javascript, change("/", ('<svg class="over" aria-hidden="true">', '<svg class="over" aria-hidden="true" hidden>'))),
-    ("a field has no label", "label", accessible_in_light, change("/", ('<label for="receipt">A receipt number, or the whole signed receipt</label>', '<p>Receipt number</p>'))),
+    ("a field has no label", "fields have no label", small_screen_and_keyboard, change("/", ('<label for="receipt">A receipt number, or the whole signed receipt</label>', '<p>Receipt number</p>'))),
     ("focus can't be seen", "no visible focus", keyboard_walk, change("/ui/page.css", (":focus-visible{outline:3px solid var(--ring);outline-offset:2px}", ":focus-visible{outline:none}"))),
     ("the banner covers the skip link", "focus is on #main, which is out of view or covered", keyboard_walk, change("/ui/page.css", ("z-index:60", "z-index:10"))),
     ("the keyboard can't reach a button", "Tab reached", keyboard_walk, change("/", ('<a class="btn" href="#use">', '<a class="btn" tabindex="-1" href="#check">'))),

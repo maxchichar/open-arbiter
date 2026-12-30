@@ -1,0 +1,176 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-NVPOsD
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_OzfJeJICoV9uITzX created (3 sealed listings)
+Okapemi Provisions: ven_lK5zCR2HUwTbCiF1 created (4 sealed listings)
+Zuvaleko Grains: ven_C_-GGsM6IWsbjhFA created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_OzfJeJICoV9uITzX unchanged (3 sealed listings)
+Okapemi Provisions: ven_lK5zCR2HUwTbCiF1 unchanged (4 sealed listings)
+Zuvaleko Grains: ven_C_-GGsM6IWsbjhFA unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== page ===
+200 /: the page to a browser, application/json; charset=utf-8 to a program
+200 /ui/page.html: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/favicon.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/openarbiter-seal.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/openarbiter-seal-dark.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/14e4b4c767aa7938/page.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/14e4b4c767aa7938/page.css: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/14e4b4c767aa7938/verify.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/14e4b4c767aa7938/deal.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/14e4b4c767aa7938/mechanism.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/14e4b4c767aa7938/fonts/Inter.woff2: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/14e4b4c767aa7938/fonts/SpaceGrotesk.woff2: content-security-policy, x-content-type-options, referrer-policy
+404 /_headers: must be absent
+404 /ui/_headers: must be absent
+404 /ui/: must be absent
+404 /ui/page: must be absent
+404 /index.html: must be absent
+404 /wrangler.toml: must be absent
+404 /src/index.js: must be absent
+404 /public/ui/page.js: must be absent
+check-headers: every rule is served
+  NOTICED  chromium: the signature result is ignored: Locator expected to contain text 'signature doesn't match'
+  NOTICED  chromium: the page is served without its policy: an inline script ran
+  NOTICED  chromium: another site may frame the page: the page loaded inside another site's frame
+  NOTICED  chromium: a pasted receipt is sent to the server: checking a pasted receipt made requests: [('POST', 'http://127.0.0.1:8787/v1/receipts/verify', '{"receipt": {"type": "open-arbiter/receipt", "version": 2, "receipt_id": "rct_oLkrsZPz8xbDey3b", "mandate_id": "man_q90EY86L
+  NOTICED  chromium: a changed digit isn't checked again: Locator expected to have attribute 'invalid'
+  NOTICED  chromium: a checkpoint that doesn't verify is drawn: a checkpoint that doesn't verify is drawn
+  NOTICED  chromium: a copy button changes its width: the button changes its width
+  NOTICED  chromium: the arrow keys don't change the tab: ArrowRight: [['false', -1, False], ['false', -1, False], ['true', 0, True]]
+  NOTICED  chromium: the button doesn't stop the name: the mouse doesn't stop the movement
+  NOTICED  chromium: the name moves where nobody sees it: the name moves while nobody can see it
+  NOTICED  chromium: the seal is shown for any answer: a receipt that isn't valid shows a seal or its contents
+  NOTICED  chromium: the answer's receipt number isn't compared: Locator expected to contain text 'Not the receipt you asked for'
+  NOTICED  chromium: a rewound log isn't mentioned: Locator expected to contain text 'log went backwards'
+  NOTICED  chromium: an old answer replaces a newer one: Locator expected to have attribute 'invalid'
+  NOTICED  chromium: the policy doesn't allow the page's own fonts: fonts: ['Inter error', 'Space Grotesk error']
+  NOTICED  chromium: the demo banner scrolls out of view: 1280 px: the demo banner is out of view, scrolled to document.documentElement.scrollHeight / 2
+  NOTICED  chromium: secondary text is too pale in light mode: 1280 px, a receipt that is unchecked: ['color-contrast: a[href$="#leak"],nav > a[href$="#check"],a[href$="#keys"]']
+  NOTICED  chromium: links are the light mode's purple in dark mode: 1280 px, a receipt that is unchecked: ['color-contrast: a[href$="jwks.json"],a[href$="checkpoint"],p:nth-child(5) > a']
+  NOTICED  chromium: the line in the drawing is too pale: .base in the drawing has 1.27:1
+  NOTICED  chromium: a foot trails the finger: the foot is 9.5 px from the finger
+  NOTICED  chromium: the price follows every movement: ₦83,200 to ₦82,300, changed at [3, 8, 13, 18, 23, 28, 33, 38, 44, 49, 54, 59, 64, 69, 74, 79, 84, 89] px
+  NOTICED  chromium: the page has a price rule of its own: the seller's limit at 78400: ₦82,400, expected ₦81,600
+  NOTICED  chromium: the buyer's view shows where the hidden limit is: the picture shows where in the band the seller's limit is: it writes ['rise rise-r d', 'pin d', 'pin-dot d']
+  NOTICED  chromium: the sentence measures from the wrong place: floor from 80000 to 79100: The seller’s limit is back where it was. The price stayed at ₦83,200.
+  NOTICED  chromium: the hidden limit's note wraps: 320 px: switching to the buyer's view moves the instrument
+  NOTICED  chromium: a button is too small for a finger: 320 px: too small for a finger: ['JavaScript: 93 by 26', 'HTTP: 93 by 26', 'MCP: 93 by 26']
+  NOTICED  chromium: a foot is only as large as it looks: 320 px: a press beside a foot misses it: ['.limit-l -21,0', '.limit-l 21,0', '.limit-l 0,-21', '.limit-l 0,21', '.limit-l 15,15', '.limit-l -15,-15', '.limit-r -21,0', '.limit-r 21,0', '.limit-r 0,-21', '.limit-r 0,21', 
+  NOTICED  chromium: no agreement looks like an error: .price isn't in plain ink
+  NOTICED  chromium: the drawing glides after a key: floor, Home: the drawing glides after a key
+  NOTICED  chromium: a screen reader hears a bare number: floor, Home: a screen reader hears None
+  NOTICED  chromium: the sliders have another scale than the line: 768 px, floor at 74000: its thumb is ₦400 from its foot
+  NOTICED  chromium: the drawing starts below a phone's first screen: .price is below a phone's first screen: [797.8125, 868.8125]
+  NOTICED  chromium: the price runs off the edge: 320 px, limits 72000 and 72000: the price leaves the edge by 100 px
+  NOTICED  chromium: the pin overshoots: a step: it goes past its end, or backwards
+  NOTICED  chromium: frames are drawn for ever: frames are still drawn when nothing moves
+  NOTICED  chromium: the page needs its script to draw the deal: .price isn't drawn without JavaScript
+  NOTICED  chromium: a field has no label: 1 fields have no label (axe takes a placeholder for one)
+  NOTICED  chromium: focus can't be seen: 1280 px: no visible focus on #main
+  NOTICED  chromium: the banner covers the skip link: 1280 px: focus is on #main, which is out of view or covered (top 12, bottom 54 of 800, under it P.demo-banner, page at 0)
+  NOTICED  chromium: the keyboard can't reach a button: 1280 px: Tab reached 26 of 27, the last was The four currencies. There is no convers
+  NOTICED  chromium: the drawing moves for everyone: the page: something moves for a visitor who asked for less motion
+  NOTICED  chromium: the page is wider than a small phone: 320 px, text at 100%: scrolls sideways by 80px
+  NOTICED  chromium: an unreachable arbiter reads as not valid: Locator expected to have attribute 'unchecked'
+PAGE CONTROLS OK, chromium: 43 of 43
+  NOTICED  firefox: the signature result is ignored: Locator expected to contain text 'signature doesn't match'
+  NOTICED  firefox: the page is served without its policy: an inline script ran
+  NOTICED  firefox: another site may frame the page: the page loaded inside another site's frame
+  NOTICED  firefox: a pasted receipt is sent to the server: checking a pasted receipt made requests: [('POST', 'http://127.0.0.1:8787/v1/receipts/verify', '{"receipt": {"type": "open-arbiter/receipt", "version": 2, "receipt_id": "rct_oLkrsZPz8xbDey3b", "mandate_id": "man_q90EY86L
+  NOTICED  firefox: a changed digit isn't checked again: Locator expected to have attribute 'invalid'
+  NOTICED  firefox: a checkpoint that doesn't verify is drawn: a checkpoint that doesn't verify is drawn
+  NOTICED  firefox: a copy button changes its width: the button changes its width
+  NOTICED  firefox: the arrow keys don't change the tab: ArrowRight: [['false', -1, False], ['false', -1, False], ['true', 0, True]]
+  NOTICED  firefox: the button doesn't stop the name: the mouse doesn't stop the movement
+  NOTICED  firefox: the name moves where nobody sees it: the name moves while nobody can see it
+  NOTICED  firefox: the seal is shown for any answer: a receipt that isn't valid shows a seal or its contents
+  NOTICED  firefox: the answer's receipt number isn't compared: Locator expected to contain text 'Not the receipt you asked for'
+  NOTICED  firefox: a rewound log isn't mentioned: Locator expected to contain text 'log went backwards'
+  NOTICED  firefox: an old answer replaces a newer one: Locator expected to have attribute 'invalid'
+  NOTICED  firefox: the policy doesn't allow the page's own fonts: fonts: ['Inter error', 'Space Grotesk error']
+  NOTICED  firefox: the demo banner scrolls out of view: 1280 px: the demo banner is out of view, scrolled to document.documentElement.scrollHeight / 2
+  NOTICED  firefox: secondary text is too pale in light mode: 1280 px, a receipt that is unchecked: ['color-contrast: a[href$="#leak"],nav > a[href$="#check"],a[href$="#keys"]']
+  NOTICED  firefox: links are the light mode's purple in dark mode: 1280 px, a receipt that is unchecked: ['color-contrast: a[href$="jwks.json"],a[href$="checkpoint"],p:nth-child(5) > a']
+  NOTICED  firefox: the line in the drawing is too pale: .base in the drawing has 1.27:1
+  NOTICED  firefox: a foot trails the finger: the foot is 9.5 px from the finger
+  NOTICED  firefox: the price follows every movement: ₦83,200 to ₦82,300, changed at [3, 8, 13, 18, 23, 28, 33, 38, 44, 49, 54, 59, 64, 69, 74, 79, 84, 89] px
+  NOTICED  firefox: the page has a price rule of its own: the seller's limit at 78400: ₦82,400, expected ₦81,600
+  NOTICED  firefox: the buyer's view shows where the hidden limit is: the picture shows where in the band the seller's limit is: it writes ['rise rise-r d', 'pin d', 'pin-dot d']
+  NOTICED  firefox: the sentence measures from the wrong place: floor from 80000 to 79100: The seller’s limit is back where it was. The price stayed at ₦83,200.
+  NOTICED  firefox: the hidden limit's note wraps: 320 px: switching to the buyer's view moves the instrument
+  NOTICED  firefox: a button is too small for a finger: 320 px: too small for a finger: ['JavaScript: 93 by 26', 'HTTP: 93 by 26', 'MCP: 93 by 26']
+  NOTICED  firefox: a foot is only as large as it looks: 320 px: a press beside a foot misses it: ['.limit-l -21,0', '.limit-l 21,0', '.limit-l 0,-21', '.limit-l 0,21', '.limit-l 15,15', '.limit-l -15,-15', '.limit-r -21,0', '.limit-r 21,0', '.limit-r 0,-21', '.limit-r 0,21', 
+  NOTICED  firefox: no agreement looks like an error: .price isn't in plain ink
+  NOTICED  firefox: the drawing glides after a key: floor, Home: the drawing glides after a key
+  NOTICED  firefox: a screen reader hears a bare number: floor, Home: a screen reader hears None
+  NOTICED  firefox: the sliders have another scale than the line: 768 px, floor at 74000: its thumb is ₦400 from its foot
+  NOTICED  firefox: the drawing starts below a phone's first screen: .price is below a phone's first screen: [796.8499755859375, 869.8499755859375]
+  NOTICED  firefox: the price runs off the edge: 320 px, limits 72000 and 72000: the price leaves the edge by 102 px
+  NOTICED  firefox: the pin overshoots: a step: it goes past its end, or backwards
+  NOTICED  firefox: frames are drawn for ever: frames are still drawn when nothing moves
+  NOTICED  firefox: the page needs its script to draw the deal: .price isn't drawn without JavaScript
+  NOTICED  firefox: a field has no label: 1 fields have no label (axe takes a placeholder for one)
+  NOTICED  firefox: focus can't be seen: 1280 px: no visible focus on #main
+  NOTICED  firefox: the banner covers the skip link: 1280 px: focus is on #main, which is out of view or covered (top 12, bottom 54 of 800, under it P.demo-banner, page at 0)
+  NOTICED  firefox: the keyboard can't reach a button: 1280 px: Tab reached 26 of 27, the last was The four currencies. There is no convers
+  NOTICED  firefox: the drawing moves for everyone: the page: something moves for a visitor who asked for less motion
+  NOTICED  firefox: the page is wider than a small phone: 320 px, text at 100%: scrolls sideways by 80px
+  NOTICED  firefox: an unreachable arbiter reads as not valid: Locator expected to have attribute 'unchecked'
+PAGE CONTROLS OK, firefox: 43 of 43
+  NOTICED  webkit: the signature result is ignored: Locator expected to contain text 'signature doesn't match'
+  NOTICED  webkit: the page is served without its policy: an inline script ran
+  NOTICED  webkit: another site may frame the page: the page loaded inside another site's frame
+  NOTICED  webkit: a pasted receipt is sent to the server: checking a pasted receipt made requests: [('POST', 'http://127.0.0.1:8787/v1/receipts/verify', '{"receipt": {"type": "open-arbiter/receipt", "version": 2, "receipt_id": "rct_oLkrsZPz8xbDey3b", "mandate_id": "man_q90EY86L
+  NOTICED  webkit: a changed digit isn't checked again: Locator expected to have attribute 'invalid'
+  NOTICED  webkit: a checkpoint that doesn't verify is drawn: a checkpoint that doesn't verify is drawn
+  NOTICED  webkit: a copy button changes its width: the button changes its width
+  NOTICED  webkit: the arrow keys don't change the tab: ArrowRight: [['false', -1, False], ['false', -1, False], ['true', 0, True]]
+  NOTICED  webkit: the button doesn't stop the name: the mouse doesn't stop the movement
+  NOTICED  webkit: the name moves where nobody sees it: the name moves while nobody can see it
+  NOTICED  webkit: the seal is shown for any answer: a receipt that isn't valid shows a seal or its contents
+  NOTICED  webkit: the answer's receipt number isn't compared: Locator expected to contain text 'Not the receipt you asked for'
+  NOTICED  webkit: a rewound log isn't mentioned: Locator expected to contain text 'log went backwards'
+  NOTICED  webkit: an old answer replaces a newer one: Locator expected to have attribute 'invalid'
+  NOTICED  webkit: the policy doesn't allow the page's own fonts: fonts: ['Inter unloaded', 'Space Grotesk unloaded']
+  NOTICED  webkit: the demo banner scrolls out of view: 1280 px: the demo banner is out of view, scrolled to document.documentElement.scrollHeight / 2
+  NOTICED  webkit: secondary text is too pale in light mode: 1280 px, a receipt that is unchecked: ['color-contrast: a[href$="#leak"],nav > a[href$="#check"],a[href$="#keys"]']
+  NOTICED  webkit: links are the light mode's purple in dark mode: 1280 px, a receipt that is unchecked: ['color-contrast: a[href$="jwks.json"],a[href$="checkpoint"],p:nth-child(5) > a']
+  NOTICED  webkit: the line in the drawing is too pale: .base in the drawing has 1.27:1
+  NOTICED  webkit: a foot trails the finger: the foot is 9.5 px from the finger
+  NOTICED  webkit: the price follows every movement: ₦83,200 to ₦82,300, changed at [3, 8, 13, 18, 23, 28, 33, 38, 44, 49, 54, 59, 64, 69, 74, 79, 84, 89] px
+  NOTICED  webkit: the page has a price rule of its own: the seller's limit at 78400: ₦82,400, expected ₦81,600
+  NOTICED  webkit: the buyer's view shows where the hidden limit is: the picture shows where in the band the seller's limit is: it writes ['rise rise-r d', 'pin d', 'pin-dot d']
+  NOTICED  webkit: the sentence measures from the wrong place: floor from 80000 to 79100: The seller’s limit is back where it was. The price stayed at ₦83,200.
+  NOTICED  webkit: the hidden limit's note wraps: 320 px: switching to the buyer's view moves the instrument
+  NOTICED  webkit: a button is too small for a finger: 320 px: too small for a finger: ['JavaScript: 93 by 26', 'HTTP: 93 by 26', 'MCP: 93 by 26']
+  NOTICED  webkit: a foot is only as large as it looks: 320 px: a press beside a foot misses it: ['.limit-l -21,0', '.limit-l 21,0', '.limit-l 0,-21', '.limit-l 0,21', '.limit-l 15,15', '.limit-l -15,-15', '.limit-r -21,0', '.limit-r 21,0', '.limit-r 0,-21', '.limit-r 0,21', 
+  NOTICED  webkit: no agreement looks like an error: .price isn't in plain ink
+  NOTICED  webkit: the drawing glides after a key: floor, Home: the drawing glides after a key
+  NOTICED  webkit: a screen reader hears a bare number: floor, Home: a screen reader hears None
+  NOTICED  webkit: the sliders have another scale than the line: 768 px, floor at 88300: its thumb is ₦400 from its foot
+  NOTICED  webkit: the drawing starts below a phone's first screen: .price is below a phone's first screen: [797.8125, 868.8125]
+  NOTICED  webkit: the price runs off the edge: 320 px, limits 72000 and 72000: the price leaves the edge by 101 px
+  NOTICED  webkit: the pin overshoots: a step: it goes past its end, or backwards
+  NOTICED  webkit: frames are drawn for ever: frames are still drawn when nothing moves
+  NOTICED  webkit: the page needs its script to draw the deal: .price isn't drawn without JavaScript
+  NOTICED  webkit: a field has no label: 1 fields have no label (axe takes a placeholder for one)
+  NOTICED  webkit: focus can't be seen: 1280 px: no visible focus on #main
+  NOTICED  webkit: the banner covers the skip link: 1280 px: focus is on #main, which is out of view or covered (top 12, bottom 54 of 800, under it P.demo-banner, page at 0)
+  NOTICED  webkit: the keyboard can't reach a button: 1280 px: Tab reached 26 of 27, the last was The four currencies. There is no convers
+  NOTICED  webkit: the drawing moves for everyone: the page: something moves for a visitor who asked for less motion
+  NOTICED  webkit: the page is wider than a small phone: 320 px, text at 100%: scrolls sideways by 80px
+  NOTICED  webkit: an unreachable arbiter reads as not valid: Locator expected to have attribute 'unchecked'
+PAGE CONTROLS OK, webkit: 43 of 43
+  NOTICED  nothing is compressed: arbiter /: 151.0 of 80 KB own files, 2.0 KB data, 13 requests; main content 1.33 s, usable 1.85 s: 151.0 KB of own files, over the budget of 80 KB
+  NOTICED  a far slower network: arbiter /: 74.1 of 80 KB own files, 1.7 KB data, 13 requests; main content 5.21 s, usable 6.40 s: largest content drawn after 5.2 s, over 2.5 s; usable after 6.4 s, over 5.0 s
+LOAD CONTROLS OK
+
+harness results: {"seed":true,"page":true}
+exit: 0
