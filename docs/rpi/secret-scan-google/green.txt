@@ -1,0 +1,55 @@
+✔ [tree] every workflow passes the guards, and ci.yml runs every required check (5.946212ms)
+✔ the minimal good workflow passes (0.190401ms)
+✔ AC-3.4: production, remote migrations, credentials and deploys are refused (0.630826ms)
+✔ no workflow saves or uploads screenshots, traces or other test output (1.917735ms)
+✔ AC-3.7: hardening rules (0.473197ms)
+✔ ci.yml requirements: each missing check is named (0.737458ms)
+✔ AC-3.5 M3: a mechanism version change may not ship as split traffic (1.094515ms)
+✔ AC-3.5 M3 CLI: base = HEAD compares with HEAD~1 and passes (65.245864ms)
+✔ test:m2 without tags (a shallow clone) fails loudly instead of checking nothing (21031.778456ms)
+✔ secret scan --history finds a key that was committed and later removed, without printing it (166.09016ms)
+✔ reviewed blobs: only the exact reviewed .env.example blob passes; a different .env.example is refused (2852.771504ms)
+✔ Discord bot tokens and NVIDIA API keys are detected; placeholders are not (0.424123ms)
+✔ a failing command: non-zero exit, output saved with its exit code (86.797639ms)
+✔ a failing node --test run exits non-zero (215.597471ms)
+✔ a passing command exits 0 (125.795246ms)
+✔ a killed command is a failure (112.122427ms)
+✔ a missing command is a failure (60.808061ms)
+✔ secret-shaped output is redacted in the file, exit code unchanged (97.359601ms)
+✔ usage errors exit 2 (53.844461ms)
+✔ a Cloudflare account id in an API path is replaced (105.115344ms)
+✔ each line is in the file as it comes, and the last line says that there is no result yet (174.804601ms)
+✔ cut off by SIGKILL, the file has every line so far, says it is incomplete, and has no exit line (319.543608ms)
+✔ cut off by SIGTERM, the file has every line so far, says it is incomplete, and has no exit line (264.739959ms)
+✔ cut off by SIGINT, the file has every line so far, says it is incomplete, and has no exit line (202.299081ms)
+✔ an earlier run's file can't pass for this one (672.648357ms)
+✔ a command that is cut off, by a signal or by `timeout`, is marked as incomplete too; others aren't (1420.00224ms)
+✔ nothing is run if the file can't be written (170.255006ms)
+✔ a secret is never in the file, not even for a moment, however its lines arrive (782.747098ms)
+✔ a letter whose bytes come in two pieces is kept, and half a letter at the end isn't dropped silently (390.615076ms)
+✔ piece by piece gives exactly what the whole text gives, for any pieces (2192.582335ms)
+secret scan: 3 file(s), no findings
+secret scan: 3 file(s), no findings
+secret scan: 0 file(s), no findings
+secret scan: 3 file(s), no findings
+✔ the detector finds secret shapes and ignores dev values (7.497753ms)
+✔ redact removes every value and keeps the rest (0.5588ms)
+✔ Google API keys are found, wherever they stand (0.822539ms)
+✔ a key given to one of our names for Google's key is found, whatever its shape (0.433412ms)
+✔ what only looks like a Google key isn't reported (0.256697ms)
+✔ a Google service account's key file is found, also in one line, inside another text, or without its private key (0.511259ms)
+✔ two findings in the same place are redacted as one: nothing of the secret stays, and nothing else goes (0.452017ms)
+✔ no tracked file is a secret file or holds a secret value (6566.987337ms)
+✔ pre-commit hook: blocks a staged fake key, a forbidden file, and a staged secret fixed only in the work tree (1579.952332ms)
+✔ pre-commit hook and history: Google's keys are blocked, and found in an old commit, without printing them (2084.360722ms)
+✔ pre-commit hook: a clean commit goes through (634.385494ms)
+✔ the hook is versioned, executable, and npm install enables it (1.087662ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24241.420438
+exit: 0
