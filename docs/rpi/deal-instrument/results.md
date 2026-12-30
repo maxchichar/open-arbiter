@@ -70,11 +70,13 @@ The new case tries all 177 seller's limits with three buyer's limits, moved befo
 
 **Words that show in `main`:** 621 on the page that is live on production, 770 after the first round, 107 now, 116 after some deals, 147 at most (with a valid receipt as well), all by the same count. Labels, buttons, amounts, code and folded text aren't counted; "The fine print" is.
 
-**Sizes:** a first visit 73.3 KB of 80 (was 74.1), the style 6.7 KB of 8 (was 7.6), `name.js` 2.1 KB, all compressed.
+**Sizes:** all files of a first visit 73.3 KB of 80 (was 74.1), the style 6.7 KB of 8 (was 7.6), `name.js` 2.1 KB, all compressed. As they travel in the load check: 76.7 KB, main content at 0.88 s on emulated 3G.
 
 **The name's cost:** its script takes 3.0 ms a frame (median) on a phone screen with the processor slowed six times, and every frame arrives in time (17 ms), with a finger on it and rings travelling. On a 1280 px screen of density 2, slowed four times, 22 ms between frames. No squares had to go. This is Chromium's own slowdown, not a real phone.
 
 **Loading and response** on the phone profile: the largest text at 0.65 s, no layout shift, the slowest of 13 or 14 presses 64 ms at most in [three runs](evidence/vitals-round2.txt). A run before them had one press of 200 ms, which didn't come back.
+
+**Every suite, exit 0 each** (30 Dec 2026), one harness at a time: on `3a0bd03` `test:m2`, `test:migrations-d1`, `test:worker`, the upstream linking and runtime tests, the runtime's diff, both guards, the network check, the design build, the history secret scan, `browser_check`, `crosssite`, `interop` and `quickstart` with their breakages; on `035f829`, which changed only two shared checks, `npm test` (741 of 741), and `page` with the read-only rehearsal, `oja` and `tundolari`, each with its breakages. The first full run failed in those three, for the two reasons under "Tests changed in this round".
 
 ## What the second round's own checks found
 
