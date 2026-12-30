@@ -162,11 +162,11 @@ export class Market {
     };
   }
 
-  async negotiate(args) {
+  async negotiate(args, { signal } = {}) {
     const check = this.checkNegotiation(args);
     if (!check.ok) return check;
     const terms = { sku: args.sku, quantity: args.quantity, currency: check.currency, maxTotal: args.max_total, deliverWithinHours: args.deliver_within_hours, vendorIds: args.seller_ids };
-    const r = await this.client.negotiate(terms);
+    const r = await this.client.negotiate(terms, { signal });
     if (!r.ok) return Object.hasOwn(REFUSALS, r.code ?? "") ? { ok: false, code: r.code, reason: REFUSALS[r.code] } : r;
     const { maxTotal, ...kept } = terms; // the budget is not kept on the page
     this.negotiations.unshift({ mandate_id: r.outcome.mandate_id, terms: kept, outcome: r.outcome });

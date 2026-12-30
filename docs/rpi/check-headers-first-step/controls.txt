@@ -1,0 +1,8 @@
+caught: the record isn't used
+caught: the record excuses a file that the build has
+caught: a left-out file may be served
+caught: any file missing from the build is excused
+caught: a second step keeps the record
+caught: the record is written into the build
+caught: the step records nothing
+exit: 0

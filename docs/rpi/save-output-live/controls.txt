@@ -1,0 +1,17 @@
+PASSES  (unbroken): 0 failed: nothing
+NOTICED the file is written only at the end: 6 failed: each line is in the file as it comes, and the la | cut off by SIGKILL, the file has every line so f | cut off by SIGTERM, the file has every line so f | cut off by SIGINT, the file has every line so fa | an earlier run's file can't pass for this one | a secret is never in the file, not even for a mo
+NOTICED no INCOMPLETE line while it runs: 6 failed: each line is in the file as it comes, and the la | cut off by SIGKILL, the file has every line so f | cut off by SIGTERM, the file has every line so f | cut off by SIGINT, the file has every line so fa | an earlier run's file can't pass for this one | a secret is never in the file, not even for a mo
+NOTICED each piece is redacted alone: 2 failed: a secret is never in the file, not even for a mo | piece by piece gives exactly what the whole text
+NOTICED only one line before is looked at: 1 failed: piece by piece gives exactly what the whole text
+NOTICED a private key is forgotten after three lines: 2 failed: a secret is never in the file, not even for a mo | piece by piece gives exactly what the whole text
+NOTICED unfinished lines are written at once: 2 failed: a secret is never in the file, not even for a mo | piece by piece gives exactly what the whole text
+NOTICED the end of the longer text before stays: 9 failed: a failing command: non-zero exit, output saved w | a failing node --test run exits non-zero | a passing command exits 0 | a missing command is a failure | a Cloudflare account id in an API path is replac | each line is in the file as it comes, and the la | an earlier run's file can't pass for this one | a command that is cut off, by a signal or by `ti | a letter whose bytes come in two pieces is kept,
+NOTICED INCOMPLETE is glued to an unfinished line: 1 failed: a secret is never in the file, not even for a mo
+NOTICED a cut-off command isn't marked: 1 failed: a command that is cut off, by a signal or by `ti
+NOTICED any command's 124 counts as cut off: 1 failed: a command that is cut off, by a signal or by `ti
+NOTICED an earlier run's file isn't emptied: 1 failed: an earlier run's file can't pass for this one
+NOTICED a command that can't start ends twice: 1 failed: a missing command is a failure
+NOTICED a letter cut in two is lost: 1 failed: a letter whose bytes come in two pieces is kept,
+NOTICED the account id stays: 2 failed: a Cloudflare account id in an API path is replac | piece by piece gives exactly what the whole text
+14 of 14 noticed; the unbroken one passes
+exit: 0

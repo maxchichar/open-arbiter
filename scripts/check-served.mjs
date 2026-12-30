@@ -3,7 +3,9 @@
 //     after a step: waits until the version in dist/<site>-<env>/ has answered three times in a row, then compares every file
 //   node scripts/check-served.mjs <arbiter|oja|tundolari> <staging|production> --watch
 //     started before the second step: visits the pages while Cloudflare changes over, until ten visits in a row got the new
-//     page. Every file that a page names must be there, and be the one of the page's own version.
+//     page. Every file that a page names must be there, and be the one of the page's own version. It prints each finding as
+//     it happens and "so far: ..." every 5 seconds. It ends by itself within about 10 minutes: give it no time limit of yours.
+//     Without a last line "check-served: ..." there is no result.
 // Exits 1 on a difference, a mix, or a watch that didn't see both versions; 2 on a usage error.
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
@@ -51,35 +53,45 @@ export async function differences(name, dir, read) {
   return { compared: files.length, problems };
 }
 
+const tally = ({ before, after, unfinished, wrong }) => `${before} visits got the page of before, ${after} the new one, ${unfinished.length} not finished; ${wrong.length} files missing or of another version`;
+
 /**
  * Visits the pages as a browser would, by the files each one names, while a version changes. `dir` is the build that is
  * live at the start; it is read at once, since the next step builds over it. It has the files of both versions.
+ * `say` gets each finding when it is made, once, and a summary every `every` ms, so that a run that is cut off has told what it saw.
  */
-export async function watch(name, dir, read, { gap = 1000, visitors = name === "arbiter" ? 1 : 3, enough = 10, limit = 600_000 } = {}) {
+export async function watch(name, dir, read, { gap = 1000, visitors = name === "arbiter" ? 1 : 3, enough = 10, limit = 600_000, every = 5000, say = () => {} } = {}) {
   const known = new Map(published(dir).map((path) => [path, readFileSync(join(dir, path))])), end = Date.now() + limit;
   const got = { before: 0, after: 0, unfinished: [], wrong: [] };
   let row = 0;
+  // Kept at once, not when the visit ends: a visit that loses the connection afterwards has still seen it.
+  const found = (what) => { if (!got.wrong.includes(what)) { got.wrong.push(what); say(`MIXED ${what}`); } };
   const visit = async () => {
-    const wrong = [], states = new Set();
+    const states = new Set();
     await livePages(name, async (path) => {
       const answer = await read(path), page = SITES[name].pages.find((p) => p.at === path);
       if (page) states.add(isHtml(answer) && !known.get(`/${page.file}`)?.equals(answer.body) ? "after" : "before");
-      else if (answer.status === 404) wrong.push(`${path}: answered 404`);
-      else if (answer.status === 200 && !known.get(path)?.equals(answer.body)) wrong.push(`${path}: another version's`);
+      else if (answer.status === 404) found(`${path}: answered 404`);
+      else if (answer.status === 200 && !known.get(path)?.equals(answer.body)) found(`${path}: another version's`);
       return answer;
     });
     const now = states.size === 1 && states.has("after") ? "after" : "before";
     got[now]++;
     row = now === "after" ? row + 1 : 0;
-    got.wrong.push(...wrong);
   };
-  await Promise.all(Array.from({ length: visitors }, async () => {
-    while (row < enough && Date.now() < end) {
-      try { await visit(); } catch (error) { got.unfinished.push(error.message); }
-      await pause(gap);
-    }
-  }));
-  return { ...got, wrong: [...new Set(got.wrong)] };
+  const summary = setInterval(() => say(`so far: ${tally(got)}`), every);
+  try {
+    await Promise.all(Array.from({ length: visitors }, async () => {
+      while (row < enough && Date.now() < end) {
+        try { await visit(); } catch (error) {
+          if (!got.unfinished.includes(error.message)) say(`visit not finished: ${error.message}`);
+          got.unfinished.push(error.message);
+        }
+        await pause(gap);
+      }
+    }));
+  } finally { clearInterval(summary); }
+  return got;
 }
 
 /** The deployed address, from the sites' environments.json, as the deploy commands take it. */
@@ -97,11 +109,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const origin = originOf(name, env), read = (path) => readLive(origin, path);
   try {
     if (flag) {
-      const { before, after, unfinished, wrong } = await watch(name, dir, read);
+      const say = (line) => process.stdout.write(`${new Date().toISOString().slice(11, 19)} ${line}\n`);
+      const got = await watch(name, dir, read, { say }), { before, after, unfinished, wrong } = got;
       for (const w of wrong) process.stdout.write(`MIXED ${w}\n`);
       for (const why of new Set(unfinished)) process.stdout.write(`visit not finished: ${why}\n`);
       const ok = !wrong.length && before > 0 && after >= 10;
-      process.stdout.write(`${origin}: ${before} visits got the page of before, ${after} the new one, ${unfinished.length} not finished; ${wrong.length} files missing or of another version\ncheck-served: ${ok ? "every page got its own files" : "FAILED"}\n`);
+      process.stdout.write(`${origin}: ${tally(got)}\ncheck-served: ${ok ? "every page got its own files" : "FAILED"}\n`);
       process.exit(ok ? 0 : 1);
     }
     if (!(await settled(name, dir, read))) throw new Error(`${origin} doesn't answer with the built version`);

@@ -4,18 +4,19 @@
 import "../../arbiter/test/isolate-git.mjs";
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { appendFileSync, cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildOja, parseHeaders } from "../../scripts/build-oja.mjs";
-import { expectedHeaders, sitePaths } from "../../scripts/check-headers.mjs";
+import { checkHeaders, expectedHeaders, sitePaths } from "../../scripts/check-headers.mjs";
 import { buildTundolari } from "../../scripts/build-tundolari.mjs";
 import { buildArbiter } from "../../arbiter/scripts/deploy.mjs";
 import { PAGE_HEADERS } from "../../arbiter/src/page.js";
 import { differences, settled, watch } from "../../scripts/check-served.mjs";
-import { PAGE_ACTIONS, SITES, hashFiles, livePages, loads, prepare, readLive } from "../../scripts/hashed.mjs";
+import { HIDDEN, PAGE_ACTIONS, SITES, hashFiles, livePages, loads, prepare, readLive } from "../../scripts/hashed.mjs";
 
 const REPO = fileURLToPath(new URL("../../", import.meta.url)), work = mkdtempSync(join(tmpdir(), "hashed-")), plain = {};
 const POLICY = PAGE_HEADERS["content-security-policy"], QUICK = { times: 3, gap: 0 };
@@ -49,7 +50,7 @@ const site = (name, dir) => async (path) => {
   const policy = name === "arbiter" ? POLICY : expectedHeaders(rules, path)["content-security-policy"] ?? "";
   const file = join(dir, page ? page.file : path);
   if (existsSync(file) && statSync(file).isFile()) return { status: page?.status ?? 200, type: page ? "text/html; charset=utf-8" : "text/plain", policy, body: readFileSync(file) };
-  if (page && name === "arbiter") return { status: 200, type: "application/json", policy: "", body: Buffer.from("{}") };
+  if (path === page?.at && name === "arbiter") return { status: 200, type: "application/json", policy: "", body: Buffer.from("{}") };
   return { status: 404, type: "text/plain", policy: "", body: Buffer.from("not found") };
 };
 
@@ -183,6 +184,78 @@ test("after a deploy, check-headers asks for every kept version's files, and for
   assert.equal(sitePaths("arbiter", none).page.none, true);
 });
 
+/** What check-headers finds on a server that answers as Cloudflare does for that build, but for `change`: { path: another answer }. */
+async function headersCheck(name, dir, change = {}) {
+  const rules = readFileSync(join(dir, "_headers"), "utf8"), answer = site(name, dir);
+  const server = createServer(async (req, res) => {
+    const path = new URL(req.url, "http://site.invalid").pathname, page = name === "arbiter" && path === "/";
+    if (HIDDEN.has(path)) return res.writeHead(404).end();
+    if (page && (!/html/.test(req.headers.accept ?? "") || (await answer(path)).type === "application/json")) return res.writeHead(200, { "content-type": "application/json" }).end("{}");
+    const got = change[path] ?? await answer(path);
+    res.writeHead(got.status, got.status === 200 ? { ...expectedHeaders(rules, page ? "/ui/page.html" : path), "content-type": got.type, ...(page && { vary: "Accept" }) } : {}).end(got.body);
+  }).listen(0, "127.0.0.1");
+  await new Promise((r) => server.once("listening", r));
+  try { return await checkHeaders(`http://127.0.0.1:${server.address().port}`, rules, sitePaths(name, dir)); } finally { server.close(); }
+}
+const GONE = { status: 404, body: Buffer.from("") }, THERE = { status: 200, type: "text/plain", body: Buffer.from("x") };
+
+// The production run of 29 Dec 2026 (G5, G10, G15): the live sites lacked these files, so the first step left them out.
+const NEW_WITH_PAGE = {
+  arbiter: ["/ui/favicon.svg", "/ui/openarbiter-seal-dark.svg", "/ui/openarbiter-seal.svg", "/ui/page.html"],
+  oja: ["/brand/openarbiter-seal.svg"], tundolari: ["/brand/openarbiter-seal.svg"],
+};
+for (const [name, files] of Object.entries(NEW_WITH_PAGE)) {
+  const olderSite = () => {
+    const dir = version(name, "today");
+    for (const path of files) rmSync(join(dir, path));
+    return dir;
+  };
+
+  test(`${name}: after a first step, check-headers knows which files that step leaves out`, async () => {
+    const dir = await step(name, "next", "files", site(name, olderSite()));
+    const { problems, lines } = await headersCheck(name, dir);
+    assert.deepEqual(problems, []);
+    assert.deepEqual(lines.filter((l) => /left out by this step/.test(l)).map((l) => l.split(" ")[1].replace(/:$/, "")).sort(), files);
+    // Those files and no others: anything else that is missing is still found, and so is one of them that is served.
+    const other = `${SITES[name].under ? "/ui" : ""}/v/${readdirSync(join(dir, SITES[name].under, "v"))[0]}/${name === "arbiter" ? "page.css" : "styles.css"}`;
+    assert.deepEqual((await headersCheck(name, dir, { [other]: GONE })).problems.filter((p) => /answered/.test(p)), [`${other}: answered 404`]);
+    if (name !== "arbiter") assert.deepEqual((await headersCheck(name, dir, { "/links.json": GONE })).problems.filter((p) => /answered/.test(p)), ["/links.json: answered 404"]);
+    for (const path of files) assert.deepEqual((await headersCheck(name, dir, { [path]: THERE })).problems, [`${path}: served (200), but this step leaves it out`]);
+  });
+
+  test(`${name}: with the page, or without a first step's record, every file must be served`, async () => {
+    const first = await step(name, "next", "files", site(name, olderSite())), page = await step(name, "next", "page", site(name, first));
+    assert.deepEqual((await headersCheck(name, page)).problems, []);
+    const seal = files.find((path) => /seal\.svg$/.test(path)), missing = async (dir) => (await headersCheck(name, dir, { [seal]: GONE })).problems.filter((p) => /answered/.test(p));
+    assert.deepEqual(await missing(page), [`${seal}: answered 404`]);
+    // A record left over from the first step excuses nothing that the build has.
+    cpSync(`${first}.first-step.json`, `${page}.first-step.json`);
+    assert.deepEqual(await missing(page), [`${seal}: answered 404`]);
+    // The second step, made in the same folder as the first (as the deploy commands do), removes the record.
+    const folder = join(work, `${name}-same-folder`);
+    for (const which of ["files", "page"]) {
+      const built = version(name, "next");
+      rmSync(folder, { recursive: true, force: true });
+      cpSync(built, folder, { recursive: true });
+      await prepare(folder, name, hashFiles(folder, name), which, site(name, which === "files" ? olderSite() : first), { ...QUICK, policy: name === "arbiter" ? POLICY : undefined });
+      assert.equal(existsSync(`${folder}.first-step.json`), which === "files", which);
+    }
+    // A build that lacks a file, with no record that a first step left it out.
+    const lost = version(name, "next");
+    hashFiles(lost, name);
+    rmSync(join(lost, seal));
+    assert.deepEqual((await headersCheck(name, lost)).problems.filter((p) => /answered/.test(p)), [`${seal}: answered 404`]);
+  });
+}
+
+test("a first deploy ever: check-headers expects no page yet, and the record is never published", async () => {
+  for (const name of Object.keys(SITES)) {
+    const dir = await step(name, "first", "files", site(name, join(work, "nothing")));
+    assert.deepEqual((await headersCheck(name, dir)).problems, [], name);
+    assert.ok(!served(dir).some((path) => /first-step/.test(path)), "beside the folder, not in it");
+  }
+});
+
 test("a file without a hash that differs from the live one stops the deploy", async () => {
   const today = version("oja", "today");
   appendFileSync(join(today, "runtime/index.js"), "// another runtime\n");
@@ -261,3 +334,77 @@ for (const name of Object.keys(SITES)) {
     assert.ok(busy.unfinished.length > 0 && busy.wrong.length === 0, "a refused read isn't a mix");
   });
 }
+
+// The production run of 29 Dec 2026 (L5): a time limit cut the watcher off, and it had printed nothing at all.
+const SO_FAR = /^so far: \d+ visits got the page of before, \d+ the new one, \d+ not finished; \d+ files missing or of another version$/;
+test("the watcher says each finding as it happens, once, and a summary all the while", async () => {
+  const today = version("oja", "today"), hashedOnly = version("oja", "next"), said = [];
+  hashFiles(hashedOnly, "oja");
+  let reads = 0;
+  const turns = byTurns("oja", today, hashedOnly, (k) => k % 3 === 0), slow = async (path) => { reads++; await new Promise((r) => setTimeout(r, 2)); return turns(path); };
+  const { wrong } = await watch("oja", today, slow, { gap: 0, visitors: 1, enough: 1000, limit: 1500, every: 50, say: (line) => said.push({ line, reads }) });
+  const found = said.filter(({ line }) => line.startsWith("MIXED ")), sums = said.filter(({ line }) => line.startsWith("so far"));
+  assert.ok(wrong.length > 0);
+  assert.deepEqual(found.map(({ line }) => line.slice(6)).sort(), [...wrong].sort(), "every finding");
+  assert.equal(new Set(wrong).size, wrong.length, "each only once, though visit after visit meets it");
+  assert.ok(found[0].reads < reads / 2, `the first finding after ${found[0].reads} of ${reads} reads`);
+  assert.ok(sums.length >= 5, `${sums.length} summaries`);
+  for (const { line } of sums) assert.match(line, SO_FAR);
+  assert.ok(Number(sums.at(-1).line.match(/; (\d+) files/)[1]) > 0, "the summary counts the findings");
+  const n = said.length;
+  await new Promise((r) => setTimeout(r, 150));
+  assert.equal(said.length, n, "nothing more after the end");
+});
+
+test("the watcher keeps a finding of a visit that didn't finish, and says why it didn't, once for each reason", async () => {
+  const today = version("oja", "today"), said = [], good = site("oja", today);
+  const read = async (path) => {
+    if (/styles\.css$/.test(path)) return { status: 404, type: "text/plain", policy: "", body: Buffer.from("") };
+    if (/\.js$/.test(path)) { await new Promise((r) => setTimeout(r, 5)); throw new Error("the connection was lost"); }
+    return good(path);
+  };
+  const { wrong, unfinished, before } = await watch("oja", today, read, { gap: 0, visitors: 1, limit: 200, say: (line) => said.push(line) });
+  assert.equal(before, 0);
+  assert.ok(unfinished.length > 1);
+  assert.ok(wrong.some((w) => /styles\.css: answered 404/.test(w)), JSON.stringify(wrong));
+  assert.equal(said.filter((l) => /^visit not finished: the connection was lost$/.test(l)).length, 1, said.join("; "));
+});
+
+test("the watcher's summary comes also while no visit gets an answer", async () => {
+  const today = version("oja", "today"), said = [];
+  await watch("oja", today, async (path) => { await new Promise((r) => setTimeout(r, 300)); return site("oja", today)(path); }, { gap: 0, visitors: 1, limit: 10, every: 40, say: (line) => said.push(line) });
+  assert.match(said[0] ?? "", /^so far: 0 visits got the page of before, 0 the new one, 0 not finished; 0 files/);
+});
+
+/** The command itself, in a folder with only what it needs, against a server here. `until`: end it as `timeout` does once its output has all of these. */
+async function watchCommand(live, answer, until) {
+  const repo = mkdtempSync(join(work, "command-"));
+  for (const f of ["check-served.mjs", "hashed.mjs"]) cpSync(join(REPO, "scripts", f), join(repo, "scripts", f));
+  cpSync(live, join(repo, "dist/oja-staging"), { recursive: true });
+  const server = createServer(async (req, res) => { const got = await answer(new URL(req.url, "http://site.invalid").pathname); res.writeHead(got.status, { "content-type": got.type }).end(got.body); }).listen(0, "127.0.0.1");
+  await new Promise((r) => server.once("listening", r));
+  mkdirSync(join(repo, "sites/tundolari"), { recursive: true });
+  writeFileSync(join(repo, "sites/tundolari/environments.json"), JSON.stringify({ staging: { oja_page: `http://127.0.0.1:${server.address().port}/` } }));
+  const child = spawn(process.execPath, [join(repo, "scripts/check-served.mjs"), "oja", "staging", "--watch"]), limit = setTimeout(() => child.kill("SIGTERM"), 15_000);
+  let out = "";
+  for (const from of [child.stdout, child.stderr]) from.on("data", (b) => { out += b; if (until?.every((r) => r.test(out))) child.kill("SIGTERM"); });
+  const [code, signal] = await new Promise((r) => child.on("close", (...end) => r(end)));
+  clearTimeout(limit); server.closeAllConnections(); server.close();
+  return { code, signal, out };
+}
+
+test("the command: cut off, it has printed what it saw and no result; left alone, it ends as before", async () => {
+  const today = version("oja", "today"), hashedOnly = version("oja", "next"), files = await step("oja", "next", "files", site("oja", today)), page = await step("oja", "next", "page", site("oja", files));
+  hashFiles(hashedOnly, "oja");
+  const [cut, whole] = await Promise.all([
+    watchCommand(today, byTurns("oja", today, hashedOnly, (k) => k % 3 === 0), [/MIXED /, /so far: /]),
+    watchCommand(files, byTurns("oja", files, page, (k) => k > 60)),
+  ]);
+  assert.equal(cut.signal, "SIGTERM");
+  assert.match(cut.out, /^\d\d:\d\d:\d\d MIXED \/\S+: (answered 404|another version's)$/m, cut.out);
+  assert.match(cut.out, /^\d\d:\d\d:\d\d so far: \d+ visits got the page of before, .* files missing or of another version$/m);
+  assert.doesNotMatch(cut.out, /^check-served: /m, "no result without the end");
+  assert.equal(whole.code, 0, whole.out);
+  assert.match(whole.out, /: \d+ visits got the page of before, \d+ the new one, 0 not finished; 0 files missing or of another version\ncheck-served: every page got its own files\n$/);
+  assert.doesNotMatch(whole.out, /MIXED/);
+});

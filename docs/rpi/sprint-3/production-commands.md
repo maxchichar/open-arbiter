@@ -1,5 +1,7 @@
 # Production: the arbiter's public page (draft for approval, only after staging passed)
 
+**Replaced on 26 Dec 2026, never run:** the arbiter's page now ships with the two sites, in [`../design-overhaul/production-commands.md`](../design-overhaul/production-commands.md).
+
 **What ships:** the arbiter (Worker `open-arbiter-production`) only: the page at its root, its files under `/ui/`, and `retired_at` in the published key set for a current key that has one (production's has none, so that answer stays the same). **What doesn't:** no migration, seed, listing, secret, key or KV change; no Oja or storefront deploy; **no deal on production**.
 
 **From:** `C`, the commit that staging runs and was checked with. `main` stays at `C` (no merges) from Z0 to Z10.

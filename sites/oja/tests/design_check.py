@@ -26,6 +26,8 @@ KEY = {"version": 1, "selectedId": "t", "updatedAt": "", "profiles": [{"id": "t"
 WIDE, PHONE = (1280, 800), (390, 844)
 # The same terms can be negotiated once per address, 20 times a day per item: each browser has its own item, each deal its own deadline.
 ITEM = {"chromium": ("garri-ijebu-50kg", 54_000), "firefox": ("beans-oloyin-50kg", 118_000), "webkit": ("rice-50kg", 95_000)}
+# WebKit's rice also serves every browser's chat and is near that limit, so the deals about the focus are for something else there.
+ITEM_FOR_FOCUS = {**ITEM, "webkit": ("palm-oil-25l", 60_000)}
 CHAT_HOURS = {"chromium": 400, "firefox": 500, "webkit": 600}
 hours = itertools.count(72)
 
@@ -49,8 +51,8 @@ def seller(v, **how):
     return page
 
 
-def ask(page, v):
-    sku, price = ITEM[v.name]
+def ask(page, v, items=ITEM):
+    sku, price = items[v.name]
     page.select_option("#h-sku", sku)
     page.fill("#h-hours", str(next(hours)))
     page.fill("#h-max", str(price))
@@ -99,6 +101,31 @@ def deal_in_light(v):
 
 def deal_in_dark_on_a_phone(v):
     a_deal(v, "dark", PHONE)
+
+
+def busy_arbiter(v):
+    """The arbiter is busy once for the bid and once for the purchase: both go through by themselves (P7.8)."""
+    page, asked = market(v), {"mandates": 0, "accept": 0}
+
+    def once(route):
+        if route.request.method != "POST":
+            return route.continue_()
+        step = "accept" if route.request.url.endswith("/accept") else "mandates"
+        asked[step] += 1
+        if asked[step] > 1:
+            return route.continue_()
+        route.fulfill(status=503, headers={"access-control-allow-origin": "*", "content-type": "application/json"},
+                      body=json.dumps({"error": "busy", "message": "The arbiter's audit log is busy. Try again in a moment."}))
+
+    page.route(f"{ARBITER}/v1/mandates", once)
+    page.route(f"{ARBITER}/v1/offers/*/accept", once)
+    ask(page, v)
+    page.locator(".offers button").first.click()
+    page.locator("#confirm").get_by_role("button", name="Accept and settle").click()
+    expect(page.locator(".receipt .badge")).to_contain_text("Signature verified")
+    assert asked == {"mandates": 2, "accept": 2}, f"asked the arbiter {asked}"
+    assert page.locator(".receipt").count() == 1, "more than one receipt"
+    v.done(page, "a deal with a busy arbiter")
 
 
 def a_chat(v, scheme, size, send):
@@ -189,6 +216,7 @@ def failed_message(v, scheme="light", size=WIDE):
     expect(notice).to_contain_text("your purchase went through", timeout=15_000)
     expect(last).to_contain_text("HTTP 503")
     expect(page.locator(".receipt .badge").first).to_contain_text("Signature verified")
+    assert not page.evaluate(FOCUS)["receipt"], "a purchase in the chat took the visitor out of the chat"
     v.done(page, where, f"oja-failed-{scheme}-{size[0]}")
 
 
@@ -249,6 +277,78 @@ def confirm_by_keyboard(v):
     assert page.locator(".receipt").count() == 0, "Escape accepted the offer"
     assert page.evaluate("document.activeElement.textContent") == "Accept", "focus isn't back on the button"
     v.done(page, "the confirm box by keyboard")
+
+
+FOCUS = "() => { const e = document.activeElement; return { tag: e.tagName, id: e.id, name: e.getAttribute('aria-label') ?? '', receipt: e.matches('.receipt') }; }"
+REFRESH = """async () => { const at = document.querySelector('script[type="module"][src$="site.js"]').src;
+  await (await import(new URL('js/market.js', at).href)).App.page.refreshCatalog(); }"""
+
+
+def on_the_receipt(page, when):
+    for _ in range(20):
+        at = page.evaluate(FOCUS)
+        if at["receipt"]:
+            return at
+        page.wait_for_timeout(50)
+    raise AssertionError(f"{when}, the focus is on {at['tag']} {at['id']}, not on the receipt")
+
+
+def receipt_gets_the_focus(v):
+    """After "Accept and settle" the visitor is on the receipt: it has a name, it is in view, and it keeps the focus."""
+    for keys, size in ((True, WIDE), (False, PHONE)):
+        page = market(v, size=size)
+        ask(page, v, ITEM_FOR_FOCUS)
+        best, accept = page.locator(".offers strong").first.inner_text(), page.locator(".offers button").first
+        if keys:
+            accept.focus()
+            page.keyboard.press("Enter")
+            expect(page.locator("#confirm")).to_be_visible()
+            page.keyboard.press("Enter")  # the box opens on "Accept and settle"
+        else:
+            accept.click()
+            page.locator("#confirm").get_by_role("button", name="Accept and settle").click()
+        expect(page.locator(".receipt .badge")).to_contain_text("Signature verified")
+        at = on_the_receipt(page, "after confirming")
+        assert at["name"].startswith(f"Receipt from {best}") and "Signature verified" in at["name"], f"the receipt's name is {at['name']!r}"
+        expect(page.get_by_role("article", name=at["name"], exact=True)).to_have_count(1)
+        page.wait_for_timeout(300)
+        shown = page.evaluate(design.FOCUSED)
+        assert shown["seen"] and page.locator(".receipt").evaluate("(e) => e.getBoundingClientRect().bottom <= innerHeight + 1"), f"the receipt is out of view or covered ({shown['box']})"
+        assert not keys or shown["outline"] >= 2, "no visible focus on the receipt"
+        page.evaluate(REFRESH)
+        on_the_receipt(page, "after a refresh")
+        page.keyboard.press("Tab")
+        assert page.evaluate("document.querySelector('.receipt').compareDocumentPosition(document.activeElement) & Node.DOCUMENT_POSITION_FOLLOWING"), "Tab doesn't go on from the receipt"
+        design.axe(page, f"a receipt with the focus, {size[0]} px")
+        v.done(page, f"the receipt gets the focus, {size[0]} px")
+
+
+def receipt_leaves_a_busy_visitor_alone(v):
+    """The arbiter takes its time, and the visitor has gone on to the form: the receipt comes, the focus stays."""
+    for at_once in (False, True):
+        page, held = market(v), []
+        page.route(f"{ARBITER}/v1/offers/*/accept", lambda route: held.append(route) if route.request.method == "POST" else route.continue_())
+        ask(page, v, ITEM_FOR_FOCUS)
+        page.locator(".offers button").first.click()
+        expect(page.locator("#confirm")).to_be_visible()
+        if at_once:  # in the field before the page even hears that the box has closed
+            page.evaluate("() => { document.querySelector('#confirm button[value=confirm]').click(); document.querySelector('#h-qty').focus(); }")
+        else:
+            page.locator("#confirm").get_by_role("button", name="Accept and settle").click()
+            page.wait_for_timeout(300)
+            page.focus("#h-qty")
+        for _ in range(40):
+            if held:
+                break
+            page.wait_for_timeout(50)
+        assert len(held) == 1, f"{len(held)} purchases asked for"
+        assert page.evaluate(FOCUS)["id"] == "h-qty", "the visitor couldn't go to the form"
+        held[0].continue_()
+        expect(page.locator(".receipt .badge")).to_contain_text("Signature verified")
+        page.wait_for_timeout(300)
+        at = page.evaluate(FOCUS)
+        assert at["id"] == "h-qty", f"the visitor was in the form{' at once' if at_once else ''}, and the focus went to {at['tag']} {at['name']}"
+        v.done(page, "a visitor who went on")
 
 
 def fonts_and_banner(v):
@@ -399,7 +499,8 @@ def narrow_and_zoomed(v):
             v.done(page, "zoomed")
 
 
-CASES = [market_page, deal_in_light, deal_in_dark_on_a_phone, chat_in_light_on_a_phone, chat_in_dark, offers_in_the_chat_on_a_phone, failed_message, failed_message_in_dark_on_a_phone, google_key, seller_page, keyboard_walk, confirm_by_keyboard,
+CASES = [market_page, deal_in_light, deal_in_dark_on_a_phone, busy_arbiter, chat_in_light_on_a_phone, chat_in_dark, offers_in_the_chat_on_a_phone, failed_message, failed_message_in_dark_on_a_phone, google_key, seller_page, keyboard_walk, confirm_by_keyboard,
+         receipt_gets_the_focus, receipt_leaves_a_busy_visitor_alone,
          fonts_and_banner, arbiter_badge, price_counts_once, price_without_the_counter, announces_only_news, reduced_motion, narrow_and_zoomed]
 
 
@@ -420,6 +521,13 @@ CONTROL_CASES = [
     ("focus can't be seen", "no visible focus", keyboard_walk, change("/styles.css", (":focus-visible{outline:3px solid var(--ring);outline-offset:2px}", ":focus-visible{outline:none}"))),
     ("the banner covers the skip link", "focus is on #main, which is out of view or covered", keyboard_walk, change("/styles.css", ("z-index:60", "z-index:10"))),
     ("the keyboard can't reach a button", "Tab reached", keyboard_walk, change("/", ('<a class="btn" href="#haggle">', '<a class="btn" tabindex="-1" href="#haggle">'))),
+    ("the focus doesn't go to the receipt", "after confirming, the focus is on BODY", receipt_gets_the_focus, change("/js/app.js", ("if (r.ok) focusReceipt(r.receipt_id, button);", ""))),
+    ("a refresh draws the receipt again", "after a refresh, the focus is on BODY", receipt_gets_the_focus, change("/js/app.js", ("if (old?.now !== now) {", "{"))),
+    ("the receipt has no name", "the receipt's name is ''", receipt_gets_the_focus, change("/js/app.js", (', "aria-label": `Receipt from ${r.seller}. ${signature}`', ""))),
+    ("the focus on the receipt can't be seen", "no visible focus on the receipt", receipt_gets_the_focus, change("/styles.css", (":focus-visible{outline:3px solid var(--ring);outline-offset:2px}", ":focus-visible{outline:none}"))),
+    ("the page stays where it was", "the receipt is out of view or covered", receipt_gets_the_focus, change("/js/app.js", ('card.scrollIntoView({ block: "nearest" });', ""))),
+    ("the receipt takes the focus from a field", "the visitor was in the form, and the focus went to ARTICLE", receipt_leaves_a_busy_visitor_alone, change("/js/app.js", ("if (!card || (at && at !== document.body && at !== button)) return;", ""))),
+    ("the page looks where the visitor is only after the box has closed", "the visitor was in the form at once, and the focus went to ARTICLE", receipt_leaves_a_busy_visitor_alone, change("/js/app.js", ('if (dlg.returnValue !== "confirm") return;', 'if (dlg.returnValue !== "confirm") return; button = document.activeElement;'))),
     ("the policy doesn't allow the counter's own style", "policy violations", price_counts_once, change("/", policy=(" 'sha256-HR6/MuuYfB8aijiNP5MPm3YOR8WqVmL7UkE3Q8OslTs='", ""))),
     ("the moving number is read out", "a screen reader hears the moving number", price_counts_once, change("/js/price-count.js", ('flow.setAttribute("aria-hidden", "true");', ""))),
     ("the price counts again at every redraw", "counts for two negotiations", price_counts_once, change("/js/price-count.js", ("this.#counted.add(offer.offer_id);", ""))),
@@ -436,6 +544,7 @@ CONTROL_CASES = [
     ("the page doesn't hear that a message failed", "expected to contain text 'your bid went through'", failed_message, change("/js/turn-notice.js", ('status === "error"', 'status === "never"'))),
     ("the offers table is cut off on a phone", "of the offers table are out of view", offers_in_the_chat_on_a_phone, change("/styles.css", ("#agent-app .ns-msg:has(table){max-width:100%}", ""))),
     ("a Google key gets the runtime's slower model", "a Google key gets models/gemini-3.8-flash", google_key, change("/site.js", ("preferFastModels();", ""))),
+    ("Oja doesn't ask again when the arbiter is busy", "expected to be visible", busy_arbiter, change("/js/arbiter-client.js", ('created.code === "busy" && attempt === 0', "false"))),
     ("scrolling glides for everyone", "scrolling glides", reduced_motion, change("/styles.css", ("@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}", "@media all{html{scroll-behavior:smooth}"))),
     ("the cards don't shrink on a small phone", "scrolls sideways", narrow_and_zoomed, change("/styles.css", ("minmax(min(100%,19rem),1fr)", "minmax(19rem,1fr)"))),
     ("the seller's table can't scroll inside itself", "scrolls sideways", seller_page, change("/styles.css", (".scroll{overflow-x:auto}", ""))),

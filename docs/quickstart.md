@@ -253,6 +253,7 @@ Every error is JSON with an `error` code. These are the ones a buyer meets; [the
 | `out_of_stock` | The seller ran out. Nothing changed; another offer may still be open |
 | `rate_limited` | 20 negotiations per item per day from one address |
 | `rate_limited_ip` | 100 requests a minute from one address. Wait for the time in `retry-after` |
+| `busy` | Too many wrote at once, and nothing of yours was written. Ask again after a moment; `ArbiterClient` does so once by itself |
 | `internal` | Unknown outcome. Read the state again before repeating anything binding |
 
 "No agreement" isn't an error. It means that the two sealed limits don't meet, and the answer doesn't say by how much.
