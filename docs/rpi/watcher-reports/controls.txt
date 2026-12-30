@@ -1,0 +1,12 @@
+NOTICED findings aren't said as they happen: failed: the watcher says each finding as it happens | the command: cut off
+NOTICED a finding is said at every visit: failed: the watcher says each finding as it happens
+NOTICED a finding counts only when its visit ends: failed: the watcher keeps a finding of a visit that didn't finish
+NOTICED no summary: failed: the watcher says each finding as it happens | the watcher's summary comes also while no visit gets an answer | the command: cut off
+NOTICED the summary goes on after the end: failed: the watcher says each finding as it happens
+NOTICED the summary waits for a visit: failed: the watcher's summary comes also while no visit gets an answer
+NOTICED the summary leaves out the findings: failed: the watcher says each finding as it happens
+NOTICED the reason of an unfinished visit is said each time: failed: the watcher keeps a finding of a visit that didn't finish
+NOTICED the command doesn't print what the watcher says: failed: the command: cut off
+NOTICED the command prints a result before the end: failed: the command: cut off
+10 of 10 noticed
+exit: 0

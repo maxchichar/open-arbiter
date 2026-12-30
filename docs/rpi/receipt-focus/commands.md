@@ -1,4 +1,4 @@
-# Oja: the focus on the receipt and one more try when the arbiter is busy (draft, waits for the owner's approval; nothing has been run)
+# Oja: the focus on the receipt and one more try when the arbiter is busy (done on staging and production, [results](results.md))
 
 One list for staging, then production, to be finished **before 7 Jan 2027**. Only Oja is deployed. The arbiter and the storefront stay as they are.
 
@@ -41,7 +41,7 @@ A short report follows. Production starts only when you say so.
 | Step | Command | Effect | Expected; else stop |
 | --- | --- | --- | --- |
 | L0 | as K0; staging's Oja still serves exactly the files of `D` | read | as K0 |
-| L1 | `$A/health`; save `$O/`, `$O/vendor`, `$A/v1/catalog`; full verify; Oja's deployments list | read | arbiter `67af4037-f441-4344-97d2-7867b31667ac`; `ok`, event count `n` (38 on 29 Dec, more after the [restock](../restock/commands.md)); Oja `41273f1d-17f5-4544-96eb-80d6d143ce7b`, the undo target |
+| L1 | `$A/health`; save `$O/`, `$O/vendor`, `$A/v1/catalog`; full verify; Oja's deployments list | read | arbiter `67af4037-f441-4344-97d2-7867b31667ac`; `ok`, event count `n` (52 after the [restock](../restock/results.md), more if somebody dealt since); Oja `41273f1d-17f5-4544-96eb-80d6d143ce7b`, the undo target |
 | L2 | `npm run deploy:oja -- production --files --dry-run` | read | the new folder is `/v/24aaf6412c0150b4/`; no staging address or key in the build |
 | **L3** | `npm run deploy:oja -- production --confirm-production --files` | **changes state**: the old pages with the new files | record the version |
 | L4 | as K4, on production. **At least 60 s after L3** | read | as K4: **no finding at all** |
