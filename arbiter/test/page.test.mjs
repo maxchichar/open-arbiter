@@ -133,6 +133,12 @@ test("the page only reads five public addresses, and knows nothing of keys that 
   assert.doesNotMatch(all, /vk_|bt_|admin|authorization|receipts\/verify|mandate_id|offer_id|caller_origin/i);
 });
 
+test("the one receipt number on the page is the owner's example, on a button of its own; no other receipt is named", () => {
+  const all = [text("ui/page.html"), ...SCRIPTS.map(text), text("ui/verify.js")].join("\n");
+  assert.deepEqual([...all.matchAll(/rct_[\w-]{16}/g)].map((m) => m[0]), ["rct_KF7Qt8z4X2JKeTrT"]);
+  assert.match(text("ui/page.html"), /<button type="button" id="example" value="rct_KF7Qt8z4X2JKeTrT"[^>]*>Try an example<\/button>/);
+});
+
 // ---------- P4 ----------
 test("exactly these files are published, all under /ui/, where no API address lives", () => {
   const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [relative(PUBLIC, p)]; });

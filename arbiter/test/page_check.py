@@ -231,6 +231,40 @@ def change_one_digit(r):
     r.clean(page)
 
 
+EXAMPLE = "rct_KF7Qt8z4X2JKeTrT"  # the owner's choice (30 Dec 2026): a real receipt, which exists only on production
+
+
+def the_example(r):
+    """Try an example is the ordinary check of one number: fetched, checked, and changed by a digit. Where the receipt doesn't exist, the page says so."""
+    asked = [("GET", f"{BASE}/v1/receipts/{EXAMPLE}")]
+    page = r.open()
+    before, box = len(page.seen), page.locator("#result")
+    page.get_by_role("button", name="Try an example").click()
+    expect(box).to_contain_text("This arbiter has no such record.")
+    expect(box).to_contain_text("Not checked")
+    expect(box).to_have_attribute("data-verdict", "unchecked")
+    assert page.locator("#result img, #result button").count() == 0, "an example that wasn't found shows a seal or a button"
+    assert page.locator("#receipt").input_value() == EXAMPLE and [x[:2] for x in page.seen[before:]] == asked, page.seen[before:]
+    r.clean(page)
+    page = r.open({f"/v1/receipts/{EXAMPLE}": answer(FX["example"])})
+    before, box = len(page.seen), page.locator("#result")
+    page.get_by_role("button", name="Try an example").press("Enter")
+    expect(box).to_have_attribute("data-verdict", "valid")
+    expect(box).to_contain_text(EXAMPLE)
+    expect(box.locator("img")).to_be_visible()
+    page.get_by_role("button", name="Change one digit").click()
+    expect(box).to_have_attribute("data-verdict", "invalid")
+    expect(box).to_contain_text("signature doesn't match")
+    page.get_by_role("button", name="Put it back").click()
+    expect(box).to_have_attribute("data-verdict", "valid")
+    assert [x[:2] for x in page.seen[before:]] == asked, f"the example isn't one ordinary request: {page.seen[before:]}"
+    r.clean(page)
+    page = r.open({f"/v1/receipts/{EXAMPLE}": answer({**FX["example"], "signature": FX["altered"]["signature"]})})
+    page.get_by_role("button", name="Try an example").click()
+    expect(page.locator("#result")).to_have_attribute("data-verdict", "invalid")
+    r.clean(page)
+
+
 def nothing_sent(r):
     page = r.open()
     before = len(page.seen)
@@ -668,6 +702,63 @@ def the_buyer_learns_no_more(r):
     page.close()
 
 
+# Everything in the document, hidden parts and all, but the seller's own slider's amount; and what a pointer finds along the line.
+BUYER_SEES = """() => { const all = document.documentElement.cloneNode(true);
+  all.querySelector('[data-amount=floor]').textContent = ''; all.querySelector('#floor').removeAttribute('aria-valuetext');
+  return all.outerHTML; }"""
+ALONG_THE_LINE = """() => { const b = document.querySelector('#deal .base').getBoundingClientRect(), found = [];
+  for (let x = b.left + 5; x < b.right; x += 15) { const e = document.elementFromPoint(x, b.top + b.height / 2); found.push(e ? `${e.getAttribute('class')} ${getComputedStyle(e).cursor}` : 'nothing'); }
+  return found.join(', '); }"""
+EVERY_LIMIT = f"""([start, maxes]) => {{ const q = (s) => document.querySelector(s), floor = q('[name=floor]'), max = q('[name=max]'), side = q('[name=side]'), groups = [];
+  const all = ({BUYER_SEES}), along = ({ALONG_THE_LINE}), fire = (e, ...names) => names.forEach((n) => e.dispatchEvent(new Event(n, {{ bubbles: true }})));
+  const put = (e, v) => {{ e.value = v; fire(e, 'input', 'change'); }}, view = (on) => {{ if (side.checked !== on) {{ side.checked = on; fire(side, 'change'); }} }};
+  q('#deal').scrollIntoView();
+  for (const most of maxes) for (const before of [true, false]) {{
+    const seen = new Map();
+    for (let f = +floor.min; f <= +floor.max; f += 100) {{
+      view(false); put(max, most); put(floor, start);
+      if (before) {{ put(floor, f); view(true); }} else {{ view(true); put(floor, f); }}
+      const outcome = q('.price').textContent, sees = all() + (f % 700 ? '' : along()), key = outcome + (f % 700 ? '' : ' and a pointer');
+      const first = seen.get(key);
+      if (!first) {{ seen.set(key, {{ f, sees, n: 1 }}); continue; }}
+      first.n++;
+      let i = 0; while (i < sees.length && sees[i] === first.sees[i]) i++;
+      if (i < sees.length || sees.length !== first.sees.length) return {{ leak: `the buyer's highest is ${{most}}, ${{outcome}}, ${{before ? 'moved, then switched' : 'switched, then moved'}}: with a seller's lowest of ${{first.f}} the page has "${{first.sees.slice(Math.max(0, i - 70), i + 30)}}", with ${{f}} "${{sees.slice(Math.max(0, i - 70), i + 30)}}"` }};
+    }}
+    groups.push([...seen].map(([k, s]) => [k, s.n]));
+  }}
+  return {{ groups }}; }}"""
+
+
+def the_buyers_view_is_the_same_for_every_hidden_limit(r):
+    """Two seller's limits with the same outcome give the same buyer's view: every attribute, text and data- attribute, seen or hidden, the live
+    region, what a pointer finds, what a screen reader is told, and every frame after the switch. All 177 limits, moved before and after it."""
+    page = r.open(viewport={"width": 1280, "height": 900})
+    got = page.evaluate(EVERY_LIMIT, [80_000, [86_400, 84_900, 80_500]])
+    assert "leak" not in got, f"the buyer's view tells hidden limits apart: {got['leak']}"
+    for group in got["groups"]:
+        counts = dict(group)
+        assert counts.get("No agreement", 0) > 20 and len(counts) > 3 and max(n for k, n in counts.items() if k[0] == "₦") > 20, f"too few limits with the same outcome: the check is blind: {counts}"
+    r.clean(page)
+    for most, floors in ((86_400, (78_500, 81_600)), (80_500, (81_000, 89_600))):  # agreed, and no agreement
+        told, frames = [], []
+        for floor in floors:
+            page = r.open(viewport={"width": 1280, "height": 900}, reduced_motion="no-preference")
+            page.locator("#deal").scroll_into_view_if_needed()
+            for name, value in (("max", most), ("floor", floor)):
+                page.evaluate(SLIDE, [name, value])
+            page.wait_for_timeout(900)
+            page.evaluate(f"() => {{ window.__frames = new Set(); document.querySelector('[name=side]').addEventListener('change', () => {{ const see = {BUYER_SEES}, f = () => {{ window.__frames.add(see()); requestAnimationFrame(f); }}; f(); }}); }}")
+            page.get_by_label("See what the buyer sees").click()
+            page.wait_for_timeout(700)
+            frames.append(page.evaluate("[...window.__frames]"))
+            told.append([line for line in page.locator("#deal").aria_snapshot().splitlines() if "Seller’s lowest" not in line])
+            assert any("See what the buyer sees" in line for line in told[-1]), told[-1]
+            r.clean(page)
+        assert told[0] == told[1], f"a screen reader in the buyer's view tells hidden limits apart: {told}"
+        assert frames[0] == frames[1], f"the buyer's view starts from the hidden limit: {len(frames[0])} and {len(frames[1])} different frames after the switch"
+
+
 def the_line_tells_what_happened(r):
     """The amounts in the sentence are the ones that changed, also when a slider moves with no press and no focus before it, as a screen reader can."""
     page = r.open()
@@ -824,9 +915,9 @@ def narrow_and_zoomed(r):
         r.clean(page)
 
 
-CASES = [served, keys_shown, receipt_by_number, four_currencies_and_version_1, refused, not_checked, hostile_title, change_one_digit, nothing_sent, checkpoint_real, log_marks, copy_buttons, three_ways, the_name_at_the_end,
+CASES = [served, keys_shown, receipt_by_number, four_currencies_and_version_1, refused, not_checked, hostile_title, change_one_digit, the_example, nothing_sent, checkpoint_real, log_marks, copy_buttons, three_ways, the_name_at_the_end,
          checkpoint_states_mocked, arbiter_down_mocked, another_receipt_mocked, newest_check_wins, policy_blocks, not_framed, small_screen_and_keyboard,
-         a_foot_is_dragged, a_finger_drags_a_foot, the_price_holds_then_clicks, the_buyer_learns_no_more, the_line_tells_what_happened, the_buyers_view_moves_nothing, no_agreement, instrument_by_keyboard, thumbs_under_feet, touch_targets, first_screen_on_a_phone,
+         a_foot_is_dragged, a_finger_drags_a_foot, the_price_holds_then_clicks, the_buyer_learns_no_more, the_buyers_view_is_the_same_for_every_hidden_limit, the_line_tells_what_happened, the_buyers_view_moves_nothing, no_agreement, instrument_by_keyboard, thumbs_under_feet, touch_targets, first_screen_on_a_phone,
          movement_settles_and_stops, without_javascript, fonts_and_banner, accessible_in_light, accessible_in_dark, keyboard_walk, reduced_motion, narrow_and_zoomed]
 
 
@@ -870,6 +961,23 @@ def live_altered(r):
     r.clean(page)
 
 
+def live_example(r):
+    """The example is a production receipt: valid there, and the ordinary "no such record" anywhere else."""
+    page = r.open()
+    page.get_by_role("button", name="Try an example").click()
+    box = page.locator("#result")
+    if LIVE == "production":
+        expect(box).to_contain_text(EXAMPLE)
+        expect(box).to_have_attribute("data-verdict", "valid")
+        page.get_by_role("button", name="Change one digit").click()
+        expect(box).to_have_attribute("data-verdict", "invalid")
+    else:
+        expect(box).to_contain_text("This arbiter has no such record.")
+        expect(box).to_contain_text("Not checked")
+        expect(box).to_have_attribute("data-verdict", "unchecked")
+    r.clean(page)
+
+
 def small_screen(r):
     page = r.open()
     page.set_viewport_size({"width": 340, "height": 700})
@@ -878,7 +986,7 @@ def small_screen(r):
     r.clean(page)
 
 
-LIVE_CASES = [served, live_keys, live_receipts, live_altered, nothing_sent, checkpoint_real, policy_blocks, not_framed, small_screen]
+LIVE_CASES = [served, live_keys, live_receipts, live_altered, live_example, nothing_sent, checkpoint_real, policy_blocks, not_framed, small_screen]
 
 
 def live_setup():

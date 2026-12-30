@@ -90,6 +90,9 @@ test("the sentences say what happened, in amounts with their currency", () => {
   assert.equal(moved("buyer", -700_000, 8_320_000, null), "You moved the buyer’s limit by ₦7,000. The limits no longer meet, so there is no price.");
   assert.equal(moved("seller", 20_000, null, null), "You moved the seller’s limit by ₦200. The limits still don’t meet.");
   assert.equal(moved("seller", -900_000, null, 8_000_000), "You moved the seller’s limit by ₦9,000. The limits meet, and the price is ₦80,000.");
+  // In the buyer's view the amount of the hidden limit's move isn't given (null), nor that it came back.
+  assert.equal(moved("seller", null, 8_320_000, 8_320_000), "You moved the seller’s limit. The price stayed at ₦83,200.");
+  assert.equal(moved("seller", null, null, null), "You moved the seller’s limit. The limits still don’t meet.");
   assert.equal(knows(8_320_000, known(8_640_000, 8_320_000), STEP), "From this price, the buyer can work out that the seller’s lowest is above ₦78,400 and at most ₦81,600. That is two price steps.");
   assert.equal(knows(8_160_000, { from: 8_000_000, to: 8_160_000 }, STEP), "From this price, the buyer can work out that the seller’s lowest is above ₦80,000 and at most ₦81,600. That is one price step.");
   assert.equal(knows(null, known(8_000_000, null), STEP), "With no agreement, the buyer can work out only that the seller’s lowest is above ₦80,000 and, as on any listing at this price, at most ₦89,600.");

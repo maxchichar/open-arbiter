@@ -1,0 +1,5 @@
+  FAIL chromium: the buyers view is the same for every hidden limit (0.4 s): the buyer's view tells hidden limits apart: the buyer's highest is 86400, ₦80,000, moved, then switched: with a seller's lowest of 72200 the page has "28"></path>
+  FAIL firefox: the buyers view is the same for every hidden limit (1.8 s): the buyer's view tells hidden limits apart: the buyer's highest is 86400, ₦80,000, moved, then switched: with a seller's lowest of 72200 the page has "28"></path>
+  FAIL webkit: the buyers view is the same for every hidden limit (1.0 s): the buyer's view tells hidden limits apart: the buyer's highest is 86400, ₦80,000, moved, then switched: with a seller's lowest of 72200 the page has "28"></path>
+PAGE CHECK FAILED, chromium firefox webkit: 0 of 3
+exit: 1
