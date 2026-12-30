@@ -302,6 +302,33 @@ def copy_buttons(r):
     r.clean(page)
 
 
+def three_ways(r):
+    """The ways to use it are tabs by mouse and keyboard, and a copy button gives the whole command. The root's own answer fills the facts."""
+    page = r.open()
+    tabs, panels = page.get_by_role("tab"), page.locator("#ways .way")
+    expect(tabs).to_have_text(["JavaScript", "HTTP", "MCP"])
+    state = "() => [...document.querySelectorAll('#ways [role=tab]')].map((t, i) => [t.getAttribute('aria-selected'), t.tabIndex, document.getElementById(t.getAttribute('aria-controls')).checkVisibility()])"
+    only = lambda n: [["true", 0, True] if i == n else ["false", -1, False] for i in range(3)]
+    assert page.evaluate(state) == only(0), page.evaluate(state)
+    tabs.nth(2).click()
+    assert page.evaluate(state) == only(2), page.evaluate(state)
+    expect(panels.nth(2)).to_contain_text("Leave accept_offer out")
+    for key, want in (("ArrowRight", 0), ("ArrowLeft", 2), ("ArrowLeft", 1), ("Home", 0), ("End", 2)):
+        page.keyboard.press(key)
+        assert page.evaluate(state) == only(want) and tabs.nth(want).evaluate("(e) => e === document.activeElement"), f"{key}: {page.evaluate(state)}"
+    page.evaluate("() => { window.__copied = []; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t) => { window.__copied.push(t); } } }); }")
+    page.get_by_role("button", name="Copy MCP settings").click()
+    assert json.loads(page.evaluate("window.__copied")[0])["tools"] == ["list_catalog", "negotiate"]
+    root = call("GET", "/")
+    expect(page.locator("#tools")).to_have_text(", ".join(root["tools"]))
+    expect(page.locator("#limits")).to_contain_text(f"{root['limits']['negotiations_per_item_per_day']:,} negotiations per item per day")
+    r.clean(page)
+    page = r.open(wait=False, java_script_enabled=False)  # without the script they stand under each other, with their headings
+    for name in ("JavaScript", "HTTP", "MCP"):
+        expect(page.get_by_role("heading", name=name, exact=True)).to_be_visible()
+    page.close()
+
+
 def checkpoint_states_mocked(r):
     where = "/v1/audit/checkpoint"
     for data, text, not_text in (
@@ -713,7 +740,7 @@ def narrow_and_zoomed(r):
         r.clean(page)
 
 
-CASES = [served, keys_shown, receipt_by_number, four_currencies_and_version_1, refused, not_checked, hostile_title, change_one_digit, nothing_sent, checkpoint_real, log_marks, copy_buttons,
+CASES = [served, keys_shown, receipt_by_number, four_currencies_and_version_1, refused, not_checked, hostile_title, change_one_digit, nothing_sent, checkpoint_real, log_marks, copy_buttons, three_ways,
          checkpoint_states_mocked, arbiter_down_mocked, another_receipt_mocked, newest_check_wins, policy_blocks, not_framed, small_screen_and_keyboard,
          a_foot_is_dragged, a_finger_drags_a_foot, the_price_holds_then_clicks, the_buyer_learns_no_more, no_agreement, instrument_by_keyboard, thumbs_under_feet, first_screen_on_a_phone,
          movement_settles_and_stops, without_javascript, fonts_and_banner, accessible_in_light, accessible_in_dark, keyboard_walk, reduced_motion, narrow_and_zoomed]
@@ -796,6 +823,9 @@ CONTROL_CASES = [
     ("another site may frame the page", "inside another site's frame", not_framed, change("/", csp=False)),
     ("a pasted receipt is sent to the server", "made requests", nothing_sent, change("/ui/page.js", ("const { record, problem } = parseRecord(text);", "fetch('/v1/receipts/verify', { method: 'POST', body: text }); const { record, problem } = parseRecord(text);"))),
     ("a changed digit isn't checked again", "attribute 'invalid'", change_one_digit, change("/ui/page.js", ("({ record: copy, ", "({ record, "))),
+    ("a checkpoint that doesn't verify is drawn", "is drawn", log_marks, change("/ui/page.js", ('if (!v.valid) return box.replaceChildren(...parts, el("p", "✗ The latest', 'if (!v.valid) drawLog(9); if (!v.valid) return box.replaceChildren(...parts, el("p", "✗ The latest'))),
+    ("a copy button changes its width", "changes its width", copy_buttons, change("/ui/page.js", ("b.dataset.done = done;", "b.dataset.done = done; b.style.paddingInline = '3rem';"))),
+    ("the arrow keys don't change the tab", "ArrowRight", three_ways, change("/ui/page.js", ("pick(to); all[to].focus();", "all[to].focus();"))),
     ("the seal is shown for any answer", "shows a seal", change_one_digit, change("/ui/page.js", ('show("invalid", "✗ Not valid",', 'show("invalid", "✗ Not valid", seal(),'))),
     ("the answer's receipt number isn't compared", "Not the receipt you asked for", another_receipt_mocked, change("/ui/page.js", ("if (id !== undefined && v.facts.receipt_id !== id)", "if (false)"))),
     ("a rewound log isn't mentioned", "log went backwards", checkpoint_states_mocked, change("/ui/page.js", ("if (status !== \"ok\")", "if (false)"))),

@@ -8,6 +8,9 @@
   <link rel="icon" href="/ui/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/ui/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/ui/page.css">
+  <link rel="modulepreload" href="/ui/deal.js">
+  <link rel="modulepreload" href="/ui/mechanism.js">
+  <link rel="modulepreload" href="/ui/verify.js">
   <script type="module" src="/ui/page.js"></script>
 </head>
 <body>
@@ -138,32 +141,72 @@
       <p id="entries-note" class="small muted"></p>
     </section>
 
-    <section id="use" class="wrap grid gap-12 py-20 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:py-28" aria-labelledby="use-h">
-      <div>
-        <h2 id="use-h">Use it from your site or agent</h2>
-        <p class="mt-3 muted">Any website or agent can negotiate through this arbiter, by HTTP or by MCP. Reading and negotiating need no account. Sellers get a key from the operator.</p>
+    <section id="use" class="wrap part" aria-labelledby="use-h">
+      <h2 id="use-h">Use it from your site or agent</h2>
+      <p class="lead mt-3">Any website or agent can negotiate through this arbiter. Reading and negotiating need no account. Sellers get a key from the operator.</p>
+      <div class="ways">
+        <p>Make your first deals on your own machine, because the log here is kept for good. You need Node 24 or later and git. It is ready when it prints its address:</p>
+        <div class="code"><pre><code data-from="start" data-what="start commands">git clone https://github.com/maxchichar/open-arbiter &amp;&amp; cd open-arbiter &amp;&amp; npm install
+node arbiter/scripts/worker-harness.mjs --port 8787 --serve seed</code></pre></div>
+        <p>Then pick one of three ways. They reach the same arbiter by the same rules.</p>
+        <div id="ways">
+          <div class="way">
+            <h3>JavaScript</h3>
+            <p>Copy <code>sites/oja/js/arbiter-client.js</code> into your project. It has no dependencies. It makes the buyer’s secret itself and keeps it out of your page’s state and your model’s context.</p>
+            <div class="code"><pre><code data-from="deal.mjs" data-what="deal.mjs">import { writeFileSync } from "node:fs";
+import { ArbiterClient } from "./arbiter-client.js";
+
+const arbiter = new ArbiterClient("http://127.0.0.1:8787");
+
+const asked = await arbiter.negotiate({ sku: "rice-50kg", quantity: 2, maxTotal: 176000, deliverWithinHours: 48 });
+if (!asked.ok) throw new Error(asked.reason);
+if (!asked.outcome.agreement) throw new Error(asked.outcome.message);
+
+const best = asked.outcome.offers[0];
+console.log(`${best.vendor_name}: ${best.currency} ${best.total} for ${best.quantity} (list price ${best.list_total})`);</code></pre></div>
+            <div class="code"><pre><code data-from="run-deal" data-what="run command">node deal.mjs</code></pre></div>
+            <p>This prints an offer. Accepting it is binding, so a person says yes first: <a href="https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md#2-make-a-deal">the quickstart goes on from here</a>.</p>
+          </div>
+          <div class="way">
+            <h3>HTTP</h3>
+            <p>Look at what is on offer:</p>
+            <div class="code"><pre><code data-from="catalog" data-what="catalogue request">curl -s 'http://127.0.0.1:8787/v1/catalog?sku=rice-50kg'</code></pre></div>
+            <p>Seal what you want and the most you will pay. <code>max_total_cents</code> is in the smallest unit of the currency, so this is ₦88,000:</p>
+            <div class="code"><pre><code data-from="mandate" data-what="negotiation request">curl -s http://127.0.0.1:8787/v1/mandates -H 'content-type: application/json' \
+  -d '{"sku":"rice-50kg","quantity":1,"max_total_cents":8800000,"deliver_within_hours":48}'</code></pre></div>
+            <p>Asking for offers and accepting one need the token in this answer: <a href="https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md#over-http">the quickstart has both requests</a>.</p>
+          </div>
+          <div class="way">
+            <h3>MCP</h3>
+            <p>Give your agent the address and two tools:</p>
+            <div class="code"><pre><code data-from="mcp" data-what="MCP settings">{ "url": "http://127.0.0.1:8787/mcp", "tools": ["list_catalog", "negotiate"] }</code></pre></div>
+            <p class="caution"><strong>Leave <code>accept_offer</code> out</strong>, and let your own code accept after a person agrees. Over MCP your model sees the buyer’s token, and a model that holds both can buy by itself.</p>
+            <p>The same call by hand (amounts here are in naira, not kobo):</p>
+            <div class="code"><pre><code data-from="mcp-negotiate" data-what="MCP request">curl -s http://127.0.0.1:8787/mcp -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"negotiate","arguments":{"sku":"rice-50kg","quantity":3,"max_total":264000,"deliver_within_hours":48}}}'</code></pre></div>
+          </div>
+        </div>
       </div>
       <dl class="uses">
         <div><dt>What is on offer</dt><dd><a href="/v1/catalog">/v1/catalog</a></dd></div>
         <div><dt>MCP address</dt><dd><code>/mcp</code> on this host (POST only)</dd></div>
+        <div><dt>Tools</dt><dd id="tools">loading…</dd></div>
+        <div><dt>Limits</dt><dd id="limits">loading…</dd></div>
+        <div><dt>Price rule running now</dt><dd id="mechanism">loading…</dd></div>
         <div><dt>For programs</dt><dd>This address, read by a program, answers with JSON: the price rule, the tools and the limits</dd></div>
-        <div><dt>Quickstart</dt><dd><a href="https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md">A first deal on your own machine</a>, by JavaScript, HTTP or MCP</dd></div>
-        <div><dt>Source code</dt><dd><a href="https://github.com/maxchichar/open-arbiter">github.com/maxchichar/open-arbiter</a></dd></div>
+        <div><dt>Source code</dt><dd><a href="https://github.com/maxchichar/open-arbiter">github.com/maxchichar/open-arbiter</a>, with the <a href="https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md">whole quickstart</a></dd></div>
       </dl>
-      <div class="lg:col-span-2">
-        <div class="scroll" role="region" aria-labelledby="cur-cap" tabindex="0">
-          <table>
-            <caption id="cur-cap">The four currencies. There is no conversion between them anywhere.</caption>
-            <thead><tr><th scope="col">Currency</th><th scope="col">Decimals</th><th scope="col">Smallest step</th><th scope="col">Id signed in each receipt</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">NGN</th><td>2</td><td>₦100</td><td><code>iso4217:NGN</code></td></tr>
-              <tr><th scope="row">USD</th><td>2</td><td>$0.01</td><td><code>iso4217:USD</code></td></tr>
-              <tr><th scope="row">EUR</th><td>2</td><td>€0.01</td><td><code>iso4217:EUR</code></td></tr>
-              <tr><th scope="row">USDC</th><td>6</td><td>0.01 USDC</td><td><code>eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="small muted mt-4">The price rule running now: <strong id="mechanism" class="text-foreground">loading…</strong></p>
+      <div class="scroll" role="region" aria-labelledby="cur-cap" tabindex="0">
+        <table>
+          <caption id="cur-cap">The four currencies. There is no conversion between them anywhere.</caption>
+          <thead><tr><th scope="col">Currency</th><th scope="col">Decimals</th><th scope="col">Smallest step</th><th scope="col">Id signed in each receipt</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">NGN</th><td>2</td><td>₦100</td><td><code>iso4217:NGN</code></td></tr>
+            <tr><th scope="row">USD</th><td>2</td><td>$0.01</td><td><code>iso4217:USD</code></td></tr>
+            <tr><th scope="row">EUR</th><td>2</td><td>€0.01</td><td><code>iso4217:EUR</code></td></tr>
+            <tr><th scope="row">USDC</th><td>6</td><td>0.01 USDC</td><td><code>eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code></td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
     <p id="copied" class="sr-only" role="status"></p>

@@ -235,6 +235,32 @@ test("the page states ADR 0001's bound, with an example and a currency table tha
   assert.deepEqual(Object.keys(MECHANISM.currencies), Object.keys(base));
 });
 
+// ---------- how to use it ----------
+test("every command on the page is the quickstart's own, whole or up to the step that buys, and its warning stands beside MCP", () => {
+  const html = text("ui/page.html"), guide = readFileSync(new URL("../../docs/quickstart.md", import.meta.url), "utf8");
+  const blocks = Object.fromEntries([...guide.matchAll(/^```\w+ ([\w.-]+)\n([\s\S]*?)^```$/gm)].map((m) => [m[1], m[2].trimEnd()]));
+  const shown = [...html.matchAll(/<code data-from="([^"]+)" data-what="[^"]+">([\s\S]*?)<\/code>/g)].map((m) => [m[1], m[2].replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")]);
+  assert.deepEqual(shown.map(([name]) => name), ["start", "deal.mjs", "run-deal", "catalog", "mandate", "mcp", "mcp-negotiate"]);
+  for (const [name, code] of shown) {
+    // deal.mjs goes on to accept, which is binding: the page stops there and sends the reader to the guide.
+    const want = name === "deal.mjs" ? blocks[name].slice(0, blocks[name].indexOf("// Accepting is binding.")).trimEnd() : blocks[name];
+    assert.ok(want.length > 10, name);
+    assert.equal(code, want, `${name} is not what docs/quickstart.md says`);
+  }
+  assert.equal((html.match(/<pre/g) ?? []).length, shown.length + 1, "a command that isn't compared; the one other is the offline check");
+  const mcp = html.slice(html.indexOf("<h3>MCP</h3>"), html.indexOf("mcp-negotiate"));
+  assert.match(mcp.replace(/<[^>]+>/g, ""), /Leave accept_offer out, and let your own code accept after a person agrees\. Over MCP your model sees the buyer’s token/);
+  assert.match(guide, /\*\*Leave `accept_offer` out\*\*, and let your own code accept after a person agrees\./);
+  for (const [, anchor] of html.matchAll(/quickstart\.md#([\w-]+)"/g)) {
+    assert.ok([...guide.matchAll(/^#+ (.+)$/gm)].some(([, h]) => h.toLowerCase().replace(/[^\w\s-]/g, "").trim().replace(/\s/g, "-") === anchor), `the quickstart has no heading #${anchor}`);
+  }
+});
+
+test("the page asks for all its scripts at once: the preloads are exactly what page.js imports", () => {
+  const links = [...text("ui/page.html").matchAll(/<link rel="modulepreload" href="\/ui\/([^"]+)">/g)].map((m) => m[1]).sort();
+  assert.deepEqual(links, [...text("ui/page.js").matchAll(/from "\.\/([^"]+)"/g)].map((m) => m[1]).sort());
+});
+
 // ---------- the published key set ----------
 test("the published key set gives retired_at for every key that has one, the key signing today included", async () => {
   const soon = "2099-01-01T00:00:00Z", listed = [{ ...A.pub, retired_at: soon }, { ...OLD.pub, retired_at: iso(1_700_000_000) }];

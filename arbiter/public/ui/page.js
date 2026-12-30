@@ -193,12 +193,45 @@ async function showCheckpoint() {
   ]));
 }
 
-async function showMechanism() {
-  const { mechanism } = await read("/");
-  if (typeof mechanism?.name !== "string" || typeof mechanism.version !== "string") throw new Problem("The arbiter's answer can't be read.");
+async function showRules() {
+  const { mechanism, tools, limits } = await read("/"), day = limits?.negotiations_per_item_per_day, minute = limits?.requests_per_ip_per_minute;
+  if (typeof mechanism?.name !== "string" || typeof mechanism.version !== "string" || !Array.isArray(tools) || !Number.isInteger(day) || !Number.isInteger(minute)) throw new Problem("The arbiter's answer can't be read.");
   $("mechanism").textContent = visible(`${mechanism.name} ${mechanism.version}`);
+  $("tools").replaceChildren(...tools.flatMap((t, i) => [i ? ", " : "", el("code", visible(t))]));
+  $("limits").textContent = `${count(day)} negotiations per item per day, and ${count(minute)} requests per minute, from one address`;
 }
 
-for (const [part, id] of [[showKeys, "key-list"], [showCheckpoint, "checkpoint"], [showMechanism, "mechanism"]]) {
-  part().catch((e) => $(id).replaceChildren(el(id === "mechanism" ? "span" : "p", why(e), "bad")));
+for (const [part, ...ids] of [[showKeys, "key-list"], [showCheckpoint, "checkpoint"], [showRules, "mechanism", "tools", "limits"]]) {
+  part().catch((e) => { for (const id of ids) $(id).replaceChildren(el(ids.length > 1 ? "span" : "p", why(e), "bad")); });
 }
+
+// ---------- three ways to use it ----------
+for (const code of document.querySelectorAll("[data-from]")) code.closest(".code").append(copier(code.textContent, code.dataset.what, code));
+
+/** The three ways as tabs, named by their headings. Without this script they stand under each other. */
+function tabs(box) {
+  const panels = [...box.children], list = el("div", [], "tabs"), all = panels.map((panel, i) => {
+    const tab = el("div", panel.querySelector("h3").textContent, "tab");
+    for (const [k, v] of Object.entries({ role: "tab", id: `way-${i}`, "aria-controls": `way-panel-${i}` })) tab.setAttribute(k, v);
+    for (const [k, v] of Object.entries({ role: "tabpanel", id: `way-panel-${i}`, "aria-labelledby": `way-${i}` })) panel.setAttribute(k, v);
+    tab.addEventListener("click", () => pick(i));
+    return tab;
+  });
+  function pick(to) {
+    all.forEach((tab, i) => { tab.setAttribute("aria-selected", String(i === to)); tab.tabIndex = i === to ? 0 : -1; panels[i].hidden = i !== to; });
+    list.dataset.at = to;
+  }
+  list.addEventListener("keydown", (e) => {
+    const now = all.indexOf(document.activeElement), to = { ArrowRight: (now + 1) % all.length, ArrowLeft: (now + all.length - 1) % all.length, Home: 0, End: all.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    pick(to); all[to].focus();
+  });
+  list.setAttribute("role", "tablist");
+  list.setAttribute("aria-label", "Three ways to use it");
+  list.append(...all);
+  box.dataset.tabbed = "";
+  box.prepend(list);
+  pick(0);
+}
+tabs($("ways"));
