@@ -18,7 +18,7 @@ Use the `rpi-production-engineering` skill (`.claude/skills/rpi-production-engin
 
 Keep RPI records in `docs/rpi/<task>/`. Never mark a check `pass` without evidence you actually produced.
 
-Save test output for evidence only through `node scripts/save-output.mjs <file> -- <cmd…>`: it keeps the command's exit status (so `&& next` stops on a red run), appends `exit: <code>`, and redacts secret-shaped values. Never pipe a test run through `grep`/`tail` into evidence, because that loses the exit status.
+Save test output for evidence only through `node scripts/save-output.mjs <file> -- <cmd…>`: it keeps the command's exit status (so `&& next` stops on a red run), appends `exit: <code>`, and redacts secret-shaped values. Each line is in the file as it comes; until the command has ended, the last line says `INCOMPLETE: …`, so a file without an `exit:` line is a run that was cut off, not a result. Never pipe a test run through `grep`/`tail` into evidence, because that loses the exit status.
 
 CI (`.github/workflows/ci.yml`, P1.3) runs `npm test`, the history secret scan, the workflow and M3 guards (`scripts/ci-guards.mjs`), `test:m2`, `test:worker`, `test:migrations-d1`, the network `--check`, the upstream linking tests and its Trusted Types, IME and form tests, a `diff -r` of `runtime/` against the pin and `browser_check.py`, with `agentic-web` cloned at the pin. It holds **no Cloudflare credential and no secret** until P1.4 (A2/A4); `ci-guards.mjs workflows` and `arbiter/test/ci-guards.test.mjs` refuse a workflow that deploys, migrates remotely, mentions production in a command, uses `secrets.*`, `pull_request_target`, an action not pinned by SHA, a checkout that keeps credentials, or a step that uploads test output (no screenshots, traces or page dumps leave the runner; `browser_check.py` takes screenshots only when given a directory). Before any push: `node scripts/secret-scan.mjs --history`.
 
@@ -39,6 +39,7 @@ cd arbiter && npx wrangler d1 migrations apply open-arbiter --local
 cd arbiter && npx wrangler dev --local --port 8787 --ip 127.0.0.1
 node arbiter/scripts/seed.mjs http://127.0.0.1:8787 dev-admin-token http://127.0.0.1:8080
 node arbiter/scripts/e2e.mjs http://127.0.0.1:8787
+SEED_KEYS_OUT=<keys file> node arbiter/scripts/restock.mjs <arbiter url> --stock 200 [--dry-run]   # stock only; seed.mjs never puts sold stock back. Hosted: approved list only
 node arbiter/scripts/verify-receipt.mjs receipt.json [--env staging | --keys jwks.json]   # offline; after a change to arbiter/public/ui/verify.js also run:
 node arbiter/test/verify-mutants.mjs       # breaks the verifier and the command 46 ways; its tests must catch each one
 # Serve the site with the skill's server (needs a clone of agentic-web):

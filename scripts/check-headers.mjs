@@ -3,12 +3,14 @@
 //   node scripts/check-headers.mjs https://tundolari-foodstuff-staging.pages.dev dist/tundolari-staging/_headers --site tundolari
 //   node scripts/check-headers.mjs https://open-arbiter-staging.<subdomain>.workers.dev dist/arbiter-staging/_headers --site arbiter
 // Redirects are not followed by fetch: the redirect itself is checked (307 from Workers assets, 308 from
-// Pages), then its target. Files that must not be published have to be 404. Exits 1 on any problem, 2 on
-// a usage error.
+// Pages), then its target. Files that must not be published have to be 404. After a deploy's first step (--files) the
+// files that it left out, because they come with the page, have to be 404 too (firstStepRecord in hashed.mjs).
+// Exits 1 on any problem, 2 on a usage error.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseHeaders } from "./build-oja.mjs";
+import { firstStepRecord } from "./hashed.mjs";
 
 export const PATHS = ["/", "/index.html", "/vendor", "/vendor.html", "/agent-manifest.json", "/oja_market.network.json",
   "/links.json", "/agent-mcp.json", "/bridge/action-bridge.html", "/runtime/sandbox-worker.js", "/styles.css", "/assistant.css", "/brand/openarbiter-seal.svg",
@@ -24,11 +26,25 @@ export function sitePaths(site, dir) {
   const folders = at && existsSync(at) ? readdirSync(at).sort().map((id) => `${under}v/${id}/`) : [];
   if (rest.page && dir && !existsSync(join(dir, rest.page.as))) rest.page = { ...rest.page, none: true }; // its files went first
   if (!folders.length) return { paths, ...rest };
+  const later = leftOut(dir), kept = paths.filter((path) => !later.has(fileOf(path)));
+  rest.later = paths.filter((path) => later.has(fileOf(path)));
   const moved = (path) => /\.(css|js|woff2)$|\/fonts\//.test(path), known = (path) => !dir || existsSync(join(dir, path));
   return {
     ...rest,
-    paths: [...paths.filter((path) => !moved(path) || /^\/runtime\//.test(path)), ...folders.flatMap((folder) => paths.filter(moved).map((path) => folder + path.slice(under.length)))].filter((path) => !/\.(css|js|woff2|txt)$/.test(path) || known(path)),
+    paths: [...kept.filter((path) => !moved(path) || /^\/runtime\//.test(path)), ...folders.flatMap((folder) => paths.filter(moved).map((path) => folder + path.slice(under.length)))].filter((path) => !/\.(css|js|woff2|txt)$/.test(path) || known(path)),
   };
+}
+
+/** The file that answers at an address: a page's address has no .html. */
+const fileOf = (path) => (path.endsWith("/") ? `${path}index.html` : /\.[a-z0-9]+$/.test(path) ? path : `${path}.html`);
+
+/** The files that this build's first step left out, by its own record. One that the build has is not left out, whatever the record says. */
+function leftOut(dir) {
+  const at = firstStepRecord(dir);
+  if (!existsSync(at)) return new Set();
+  const { folder, left_out } = JSON.parse(readFileSync(at, "utf8"));
+  if (!existsSync(join(dir, folder))) throw new Error(`${at} is about another build: build it again`);
+  return new Set(left_out.filter((path) => !existsSync(join(dir, path))));
 }
 
 function plainPaths(site) {
@@ -60,7 +76,7 @@ export function expectedHeaders(text, path) {
   return out;
 }
 
-export async function checkHeaders(base, text, { paths = PATHS, absent = ABSENT, page = null } = {}) {
+export async function checkHeaders(base, text, { paths = PATHS, absent = ABSENT, page = null, later = [] } = {}) {
   const problems = [], lines = [];
   const get = (path, headers = {}) => fetch(new URL(path, base), { headers, redirect: "manual", signal: AbortSignal.timeout(15_000) });
   if (page) {
@@ -91,6 +107,11 @@ export async function checkHeaders(base, text, { paths = PATHS, absent = ABSENT,
       if (got !== value) problems.push(`${path} (${res.status}): ${name} is ${JSON.stringify(got)}, expected ${JSON.stringify(value)}`);
     }
     lines.push(`${res.status} ${path}${redirect ? ` -> ${location}` : ""}: ${Object.keys(want).join(", ") || "no rule"}`);
+  }
+  for (const path of later) {
+    const { status } = await get(path);
+    if (status !== 404) problems.push(`${path}: served (${status}), but this step leaves it out`);
+    lines.push(`${status} ${path}: left out by this step, comes with the page`);
   }
   for (const path of absent) {
     const { status } = await get(path);

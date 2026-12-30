@@ -1,0 +1,12 @@
+caught accept: retry any refusal
+caught accept: retry an unknown outcome
+caught accept: no retry
+caught accept: retry although stopped
+caught accept: again and again
+caught create: no retry
+caught create: three requests
+caught create: the secret is dropped
+caught resolve: no retry
+caught no wait
+caught a fixed wait
+exit: 0

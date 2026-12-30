@@ -24,4 +24,4 @@
 
 **Staging now:** all three at `45ae5f7`. Undo targets: V2's. Nothing was undone.
 
-**Still open:** the owner's pass with Orca and a real model, and a two-step deploy of the hashed files (runbook R8), which has [its own list](../hashed-files/staging-commands.md).
+**Closed since:** the two-step deploy of the hashed files ([results](../hashed-files/staging-results.md)); the owner's real-model run (29 Dec); an [automated check](screen-reader-check/README.md) in place of the owner's pass with Orca; and [production](production-results.md) (29 Dec).

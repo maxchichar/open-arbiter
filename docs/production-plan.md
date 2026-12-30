@@ -256,6 +256,7 @@ Schema guard (from slice 4): `commit()` refuses writes when the CHECK or the `pr
 | P3.8 | Key rotation drill on staging | M | Old receipts verify; new receipts use the new `kid`; expired key rejected for new dates |
 | P3.9 | Buyer can download the agreement record | S | Downloaded file verifies with the CLI |
 | P3.10 | Conformance vectors: valid, tampered, wrong key, expired key, reordered, Unicode | M | Published in `protocol/conformance/`; the CLI passes all |
+| P3.11 | **After the submission (owner, 29 Dec).** Audit events for listing writes include the changed fields, old and new (e.g. stock 8 → 200), so that the log proves what changed. Today `LISTING_SEALED` names only the seller and the item (seen in the [restock](rpi/restock/commands.md)). **A sealed limit never appears as a number** (invariant 1): at most, that it changed. Old events stay as they are, and the chain verifies across both forms | S | A write that changes only the stock records old and new stock; a changed limit leaves no number in the event, the logs or any answer (the leak tests cover it); a chain with old and new events verifies |
 
 **Verify (gate)**
 
@@ -398,7 +399,7 @@ Schema guard (from slice 4): `commit()` refuses writes when the CHECK or the `pr
 | P7.5 | Mobile and cross-browser pass: Chrome, Firefox, Safari, Android Chrome (includes R11 and a style-src fallback for older browsers) | M | Browser check runs on each; screenshots saved |
 | P7.6 | Error and empty states: arbiter down, supplier down, no key, cap reached | S | Each has plain-language copy and a next step |
 | P7.7 | Performance: Lighthouse on Oja and storefronts | S | Scores recorded; obvious wins taken |
-| P7.8 | **Backlog, not blocking production (owner, 29 Dec).** When the arbiter answers 503 `busy`, Oja tries once more by itself after a short random wait. Safe: `busy` means nothing was written, and an offer can't be accepted twice. Only for `busy`: an unknown outcome (timeout, unreadable answer) stays as it is now | S | Red test first: `busy` then success gives one deal and one receipt; `busy` twice gives today's message; no other error is retried; the wait stops when the visitor stops the turn, and fits its 90 seconds |
+| P7.8 | **Built and merged (#81, 29 Dec; [record](rpi/busy-retry/README.md)); ships with the [next Oja list](rpi/receipt-focus/commands.md).** When the arbiter answers 503 `busy`, Oja tries once more by itself after a short random wait. Safe: `busy` means nothing was written, and an offer can't be accepted twice. Only for `busy`: an unknown outcome (timeout, unreadable answer) stays as it is now | S | Red test first: `busy` then success gives one deal and one receipt; `busy` twice gives today's message; no other error is retried; the wait stops when the visitor stops the turn, and fits its 90 seconds |
 
 **Verify (gate)**
 

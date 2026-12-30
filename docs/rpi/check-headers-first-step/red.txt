@@ -1,0 +1,187 @@
+✔ oja: this test notices today's way, and hashed names without the first step (192.87454ms)
+✔ tundolari: this test notices today's way, and hashed names without the first step (95.39232ms)
+✔ arbiter: this test notices today's way, and hashed names without the first step (11.465173ms)
+✖ arbiter: after a first step, check-headers knows which files that step leaves out (83.476416ms)
+✖ arbiter: with the page, or without a first step's record, every file must be served (56.402851ms)
+✖ oja: after a first step, check-headers knows which files that step leaves out (66.046703ms)
+✖ oja: with the page, or without a first step's record, every file must be served (110.307292ms)
+✖ tundolari: after a first step, check-headers knows which files that step leaves out (60.849383ms)
+✖ tundolari: with the page, or without a first step's record, every file must be served (97.231846ms)
+✖ a first deploy ever: check-headers expects no page yet, and the record is never published (40.7153ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 3
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2181.509601
+
+✖ failing tests:
+
+test at design/tests/hashed.test.mjs:213:3
+✖ arbiter: after a first step, check-headers knows which files that step leaves out (83.476416ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '/ui/page.html: answered 404',
+  +   `/ui/page.html (404): content-security-policy is null, expected "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'"`,
+  +   '/ui/page.html (404): x-content-type-options is null, expected "nosniff"',
+  +   '/ui/page.html (404): referrer-policy is null, expected "no-referrer"',
+  +   '/ui/favicon.svg: answered 404',
+  +   `/ui/favicon.svg (404): content-security-policy is null, expected "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'"`,
+  +   '/ui/favicon.svg (404): x-content-type-options is null, expected "nosniff"',
+  +   '/ui/favicon.svg (404): referrer-policy is null, expected "no-referrer"',
+  +   '/ui/openarbiter-seal.svg: answered 404',
+  +   `/ui/openarbiter-seal.svg (404): content-security-policy is null, expected "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'"`,
+  +   '/ui/openarbiter-seal.svg (404): x-content-type-options is null, expected "nosniff"',
+  +   '/ui/openarbiter-seal.svg (404): referrer-policy is null, expected "no-referrer"',
+  +   '/ui/openarbiter-seal-dark.svg: answered 404',
+  +   `/ui/openarbiter-seal-dark.svg (404): content-security-policy is null, expected "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'"`,
+  +   '/ui/openarbiter-seal-dark.svg (404): x-content-type-options is null, expected "nosniff"',
+  +   '/ui/openarbiter-seal-dark.svg (404): referrer-policy is null, expected "no-referrer"'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/staging-j/design/tests/hashed.test.mjs:216:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/ui/page.html: answered 404', `/ui/page.html (404): content-security-policy is null, expected "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'"`, '/ui/page.html (404): x-content-type-options is null, expected "nosniff"', '/ui/page.html (404): referrer-policy is null, expected "no-referrer"', '/ui/favicon.svg: answered 404', `/ui/favicon.svg (404): content-security-policy is null, expected "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'"`, '/ui/favicon.svg (404): x-content-type-options is null, expected "nosniff"', '/ui/favicon.svg (404): referrer-policy is null, expected "no-referrer"', '/ui/openarbiter-seal.svg: answered 404', `/ui/openarbiter-seal.svg (404): content-security-policy is null, expected "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'"`, '/ui/openarbiter-seal.svg (404): x-content-type-options is null, expected "nosniff"', '/ui/openarbiter-seal.svg (404): referrer-policy is null, expected "no-referrer"', '/ui/openarbiter-seal-dark.svg: answered 404', `/ui/openarbiter-seal-dark.svg (404): content-security-policy is null, expected "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'"`, '/ui/openarbiter-seal-dark.svg (404): x-content-type-options is null, expected "nosniff"', '/ui/openarbiter-seal-dark.svg (404): referrer-policy is null, expected "no-referrer"' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at design/tests/hashed.test.mjs:225:3
+✖ arbiter: with the page, or without a first step's record, every file must be served (56.402851ms)
+  Error: ENOENT: no such file or directory, lstat '/tmp/hashed-LJCIFh/arbiter-13.first-step.json'
+      at cpSyncFn (node:internal/fs/cp/cp-sync:56:13)
+      at cpSync (node:fs:3970:3)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/staging-j/design/tests/hashed.test.mjs:231:5)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'lstat',
+    path: '/tmp/hashed-LJCIFh/arbiter-13.first-step.json'
+  }
+
+test at design/tests/hashed.test.mjs:213:3
+✖ oja: after a first step, check-headers knows which files that step leaves out (66.046703ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '/brand/openarbiter-seal.svg: answered 404'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/staging-j/design/tests/hashed.test.mjs:216:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/brand/openarbiter-seal.svg: answered 404' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at design/tests/hashed.test.mjs:225:3
+✖ oja: with the page, or without a first step's record, every file must be served (110.307292ms)
+  Error: ENOENT: no such file or directory, lstat '/tmp/hashed-LJCIFh/oja-18.first-step.json'
+      at cpSyncFn (node:internal/fs/cp/cp-sync:56:13)
+      at cpSync (node:fs:3970:3)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/staging-j/design/tests/hashed.test.mjs:231:5)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'lstat',
+    path: '/tmp/hashed-LJCIFh/oja-18.first-step.json'
+  }
+
+test at design/tests/hashed.test.mjs:213:3
+✖ tundolari: after a first step, check-headers knows which files that step leaves out (60.849383ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '/brand/openarbiter-seal.svg: answered 404'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/staging-j/design/tests/hashed.test.mjs:216:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/brand/openarbiter-seal.svg: answered 404' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at design/tests/hashed.test.mjs:225:3
+✖ tundolari: with the page, or without a first step's record, every file must be served (97.231846ms)
+  Error: ENOENT: no such file or directory, lstat '/tmp/hashed-LJCIFh/tundolari-23.first-step.json'
+      at cpSyncFn (node:internal/fs/cp/cp-sync:56:13)
+      at cpSync (node:fs:3970:3)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/staging-j/design/tests/hashed.test.mjs:231:5)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'lstat',
+    path: '/tmp/hashed-LJCIFh/tundolari-23.first-step.json'
+  }
+
+test at design/tests/hashed.test.mjs:250:1
+✖ a first deploy ever: check-headers expects no page yet, and the record is never published (40.7153ms)
+  AssertionError [ERR_ASSERTION]: oja
+  + actual - expected
+  
+  + [
+  +   '/: answered 404',
+  +   `/ (404): content-security-policy is null, expected "default-src 'none'; script-src 'self'; style-src-elem 'self' 'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo=' 'sha256-HR6/MuuYfB8aijiNP5MPm3YOR8WqVmL7UkE3Q8OslTs='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://open-arbiter-staging.openarbiter.workers.dev https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.openai.com https://api.anthropic.com; worker-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'none'; report-to first; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types agentify-website"`,
+  +   '/index.html: answered 404',
+  +   `/index.html (404): content-security-policy is null, expected "default-src 'none'; script-src 'self'; style-src-elem 'self' 'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo=' 'sha256-HR6/MuuYfB8aijiNP5MPm3YOR8WqVmL7UkE3Q8OslTs='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://open-arbiter-staging.openarbiter.workers.dev https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.openai.com https://api.anthropic.com; worker-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'none'; report-to first; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types agentify-website"`,
+  +   '/vendor: answered 404',
+  +   `/vendor (404): content-security-policy is null, expected "default-src 'none'; script-src 'self'; style-src-elem 'self' 'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo=' 'sha256-HR6/MuuYfB8aijiNP5MPm3YOR8WqVmL7UkE3Q8OslTs='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://open-arbiter-staging.openarbiter.workers.dev https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.openai.com https://api.anthropic.com; worker-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'none'; report-to first; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types agentify-website"`,
+  +   '/vendor.html: answered 404',
+  +   `/vendor.html (404): content-security-policy is null, expected "default-src 'none'; script-src 'self'; style-src-elem 'self' 'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo=' 'sha256-HR6/MuuYfB8aijiNP5MPm3YOR8WqVmL7UkE3Q8OslTs='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://open-arbiter-staging.openarbiter.workers.dev https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.openai.com https://api.anthropic.com; worker-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'none'; report-to first; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types agentify-website"`,
+  +   '/agent-manifest.json: answered 404',
+  +   '/agent-manifest.json (404): access-control-allow-origin is null, expected "*"',
+  +   '/oja_market.network.json: answered 404',
+  +   '/oja_market.network.json (404): access-control-allow-origin is null, expected "*"',
+  +   '/links.json: answered 404',
+  +   '/links.json (404): access-control-allow-origin is null, expected "*"',
+  +   '/agent-mcp.json: answered 404',
+  +   '/agent-mcp.json (404): access-control-allow-origin is null, expected "*"',
+  +   '/bridge/action-bridge.html: answered 404',
+  +   `/bridge/action-bridge.html (404): content-security-policy is null, expected "default-src 'none'; script-src 'self'; connect-src 'self' https://open-arbiter-staging.openarbiter.workers.dev https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.openai.com https://api.anthropic.com; form-action 'none'; base-uri 'none'; report-to first; object-src 'none'; require-trusted-types-for 'script'; trusted-types agentify-website"`,
+  +   '/brand/openarbiter-seal.svg: answered 404'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/staging-j/design/tests/hashed.test.mjs:253:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '/: answered 404', `/ (404): content-security-policy is null, expected "default-src 'none'; script-src 'self'; style-src-elem 'self' 'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo=' 'sha256-HR6/MuuYfB8aijiNP5MPm3YOR8WqVmL7UkE3Q8OslTs='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://open-arbiter-staging.openarbiter.workers.dev https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.openai.com https://api.anthropic.com; worker-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'none'; report-to first; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types agentify-website"`, '/index.html: answered 404', `/index.html (404): content-security-policy is null, expected "default-src 'none'; script-src 'self'; style-src-elem 'self' 'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo=' 'sha256-HR6/MuuYfB8aijiNP5MPm3YOR8WqVmL7UkE3Q8OslTs='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://open-arbiter-staging.openarbiter.workers.dev https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.openai.com https://api.anthropic.com; worker-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'none'; report-to first; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types agentify-website"`, '/vendor: answered 404', `/vendor (404): content-security-policy is null, expected "default-src 'none'; script-src 'self'; style-src-elem 'self' 'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo=' 'sha256-HR6/MuuYfB8aijiNP5MPm3YOR8WqVmL7UkE3Q8OslTs='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://open-arbiter-staging.openarbiter.workers.dev https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.openai.com https://api.anthropic.com; worker-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'none'; report-to first; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types agentify-website"`, '/vendor.html: answered 404', `/vendor.html (404): content-security-policy is null, expected "default-src 'none'; script-src 'self'; style-src-elem 'self' 'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo=' 'sha256-HR6/MuuYfB8aijiNP5MPm3YOR8WqVmL7UkE3Q8OslTs='; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://open-arbiter-staging.openarbiter.workers.dev https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.openai.com https://api.anthropic.com; worker-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'none'; report-to first; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types agentify-website"`, '/agent-manifest.json: answered 404', '/agent-manifest.json (404): access-control-allow-origin is null, expected "*"', '/oja_market.network.json: answered 404', '/oja_market.network.json (404): access-control-allow-origin is null, expected "*"', '/links.json: answered 404', '/links.json (404): access-control-allow-origin is null, expected "*"', '/agent-mcp.json: answered 404', '/agent-mcp.json (404): access-control-allow-origin is null, expected "*"', '/bridge/action-bridge.html: answered 404', `/bridge/action-bridge.html (404): content-security-policy is null, expected "default-src 'none'; script-src 'self'; connect-src 'self' https://open-arbiter-staging.openarbiter.workers.dev https://api.otari.ai https://eu.api.otari.ai https://generativelanguage.googleapis.com https://api.groq.com https://openrouter.ai https://api.openai.com https://api.anthropic.com; form-action 'none'; base-uri 'none'; report-to first; object-src 'none'; require-trusted-types-for 'script'; trusted-types agentify-website"`, '/brand/openarbiter-seal.svg: answered 404' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit: 1

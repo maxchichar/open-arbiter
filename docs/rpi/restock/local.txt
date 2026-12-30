@@ -1,0 +1,37 @@
+Tundolari Foodstuff: beans-oloyin-50kg: 15 -> 200, not written (dry run)
+Tundolari Foodstuff: garri-ijebu-50kg: 25 -> 200, not written (dry run)
+Tundolari Foodstuff: rice-50kg: 40 -> 200, not written (dry run)
+Okapemi Provisions: palm-oil-25l: 12 -> 200, not written (dry run)
+Okapemi Provisions: rice-50kg: 8 -> 200, not written (dry run)
+Okapemi Provisions: sesame-25kg: 30 -> 200, not written (dry run)
+Okapemi Provisions: shea-butter-1kg: 50 -> 200, not written (dry run)
+Zuvaleko Grains: beans-oloyin-50kg: 59 -> 200, not written (dry run)
+Zuvaleko Grains: garri-ijebu-50kg: 79 -> 200, not written (dry run)
+Zuvaleko Grains: rice-50kg: 120 -> 200, not written (dry run)
+restock: 10 listings, 0 written (dry run)
+
+Tundolari Foodstuff: beans-oloyin-50kg: 15 -> 200
+Tundolari Foodstuff: garri-ijebu-50kg: 25 -> 200
+Tundolari Foodstuff: rice-50kg: 40 -> 200
+Okapemi Provisions: palm-oil-25l: 12 -> 200
+Okapemi Provisions: rice-50kg: 8 -> 200
+Okapemi Provisions: sesame-25kg: 30 -> 200
+Okapemi Provisions: shea-butter-1kg: 50 -> 200
+Zuvaleko Grains: beans-oloyin-50kg: 59 -> 200
+Zuvaleko Grains: garri-ijebu-50kg: 79 -> 200
+Zuvaleko Grains: rice-50kg: 120 -> 200
+restock: 10 listings, 10 written; only stock changed
+
+Tundolari Foodstuff: beans-oloyin-50kg: 200 -> 200, nothing to do
+Tundolari Foodstuff: garri-ijebu-50kg: 200 -> 200, nothing to do
+Tundolari Foodstuff: rice-50kg: 200 -> 200, nothing to do
+Okapemi Provisions: palm-oil-25l: 200 -> 200, nothing to do
+Okapemi Provisions: rice-50kg: 200 -> 200, nothing to do
+Okapemi Provisions: sesame-25kg: 200 -> 200, nothing to do
+Okapemi Provisions: shea-butter-1kg: 200 -> 200, nothing to do
+Zuvaleko Grains: beans-oloyin-50kg: 200 -> 200, nothing to do
+Zuvaleko Grains: garri-ijebu-50kg: 200 -> 200, nothing to do
+Zuvaleko Grains: rice-50kg: 200 -> 200, nothing to do
+restock: 10 listings, 0 written; only stock changed
+
+exit: 0

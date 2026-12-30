@@ -41,7 +41,7 @@ class SiteActions {
           seller_ids: { type: "array", maxItems: 10, items: { type: "string" }, description: "Optional seller_id values from website_get_market_state, only when the visitor names sellers." },
         },
       },
-      execute: (args) => App.page.negotiate(args),
+      execute: (args, ctx) => App.page.negotiate(args, { signal: ctx?.signal }),
     };
   }
 

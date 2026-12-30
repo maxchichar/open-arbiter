@@ -1,0 +1,137 @@
+✖ every listing's stock is the number asked for, and nothing else changed (97.618153ms)
+✖ a second run writes nothing; one after a sale writes only that listing (26.023184ms)
+✖ --dry-run reads and says what it would do, and writes nothing (28.610089ms)
+✖ no floor and no key is ever printed, also when something fails (27.68233ms)
+✖ nothing is written when the market isn't the one it expects, for any seller (25.700171ms)
+✖ the command line: an address and a whole number, nothing guessed (0.805948ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 329.301774
+
+✖ failing tests:
+
+test at arbiter/test/restock.test.mjs:37:1
+✖ every listing's stock is the number asked for, and nothing else changed (97.618153ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + {}
+  - {
+  -   listings: 10,
+  -   written: 10
+  - }
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/restock.test.mjs:39:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: {},
+    expected: { listings: 10, written: 10 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/restock.test.mjs:48:1
+✖ a second run writes nothing; one after a sale writes only that listing (26.023184ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + {}
+  - {
+  -   listings: 10,
+  -   written: 0
+  - }
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/restock.test.mjs:52:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: {},
+    expected: { listings: 10, written: 0 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/restock.test.mjs:59:1
+✖ --dry-run reads and says what it would do, and writes nothing (28.610089ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + {}
+  - {
+  -   listings: 10,
+  -   written: 0
+  - }
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/restock.test.mjs:61:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: {},
+    expected: { listings: 10, written: 0 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/restock.test.mjs:67:1
+✖ no floor and no key is ever printed, also when something fails (27.68233ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/restock.test.mjs:74:3)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at arbiter/test/restock.test.mjs:83:1
+✖ nothing is written when the market isn't the one it expects, for any seller (25.700171ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/restock.test.mjs:91:5)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /isn't as in the catalogue: ask_cents/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at arbiter/test/restock.test.mjs:107:1
+✖ the command line: an address and a whole number, nothing guessed (0.805948ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + {}
+  - {
+  -   base: 'https://arb.test',
+  -   dryRun: false,
+  -   stock: 200
+  - }
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/restock.test.mjs:108:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: {},
+    expected: { base: 'https://arb.test', stock: 200, dryRun: false },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit: 1

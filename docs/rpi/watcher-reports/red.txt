@@ -1,0 +1,139 @@
+✖ the watcher says each finding as it happens, once, and a summary all the while (1638.392266ms)
+✖ the watcher keeps a finding of a visit that didn't finish, and says why it didn't, once for each reason (212.570474ms)
+✖ the watcher's summary comes also while no visit gets an answer (1828.010542ms)
+✖ the command: cut off, it has printed what it saw and no result; left alone, it ends as before (15197.217346ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20763.122886
+
+✖ failing tests:
+
+test at design/tests/hashed.test.mjs:340:1
+✖ the watcher says each finding as it happens, once, and a summary all the while (1638.392266ms)
+  AssertionError [ERR_ASSERTION]: every finding, each once
+  + actual - expected
+  
+  + []
+  - [
+  -   '/fonts/Bricolage.woff2: answered 404',
+  -   '/js/app.js: answered 404',
+  -   '/js/arbiter-client.js: answered 404',
+  -   '/js/config.js: answered 404',
+  -   '/js/news.js: answered 404',
+  -   '/js/number-flow.js: answered 404',
+  -   '/js/provider-guard.js: answered 404',
+  -   '/js/turn-notice.js: answered 404',
+  -   '/site.js: answered 404',
+  -   '/styles.css: answered 404',
+  -   "/v/5b70ae55d34a57dc/assistant.css: another version's",
+  -   '/v/5b70ae55d34a57dc/fonts/Bricolage.woff2: answered 404',
+  -   '/v/5b70ae55d34a57dc/js/app.js: answered 404',
+  -   '/v/5b70ae55d34a57dc/js/arbiter-client.js: answered 404',
+  -   '/v/5b70ae55d34a57dc/js/config.js: answered 404',
+  -   "/v/5b70ae55d34a57dc/js/market.js: another version's",
+  -   "/v/5b70ae55d34a57dc/js/money.js: another version's",
+  -   '/v/5b70ae55d34a57dc/js/money.js: answered 404',
+  -   '/v/5b70ae55d34a57dc/js/news.js: answered 404',
+  -   '/v/5b70ae55d34a57dc/js/provider-guard.js: answered 404',
+  -   '/v/5b70ae55d34a57dc/js/turn-notice.js: answered 404',
+  -   "/v/5b70ae55d34a57dc/js/vendor.js: another version's",
+  -   '/v/5b70ae55d34a57dc/runtime/action-transport.js: answered 404',
+  -   "/v/5b70ae55d34a57dc/runtime/actions.js: another version's",
+  -   '/v/5b70ae55d34a57dc/runtime/byok.js: answered 404',
+  -   '/v/5b70ae55d34a57dc/runtime/cruse-render.js: answered 404',
+  -   '/v/5b70ae55d34a57dc/runtime/cruse.js: answered 404',
+  -   '/v/5b70ae55d34a57dc/runtime/discovered-actions.js: answered 404',
+  -   '/v/5b70ae55d34a57dc/runtime/engine.js: answered 404',
+  -   '/v/5b70ae55d34a57dc/runtime/enter-key.js: answered 404',
+  -   '/v/5b70ae55d34a57dc/runtime/execution-stream.js: answered 404',
+  -   "/v/5b70ae55d34a57dc/runtime/form-actions.js: another version's",
+  -   '/v/5b70ae55d34a57dc/runtime/generated/graph.gen.mjs: answered 404',
+  -   "/v/5b70ae55d34a57dc/runtime/generated/validation.gen.mjs: another version's",
+  -   '/v/5b70ae55d34a57dc/runtime/hocon.js: answered 404',
+  -   "/v/5b70ae55d34a57dc/runtime/in-use-line.js: another version's",
+  -   "/v/5b70ae55d34a57dc/runtime/index.js: another version's",
+  -   "/v/5b70ae55d34a57dc/runtime/kernel.js: another version's",
+  -   '/v/5b70ae55d34a57dc/runtime/llm.js: answered 404',
+  -   "/v/5b70ae55d34a57dc/runtime/mcp.js: another version's",
+  -   '/v/5b70ae55d34a57dc/runtime/model.js: answered 404',
+  -   '/v/5b70ae55d34a57dc/runtime/openrouter-connect.js: answered 404',
+  -   '/v/5b70ae55d34a57dc/runtime/otari-connect.js: answered 404',
+  -   '/v/5b70ae55d34a57dc/runtime/provider-error.js: answered 404',
+  -   "/v/5b70ae55d34a57dc/runtime/provider-http-error.js: another version's",
+  -   '/v/5b70ae55d34a57dc/runtime/remote.js: answered 404',
+  -   '/v/5b70ae55d34a57dc/runtime/runner.js: answered 404',
+  -   '/v/5b70ae55d34a57dc/runtime/sandbox.js: answered 404',
+  -   "/v/5b70ae55d34a57dc/runtime/trace.js: another version's",
+  -   '/v/5b70ae55d34a57dc/runtime/trusted-types.js: answered 404',
+  -   '/v/5b70ae55d34a57dc/runtime/turn-control.js: answered 404',
+  -   "/v/5b70ae55d34a57dc/runtime/turn-status.js: another version's",
+  -   "/v/5b70ae55d34a57dc/runtime/ui.js: another version's",
+  -   '/v/5b70ae55d34a57dc/runtime/web-crypto.js: answered 404',
+  -   '/v/5b70ae55d34a57dc/site.js: answered 404',
+  -   '/v/5b70ae55d34a57dc/styles.css: answered 404'
+  - ]
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/design/tests/hashed.test.mjs:348:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ '/fonts/Bricolage.woff2: answered 404', '/js/app.js: answered 404', '/js/arbiter-client.js: answered 404', '/js/config.js: answered 404', '/js/news.js: answered 404', '/js/number-flow.js: answered 404', '/js/provider-guard.js: answered 404', '/js/turn-notice.js: answered 404', '/site.js: answered 404', '/styles.css: answered 404', "/v/5b70ae55d34a57dc/assistant.css: another version's", '/v/5b70ae55d34a57dc/fonts/Bricolage.woff2: answered 404', '/v/5b70ae55d34a57dc/js/app.js: answered 404', '/v/5b70ae55d34a57dc/js/arbiter-client.js: answered 404', '/v/5b70ae55d34a57dc/js/config.js: answered 404', "/v/5b70ae55d34a57dc/js/market.js: another version's", "/v/5b70ae55d34a57dc/js/money.js: another version's", '/v/5b70ae55d34a57dc/js/money.js: answered 404', '/v/5b70ae55d34a57dc/js/news.js: answered 404', '/v/5b70ae55d34a57dc/js/provider-guard.js: answered 404', '/v/5b70ae55d34a57dc/js/turn-notice.js: answered 404', "/v/5b70ae55d34a57dc/js/vendor.js: another version's", '/v/5b70ae55d34a57dc/runtime/action-transport.js: answered 404', "/v/5b70ae55d34a57dc/runtime/actions.js: another version's", '/v/5b70ae55d34a57dc/runtime/byok.js: answered 404', '/v/5b70ae55d34a57dc/runtime/cruse-render.js: answered 404', '/v/5b70ae55d34a57dc/runtime/cruse.js: answered 404', '/v/5b70ae55d34a57dc/runtime/discovered-actions.js: answered 404', '/v/5b70ae55d34a57dc/runtime/engine.js: answered 404', '/v/5b70ae55d34a57dc/runtime/enter-key.js: answered 404', '/v/5b70ae55d34a57dc/runtime/execution-stream.js: answered 404', "/v/5b70ae55d34a57dc/runtime/form-actions.js: another version's", '/v/5b70ae55d34a57dc/runtime/generated/graph.gen.mjs: answered 404', "/v/5b70ae55d34a57dc/runtime/generated/validation.gen.mjs: another version's", '/v/5b70ae55d34a57dc/runtime/hocon.js: answered 404', "/v/5b70ae55d34a57dc/runtime/in-use-line.js: another version's", "/v/5b70ae55d34a57dc/runtime/index.js: another version's", "/v/5b70ae55d34a57dc/runtime/kernel.js: another version's", '/v/5b70ae55d34a57dc/runtime/llm.js: answered 404', "/v/5b70ae55d34a57dc/runtime/mcp.js: another version's", '/v/5b70ae55d34a57dc/runtime/model.js: answered 404', '/v/5b70ae55d34a57dc/runtime/openrouter-connect.js: answered 404', '/v/5b70ae55d34a57dc/runtime/otari-connect.js: answered 404', '/v/5b70ae55d34a57dc/runtime/provider-error.js: answered 404', "/v/5b70ae55d34a57dc/runtime/provider-http-error.js: another version's", '/v/5b70ae55d34a57dc/runtime/remote.js: answered 404', '/v/5b70ae55d34a57dc/runtime/runner.js: answered 404', '/v/5b70ae55d34a57dc/runtime/sandbox.js: answered 404', "/v/5b70ae55d34a57dc/runtime/trace.js: another version's", '/v/5b70ae55d34a57dc/runtime/trusted-types.js: answered 404', '/v/5b70ae55d34a57dc/runtime/turn-control.js: answered 404', "/v/5b70ae55d34a57dc/runtime/turn-status.js: another version's", "/v/5b70ae55d34a57dc/runtime/ui.js: another version's", '/v/5b70ae55d34a57dc/runtime/web-crypto.js: answered 404', '/v/5b70ae55d34a57dc/site.js: answered 404', '/v/5b70ae55d34a57dc/styles.css: answered 404' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at design/tests/hashed.test.mjs:358:1
+✖ the watcher keeps a finding of a visit that didn't finish, and says why it didn't, once for each reason (212.570474ms)
+  AssertionError [ERR_ASSERTION]: []
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/design/tests/hashed.test.mjs:368:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at design/tests/hashed.test.mjs:372:1
+✖ the watcher's summary comes also while no visit gets an answer (1828.010542ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^so far: 0 visits got the page of before, 0 the new one, 0 not finished; 0 files/. Input:
+  
+  ''
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/design/tests/hashed.test.mjs:375:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /^so far: 0 visits got the page of before, 0 the new one, 0 not finished; 0 files/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at design/tests/hashed.test.mjs:395:1
+✖ the command: cut off, it has printed what it saw and no result; left alone, it ends as before (15197.217346ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^\d\d:\d\d:\d\d MIXED \/\S+: (answered 404|another version's)$/m. Input:
+  
+  ''
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/design/tests/hashed.test.mjs:403:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /^\d\d:\d\d:\d\d MIXED \/\S+: (answered 404|another version's)$/m,
+    operator: 'match',
+    diff: 'simple'
+  }
+exit: 1
