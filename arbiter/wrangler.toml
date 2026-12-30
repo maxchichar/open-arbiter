@@ -64,7 +64,10 @@ ENVIRONMENT = "local"
 IP_LIMIT_PER_60S = "1000"
 # Negotiations per item per address per 24 h: load protection (ADR 0001: the price leakage bound
 # does not depend on it). 20 everywhere since 2026-11-27 (carrier-grade NAT).
+# MAX_QUANTITY_PER_MANDATE: units one bid may ask for (422 quantity_over_limit), so that one deal can't empty a
+# demo listing. It holds for every listing of the environment. Without it: the mechanism's limit, 10,000.
 MANDATES_PER_ITEM_PER_DAY = "20"
+MAX_QUANTITY_PER_MANDATE = "10"
 
 # P1.7: the Workers rate-limiting binding, per Cloudflare location, keyed by the salted IP hash.
 # Each environment has its own namespace (counters are shared within a namespace across Workers).
@@ -89,6 +92,7 @@ required = ["ADMIN_TOKEN", "ARBITER_SIGNING_JWK", "BUYER_SALT"]
 ENVIRONMENT = "staging"
 IP_LIMIT_PER_60S = "100"
 MANDATES_PER_ITEM_PER_DAY = "20"
+MAX_QUANTITY_PER_MANDATE = "10"
 
 [[env.staging.ratelimits]]
 name = "IP_RATE_LIMIT"
@@ -130,6 +134,7 @@ required = ["ADMIN_TOKEN", "ARBITER_SIGNING_JWK", "BUYER_SALT"]
 ENVIRONMENT = "production"
 IP_LIMIT_PER_60S = "100"
 MANDATES_PER_ITEM_PER_DAY = "20"
+MAX_QUANTITY_PER_MANDATE = "10"
 
 [[env.production.ratelimits]]
 name = "IP_RATE_LIMIT"

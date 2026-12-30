@@ -249,6 +249,7 @@ Every error is JSON with an `error` code. These are the ones a buyer meets; [the
 | --- | --- |
 | `identical_terms` | You already asked for exactly this. Change the quantity, the delivery time or the sellers |
 | `currency_unavailable` | Nobody sells this item in that currency. The catalogue says which they use |
+| `quantity_over_limit` | One bid may ask for 10 units at most. The answer's `max_quantity` says how many |
 | `offer_expired` | Offers last 15 minutes. Negotiate again with other terms |
 | `out_of_stock` | The seller ran out. Nothing changed; another offer may still be open |
 | `rate_limited` | 20 negotiations per item per day from one address |

@@ -82,9 +82,10 @@ export class Arbiter {
    *   schema was already checked. The Worker passes one module-level set, so the check runs once per
    *   database binding per instance instead of once per write. Defaults to a per-Arbiter set.
    */
-  constructor(db, { clock = () => Math.floor(Date.now() / 1000), signingJwk, verifyKeys = [], allowGeneratedKey = false, random = Math.random, schemaVerified = new WeakSet(), mandateCap = MANDATE_CAP_DEFAULT } = {}) {
+  constructor(db, { clock = () => Math.floor(Date.now() / 1000), signingJwk, verifyKeys = [], allowGeneratedKey = false, random = Math.random, schemaVerified = new WeakSet(), mandateCap = MANDATE_CAP_DEFAULT, quantityCap = LIMITS.maxQuantity } = {}) {
     this.db = db;
     this.mandateCap = mandateCap;
+    this.quantityCap = quantityCap;
     this.schemaVerified = schemaVerified;
     this.clock = clock;
     this.random = random;
@@ -437,6 +438,11 @@ export class Arbiter {
     };
     const earlier = await replay();
     if (earlier) return earlier;
+
+    // The demo's stock protection. After the replay, so that a bid made before the cap can still be retried.
+    if (m.quantity > this.quantityCap) {
+      throw new ArbiterError("quantity_over_limit", `At most ${this.quantityCap} units per negotiation. Nothing was written: ask for ${this.quantityCap} or fewer.`, { details: { max_quantity: this.quantityCap } });
+    }
 
     // Listed, but not in this currency: refused before anything is written, so it never counts against
     // the daily cap. The catalogue is public, so the answer reveals nothing. An sku nobody lists is
