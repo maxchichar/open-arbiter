@@ -4,7 +4,7 @@
 
 | Part | Difference |
 | --- | --- |
-| Y1 to Y4 | **A second Google project with a key of its own**, its own budget alert and its own monthly spend cap; the key in `~/.config/open-arbiter/production/provider-key`. Before F8, `cmp -s` must say that it differs from staging's. **How high the cap: your decision.** With $10 a month, the free model stops after five days at the full $2, until the next month begins. **The prepaid balance is shared with staging** if both projects use one billing account: at $0 both stop. At $2 a day, judging of `n` days costs at most `2n` dollars, plus staging's if that is on |
+| Y1 to Y4 | **A second Google project with a key of its own**, its own budget alert and its own monthly spend cap; the key in `~/.config/open-arbiter/production/provider-key`. Before F8, `cmp -s` must say that it differs from staging's. **The cap: about $30 a month** (owner, 30 Dec 2026): 15 days at the full $2. Judging, 12 to 19 Jan 2027, is 8 days, so at most $16. **The prepaid balance must cover it too:** at $0 the free model stops, whatever the cap says. The balance is shared with staging if both projects use one billing account |
 | **Backup (R1)** | **You:** `~/backup-keys.sh` after the key and `ip-salt` are made and before F8; stop unless it ends `BACKUP OK` |
 | **One more pull request** | `free_model` for production in `sites/oja/environments.json` (null today) and the database's id in `llm-proxy/wrangler.toml`. The test that says "production has none until its own list" changes with it |
 | Commands | `--env production`, `oja-llm-production`, `deploy:llm` and `deploy:oja` with `--confirm-production` |

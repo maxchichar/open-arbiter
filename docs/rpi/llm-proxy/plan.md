@@ -64,7 +64,7 @@ A Worker with its own database, in `llm-proxy/`. A request passes these steps in
 
 **Owner, 30 Dec 2026:** nothing is created until Google billing is on with a budget alert, the measurement has run, and the staging list is approved.
 
-**Owner, later on 30 Dec 2026:** Google's monthly spend cap, about $10, as well as the alert; separate keys for staging and production; the free model goes off on staging once its cost there is measured.
+**Owner, later on 30 Dec 2026:** Google's monthly spend cap as well as the alert, about $10 for staging and about $30 for production, so that $2 a day isn't cut off during judging; separate keys for staging and production; the free model goes off on staging once its cost there is measured.
 
 ## Evidence (28 Dec 2026)
 

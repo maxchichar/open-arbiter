@@ -4,7 +4,7 @@
 
 **What it makes:** one new Worker, `oja-llm-staging`, with its own database and two secrets, and a new version of staging Oja whose chat works without a key. The arbiter, the storefront and production don't change.
 
-**Money:** Google bills you. Three limits, from the inside out: the Worker's own caps ($2 a day for the site, $0.20 a day for one address), Google's monthly spend cap (about $10), and the prepaid balance.
+**Money:** Google bills you. Three limits, from the inside out: the Worker's own caps ($2 a day for the site, $0.20 a day for one address), Google's monthly spend cap (about $10 for staging; production gets about $30), and the prepaid balance.
 
 **Names:** `L=https://oja-llm-staging.openarbiter.workers.dev`, `O=https://oja-staging.openarbiter.workers.dev`, `A=https://open-arbiter-staging.openarbiter.workers.dev`, `K=~/.config/open-arbiter/staging`, `E=~/oa-evidence/staging-free-model`. Every step is saved with `save-output.mjs`. `CLOUDFLARE_ACCOUNT_ID` is exported and never printed. Steps in **bold** change state.
 
@@ -38,6 +38,8 @@
 | F3 | the id into `llm-proxy/wrangler.toml`, commit, push, CI | repository only | green. Then I ask you for the merge of #80; `D` = the head of `main` after it |
 
 ## 3. After the merge
+
+**The versions and the folder below are those of 30 Dec 2026.** The arbiter on staging changes before this list runs (the new page and the quantity cap), and `main` has moved. I read them again when the measurement's numbers go in.
 
 | Step | Command | Effect | Expected; else stop |
 | --- | --- | --- | --- |
