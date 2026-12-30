@@ -16,6 +16,8 @@ import { parseHeaders } from "../../scripts/build-oja.mjs";
 import { checkHeaders, sitePaths } from "../../scripts/check-headers.mjs";
 import { createServer } from "node:http";
 import { brotliCompressSync, gzipSync } from "node:zlib";
+import { unstable_readConfig } from "wrangler";
+import { mandateCap, quantityCap } from "../src/quota.js";
 import { resolve as resolvePrice } from "../src/mechanism.js";
 import { learned } from "../public/ui/deal.js";
 
@@ -278,16 +280,22 @@ test("the page states ADR 0001's bound, with an example and a currency table tha
 });
 
 // ---------- how to use it ----------
-test("every command on the page is the quickstart's own, whole or up to the step that buys, and its warning stands beside MCP", () => {
+const LOCAL = "http://127.0.0.1:8787", PRODUCTION = JSON.parse(readFileSync(new URL("../../sites/oja/environments.json", import.meta.url), "utf8")).production.arbiter_url;
+/** The page's commands: [name, text as copied]. */
+const commands = (html) => [...html.matchAll(/<code data-from="([^"]+)" data-what="[^"]+">([\s\S]*?)<\/code>/g)].map((m) => [m[1], m[2].replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")]);
+
+test("every command on the page is the quickstart's own, asked of the public arbiter, whole or up to the step that buys, and its warning stands beside MCP", () => {
   const html = text("ui/page.html"), guide = readFileSync(new URL("../../docs/quickstart.md", import.meta.url), "utf8");
   const blocks = Object.fromEntries([...guide.matchAll(/^```\w+ ([\w.-]+)\n([\s\S]*?)^```$/gm)].map((m) => [m[1], m[2].trimEnd()]));
-  const shown = [...html.matchAll(/<code data-from="([^"]+)" data-what="[^"]+">([\s\S]*?)<\/code>/g)].map((m) => [m[1], m[2].replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")]);
+  const shown = commands(html);
   assert.deepEqual(shown.map(([name]) => name), ["deal.mjs", "mandate", "mcp", "start", "run-deal", "catalog", "mcp-negotiate"]);
   for (const [name, code] of shown) {
-    // deal.mjs goes on to accept, which is binding: the page stops there and sends the reader to the guide.
-    const want = name === "deal.mjs" ? blocks[name].slice(0, blocks[name].indexOf("// Accepting is binding.")).trimEnd() : blocks[name];
+    // deal.mjs goes on to accept, which is binding: the page stops there, leaves out what only that part needs, and sends the reader to the guide.
+    const want = name === "deal.mjs" ? blocks[name].slice(0, blocks[name].indexOf("// Accepting is binding.")).replace('import { writeFileSync } from "node:fs";\n', "").trimEnd() : blocks[name];
     assert.ok(want.length > 10, name);
-    assert.equal(code, want, `${name} is not what docs/quickstart.md says`);
+    assert.equal(code, want.replaceAll(LOCAL, PRODUCTION), `${name} is not what docs/quickstart.md says`);
+    assert.equal(code.includes(PRODUCTION), !["start", "run-deal"].includes(name), `${name}: the address`);
+    for (const line of code.split("\n")) assert.ok(line.length <= 66, `${name}: a line of ${line.length} characters: ${line}`);
   }
   assert.equal((html.match(/<pre/g) ?? []).length, shown.length + 1, "a command that isn't compared; the one other is the offline check");
   // The warning stands beside MCP, unfolded, in the same way of using it; the reason is in the fine print, before the call by hand.
@@ -298,6 +306,32 @@ test("every command on the page is the quickstart's own, whole or up to the step
   for (const [, anchor] of html.matchAll(/quickstart\.md#([\w-]+)"/g)) {
     assert.ok([...guide.matchAll(/^#+ (.+)$/gm)].some(([, h]) => h.toLowerCase().replace(/[^\w\s-]/g, "").trim().replace(/\s/g, "-") === anchor), `the quickstart has no heading #${anchor}`);
   }
+});
+
+test("the examples: JavaScript and HTTP ask for the same thing in their own units, within production's limits, and a reader can run every one", () => {
+  const html = text("ui/page.html"), code = Object.fromEntries(commands(html)), number = (of, name) => Number(new RegExp(`\\b${name}"?: ?(\\d+)`).exec(code[of])?.[1]);
+  const js = { sku: /sku: "([\w-]+)"/.exec(code["deal.mjs"])?.[1], quantity: number("deal.mjs", "quantity"), kobo: number("deal.mjs", "maxTotal") * 100 };
+  const http = { sku: /"sku": "([\w-]+)"/.exec(code.mandate)?.[1], quantity: number("mandate", "quantity"), kobo: number("mandate", "max_total_cents") };
+  assert.deepEqual(js, http, "the same item, quantity and maximum");
+  assert.match(code["deal.mjs"], /maxTotal: \d+, \/\/ naira/);
+  assert.ok(code.mandate.includes(`# Kobo: ${http.kobo} is ₦${(http.kobo / 100).toLocaleString("en-US")}.`), "the unit is said beside the number");
+  // The arbiter answers the same question from one address only once (invariant 3), so no two examples may ask it.
+  const asks = [["deal.mjs", "deliverWithinHours"], ["mandate", "deliver_within_hours"], ["mcp-negotiate", "deliver_within_hours"]].map(([name, hours]) => `${number(name, "quantity")} within ${number(name, hours)}`);
+  assert.equal(new Set(asks).size, asks.length, `asked twice: ${asks.join(", ")}`);
+  assert.match(code["deal.mjs"], /\/\/ change this to ask again/); assert.match(code.mandate, /Change the hours to ask again\./);
+  const { vars } = unstable_readConfig({ config: fileURLToPath(new URL("../wrangler.toml", import.meta.url)), env: "production" }, { hideWarnings: true });
+  assert.ok(Math.max(js.quantity, number("mcp-negotiate", "quantity")) <= quantityCap(vars) && asks.length <= mandateCap(vars), "within the limits");
+  assert.ok(words(html).includes(`at most ${quantityCap(vars)} units a bid and ${mandateCap(vars)} bids per item a day from one address`), "production's limits are said");
+});
+
+test("above each example stands whose catalogue it is; your own arbiter comes second", () => {
+  const html = text("ui/page.html"), ways = html.slice(html.indexOf('<div id="ways">'), html.indexOf("<details>", html.indexOf('<div id="ways">')));
+  // Inside the block, so that it reads as a comment, but outside what is copied: JSON has no comments.
+  const notes = [...ways.matchAll(/<pre><span class="note">(\S+) ([^<]+)\n<\/span><code data-from="([\w.-]+)"/g)].map((m) => m.slice(1));
+  const says = "The catalogue is Oja’s demo market; any site can list its own goods.";
+  assert.deepEqual(notes, [["//", says, "deal.mjs"], ["#", says, "mandate"], ["//", says, "mcp"]]);
+  assert.match(ways, /<p>These ask the public arbiter, <a href="[^"]+quickstart\.md#1-start-an-arbiter">or run your own<\/a>\.<\/p>/);
+  assert.doesNotMatch(words(html), /First, start an arbiter|Make your first deals on your own machine/);
 });
 
 test("the page asks for all its scripts at once: the preloads are exactly what page.js imports", () => {

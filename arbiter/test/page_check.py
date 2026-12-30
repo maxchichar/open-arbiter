@@ -390,6 +390,39 @@ def three_ways(r):
     page.close()
 
 
+# Whether a block of code is broken into more lines than it has: then it is lower once nothing may wrap.
+WRAPS = "(c) => { const h = () => c.getBoundingClientRect().height, now = h(); c.style.whiteSpace = 'pre'; const flat = h(); c.style.whiteSpace = ''; return now > flat + 1; }"
+
+
+def code_scrolls(r):
+    """No line of a command is broken: on a narrow screen the block scrolls sideways by itself, by keyboard too, and on a wide one nothing has to."""
+    for width in (320, 390, 1280):
+        page = r.open(viewport={"width": width, "height": 800})
+        page.locator("#use summary").click()
+        for i, name in enumerate(("JavaScript", "HTTP", "MCP")):
+            page.get_by_role("tab", name=name).click()
+            block = page.locator("#ways .way").nth(i).locator("pre")
+            wide = block.evaluate("(e) => e.scrollWidth - e.clientWidth")
+            assert wide <= 0 if width == 1280 else wide > 0, f"{width} px, {name}: {wide} px to scroll"
+            if width == 390:
+                block.focus()
+                page.keyboard.press("ArrowRight")
+                page.wait_for_function("(e) => e.scrollLeft > 0", arg=block.element_handle(), timeout=3_000)
+        for block in page.locator("#use .code pre").all():
+            if block.is_visible():
+                assert not block.locator("code").evaluate(WRAPS), f"{width} px: a line is broken in {block.text_content()[:60]!r}"
+        design.fits(page, f"{width} px, the commands")
+        r.clean(page)
+    page = r.open()
+    page.evaluate("() => { window.__copied = []; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t) => { window.__copied.push(t); } } }); }")
+    for name, what, first in (("JavaScript", "deal.mjs", "import { ArbiterClient }"), ("HTTP", "negotiation request", "A=https://")):
+        page.get_by_role("tab", name=name).click()
+        page.get_by_role("button", name=f"Copy {what}").click()
+        page.wait_for_function("window.__copied.length > 0")
+        assert page.evaluate("window.__copied.pop()").startswith(first), f"{name}: the copy starts with something else than the command"
+    r.clean(page)
+
+
 FRAMES = "async (ms) => { const a = window.__frames; await new Promise((r) => setTimeout(r, ms)); return window.__frames - a; }"
 # The name as it is painted: a print of all its pixels, how many are painted within `near` px of a place, and its highest painted row.
 NAME = """([x, y, near]) => { const c = document.querySelector('.name canvas'), b = c.getBoundingClientRect(), k = c.width / b.width, { data, width, height } = c.getContext('2d').getImageData(0, 0, c.width, c.height);
@@ -1157,7 +1190,7 @@ def narrow_and_zoomed(r):
         r.clean(page)
 
 
-CASES = [served, few_words, three_sizes_of_text, keys_shown, a_problem_with_a_key_is_never_folded_mocked, receipt_by_number, four_currencies_and_version_1, refused, not_checked, hostile_title, change_one_digit, the_example, nothing_sent, checkpoint_real, log_marks, copy_buttons, three_ways, the_name_parts_and_sleeps, the_name_is_a_still_picture, a_swipe_on_the_name_scrolls,
+CASES = [served, few_words, three_sizes_of_text, keys_shown, a_problem_with_a_key_is_never_folded_mocked, receipt_by_number, four_currencies_and_version_1, refused, not_checked, hostile_title, change_one_digit, the_example, nothing_sent, checkpoint_real, log_marks, copy_buttons, three_ways, code_scrolls, the_name_parts_and_sleeps, the_name_is_a_still_picture, a_swipe_on_the_name_scrolls,
          checkpoint_states_mocked, arbiter_down_mocked, another_receipt_mocked, newest_check_wins, policy_blocks, not_framed, small_screen_and_keyboard,
          a_foot_is_dragged, a_finger_drags_a_foot, the_price_holds_then_clicks, the_hunt, the_hunt_hides_the_limit, the_hunt_stays_in_place, the_line_tells_what_happened, no_agreement, instrument_by_keyboard, thumbs_under_feet, a_foot_shows_the_focus, touch_targets, first_screen_on_a_phone,
          movement_settles_and_stops, without_javascript, fonts_and_banner, accessible_in_light, accessible_in_dark, keyboard_walk, reduced_motion, narrow_and_zoomed]
@@ -1260,6 +1293,8 @@ CONTROL_CASES = [
     ("a checkpoint that doesn't verify is drawn", "is drawn", log_marks, change("/ui/page.js", ('if (!v.valid) return box.replaceChildren(...parts, el("p", "✗ The latest', 'if (!v.valid) drawLog(9); if (!v.valid) return box.replaceChildren(...parts, el("p", "✗ The latest'))),
     ("a copy button changes its width", "changes its width", copy_buttons, change("/ui/page.js", ("b.dataset.done = done;", "b.dataset.done = done; b.style.paddingInline = '3rem';"))),
     ("the arrow keys don't change the tab", "ArrowRight", three_ways, change("/ui/page.js", ("pick(to); all[to].focus();", "all[to].focus();"))),
+    ("a command's long lines are broken", "a line is broken", code_scrolls, change("/ui/page.css", (".code pre{", ".code pre code{white-space:pre-wrap}.code pre{"))),
+    ("a command can't be scrolled by keyboard", "scrollLeft", code_scrolls, change("/ui/page.js", ("pre.tabIndex = 0;", ""))),
     ("the button doesn't stop the name", "frames are still drawn after the movement was paused", the_name_parts_and_sleeps, change("/ui/name.js", ('flowing = seen && pause.getAttribute("aria-pressed") === "false"', "flowing = seen"))),
     ("the squares don't part", "don't part under the pointer", the_name_parts_and_sleeps, change("/ui/name.js", ("if (far < reach) {", "if (false) {"))),
     ("a press does nothing", "a press sends no ring", the_name_parts_and_sleeps, change("/ui/name.js", ("if (near > 0) {", "if (false) {"))),
