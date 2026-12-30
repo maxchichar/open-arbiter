@@ -86,7 +86,7 @@ class Run:
         return page
 
     def paste(self, page, record):
-        page.locator("#text").fill(record if isinstance(record, str) else json.dumps(record))
+        page.locator("#receipt").fill(record if isinstance(record, str) else json.dumps(record))
         page.get_by_role("button", name="Check", exact=True).click()
         return page.locator("#result")
 
@@ -132,8 +132,8 @@ def keys_shown(r):
 def receipt_by_number(r):
     page = r.open()
     got = r.deal["receipt"]
-    page.locator("#rid").fill(f"  {got['receipt_id']} ")
-    page.locator("#rid").press("Enter")
+    page.locator("#receipt").fill(f"  {got['receipt_id']} ")
+    page.locator("#receipt").press("Enter")
     box = page.locator("#result")
     expect(box).to_have_attribute("data-verdict", "valid")
     for text in ("✓ Valid", got["receipt_id"], got["vendor"]["name"], got["item"]["title"], f"NGN {got['total_minor'] // 100:,}.00", FX["kids"]["now"], "simulated"):
@@ -172,18 +172,18 @@ def refused(r):
 
 def not_checked(r):
     page = r.open()
-    for text, reason in (("", "empty"), ("hello", "not JSON"), ("x" * 70_000, "64 KB")):
+    for text, reason in (("", "empty"), ("{ hello", "not JSON"), ("x" * 41, "not JSON"), ("x" * 70_000, "64 KB")):
         box = r.paste(page, text)
         expect(box).to_contain_text(reason)
         expect(box).to_have_attribute("data-verdict", "unchecked")
     before = len(page.seen)
-    for bad in ("rct_short", "../v1/catalog", "rct_AAAAAAAAAAAAAAAA/x"):
-        page.locator("#rid").fill(bad)
-        page.locator("#rid").press("Enter")
+    for bad in ("rct_short", "../v1/catalog", "rct_AAAAAAAAAAAAAAAA/x", "hello", "rct_" + "A" * 60):
+        page.locator("#receipt").fill(bad)
+        page.locator("#receipt").press("Enter")
         expect(page.locator("#result")).to_contain_text("A receipt number is rct_")
     assert len(page.seen) == before, f"a malformed number was requested: {page.seen[before:]}"
-    page.locator("#rid").fill("rct_AAAAAAAAAAAAAAAA")
-    page.locator("#rid").press("Enter")
+    page.locator("#receipt").fill("rct_AAAAAAAAAAAAAAAA")
+    page.locator("#receipt").press("Enter")
     expect(page.locator("#result")).to_contain_text("no such record")
     expect(page.locator("#result")).to_have_attribute("data-verdict", "unchecked")
     r.clean(page)
@@ -194,8 +194,40 @@ def hostile_title(r):
     box = r.paste(page, FX["hostile"]["record"])
     expect(box).to_have_attribute("data-verdict", "valid")
     expect(box).to_contain_text(FX["hostile"]["title"])
-    assert page.locator("#result img, #result script, #result a").count() == 0, "the title became HTML"
+    assert page.locator("#result script, #result a, #result img:not(.seal img)").count() == 0 and page.locator("#result .seal img").count() == 1, "the title became HTML"
     assert page.evaluate("window.__pwned") is None
+    r.clean(page)
+
+
+def change_one_digit(r):
+    """After a valid receipt: a copy with one digit changed fails the real check, says what was changed, and can be put back."""
+    page = r.open()
+    for record, was, now in ((r.deal, f"NGN {r.deal['receipt']['total_minor'] // 100:,}.00", None), (FX["valid"]["USDC"]["record"], None, None), (FX["v1_by_retired_key"], "NGN 94,400.00", "NGN 14,400.00")):
+        box = r.paste(page, record)
+        expect(box).to_have_attribute("data-verdict", "valid")
+        expect(box).to_contain_text(record["receipt"]["receipt_id"])
+        expect(box.locator("img")).to_be_visible()
+        total = box.locator(".total strong").inner_text()
+        assert was in (None, total), (was, total)
+        before = len(page.seen)
+        page.get_by_role("button", name="Change one digit").press("Enter")
+        expect(box).to_have_attribute("data-verdict", "invalid")
+        expect(box).to_contain_text("signature doesn't match")
+        text = box.locator(".changed").inner_text()
+        changed = re.search(r"now reads ([A-Z]+ [\d,.]+) instead of ([A-Z]+ [\d,.]+)\.$", text)
+        assert changed and changed[2] == total and now in (None, changed[1]), text
+        assert len(changed[1]) == len(total) and sum(a != b for a, b in zip(changed[1], total)) == 1, f"more than one digit differs: {text}"
+        assert box.locator("img").count() == 0 and record["receipt"]["receipt_id"] not in box.inner_text(), "a receipt that isn't valid shows a seal or its contents"
+        back = page.get_by_role("button", name="Put it back")
+        expect(back).to_be_focused()
+        back.press("Enter")
+        expect(box).to_have_attribute("data-verdict", "valid")
+        expect(box.locator(".total strong")).to_have_text(total)
+        expect(page.get_by_role("button", name="Change one digit")).to_be_focused()
+        assert page.seen[before:] == [], f"changing a digit made requests: {page.seen[before:]}"
+    r.paste(page, "rct_AAAAAAAAAAAAAAAA")
+    expect(page.locator("#result")).to_have_attribute("data-verdict", "unchecked")
+    assert page.locator("#result img, #result button").count() == 0, "a receipt that wasn't checked shows a seal"
     r.clean(page)
 
 
@@ -260,8 +292,8 @@ def arbiter_down_mocked(r):
 
 def another_receipt_mocked(r):
     page = r.open({"/v1/receipts/rct_AAAAAAAAAAAAAAAA": answer(FX["valid"]["USD"]["record"])})
-    page.locator("#rid").fill("rct_AAAAAAAAAAAAAAAA")
-    page.locator("#rid").press("Enter")
+    page.locator("#receipt").fill("rct_AAAAAAAAAAAAAAAA")
+    page.locator("#receipt").press("Enter")
     expect(page.locator("#result")).to_contain_text("Not the receipt you asked for")
     expect(page.locator("#result")).to_have_attribute("data-verdict", "invalid")
     r.clean(page)
@@ -270,12 +302,12 @@ def another_receipt_mocked(r):
 def newest_check_wins(r):
     held = []
     page = r.open({f"/v1/receipts/{r.deal['receipt']['receipt_id']}": lambda route: held.append(route)})
-    page.locator("#rid").fill(r.deal["receipt"]["receipt_id"])
-    page.locator("#rid").press("Enter")
+    page.locator("#receipt").fill(r.deal["receipt"]["receipt_id"])
+    page.locator("#receipt").press("Enter")
     expect(page.locator("#result")).to_have_attribute("data-verdict", "working")
     expect(r.paste(page, FX["altered"])).to_have_attribute("data-verdict", "invalid")
     held[0].fulfill(content_type="application/json", body=json.dumps(r.deal))
-    expect(page.get_by_role("button", name="Fetch and check")).to_be_enabled()
+    page.wait_for_timeout(400)  # time for the old answer to do harm
     expect(page.locator("#result")).to_have_attribute("data-verdict", "invalid")
     r.clean(page)
 
@@ -359,8 +391,7 @@ def accessible(r, scheme):
     for width, height in ((1280, 800), (390, 844)):
         page = r.open(color_scheme=scheme, viewport={"width": width, "height": height})
         assert page.evaluate("getComputedStyle(document.body).backgroundColor") == ("rgb(10, 10, 10)" if scheme == "dark" else "rgb(255, 255, 255)")
-        page.locator("details summary").click()
-        for state, record in (("valid", FX["valid"]["USDC"]["record"]), ("invalid", FX["altered"])):
+        for state, record in (("unchecked", "rct_short"), ("invalid", FX["altered"]), ("valid", FX["valid"]["USDC"]["record"])):
             expect(r.paste(page, record)).to_have_attribute("data-verdict", state)
             design.axe(page, f"{width} px, a receipt that is {state}", BY_HAND)
         page.get_by_label("See what the buyer sees").check()
@@ -385,7 +416,7 @@ def keyboard_walk(r):
     for width, height in ((1280, 800), (390, 844)):
         page = r.open(viewport={"width": width, "height": height})
         design.keyboard_walk(page, f"{width} px")
-        page.locator("#text").focus()
+        page.locator("#receipt").focus()
         page.keyboard.insert_text(json.dumps(FX["valid"]["USD"]["record"]))
         page.keyboard.press("Tab")
         page.keyboard.press("Enter")
@@ -425,7 +456,7 @@ def drawn(page, part):
 
 
 def line_y(page):
-    return page.locator(".base").evaluate("(e) => { const q = e.getBoundingClientRect(); return q.top + q.height / 2; }")
+    return page.locator("#deal .base").evaluate("(e) => { const q = e.getBoundingClientRect(); return q.top + q.height / 2; }")
 
 
 def a_foot_is_dragged(r):
@@ -501,7 +532,7 @@ def the_buyer_learns_no_more(r):
     """In the buyer's view the picture itself, pixel by pixel, is the same for every hidden limit in the band, with and without a price."""
     page = r.open(viewport={"width": 1280, "height": 900})
     page.get_by_label("See what the buyer sees").check()
-    parts = [".limit-l", ".rise-l", ".known", ".limit-r", ".rise-r", ".pin"]
+    parts = [".limit-l", ".rise-l", "#deal .known", ".limit-r", ".rise-r", ".pin"]
     assert [drawn(page, q) for q in parts] == [False, False, True, True, True, True], [(q, drawn(page, q)) for q in parts]
     for most, inside, outside, ends in ((86_400, (78_500, 79_100, 80_000, 81_600), 81_700, ("₦78,400", "₦81,600")), (80_500, (80_100, 84_000, 87_300, 89_600), 80_000, ("₦80,000", "₦89,600"))):
         page.evaluate(SLIDE, ["max", most])
@@ -517,7 +548,7 @@ def the_buyer_learns_no_more(r):
             # Painted from nothing each time: Chromium's edges differ by a shade between a picture painted in pieces and one painted whole.
             page.evaluate(f"async () => {{ const e = document.querySelector('.stage'); e.hidden = true; await {FRAME}; await {FRAME}; e.hidden = false; await {FRAME}; await {FRAME}; }}")
             shots.append(page.locator(".stage").screenshot())
-            words.append((page.locator("[data-said]").inner_text(), page.locator(".board").get_attribute("aria-label")))
+            words.append((page.locator("[data-said]").inner_text(), page.locator("#deal .board").get_attribute("aria-label")))
         same = len(set(shots[:-1])) == 1 and len(set(words[:-1])) == 1
         assert same, f"the picture shows where in the band the seller's limit is (the buyer's highest is {most})"
         assert shots[-1] != shots[0] and words[-1] != words[0], "a limit outside the band looks the same: the check is blind"
@@ -635,7 +666,7 @@ def narrow_and_zoomed(r):
         r.clean(page)
 
 
-CASES = [served, keys_shown, receipt_by_number, four_currencies_and_version_1, refused, not_checked, hostile_title, nothing_sent, checkpoint_real,
+CASES = [served, keys_shown, receipt_by_number, four_currencies_and_version_1, refused, not_checked, hostile_title, change_one_digit, nothing_sent, checkpoint_real,
          checkpoint_states_mocked, arbiter_down_mocked, another_receipt_mocked, newest_check_wins, policy_blocks, not_framed, small_screen_and_keyboard,
          a_foot_is_dragged, a_finger_drags_a_foot, the_price_holds_then_clicks, the_buyer_learns_no_more, no_agreement, instrument_by_keyboard, thumbs_under_feet, first_screen_on_a_phone,
          movement_settles_and_stops, without_javascript, fonts_and_banner, accessible_in_light, accessible_in_dark, keyboard_walk, reduced_motion, narrow_and_zoomed]
@@ -658,15 +689,15 @@ def live_receipts(r):
     page = r.open()
     for record in FX["records"]:
         got = record["receipt"]
-        page.locator("#rid").fill(got["receipt_id"])
-        page.locator("#rid").press("Enter")
+        page.locator("#receipt").fill(got["receipt_id"])
+        page.locator("#receipt").press("Enter")
         box = page.locator("#result")
         expect(box).to_contain_text(f"{got['receipt_id']} (version {got['version']})")
         expect(box).to_have_attribute("data-verdict", "valid")
         expect(box).to_contain_text(record["key_id"])
         shown = page.locator("body").inner_text()
         assert got["mandate_id"] not in shown and got["offer_id"] not in shown
-        print(f"    {got['receipt_id']}: {box.locator('dd').nth(4).inner_text()}, key {record['key_id']}")
+        print(f"    {got['receipt_id']}: {box.locator('.total strong').inner_text()}, key {record['key_id']}")
     r.clean(page)
 
 
@@ -716,7 +747,9 @@ CONTROL_CASES = [
     ("the signature result is ignored", "signature doesn't match", refused, change("/ui/verify.js", ("if (good !== true) return", "if (false) return"))),
     ("the page is served without its policy", "an inline script ran", policy_blocks, change("/", csp=False)),
     ("another site may frame the page", "inside another site's frame", not_framed, change("/", csp=False)),
-    ("a pasted receipt is sent to the server", "made requests", nothing_sent, change("/ui/page.js", ("const text = $(\"text\").value;", "const text = $(\"text\").value; fetch('/v1/receipts/verify', { method: 'POST', body: text });"))),
+    ("a pasted receipt is sent to the server", "made requests", nothing_sent, change("/ui/page.js", ("const { record, problem } = parseRecord(text);", "fetch('/v1/receipts/verify', { method: 'POST', body: text }); const { record, problem } = parseRecord(text);"))),
+    ("a changed digit isn't checked again", "attribute 'invalid'", change_one_digit, change("/ui/page.js", ("({ record: copy, ", "({ record, "))),
+    ("the seal is shown for any answer", "shows a seal", change_one_digit, change("/ui/page.js", ('show("invalid", "✗ Not valid",', 'show("invalid", "✗ Not valid", seal(),'))),
     ("the answer's receipt number isn't compared", "Not the receipt you asked for", another_receipt_mocked, change("/ui/page.js", ("if (id !== undefined && v.facts.receipt_id !== id)", "if (false)"))),
     ("a rewound log isn't mentioned", "log went backwards", checkpoint_states_mocked, change("/ui/page.js", ("if (status !== \"ok\")", "if (false)"))),
     ("an old answer replaces a newer one", "attribute 'invalid'", newest_check_wins, change("/ui/page.js", ("if (mine !== turn) return;", ""))),
@@ -738,7 +771,7 @@ CONTROL_CASES = [
     ("the pin overshoots", "past its end, or backwards", movement_settles_and_stops, change("/ui/deal.js", ("value = to + (d + k * dt) * e;", "value = to - (d + k * dt) * e;"))),
     ("frames are drawn for ever", "frames are still drawn", movement_settles_and_stops, change("/ui/deal.js", ("raf = moving ? requestAnimationFrame(frame) : 0;", "raf = requestAnimationFrame(frame);"))),
     ("the page needs its script to draw the deal", "isn't drawn without JavaScript", without_javascript, change("/", ('<svg class="over" aria-hidden="true">', '<svg class="over" aria-hidden="true" hidden>'))),
-    ("a field has no label", "label", accessible_in_light, change("/", ('<label for="rid">Receipt number</label>', '<p>Receipt number</p>'))),
+    ("a field has no label", "label", accessible_in_light, change("/", ('<label for="receipt">A receipt number, or the whole signed receipt</label>', '<p>Receipt number</p>'))),
     ("focus can't be seen", "no visible focus", keyboard_walk, change("/ui/page.css", (":focus-visible{outline:3px solid var(--ring);outline-offset:2px}", ":focus-visible{outline:none}"))),
     ("the banner covers the skip link", "focus is on #main, which is out of view or covered", keyboard_walk, change("/ui/page.css", ("z-index:60", "z-index:10"))),
     ("the keyboard can't reach a button", "Tab reached", keyboard_walk, change("/", ('<a class="btn" href="#use">', '<a class="btn" tabindex="-1" href="#check">'))),

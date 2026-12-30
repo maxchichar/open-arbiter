@@ -207,6 +207,26 @@ test("the page states ADR 0001's bound, with an example and a currency table tha
   assert.match(html, /any number of deals/i);
   assert.match(html, /1\.25% (?:to|and) 2\.5%/);
   assert.match(html, /operator can see/i, "what the bound doesn't cover");
+  // The two bands, on the instrument's own scale: what learned() says after the deal above, and after a second one on other terms.
+  const step = u, lowest = 7_200_000, most = 9_120_000, x = (kobo) => 40 + ((kobo - lowest) / (most - lowest)) * 920;
+  const after = (max) => {
+    const { offers: [o] } = resolvePrice({ sku: "x", quantity: 1, max_total_cents: max, deliver_within_hours: 24 }, [{ vendor_id: "v", sku: "x", ask_cents: ask, floor_cents: floor, stock: 1, delivery_hours: 1 }]);
+    return { price: o.total_cents, ...learned({ ask, max, step, top: maxFloor(ask, { currency: "NGN" }), price: o.total_cents }) };
+  };
+  const one = after(8_640_000), other = after(8_480_000), both = { from: Math.max(one.from, other.from), to: Math.min(one.to, other.to) };
+  assert.equal(one.to - one.from, 2 * step);
+  assert.equal(both.to - both.from, step, "a second deal really narrows it to one step");
+  assert.ok(html.includes(`From a price of ${naira(one.price)}, the buyer can work out that it is above ${naira(one.from)} and at most ${naira(one.to)}: two steps.`));
+  assert.ok(html.includes(`can narrow that to one step, above ${naira(both.from)} and at most ${naira(both.to)}. They never narrow it to less.`));
+  const strips = [...text("ui/page.html").matchAll(/<div class="strip (\w+)"[\s\S]*?<\/div>/g)].map(([s, name]) => ({
+    name, band: s.match(/class="known" x="([\d.]+)" y="\d+" width="([\d.]+)"/).slice(1).map(Number), ring: Number(s.match(/class="ring" d="M([\d.]+) /)[1]), ends: [...s.matchAll(/<b>([^<]+)<\/b>/g)].map((m) => m[1]),
+  }));
+  assert.deepEqual(strips.map((s) => s.name), ["two", "one"]);
+  for (const [s, range] of [[strips[0], one], [strips[1], both]]) {
+    assert.ok(Math.abs(s.band[0] - x(range.from)) < 0.01 && Math.abs(s.band[0] + s.band[1] - x(range.to)) < 0.02, `${s.name}: ${s.band}`);
+    assert.ok(Math.abs(s.ring - x(floor)) < 0.01, `${s.name}: the seller's lowest is at ${s.ring}`);
+    assert.deepEqual(s.ends, [naira(range.from), naira(range.to)]);
+  }
   const base = { NGN: "₦100", USD: "$0.01", EUR: "€0.01", USDC: "0.01 USDC" };
   for (const [code, row] of Object.entries(MECHANISM.currencies)) {
     assert.equal(row.grid_base / 10 ** row.decimals, Number(base[code].replace(/[^\d.]/g, "")), code);

@@ -1,6 +1,6 @@
 // The arbiter's public page: reads the public addresses below and shows what verify.js makes of the answers.
 // Everything is written as text, never as HTML; the page's policy blocks HTML writes as well.
-import { verifyReceipt, verifyCheckpoint, checkKeys, parseRecord, visible } from "./verify.js";
+import { CURRENCIES, checkKeys, decimalAmount, parseRecord, verifyCheckpoint, verifyReceipt, visible } from "./verify.js";
 import { resolve, unitStep, maxFloor } from "./mechanism.js";
 import { instrument } from "./deal.js";
 
@@ -43,63 +43,98 @@ function keys() {
 
 // ---------- the receipt check ----------
 let turn = 0; // the newest check wins, whatever order the answers arrive in
+let hand = false; // the visitor's focus was on a button in the box, and belongs on the one that takes its place
 function show(verdict, title, ...body) {
   const box = $("result");
+  hand ||= box.contains(document.activeElement);
   box.dataset.verdict = verdict;
   box.replaceChildren(el("p", title, "verdict"), ...body);
   box.hidden = false;
+  const next = box.querySelector("button");
+  if (hand && next && document.activeElement === document.body) next.focus();
+  if (verdict !== "working") hand = false;
+}
+function button(label, act) {
+  const b = el("button", label, "btn btn-outline");
+  b.type = "button";
+  b.addEventListener("click", act);
+  return b;
+}
+/** The official seal, as the end of the page shows it. It stands beside a valid receipt and nowhere else. */
+function seal() {
+  const picture = document.querySelector(".foot picture").cloneNode(true);
+  picture.className = "seal";
+  return picture;
 }
 
-async function check(form, getRecord) {
-  const mine = ++turn, button = form.querySelector("button");
-  button.disabled = true;
-  show("working", "Checking…");
+/** A copy of a record that has just been found valid, with the first digit of its agreed total changed. */
+function oneDigitChanged(record, { currency, total }) {
+  const copy = structuredClone(record), key = "total_minor" in copy.receipt ? "total_minor" : "total_cents", digits = String(copy.receipt[key]);
+  copy.receipt[key] = Number(`${(Number(digits[0]) % 9) + 1}${digits.slice(1)}`);
+  return { copy, now: `${currency} ${decimalAmount(copy.receipt[key], CURRENCIES[currency].decimals)}`, was: `${currency} ${total}` };
+}
+
+/** getRecord gives { record }, the receipt number that was asked for (id), and, for a changed copy, what was changed and the record to go back to. */
+async function check(getRecord) {
+  const mine = ++turn, slow = setTimeout(() => show("working", "Checking…"), 150);
   try {
-    const { record, id } = await getRecord();
+    const { record, id, changed } = await getRecord();
     const published = await keys();
     if (!(await checkKeys(published)).some((k) => k.ok)) throw new Problem("The arbiter publishes no key that can be used.");
     const v = await verifyReceipt(record, published);
     if (mine !== turn) return;
-    if (!v.valid) return show("invalid", "✗ Not valid", el("p", v.reason), el("p", "Nothing this record says is shown, because no key vouches for it.", "small"));
+    clearTimeout(slow);
+    if (!v.valid) {
+      return show("invalid", "✗ Not valid",
+        ...(changed ? [el("p", ["Only a copy was changed: its agreed total now reads ", el("strong", changed.now), " instead of ", el("strong", changed.was), "."], "changed")] : []),
+        el("p", v.reason), el("p", "Nothing this record says is shown, because no key vouches for it."),
+        ...(changed ? [button("Put it back", () => check(() => changed.back))] : []));
+    }
     // A signed receipt for another deal is not the answer to this number.
     if (id !== undefined && v.facts.receipt_id !== id) return show("invalid", "✗ Not the receipt you asked for", el("p", "The arbiter answered with a different receipt."));
     const f = v.facts;
-    show("valid", "✓ Valid", el("p", "Signed by this arbiter's key and unchanged since."), rows([
-      ["Receipt", `${f.receipt_id} (version ${f.version})`],
-      ["Issued", when(f.issued_at)],
-      ["Seller", f.seller.origin ? `${f.seller.name}, ${f.seller.origin}` : f.seller.name],
-      ["Item", `${count(f.item.quantity)} × ${f.item.title} (per ${f.item.unit})`],
-      ["Agreed total", `${f.currency} ${f.total}`],
-      ["List price", `${f.currency} ${f.list_total}`],
-      ["Price step", `${f.currency} ${f.price_step} per ${f.item.unit}`],
-      ["Currency id", f.currency_id],
-      ["Price rule", f.mechanism],
-      ["Settlement", f.settlement],
-      ["Key", v.key.retired_at ? `${v.key.kid} (retired ${when(v.key.retired_at)}, after this receipt)` : v.key.kid],
-    ]), el("p", "This shows who signed what. It doesn't show that anyone paid or delivered.", "small"));
+    show("valid", "✓ Valid", seal(), el("p", "Signed by this arbiter's key and unchanged since."),
+      el("p", ["Agreed total ", el("strong", `${f.currency} ${f.total}`)], "total"),
+      rows([
+        ["Item", `${count(f.item.quantity)} × ${f.item.title} (per ${f.item.unit})`],
+        ["Seller", f.seller.origin ? `${f.seller.name}, ${f.seller.origin}` : f.seller.name],
+        ["List price", `${f.currency} ${f.list_total}`],
+        ["Price step", `${f.currency} ${f.price_step} per ${f.item.unit}`],
+        ["Issued", when(f.issued_at)],
+        ["Receipt", `${f.receipt_id} (version ${f.version})`],
+        ["Price rule", f.mechanism],
+        ["Currency id", f.currency_id],
+        ["Settlement", f.settlement],
+        ["Key", v.key.retired_at ? `${v.key.kid} (retired ${when(v.key.retired_at)}, after this receipt)` : v.key.kid],
+      ]),
+      el("p", "This shows who signed what. It doesn't show that anyone paid or delivered."),
+      button("Change one digit", () => { const { copy, now, was } = oneDigitChanged(record, f); check(() => ({ record: copy, changed: { now, was, back: { record, id } } })); }));
   } catch (e) {
     if (mine === turn) show("unchecked", "Not checked", el("p", why(e)));
   } finally {
-    button.disabled = false;
+    clearTimeout(slow);
   }
 }
 
-$("by-id").addEventListener("submit", (e) => {
+$("check-form").addEventListener("submit", (e) => {
   e.preventDefault();
-  const id = $("rid").value.trim();
-  check(e.currentTarget, async () => {
+  const text = $("receipt").value, id = text.trim();
+  // One field for both: a receipt number is one short word, a signed receipt is JSON.
+  if (/^rct_/.test(id) || (id && id.length <= 40 && !/[\s"{[]/.test(id))) return check(async () => {
     if (!/^rct_[\w-]{16}$/.test(id)) throw new Problem("A receipt number is rct_ and 16 letters, digits, - or _.");
     return { id, record: await read(`/v1/receipts/${id}`) };
   });
-});
-$("by-text").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const text = $("text").value;
-  check(e.currentTarget, async () => {
+  check(async () => {
     const { record, problem } = parseRecord(text);
     if (problem) throw new Problem(problem);
     return { record };
   });
+});
+// Enter checks a number; in a pasted record it stays a new line.
+$("receipt").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" || e.shiftKey || e.isComposing || /[{\n]/.test(e.target.value)) return;
+  e.preventDefault();
+  $("check-form").requestSubmit();
 });
 
 // ---------- keys, checkpoint, price rule ----------

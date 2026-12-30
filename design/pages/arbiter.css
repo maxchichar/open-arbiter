@@ -41,17 +41,24 @@
     [data-glide=on] :is(.known, .said, .rise-l, .limit-l, .pin, .pin-dot) { transition: opacity .18s ease-out, visibility .18s; }
     .side input::before { transition: transform .18s ease-out; }
   }
-  .leak { @apply bg-band text-band-foreground; }
-  .step-figure { @apply rounded-xl border border-band-foreground/25 p-6 sm:p-8; }
-  .step-scale { @apply my-6 grid grid-cols-[1fr_3fr_1fr] gap-x-1 gap-y-2 font-display font-bold tabular-nums; } .step-scale i { @apply h-14 rounded-sm bg-band-foreground/15; }
-  .step-scale b { @apply flex h-14 items-center justify-center rounded-sm bg-band-foreground px-2 text-center text-sm text-band; } .step-scale span { @apply text-lg; } .step-scale span:nth-of-type(1) { @apply col-start-1 col-end-3 pl-[13%]; } .step-scale span:nth-of-type(2) { @apply col-start-3 -ml-10; }
-  .facts { @apply space-y-3; } .facts li { @apply border-l-2 border-primary pl-4 text-[.95rem] text-muted-foreground; }
+
+  .part { @apply py-20 lg:py-28; } .pair { @apply mt-10 grid gap-x-16 gap-y-8 md:grid-cols-2; } .pair p { @apply max-w-[60ch] text-pretty; } .plain li { @apply max-w-[44ch] text-lg text-pretty; }
+  .bound { @apply max-w-[22ch] text-[clamp(1.9rem,4.4vw,3.25rem)] leading-[1.08] font-bold; }
+  /* The same line, at the same scale as the instrument's. A band's ends stand under it: its left edge is at 34.6667% of the width. */
+  .strips { @apply mt-12 space-y-12; } .strips p { @apply max-w-[60ch] text-pretty; } .strip { @apply mt-4; } .strip svg { @apply block h-12 w-full overflow-visible; } .strip .ring { stroke-width: 18; } .strip .hole { stroke-width: 8; }
+  .strips .ends { @apply mt-1 grid max-w-none font-display tabular-nums; grid-template-columns: 34.6667% 1fr; } .ends b { @apply first:text-right; }
+  .two .ends { column-gap: 15.3333%; } .one .ends { column-gap: 7.6667%; }
   .scroll { @apply overflow-x-auto; } caption { @apply pb-3 text-left text-sm text-muted-foreground; }
-  summary { @apply cursor-pointer font-semibold; } details p, details pre { @apply mt-3; } details pre { @apply whitespace-pre-wrap rounded-md border border-border bg-background p-4; }
   .uses { @apply divide-y divide-border border-y border-border; } .uses > div { @apply grid gap-1 py-4 sm:grid-cols-[12rem_minmax(0,1fr)]; } .uses dt { @apply font-semibold; } .uses dd { @apply text-muted-foreground; overflow-wrap: anywhere; }
   .card dl, .result dl { @apply mt-3 grid grid-cols-1 gap-x-6 gap-y-1 text-[.95rem] sm:grid-cols-[max-content_minmax(0,1fr)] sm:gap-y-2; } .card dt, .result dt { @apply text-muted-foreground; } .card dd, .result dd { @apply font-medium; overflow-wrap: anywhere; }
-  .result { @apply mt-6 rounded-lg border-2 border-border bg-card p-6; } .result .verdict { @apply font-display text-2xl font-bold; }
-  .result[data-verdict=valid] { @apply border-success bg-success-tint; } .result[data-verdict=valid] .verdict { @apply text-success; }
-  .result[data-verdict=invalid] { @apply border-destructive bg-destructive-tint; } .result[data-verdict=invalid] .verdict { @apply text-destructive; }
+  .checking { @apply mt-8 grid items-start gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]; } .proof { @apply space-y-4 lg:col-start-2 lg:row-start-1 lg:row-end-3; } .proof p { @apply max-w-[60ch] text-pretty; }
+  pre { @apply whitespace-pre-wrap rounded-md border border-border bg-surface p-4; }
+  .result { @apply rounded-lg border-2 border-dashed border-input p-6 sm:p-8; } .result > * + * { @apply mt-3; } .result > .btn { @apply mt-6; }
+  .verdict { @apply font-display text-2xl font-bold; } .seal { @apply float-right mt-0! ml-4; } .seal img { @apply size-20 sm:size-28; }
+  .total { @apply text-muted-foreground; } .total strong { @apply block font-display text-[clamp(2rem,5vw,3rem)] leading-tight font-bold text-foreground tabular-nums; overflow-wrap: anywhere; }
+  .result[data-verdict=valid] { @apply border-solid border-success bg-success-tint; } .result[data-verdict=valid] .verdict { @apply text-success; }
+  .result[data-verdict=invalid] { @apply border-solid border-destructive bg-destructive-tint; } .result[data-verdict=invalid] .verdict { @apply text-destructive; } .changed strong { @apply whitespace-nowrap; }
+  @media (prefers-reduced-motion: no-preference) { .seal { animation: seal .24s ease-out; } }
 }
 @keyframes stand { from { transform: scaleY(.01); } }
+@keyframes seal { from { opacity: 0; transform: scale(.96); } }
