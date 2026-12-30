@@ -1,0 +1,50 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-q9sWjl
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_mM3Vvk-leCcOCI_W created (3 sealed listings)
+Okapemi Provisions: ven_02IhX5WvC1Y_njC7 created (4 sealed listings)
+Zuvaleko Grains: ven_rwCbTRf20YA2hpKk created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_mM3Vvk-leCcOCI_W unchanged (3 sealed listings)
+Okapemi Provisions: ven_02IhX5WvC1Y_njC7 unchanged (4 sealed listings)
+Zuvaleko Grains: ven_rwCbTRf20YA2hpKk unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== page ===
+200 /: the page to a browser, application/json; charset=utf-8 to a program
+200 /ui/page.html: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/favicon.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/openarbiter-seal.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/openarbiter-seal-dark.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/1528b78f39ff6d0a/page.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/1528b78f39ff6d0a/page.css: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/1528b78f39ff6d0a/verify.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/1528b78f39ff6d0a/deal.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/1528b78f39ff6d0a/mechanism.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/1528b78f39ff6d0a/name.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/1528b78f39ff6d0a/fonts/Inter.woff2: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/1528b78f39ff6d0a/fonts/SpaceGrotesk.woff2: content-security-policy, x-content-type-options, referrer-policy
+404 /_headers: must be absent
+404 /ui/_headers: must be absent
+404 /ui/: must be absent
+404 /ui/page: must be absent
+404 /index.html: must be absent
+404 /wrangler.toml: must be absent
+404 /src/index.js: must be absent
+404 /public/ui/page.js: must be absent
+check-headers: every rule is served
+  FAIL webkit: code scrolls (1.3 s): 320 px: 'Copy' is covered at ['top']
+PAGE CHECK FAILED, webkit: 0 of 1
+  ok   chromium: code scrolls (2.3 s)
+PAGE CHECK OK, chromium: 1 of 1
+  ok   firefox: code scrolls (4.7 s)
+PAGE CHECK OK, firefox: 1 of 1
+  ok   3G: arbiter /: 77.1 of 80 KB own files, 1.7 KB data, 14 requests; main content 0.88 s, usable 1.69 s
+LOAD CHECK OK
+
+harness results: {"seed":true,"page":false}
+exit: 1

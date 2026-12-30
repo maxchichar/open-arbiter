@@ -1,6 +1,6 @@
 # Your own test: phone and screen reader
 
-Page: <https://open-arbiter-staging.openarbiter.workers.dev/>. It takes about 15 minutes. No run so far used a real phone, Safari or a screen reader, so note anything that differs, with the phone and browser.
+Page: <https://open-arbiter-staging.openarbiter.workers.dev/>. It takes about 15 minutes. **Staging has the combined build since 30 Dec 2026, 03:50 UTC:** this page, with your notes on "One call away", and the caps (at most 10 units a bid). No run so far used a real phone, Safari or a screen reader, so note anything that differs, with the phone and browser.
 
 ## On the phone, by touch
 
@@ -10,11 +10,12 @@ Page: <https://open-arbiter-staging.openarbiter.workers.dev/>. It takes about 15
 4. Scroll to "Now try to find it." Press "Make another deal" seven times, fast, without moving your finger. The button stays in place, the phone doesn't zoom, and the band stops at ₦1,600.
 5. Press "Open it": the ring drops onto the line, inside the band. Then "Seal a new limit": the band is whole again.
 6. Press "Try an example". Staging answers "Not checked": that receipt exists only on production. Then type `rct_I4lxJlRvDzi6qMkK` and press "Check": valid, in green. Press "Change one digit": not valid, with both amounts named.
-7. At the end, run a finger across OPENARBITER: the squares part and return. Then swipe up, starting on the name: the page must scroll.
-8. Press "Pause the movement": the name stands still.
-9. Switch the phone to dark mode and look at every screen once more. In sunlight too, if you can.
-10. Turn on "Reduce motion" (iPhone: Accessibility, Motion; Android: Accessibility, Remove animations) and open the page again: the name is a still picture, and the band jumps instead of gliding.
-11. Set the phone's text to its largest size: nothing is cut off, and no button lies over another.
+7. In "One call away.", open JavaScript, HTTP and MCP in turn and swipe a command sideways: only the command moves, not the page, and no word or address is broken in the middle. Press "Copy" and paste it somewhere: the grey comment line isn't in it. **The addresses are production's on purpose, on staging too.** Running one leaves a bid in production's log for good, though no purchase.
+8. At the end, run a finger across OPENARBITER: the squares part and return. Then swipe up, starting on the name: the page must scroll.
+9. Press "Pause the movement": the name stands still.
+10. Switch the phone to dark mode and look at every screen once more. In sunlight too, if you can.
+11. Turn on "Reduce motion" (iPhone: Accessibility, Motion; Android: Accessibility, Remove animations) and open the page again: the name is a still picture, and the band jumps instead of gliding.
+12. Set the phone's text to its largest size: nothing is cut off, and no button lies over another.
 
 ## With a screen reader
 

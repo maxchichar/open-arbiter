@@ -1,5 +1,7 @@
 # Production: ten units per bid, five bids per item a day (draft, waiting for approval; to be done before 7 Jan 2027)
 
+**Replaced on 30 Dec 2026** by [one list](../combined-rollout/production-commands.md) for the arbiter's page, the caps and Oja's text. Don't run this one.
+
 **Starts only** when the [staging list](staging-commands.md) has passed and you say so. **From:** the same `D`. The arbiter goes out in one deploy, for the reason given there. Then Oja in the usual two (runbook R8), because its build tells the assistant the daily cap: only `js/config.js` differs from what is live, 5 instead of 20. The storefront stays. **No deal is made on production.**
 
 Between P3 and P9 Oja's assistant still says 20 while the arbiter allows 5. Nothing breaks: a sixth bid gets Oja's usual sentence about the day's limit.

@@ -135,4 +135,6 @@ Nothing was deployed: staging still runs `95318ab`, without #89. From here the m
 
 **Found on the way:** a command wider than its box left axe unable to measure its contrast ([red](evidence/one-call-page-red.txt)). The box has its own background now, of the same colour; tried with a colour that is too light, axe reports it in all three browsers. An older breakage looked for a sentence that is gone, and two new ones were wrong at first; each now fails for the reason it names.
 
+**Found on staging, in a picture and by no check:** with its own background, the box covered the top 4 px of the "Copy" button under it, in WebKit only, so on every iPhone. The button overlapped the box by a negative margin, and WebKit paints a box that scrolls after what stands beside it. The margin is gone. The check now looks at the four edges of every button in this section ([red](evidence/one-call-covered-red.txt)).
+
 **Evidence:** [red tests](evidence/one-call-red.txt), [the page in three browsers](evidence/one-call-page.txt), 49 of 49 each.

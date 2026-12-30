@@ -394,6 +394,11 @@ def three_ways(r):
 WRAPS = "(c) => { const h = () => c.getBoundingClientRect().height, now = h(); c.style.whiteSpace = 'pre'; const flat = h(); c.style.whiteSpace = ''; return now > flat + 1; }"
 
 
+# The edges of a button that something else is painted over. A box that scrolls is painted after the plain things beside it, also over a button that overlaps it.
+COVERED = """(b) => { b.scrollIntoView({ block: 'center', behavior: 'instant' }); const q = b.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2;
+  return Object.entries({ top: [x, q.top + 1], bottom: [x, q.bottom - 1], left: [q.left + 1, y], right: [q.right - 1, y] }).filter(([, at]) => !b.contains(document.elementFromPoint(...at))).map(([side]) => side); }"""
+
+
 def code_scrolls(r):
     """No line of a command is broken: on a narrow screen the block scrolls sideways by itself, by keyboard too, and on a wide one nothing has to."""
     for width in (320, 390, 1280):
@@ -416,6 +421,9 @@ def code_scrolls(r):
         for block in page.locator("#use .code pre").all():
             if block.is_visible():
                 assert not block.locator("code").evaluate(WRAPS), f"{width} px: a line is broken in {block.text_content()[:60]!r}"
+        for button in page.locator("#use .copy").all():
+            if button.is_visible():
+                assert button.evaluate(COVERED) == [], f"{width} px: {button.inner_text().split()[0]!r} is covered at {button.evaluate(COVERED)}"
         design.fits(page, f"{width} px, the commands")
         r.clean(page)
     page = r.open()
@@ -1299,6 +1307,7 @@ CONTROL_CASES = [
     ("a copy button changes its width", "changes its width", copy_buttons, change("/ui/page.js", ("b.dataset.done = done;", "b.dataset.done = done; b.style.paddingInline = '3rem';"))),
     ("the arrow keys don't change the tab", "ArrowRight", three_ways, change("/ui/page.js", ("pick(to); all[to].focus();", "all[to].focus();"))),
     ("a command's long lines are broken", "a line is broken", code_scrolls, change("/ui/page.css", (".code pre{padding", ".code pre code{white-space:pre-wrap}.code pre{padding"))),
+    ("the commands cover their buttons", "is covered at ['top']", code_scrolls, change("/ui/page.css", (".code pre{padding", ".code pre{position:relative;z-index:1;margin-bottom:-20px;padding"))),
     ("a command can't be scrolled by keyboard", "the keyboard can't reach the block", code_scrolls, change("/ui/page.js", ("pre.tabIndex = 0;", ""))),
     ("the button doesn't stop the name", "frames are still drawn after the movement was paused", the_name_parts_and_sleeps, change("/ui/name.js", ('flowing = seen && pause.getAttribute("aria-pressed") === "false"', "flowing = seen"))),
     ("the squares don't part", "don't part under the pointer", the_name_parts_and_sleeps, change("/ui/name.js", ("if (far < reach) {", "if (false) {"))),
