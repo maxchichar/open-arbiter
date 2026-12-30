@@ -6,7 +6,7 @@ Tier: critical (deployment tooling). Request: owner, 30 Dec 2026, after [L5](../
 
 - `check-served.mjs --watch` visits the pages while a new version goes live. It printed its findings and its counts only at the end, so a run that was cut off left nothing.
 - **A second loss, found here:** the findings of a visit were kept only when the visit ended. A visit that saw a missing file and then lost the connection counted as "not finished", and the missing file was forgotten. A run could then end with "every page got its own files".
-- `scripts/save-output.mjs`, through which evidence is saved, writes its file when its command ends. A limit inside it, as at L5, now leaves the watcher's lines in the file. If `save-output.mjs` itself is ended, there is no file. Not changed here.
+- `scripts/save-output.mjs`, through which evidence is saved, writes its file when its command ends. A limit inside it, as at L5, now leaves the watcher's lines in the file. If `save-output.mjs` itself is ended, there is no file. Not changed here, but [right after](../save-output-live/README.md).
 
 ## Plan
 
