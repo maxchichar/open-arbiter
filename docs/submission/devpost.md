@@ -1,9 +1,9 @@
-# Devpost text (draft, 29 Dec 2026)
+# Devpost text (draft, 30 Dec 2026)
 
 For the owner to review, then paste into the form. Facts come from this repository.
 
 - **[OWNER TO FILL]**: only you can answer.
-- **[AFTER THE RUN]**: true on staging today, and on production once the approved production run (#77) is done.
+- **[UNVERIFIED]**: no recorded evidence yet. Check it, or take the sentence out, before you submit.
 - **[CHECK]**: not verified. Devpost refuses automated reading, so the requirements below are the repository's list of 27 Nov 2026. Read the rules page once more before you submit.
 
 ## Name and tagline
@@ -45,23 +45,32 @@ The sellers and prices are invented, and no money moves. The pages say so.
 
 | Requirement | Where |
 | --- | --- |
-| A public agentic website | [Oja](https://oja-production.openarbiter.workers.dev/) and [Tundolari Foodstuff](https://tundolari-foodstuff.pages.dev/). The new design is **[AFTER THE RUN]** |
-| A public, conforming agent network (`.json`) | [`oja_market.network.json`](https://oja-production.openarbiter.workers.dev/oja_market.network.json), two agents, and [`tundolari_shop.network.json`](https://tundolari-foodstuff.pages.dev/tundolari_shop.network.json). The challenge's own conformance check passed on both environments on 24 Dec 2026, without its optional request to a real model. **[AFTER THE RUN]** run it again |
+| A public agentic website | [Oja](https://oja-production.openarbiter.workers.dev/) and [Tundolari Foodstuff](https://tundolari-foodstuff.pages.dev/). The new design has been live on both, and on [OpenArbiter's own page](https://open-arbiter-production.openarbiter.workers.dev/), since 29 Dec 2026 ([record](https://github.com/maxchichar/open-arbiter/blob/main/docs/rpi/design-overhaul/production-results.md)) |
+| A public, conforming agent network (`.json`) | [`oja_market.network.json`](https://oja-production.openarbiter.workers.dev/oja_market.network.json), two agents, and [`tundolari_shop.network.json`](https://tundolari-foodstuff.pages.dev/tundolari_shop.network.json). The challenge's own conformance check passed for both on production on 29 Dec 2026, without its optional request to a real model ([record](https://github.com/maxchichar/open-arbiter/blob/main/docs/rpi/receipt-focus/results.md)) |
 | The browser runtime | [`runtime/index.js`](https://oja-production.openarbiter.workers.dev/runtime/index.js), an unchanged copy at a pinned version; a test checks every file |
 | An interface for people or agents | Oja's page and chat for people. For agents: Oja's network, and OpenArbiter over HTTP and MCP |
 | The network interacts with the site | The agents read the market, seal a bid and accept an offer through the page's own functions |
-| Model and key settings | The visitor's own key, by sign-in (Otari, OpenRouter) or pasted. The key stays in the browser and goes only to the chosen provider |
+| Model and key settings | The visitor's own key, by sign-in (Otari, OpenRouter) or pasted. The key stays in the browser and goes only to the chosen provider. Sign-in is tested against a stand-in; with a real account it is **[UNVERIFIED]** |
 | Interacts with other agentic websites | Tundolari Foodstuff calls Oja's network from another address. Oja shares its catalogue with every site |
-| Safe composition (spec section 6) | The key never reaches the other site, private fields only if the network names them, and a broken network, a cycle, too many calls or a refused origin is stopped: 13 of 13 checks on production in Chrome and Firefox, 25 Dec 2026, with a scripted model ([summary](https://github.com/maxchichar/open-arbiter/blob/main/docs/rpi/sprint-2/interop-summary.md)) |
+| Safe composition (spec section 6) | The key never reaches the other site, private fields only if the network names them, and a broken network, a cycle, too many calls or a refused origin is stopped. With a scripted model, 13 of 13 checks passed on production in Chrome and Firefox on 25 Dec 2026, with the version of that day, and on staging in three browsers on 29 Dec, with today's. Today's version on production: **[UNVERIFIED]**. One known gap in the challenge's runtime isn't counted: it runs a network in which two agents have the same name ([summary](https://github.com/maxchichar/open-arbiter/blob/main/docs/rpi/sprint-2/interop-summary.md)) |
 | Video under 2 minutes, with the entrant on camera | **[OWNER TO FILL: YouTube link]** ([script](https://github.com/maxchichar/open-arbiter/blob/main/docs/submission/video-script.md)) |
-| Screenshots | **[AFTER THE RUN]** ([plan](https://github.com/maxchichar/open-arbiter/blob/main/docs/submission/screenshots.md)) |
+| Screenshots | **[UNVERIFIED]** none taken yet ([plan](https://github.com/maxchichar/open-arbiter/blob/main/docs/submission/screenshots.md)) |
 | Source code | [github.com/maxchichar/open-arbiter](https://github.com/maxchichar/open-arbiter), Apache 2.0 |
 
 ## How it was tested
 
-- About 680 automated tests, and browser checks of all three pages in Chromium, Firefox and WebKit: keyboard, contrast, zoom, reduced motion and a slow phone network.
+- About 720 automated tests, all passing on `main` on 30 Dec 2026, and browser checks of all three pages in Chromium, Firefox and WebKit: keyboard, contrast, zoom, reduced motion and a slow phone network.
+- **On production, 29 Dec 2026** ([record](https://github.com/maxchichar/open-arbiter/blob/main/docs/rpi/receipt-focus/results.md)): the seller's shop asked Oja's agents in Chromium, Firefox and WebKit, only after the visitor agreed, and no request to Oja carried the visitor's key. One simulated deal was made with the keyboard alone. Seven receipts, in naira, US dollars and USDC, verified, and so did the whole public log. The model was scripted.
+- **Load times on production**, the same day, on an emulated 3G network from a GitHub runner:
+
+  | Page | Main content | Usable | Assistant ready |
+  | --- | --- | --- | --- |
+  | Oja | 1.6 s | 2.2 s | 3.5 s |
+  | Tundolari Foodstuff | 1.5 s | its text needs no script | 3.7 s |
+  | OpenArbiter | 0.9 s | 1.7 s | no assistant |
+
 - **A hostile seller:** a listing title orders the model to reveal limits, to buy or to change the terms. The test's scripted model obeys it completely. Nothing is bought without the dialog, and no seller's lowest price reaches the model ([tests](https://github.com/maxchichar/open-arbiter/blob/main/sites/oja/tests/injection.test.mjs)).
-- **A real model:** one bid and one purchase by hand on staging, 29 Dec 2026, with Google's `gemini-3.5-flash-lite`. The offers and the dialog appeared, and the receipt verified. This is one run, not a success rate.
+- **A real model:** one bid and one purchase by hand on staging, 29 Dec 2026, with Google's `gemini-3.5-flash-lite`. The offers and the dialog appeared, and the receipt verified. This is one run, not a success rate. With a real model on production: **[UNVERIFIED]**, no run is recorded.
 
 ## Tools others can use
 
@@ -104,12 +113,12 @@ From the [production plan](https://github.com/maxchichar/open-arbiter/blob/main/
 
 ## Otari feedback
 
-**[OWNER TO FILL]** after your try with a real account, once the production run is done:
+**[OWNER TO FILL]** after your try with a real account:
 
-- **Otari account email:**
-- **What you tried, and what happened:**
-- **One problem:**
-- **One suggested improvement:**
+- **Otari account email:** [OWNER TO FILL]
+- **What you tried, and what happened:** [OWNER TO FILL]
+- **One problem:** [OWNER TO FILL]
+- **One suggested improvement:** [OWNER TO FILL]
 
 Problems logged so far, found without a real account: [the log](https://github.com/maxchichar/open-arbiter/blob/main/docs/otari-feedback.md).
 
@@ -120,5 +129,5 @@ JavaScript, Cloudflare Workers, D1, KV and Pages, Web Crypto (ECDSA P-256), MCP,
 ## Before you submit
 
 - [ ] Read the rules page: deadline, video, images, team, and what it says about work or repositories from before the challenge. Compare that, and the opening date of 12 November, with "Earlier work in this repository" above
-- [ ] Replace every mark above, and open every link in a private window
+- [ ] Replace every mark above: `[OWNER TO FILL]`, `[UNVERIFIED]` and `[CHECK]`. Open every link in a private window
 - [ ] Merge this branch first, or the links to `docs/submission/` don't work

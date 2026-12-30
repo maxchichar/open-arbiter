@@ -1,6 +1,6 @@
-# Screenshot plan (29 Dec 2026)
+# Screenshot plan (30 Dec 2026)
 
-**Nothing is captured yet.** Take these on production after the production run, in one session, so that they all show the same version. Six pictures, in the order of the story.
+**Nothing is captured yet.** Production has had the new pages since 29 Dec 2026. Take these there, in one session, so that they all show the same version. Six pictures, in the order of the story.
 
 | # | Page | State | Must be readable | File |
 | --- | --- | --- | --- | --- |

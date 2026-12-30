@@ -1,6 +1,6 @@
-# Video script (draft, 29 Dec 2026)
+# Video script (draft, 30 Dec 2026)
 
-**Length: 1:50, and never 2:00 or more.** Record it after the production run, when production shows the new pages. The text is a draft: say it in your own words and with your own voice. The requirements list says that the video can't be AI-generated.
+**Length: 1:50, and never 2:00 or more.** Production has shown the new pages since 29 Dec 2026, so it can be recorded. The text is a draft: say it in your own words and with your own voice. The requirements list says that the video can't be AI-generated.
 
 ## Shots
 
@@ -21,7 +21,7 @@ Put these on the picture as plain text: "Demo: no real payment" from 0:11 to 1:3
 
 ## Before you record
 
-1. The production run is finished, and Oja answers with your key.
+1. Check that Oja on production answers with your key. No run with a real model is recorded there yet.
 2. Use a new browser profile without extensions, bookmarks or your name. Window 1280 × 720, light mode, zoom 110%.
 3. Add your key first, then **close AI model settings**. No key, key ending or provider's name should be in the picture. Look at the "In use" line and at the **Connect with …** buttons.
 4. Use new terms for every take: from one address, the same terms can be negotiated only once.
@@ -32,7 +32,7 @@ Put these on the picture as plain text: "Demo: no real payment" from 0:11 to 1:3
 | 2 | I need 3 bags of rice within 48 hours and won't pay more than 260,000 naira in total. | Two offers, ₦235,200 to ₦254,400 |
 | 3 | I need 2 bags of rice within 40 hours and won't pay more than 170,000 naira in total. | As take 1 |
 
-Both sellers need enough stock, and each purchase takes some. One of them started with 8 bags. Every deal on production stays in its log for good, so practise on staging.
+Both sellers need enough stock, and each purchase takes some. Every listing was set to 200 on 29 Dec 2026. Every deal on production stays in its log for good, so practise on staging.
 
 For the shop, type: "What does rice cost on Oja today, and is it in stock?"
 
