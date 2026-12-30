@@ -48,7 +48,7 @@
           <svg class="over" aria-hidden="true"><text class="price" x="57.67%" y="25%" text-anchor="middle">₦83,200</text></svg>
         </div>
         <div class="limits">
-          <label for="floor">Seller’s lowest <output for="floor" data-amount="floor">₦80,000</output><span class="veil">hidden from the buyer</span></label>
+          <label for="floor">Seller’s lowest <output for="floor" data-amount="floor">₦80,000</output><span class="veil">hidden<span> from the buyer</span></span></label>
           <input id="floor" name="floor" type="range" min="72000" max="89600" step="100" value="80000" autocomplete="off">
           <label for="max">Buyer’s highest <output for="max" data-amount="max">₦86,400</output></label>
           <input id="max" name="max" type="range" min="72000" max="91200" step="100" value="86400" autocomplete="off">
@@ -69,7 +69,7 @@
 
     <section id="leak" class="wrap part" aria-labelledby="leak-h">
       <h2 id="leak-h" class="bound">Any number of deals narrows a seller’s lowest price to no less than one price step.</h2>
-      <p class="lead mt-6">An agreed price always says something about the limits behind it. Here that amount has a published bound, and you can check it on the line above.</p>
+      <p class="lead mt-6">An agreed price always says something about the limits behind it. Here that amount has a published bound.</p>
       <div class="strips">
         <div>
           <p><strong>One deal.</strong> The seller’s sealed lowest is ₦79,000. From a price of ₦83,200, the buyer can work out that it is above ₦78,400 and at most ₦81,600: two steps.</p>
@@ -108,9 +108,8 @@
       <div class="checking">
         <form id="check-form">
           <label for="receipt">A receipt number, or the whole signed receipt</label>
-          <textarea id="receipt" name="receipt" class="font-mono text-sm!" rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder='rct_…  or  { "receipt": …, "signature": …, "key_id": … }' aria-describedby="receipt-help"></textarea>
-          <p id="receipt-help" class="small muted mt-2 mb-5">Version 1 or 2, in any of the four currencies.</p>
-          <button type="submit" class="btn">Check</button>
+          <textarea id="receipt" name="receipt" class="font-mono text-sm!" rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder='rct_…  or  { "receipt": …, "signature": …, "key_id": … }'></textarea>
+          <button type="submit" class="btn mt-4">Check</button>
         </form>
         <div id="result" class="result" role="status" aria-live="polite" hidden></div>
         <div class="proof">
@@ -148,7 +147,7 @@
         <p>Make your first deals on your own machine, because the log here is kept for good. You need Node 24 or later and git. It is ready when it prints its address:</p>
         <div class="code"><pre><code data-from="start" data-what="start commands">git clone https://github.com/maxchichar/open-arbiter &amp;&amp; cd open-arbiter &amp;&amp; npm install
 node arbiter/scripts/worker-harness.mjs --port 8787 --serve seed</code></pre></div>
-        <p>Then pick one of three ways. They reach the same arbiter by the same rules.</p>
+        <p>Then pick one of three ways.</p>
         <div id="ways">
           <div class="way">
             <h3>JavaScript</h3>

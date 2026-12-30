@@ -15,7 +15,7 @@ import { pair, iso } from "./signed-receipts.mjs";
 import { parseHeaders } from "../../scripts/build-oja.mjs";
 import { checkHeaders, sitePaths } from "../../scripts/check-headers.mjs";
 import { createServer } from "node:http";
-import { brotliCompressSync } from "node:zlib";
+import { brotliCompressSync, gzipSync } from "node:zlib";
 import { resolve as resolvePrice } from "../src/mechanism.js";
 import { knows, learned } from "../public/ui/deal.js";
 
@@ -152,7 +152,9 @@ test("the mark is the owner's own files, byte for byte, so their content credent
   for (const f of ["favicon.svg", "openarbiter-seal.svg", "openarbiter-seal-dark.svg"]) assert.ok(bytes(`ui/${f}`).equals(readFileSync(new URL(`../../brand/${f}`, import.meta.url))), f);
 });
 
-test("everything a first visit loads is at most 80 KB compressed", () => {
+test("everything a first visit loads is at most 80 KB compressed, and its style 8 KB", () => {
+  const css = gzipSync(bytes("ui/page.css"), { level: 9 }).length;
+  assert.ok(css <= 8000, `the style is ${css} bytes`);
   const size = FILES.filter((f) => f.startsWith("ui/") && !f.endsWith(".txt")).reduce((n, f) => n + (f.endsWith(".woff2") ? bytes(f).length : brotliCompressSync(bytes(f)).length), 0);
   assert.ok(size <= 80 * 1024, `${(size / 1024).toFixed(1)} KB`);
 });

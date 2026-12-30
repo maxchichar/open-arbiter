@@ -668,6 +668,33 @@ def the_buyer_learns_no_more(r):
     page.close()
 
 
+def the_line_tells_what_happened(r):
+    """The amounts in the sentence are the ones that changed, also when a slider moves with no press and no focus before it, as a screen reader can."""
+    page = r.open()
+    told = page.locator("[data-moved]")
+    for name, value, want in (("floor", 79_100, "You moved the seller’s limit by ₦900. The price stayed at ₦83,200."),
+                              ("max", 84_800, None),
+                              ("floor", 86_000, None), ("max", 72_500, None)):
+        before = page.evaluate("(n) => [+document.querySelector(`[name=${n}]`).value, document.querySelector('.price').textContent]", name)
+        page.evaluate(SLIDE, [name, value])
+        who, now = {"floor": "seller", "max": "buyer"}[name], page.evaluate(LOOK)["price"]
+        assert told.inner_text().startswith(f"You moved the {who}’s limit by ₦{abs(value - before[0]):,}."), f"{name} from {before[0]} to {value}: {told.inner_text()}"
+        assert want in (None, told.inner_text()), told.inner_text()
+        assert ("stayed at" in told.inner_text()) == (now == before[1] != "No agreement"), f"{before[1]} to {now}: {told.inner_text()}"
+    r.clean(page)
+
+
+def the_buyers_view_moves_nothing(r):
+    """Switching views is quiet: the drawing, the sliders and the switch stay exactly where they were, on a phone too."""
+    for width in (320, 390, 1280):
+        page = r.open(viewport={"width": width, "height": 900})
+        where = "() => ['.stage', '[name=floor]', '[name=max]', '[name=side]'].map((s) => { const b = document.querySelector(s).getBoundingClientRect(); return [b.left, b.top + scrollY, b.width]; })"
+        before = page.evaluate(where)
+        page.evaluate("() => { const s = document.querySelector('[name=side]'); s.checked = true; s.dispatchEvent(new Event('change', { bubbles: true })); }")
+        assert page.evaluate(where) == before, f"{width} px: switching to the buyer's view moves the instrument"
+        r.clean(page)
+
+
 def no_agreement(r):
     page = r.open()
     page.evaluate(SLIDE, ["max", 80_000])
@@ -713,7 +740,27 @@ def thumbs_under_feet(r):
         r.clean(page)
 
 
+def touch_targets(r):
+    """Everything that is pressed is 44 px high and wide at least, at every width; a foot by what a press there really hits."""
+    for width in (320, 390, 1280):
+        page = r.open(viewport={"width": width, "height": 900}, reduced_motion="no-preference")
+        r.paste(page, r.deal)
+        expect(page.locator("#result")).to_have_attribute("data-verdict", "valid")
+        small = page.evaluate("""() => [...document.querySelectorAll('button, .btn, [role=tab], .top nav a, input[type=range], textarea, .side')].filter((e) => e.checkVisibility({ visibilityProperty: true }))
+          .map((e) => [e.textContent.trim().slice(0, 30) || e.name, e.getBoundingClientRect()]).filter(([, b]) => b.height < 43.9 || b.width < 43.9).map(([n, b]) => `${n}: ${b.width.toFixed(0)} by ${b.height.toFixed(0)}`)""")
+        assert small == [], f"{width} px: too small for a finger: {small}"
+        page.locator("#deal").scroll_into_view_if_needed()
+        missed = page.evaluate("""() => ['.limit-l', '.limit-r'].flatMap((s) => { const m = document.querySelector(s).getScreenCTM(), y = m.b * 0 + m.f;
+          return [[-21, 0], [21, 0], [0, -21], [0, 21], [15, 15], [-15, -15]].filter(([dx, dy]) => !document.querySelector(s).contains(document.elementFromPoint(m.e + dx, y + dy))).map((d) => `${s} ${d}`); })""")
+        assert missed == [], f"{width} px: a press beside a foot misses it: {missed}"
+        r.clean(page)
+
+
 def first_screen_on_a_phone(r):
+    page = r.open(viewport={"width": 1280, "height": 800})  # and on a laptop, the invitation to try it
+    q = page.locator("[data-moved]").evaluate("(e) => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect().bottom; }")
+    assert q <= 800, f"the invitation is below a laptop's first screen: {q:.0f}"
+    r.clean(page)
     page = r.open(viewport={"width": 390, "height": 800})
     for part in (".price", ".limit-l", ".limit-r"):
         q = page.locator(part).evaluate("(e) => { const q = e.getBoundingClientRect(); return [q.top, q.bottom]; }")
@@ -779,7 +826,7 @@ def narrow_and_zoomed(r):
 
 CASES = [served, keys_shown, receipt_by_number, four_currencies_and_version_1, refused, not_checked, hostile_title, change_one_digit, nothing_sent, checkpoint_real, log_marks, copy_buttons, three_ways, the_name_at_the_end,
          checkpoint_states_mocked, arbiter_down_mocked, another_receipt_mocked, newest_check_wins, policy_blocks, not_framed, small_screen_and_keyboard,
-         a_foot_is_dragged, a_finger_drags_a_foot, the_price_holds_then_clicks, the_buyer_learns_no_more, no_agreement, instrument_by_keyboard, thumbs_under_feet, first_screen_on_a_phone,
+         a_foot_is_dragged, a_finger_drags_a_foot, the_price_holds_then_clicks, the_buyer_learns_no_more, the_line_tells_what_happened, the_buyers_view_moves_nothing, no_agreement, instrument_by_keyboard, thumbs_under_feet, touch_targets, first_screen_on_a_phone,
          movement_settles_and_stops, without_javascript, fonts_and_banner, accessible_in_light, accessible_in_dark, keyboard_walk, reduced_motion, narrow_and_zoomed]
 
 
@@ -878,6 +925,10 @@ CONTROL_CASES = [
     ("the price follows every movement", "changed at", a_foot_is_dragged, change("/ui/deal.js", ("price = offer ? offer.total_cents : null;", "price = offer ? (floor + max) / 2 : null;"))),
     ("the page has a price rule of its own", "expected ₦81,600", the_price_holds_then_clicks, change("/ui/mechanism.js", ("(p+h)/2n*u", "(p+h)*u/2n"))),
     ("the buyer's view shows where the hidden limit is", "shows where in the band", the_buyer_learns_no_more, change("/ui/deal.js", ('view === "buyer" ? max : (floor + max) / 2', "(floor + max) / 2"))),
+    ("the sentence measures from the wrong place", "from 80000 to 79100", the_line_tells_what_happened, change("/ui/deal.js", ("value: stood.get(input), price", "value: kobo(input), price"))),
+    ("the hidden limit's note wraps", "moves the instrument", the_buyers_view_moves_nothing, change("/", ("hidden<span> from the buyer</span>", "hidden from the buyer, like every sealed limit"))),
+    ("a button is too small for a finger", "too small for a finger", touch_targets, change("/ui/page.css", (".tab{min-height:", ".tab{min-height:0;--x:"))),
+    ("a foot is only as large as it looks", "beside a foot misses it", touch_targets, change("/ui/page.css", ("stroke-width:56px;", "stroke-width:30px;"))),
     ("no agreement looks like an error", "isn't in plain ink", no_agreement, change("/ui/page.css", (".price{fill:var(--foreground)", ".price{fill:var(--destructive)"))),
     ("the drawing glides after a key", "glides after a key", instrument_by_keyboard, change("/ui/deal.js", ("shift(input, !byKey)", "shift(input, true)"))),
     ("a screen reader hears a bare number", "a screen reader hears", instrument_by_keyboard, change("/ui/deal.js", ('input.setAttribute("aria-valuetext", naira(value));', ""))),

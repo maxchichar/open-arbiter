@@ -123,11 +123,14 @@ export function instrument(root, { resolve, unitStep, maxFloor }) {
   }
 
   // What happened is told from where the hand took hold, not from the last pixel.
+  // `stood` is where each limit was after the last change: a screen reader can move a slider without a press or a focus first.
   let from = null;
+  const stood = new Map([seller, buyer].map((input) => [input, kobo(input)]));
   const say = (text) => { q("[data-moved]").textContent = text; };
-  const take = (input) => { from = { input, value: kobo(input), price }; };
+  const take = (input) => { from = { input, value: stood.get(input), price }; };
   function shift(input, glide) {
     if (from?.input !== input) take(input);
+    stood.set(input, kobo(input));
     update(glide);
     say(moved(input === seller ? "seller" : "buyer", kobo(input) - from.value, from.price, price));
   }

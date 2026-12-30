@@ -189,7 +189,7 @@ async function showCheckpoint() {
   const f = v.facts, hash = el("code", f.head_hash);
   drawLog(f.event_count);
   box.replaceChildren(...parts, el("p", "✓ Signature checked in your browser.", "good"), rows([
-    ["Environment", f.env], ["Made", when(f.at)], ["Entries in the log", count(f.event_count)], ["Newest hash", [hash, copier(f.head_hash, "Newest hash", hash)]], ["Key", v.key.kid],
+    ["Environment", f.env], ["Made", when(f.at)], ["Newest hash", [hash, copier(f.head_hash, "Newest hash", hash)]], ["Key", v.key.kid],
   ]));
 }
 
