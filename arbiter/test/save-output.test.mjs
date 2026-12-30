@@ -163,8 +163,9 @@ test("a letter whose bytes come in two pieces is kept, and half a letter at the 
 });
 
 test("piece by piece gives exactly what the whole text gives, for any pieces", () => {
+  const GOOGLE = "AI" + "za" + "FAKEfake0123456789-_FAKEfake0123456", KEY_ID = "89abcdef01234567".repeat(3).slice(0, 40); // made up
   const token = "f".repeat(40), id = "0123456789abcdef".repeat(2), whole = (text) => redact(text).replace(/\/accounts\/[0-9a-f]{32}/g, "/accounts/[account-id]");
-  const text = ["start", ...KEY, `a ${KEY[0]} on one line ${KEY.at(-1)} b`, "", '"d"', ":", "", `"${D}"`, `{"kty":"EC","d":"${D}"}`, "ADMIN_TOKEN" + "=", "", "", "hunter2-hunter2", "BUYER_SALT", "=", "salt-salt", "ADMIN_TOKEN" + "=dev", "api" + "_token", "", ` : ${token}`,
+  const text = ["start", ...KEY, `a ${KEY[0]} on one line ${KEY.at(-1)} b`, "", '"d"', ":", "", `"${D}"`, `{"kty":"EC","d":"${D}"}`, "ADMIN_TOKEN" + "=", "", "", "hunter2-hunter2", "BUYER_SALT", "=", "salt-salt", `PROVIDER_KEY=${GOOGLE} tail`, "PROVIDER_KEY", "=", GOOGLE, `{"private_key_id":`, "", `"${KEY_ID}",`, `"private_key": "${KEY[0]}\\n${BODY[0]}\\n${KEY.at(-1)}\\n"}`, "ADMIN_TOKEN" + "=dev", "api" + "_token", "", ` : ${token}`,
     `/accounts/${id}/d1`, "é ₦ 🔗", "plain ".repeat(50), ...KEY, "tail", ...KEY.slice(0, -1), "an end that never comes"].join("\n");
   let seed = 11; const dice = (n) => (seed = (seed * 1103515245 + 12345) % 2147483648) % n;
   for (let round = 0; round < 300; round++) {
@@ -172,9 +173,9 @@ test("piece by piece gives exactly what the whole text gives, for any pieces", (
     for (let at = 0; at < text.length;) {
       const n = 1 + dice(size), piece = c.add(text.slice(at, at + n)); at += n; got += piece;
       assert.ok(got === "" || got.endsWith("\n") || got.endsWith("[REDACTED: PEM private key]"), "whole lines only");
-      for (const secret of [...BODY, D.slice(0, 20), token.slice(0, 20), "hunter2", "salt-salt", id.slice(0, 20)]) assert.ok(!got.includes(secret), `${secret} in ${got}`);
+      for (const [n, secret] of [...BODY, D.slice(0, 20), token.slice(0, 20), "hunter2", "salt-salt", id.slice(0, 20), GOOGLE.slice(0, 20), KEY_ID.slice(0, 36)].entries()) assert.ok(!got.includes(secret), `the value of secret ${n} is in the file`); // not the value itself: this output is saved too
     }
     assert.equal(got + c.end(), whole(text), `round ${round}`);
   }
-  assert.ok(whole(text).includes("REDACTED: Cloudflare API token") && whole(text).includes("ADMIN_TOKEN assigned a value"), "the text has these secrets");
+  assert.ok(whole(text).includes("REDACTED: Cloudflare API token") && whole(text).includes("ADMIN_TOKEN assigned a value") && whole(text).includes("PROVIDER_KEY=[REDACTED: PROVIDER_KEY assigned a value] tail") && whole(text).includes("Google service-account key"), "the text has these secrets");
 });
