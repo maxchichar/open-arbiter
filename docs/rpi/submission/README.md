@@ -49,3 +49,13 @@ Request: owner, 30 Dec: fill them "from the recorded production evidence only", 
 - **Moves over 10%:** three for the naira since 28 March 2024, all in April and May 2024, in Frankfurter's copy of the CBN's rates. Those days weren't compared with the CBN itself.
 - **Frankfurter** (a free service that republishes the CBN's rates) isn't the source: its copy lacks 10 days of December 2026 that the CBN has. On the 125 days that both have since June, the dollar's rate is the same.
 - **The European Central Bank's** daily file lists 29 currencies, without the naira.
+
+## By the four criteria, 30 Dec 2026 (night)
+
+Request: owner: the Devpost text follows Technological Implementation, Design, Potential Impact and Quality of the Idea, with evidence and links for each and a list of what is still missing; the video is the owner explaining in their own voice, with no AI narration.
+
+- **Moved, not invented:** the facts are the ones of the version before, sorted under the criteria. The section "How it was tested" is now the evidence tables. New sentences: what a judge can see before deciding (from the pages' own dialogs and cards), what others can take from the project, and why the fee doesn't grow with the price (from the owner's pricing rules).
+- **Not known:** the official wording and weight of the criteria, because Devpost refuses automated reading. The names are the owner's.
+- **Other entries:** the community list and its open requests on 30 Dec hold at least three with an arbiter or sealed bids. So the text claims neither "first" nor "only".
+- **Kept out of the text:** anything that needs the next production run. OpenArbiter's new page is one marked sentence.
+- **Video:** the script is in the first person, names the criterion that each shot serves, and forbids AI narration.

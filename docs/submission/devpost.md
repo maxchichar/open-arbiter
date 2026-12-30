@@ -1,10 +1,12 @@
 # Devpost text (draft, 30 Dec 2026)
 
-For the owner to review, then paste into the form. Facts come from this repository.
+For the owner to review, then paste into the form. It follows the four judging criteria that you named on 30 Dec: Technological Implementation, Design, Potential Impact, Quality of the Idea. Facts come from this repository. **Don't paste the last two sections;** they are your list of what is still missing.
 
 - **[OWNER TO FILL]**: only you can answer.
 - **[UNVERIFIED]**: no recorded evidence yet. Check it, or take the sentence out, before you submit.
 - **[CHECK]**: not verified. Devpost refuses automated reading, so the requirements below are the repository's list of 27 Nov 2026. Read the rules page once more before you submit.
+
+**Deadline: 11 Jan 2027, 16:00 UTC.**
 
 ## Name and tagline
 
@@ -26,20 +28,98 @@ When two AI agents haggle, the first one to show its limit loses. A model can be
 
 The sellers and prices are invented, and no money moves. The pages say so.
 
-## How it works
+## Technological Implementation
+
+**How it works**
 
 1. **Sealed bids.** Each limit goes to OpenArbiter, and the other side never gets it: not in an offer, a receipt or the public log. If you type your maximum in the chat, the AI provider that you chose sees it.
 2. **One public rule.** The price is the middle of the range where both limits meet, placed on a price step. The same inputs give the same price every time.
-3. **A published bound on what a price gives away.** Any agreed price says something about the limits behind it. Here that is bounded: however many deals someone makes, they narrow a seller's lowest price to no less than one price step. A step is 1.25% to 2.5% of the unit's list price, and more for very cheap items. The proof and its tests are public ([ADR 0001](https://github.com/maxchichar/open-arbiter/blob/main/docs/decisions/0001-price-leakage-policy.md)).
-4. **Signed receipts.** Each deal ends in a record signed with ECDSA P-256. Oja checks it in the browser against a key pinned in the site. A command checks it offline, with no server and nothing to install but Node. Every step also goes into a log in which each entry holds the hash of the one before.
-5. **Four currencies.** Naira, US dollars, euros and USDC. The demo market lists goods in all of them but euros. A deal's money is never converted, and the receipt signs the currency's standard id.
-6. **A person decides.** Sealing a bid and accepting an offer both open a dialog. The page's code opens it, not the model, so a model that is wrong or tricked can't buy by itself.
+3. **Signed receipts.** Each deal ends in a record signed with ECDSA P-256. Oja checks it in the browser against a key pinned in the site. Every step also goes into a log in which each entry holds the hash of the one before.
+4. **Two agents that act through the page.** Oja's front agent talks to you, and a second one makes the deals. They read the market, seal a bid and accept an offer only through the page's own functions.
+5. **Agents across websites.** The shop's assistant runs Oja's network in your browser, with your own key. The key never goes to the other site.
+6. **Four currencies.** Naira, US dollars, euros and USDC. The demo market lists goods in all of them but euros. A deal's money is never converted, and the receipt signs the currency's standard id.
 
-### What makes it different
+**Evidence**
 
-- **It is shared.** Another site can use the same service with one JavaScript file, over HTTP or over MCP. The [quickstart](https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md) goes from nothing to a checked deal, and tests run its code.
-- **It says what it leaks.** The bound is stated, explained on a public page and tested, instead of a promise that nothing leaks.
-- **You don't have to trust the page.** The receipt check works without our servers.
+| Claim | Evidence |
+| --- | --- |
+| It is live and does what it says | On production, 29 Dec 2026: one simulated deal, seven receipts verified in naira, US dollars and USDC, and the whole log checked. The model was scripted ([record](https://github.com/maxchichar/open-arbiter/blob/main/docs/rpi/receipt-focus/results.md)) |
+| The code is tested | More than 700 automated tests, all passing on `main`, and browser checks in Chromium, Firefox and WebKit on [every change](https://github.com/maxchichar/open-arbiter/actions) |
+| It meets the challenge's spec | The challenge's own conformance check passed for both sites on production, without its optional request to a real model (same record) |
+| Two sites work together safely | 13 of 13 checks with a scripted model: the key never reaches the other site, and a broken network, a cycle, too many calls or a refused origin is stopped ([summary](https://github.com/maxchichar/open-arbiter/blob/main/docs/rpi/sprint-2/interop-summary.md)) |
+| A hostile seller can't make the agent buy | A listing title orders the model to reveal limits, to buy or to change the terms, and the test's scripted model obeys completely. Nothing is bought without the dialog, and no seller's lowest price reaches the model ([results](https://github.com/maxchichar/open-arbiter/blob/main/docs/rpi/sprint-2/injection-results.md)) |
+| It works with a real model | One bid and one purchase by hand on staging, 29 Dec 2026, with Google's `gemini-3.5-flash-lite`. This is one run, not a success rate. With a real model on production: **[UNVERIFIED]**, no run is recorded |
+
+## Design
+
+**A person decides, and can see what they decide on**
+
+- Sealing a bid opens a dialog with the item, the quantity and your maximum. Accepting an offer opens another with the seller and the price. The page's code opens them, not the model, so a model that is wrong or tricked can't buy by itself.
+- You can use the whole market by hand. The assistant is a second way in, not the only one.
+- Before another site's agents are asked, a card shows which site it is and the exact request.
+- After a purchase the focus goes to the receipt, and the page says it once for screen readers.
+- Each page says that it is a demo and that no money moves.
+- **[UNVERIFIED]** OpenArbiter's page lets you pull both limits, see the price move in steps, and then try to find a sealed limit yourself. It isn't on production yet; take this out if it doesn't go live.
+
+**Evidence**
+
+| Claim | Evidence |
+| --- | --- |
+| One design system for three pages | [`design/`](https://github.com/maxchichar/open-arbiter/blob/main/design/README.md): shared parts, a theme for each page, light and dark |
+| Usable by keyboard, and with little sight | Automated checks in three browsers: every control reached by keyboard, visible focus, contrast in light and dark, zoom to 400%, reduced motion. A check on staging stood in for a screen reader ([record](https://github.com/maxchichar/open-arbiter/blob/main/docs/rpi/design-overhaul/screen-reader-check/README.md)). With a real screen reader or a real phone: **[UNVERIFIED]** |
+| Fast on a slow phone network | On production, 29 Dec 2026, on an emulated 3G network from a GitHub runner (below) |
+
+| Page | Main content | Usable | Assistant ready |
+| --- | --- | --- | --- |
+| Oja | 1.6 s | 2.2 s | 3.5 s |
+| Tundolari Foodstuff | 1.5 s | its text needs no script | 3.7 s |
+| OpenArbiter | 0.9 s | 1.7 s | no assistant |
+
+## Potential Impact
+
+**Any site or agent can use it today.** OpenArbiter isn't part of Oja: it is a public service with its own address, and its code is open (Apache 2.0). Anyone can also run their own.
+
+| What others can take | Where |
+| --- | --- |
+| Price agreement over HTTP or MCP | the [quickstart](https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md) goes from nothing to a checked deal, and tests run its code |
+| A client in one JavaScript file | [`arbiter-client.js`](https://github.com/maxchichar/open-arbiter/blob/main/sites/oja/js/arbiter-client.js), with no dependencies |
+| A complete example page for your own site | [quickstart, section 4](https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md#4-put-it-on-your-own-site), checked in three browsers |
+| An offline receipt check | [one command](https://github.com/maxchichar/open-arbiter#check-a-receipt-yourself-offline), with nothing to install but Node |
+| Oja's live catalogue, for other sites' agents | list `https://oja-production.openarbiter.workers.dev/oja_market` as a tool |
+| A problem report to the challenge's runtime | [agentic-web #391](https://github.com/cognizant-ai-labs/agentic-web/issues/391) |
+
+**Who it is for:** small sellers and buyers whose agents have to agree on a price with a stranger's agent. A Lagos food market, where haggling is normal, is the example.
+
+### How it could pay for itself
+
+Planned; nothing is charged today, and nothing below is built ([plan](https://github.com/maxchichar/open-arbiter/blob/main/docs/production-plan.md#business-after-submission)). A marketplace would pay a small fixed fee for each signed receipt. The first 1,000 receipts a month are free.
+
+| Size of the deal | Fee |
+| --- | --- |
+| Under $100 | $0.05 |
+| $100 to $10,000 | $0.50 |
+| Over $10,000 | $5.00 |
+
+The size is the list price times the quantity, fixed when the bid is made. So OpenArbiter never earns more because the agreed price is higher. For a deal in naira or euros, the Central Bank of Nigeria's official rates, saved once a day, choose the band. Each receipt would record the rates it used, so an invoice can be checked. The money of a deal is never converted.
+
+### What's next
+
+From the [production plan](https://github.com/maxchichar/open-arbiter/blob/main/docs/production-plan.md); none of it is done:
+
+- Sellers sign the agreement too, and keep their lowest price on their own server instead of ours
+- A written specification of the pricing rule, with schemas and test cases, so that others can build a compatible service
+- A second seller's shop on its own address, and an MCP service for sellers
+- Oja's assistant without a key, paid for by the site within a daily limit. It is built, and not published yet
+
+## Quality of the Idea
+
+Many agents can chat about a price. The new part here is what happens to the limits and to the proof.
+
+- **It says what it leaks.** Any agreed price says something about the limits behind it. Here that is bounded: however many deals someone makes, they narrow a seller's lowest price to no less than one price step. A step is 1.25% to 2.5% of the unit's list price, and more for very cheap items. The bound is stated, proved and tested, instead of a promise that nothing leaks ([ADR 0001](https://github.com/maxchichar/open-arbiter/blob/main/docs/decisions/0001-price-leakage-policy.md)).
+- **No model decides money.** The AI helps you say what you want. The price comes from [one file of plain code](https://github.com/maxchichar/open-arbiter/blob/main/arbiter/src/mechanism.js), and your confirmation from the page.
+- **You don't have to trust the page.** The receipt check works offline, without our servers.
+- **It is shared, not built into one shop.** The same service serves Oja, a page on your own site, or an agent over MCP.
+- **It never earns more from a higher price.** The planned fee depends on the size of the deal before the haggling, so the arbiter has no side.
 
 ## How it meets each requirement
 
@@ -57,55 +137,12 @@ The sellers and prices are invented, and no money moves. The pages say so.
 | Screenshots | **[UNVERIFIED]** none taken yet ([plan](https://github.com/maxchichar/open-arbiter/blob/main/docs/submission/screenshots.md)) |
 | Source code | [github.com/maxchichar/open-arbiter](https://github.com/maxchichar/open-arbiter), Apache 2.0 |
 
-## How it was tested
-
-- About 720 automated tests, all passing on `main` on 30 Dec 2026, and browser checks of all three pages in Chromium, Firefox and WebKit: keyboard, contrast, zoom, reduced motion and a slow phone network.
-- **On production, 29 Dec 2026** ([record](https://github.com/maxchichar/open-arbiter/blob/main/docs/rpi/receipt-focus/results.md)): the seller's shop asked Oja's agents in Chromium, Firefox and WebKit, only after the visitor agreed, and no request to Oja carried the visitor's key. One simulated deal was made with the keyboard alone. Seven receipts, in naira, US dollars and USDC, verified, and so did the whole public log. The model was scripted.
-- **Load times on production**, the same day, on an emulated 3G network from a GitHub runner:
-
-  | Page | Main content | Usable | Assistant ready |
-  | --- | --- | --- | --- |
-  | Oja | 1.6 s | 2.2 s | 3.5 s |
-  | Tundolari Foodstuff | 1.5 s | its text needs no script | 3.7 s |
-  | OpenArbiter | 0.9 s | 1.7 s | no assistant |
-
-- **A hostile seller:** a listing title orders the model to reveal limits, to buy or to change the terms. The test's scripted model obeys it completely. Nothing is bought without the dialog, and no seller's lowest price reaches the model ([tests](https://github.com/maxchichar/open-arbiter/blob/main/sites/oja/tests/injection.test.mjs)).
-- **A real model:** one bid and one purchase by hand on staging, 29 Dec 2026, with Google's `gemini-3.5-flash-lite`. The offers and the dialog appeared, and the receipt verified. This is one run, not a success rate. With a real model on production: **[UNVERIFIED]**, no run is recorded.
-
-## Tools others can use
-
-- OpenArbiter itself, by HTTP or MCP, and a [browser client](https://github.com/maxchichar/open-arbiter/blob/main/sites/oja/js/arbiter-client.js) in one file
-- The [offline receipt check](https://github.com/maxchichar/open-arbiter#check-a-receipt-yourself-offline)
-- The [quickstart](https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md), with a complete example page
-- A problem report to the challenge's runtime: [agentic-web #391](https://github.com/cognizant-ai-labs/agentic-web/issues/391)
-
 ## Limits
 
 - Settlement is simulated. A receipt shows what was agreed, not that anyone paid or delivered.
 - OpenArbiter's operator can see both sealed limits. They are sealed from the other side.
 - Sellers get their key from the operator. Nobody checks who they are.
 - One log orders every write, so it suits a small market today, not a large one.
-
-## Pricing
-
-Planned; nothing is charged today, and nothing below is built ([plan](https://github.com/maxchichar/open-arbiter/blob/main/docs/production-plan.md#business-after-submission)). A marketplace would pay a small fixed fee for each signed receipt. The first 1,000 receipts a month are free.
-
-| Size of the deal | Fee |
-| --- | --- |
-| Under $100 | $0.05 |
-| $100 to $10,000 | $0.50 |
-| Over $10,000 | $5.00 |
-
-The size is the list price times the quantity, fixed when the bid is made. So OpenArbiter never earns more because the agreed price is higher. For a deal in naira or euros, the Central Bank of Nigeria's official rates, saved once a day, choose the band. Each receipt would record the rates it used, so an invoice can be checked. The money of a deal is never converted.
-
-## What's next
-
-From the [production plan](https://github.com/maxchichar/open-arbiter/blob/main/docs/production-plan.md); none of it is done:
-
-- Sellers sign the agreement too, and keep their lowest price on their own server instead of ours
-- A written specification of the pricing rule, with schemas and test cases, so that others can build a compatible service
-- A second seller's shop on its own address, and an MCP service for sellers
-- Oja's assistant without a key, paid for by the site within a daily limit. It is built, and not published yet
 
 ## Earlier work in this repository
 
@@ -126,8 +163,28 @@ Problems logged so far, found without a real account: [the log](https://github.c
 
 JavaScript, Cloudflare Workers, D1, KV and Pages, Web Crypto (ECDSA P-256), MCP, the challenge's browser runtime, Playwright and axe.
 
-## Before you submit
+## Still missing, per criterion (don't paste)
 
-- [ ] Read the rules page: deadline, video, images, team, and what it says about work or repositories from before the challenge. Compare that, and the opening date of 12 November, with "Earlier work in this repository" above
+| Criterion | Missing | Who, and by when |
+| --- | --- | --- |
+| **Technological Implementation** | A run with a real model on production, with Oja and with the shop | You, with your key, after the production run |
+| | A sign-in with a real Otari or OpenRouter account | You; it also gives the Otari feedback |
+| | The 13 checks between the two sites on production with today's version | Claude, read only, if you allow it |
+| **Design** | The arbiter's new page on production | Your test on staging, then the production list, before 7 Jan |
+| | A real phone, a real screen reader, real Safari | You; [the checklist for the arbiter's page](https://github.com/maxchichar/open-arbiter/pull/91) is in #91. Oja has none yet |
+| | Screenshots | You, after the production run ([plan](screenshots.md)) |
+| **Potential Impact** | The two sites on the challenge's community list | Ready on your fork; you open it |
+| | Somebody else who has tried it | You: one person or one other team before 9 Jan would say more than any text here. A post for "Show and tell" is drafted |
+| | A judge who has no key can only haggle by hand | The free assistant (#80) waits for your Google billing steps; without it, the text has to say so clearly |
+| **Quality of the Idea** | A check of the claims against other entries. At least three others have an arbiter or sealed bids: Guild Street's Tally House, FairRelay and Mattering. The text doesn't say "first" or "only"; keep it so | You, when you read it |
+| | The video has to show the idea in its first 12 seconds | You ([script](video-script.md)) |
+
+**Not tied to one criterion:** the video, the Otari email and feedback, your answer to every mark above.
+
+## Before you submit (don't paste)
+
+- [ ] Read the rules page: deadline, video, images, team, the wording of the four criteria, and what it says about work or repositories from before the challenge. Compare that, and the opening date of 12 November, with "Earlier work in this repository" above
 - [ ] Replace every mark above: `[OWNER TO FILL]`, `[UNVERIFIED]` and `[CHECK]`. Open every link in a private window
 - [ ] Merge this branch first, or the links to `docs/submission/` don't work
+- [ ] After the production run, bring the dates and results in the evidence tables up to date
+- [ ] Submit a day early: 10 Jan. The form can usually be edited until the deadline **[CHECK]**
