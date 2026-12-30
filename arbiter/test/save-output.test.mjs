@@ -50,6 +50,7 @@ test("a missing command is a failure", () => {
   const f = out();
   const r = spawnSync(process.execPath, [SCRIPT, f, "--", "/nonexistent/cmd"], { encoding: "utf8" });
   assert.equal(r.status, 127);
+  assert.match(readFileSync(f, "utf8"), /^exit: 127 \(.*ENOENT.*\)\n$/);
 });
 
 test("secret-shaped output is redacted in the file, exit code unchanged", () => {
@@ -75,7 +76,7 @@ test("a Cloudflare account id in an API path is replaced", () => {
 });
 
 // The production run of 29 Dec 2026: the file was written only when the command ended, so a run that was cut off left none.
-const NO_RESULT = /^INCOMPLETE: .*no result.*\n$/m, KEY = ["-----BEGIN " + "PRIVATE KEY-----", "RkFLRUtFWUxJTkVPTkU", "RkFLRUtFWUxJTkVUV08", "-----END " + "PRIVATE KEY-----"], D = "FAKE".repeat(10) + "FAK";
+const NO_RESULT = /^INCOMPLETE: .*no result.*\n$/m, BODY = Array.from({ length: 8 }, (_, k) => `RkFLRUtFWUxJTkU${k}FAKE`), KEY = ["-----BEGIN " + "PRIVATE KEY-----", ...BODY, "-----END " + "PRIVATE KEY-----"], D = "FAKE".repeat(10) + "FAK";
 /** Runs `steps` (what to print, one after another): the next one only once `seen(file's text)` is true for the last. Then kills or ends it. */
 async function live(steps, { file = out(), signal } = {}) {
   const go = `${file}.go`, code = `const fs = require("node:fs"), steps = ${JSON.stringify(steps)}; let k = 0; const end = Date.now() + 20000;
@@ -146,25 +147,32 @@ test("nothing is run if the file can't be written", () => {
 });
 
 test("a secret is never in the file, not even for a moment, however its lines arrive", async () => {
-  const parts = ["before\n", `${KEY[0]}\n`, `${KEY[1]}\n`, `${KEY[2]}\n${KEY[3]}\nbetween\n`, '{"d":\n', `"${D.slice(0, 35)}`, `${D.slice(35)}"}\nafter\n`, "never\n"];
-  const run = await live(parts), seen = [/before/, /PEM private key/, /PEM private key/, /between\n/, /"d":\n/, /"d":\n/, /after\n/];
+  const parts = ["before\n", ...KEY.slice(0, -1).map((line) => `${line}\n`), `${KEY.at(-1)}\nbetween\n`, '{"d":\n', `"${D.slice(0, 35)}`, `${D.slice(35)}"}\nafter\n`, "never\n"];
+  const run = await live(parts), seen = [/before/, ...KEY.slice(0, -1).map(() => /PEM private key/), /between\n/, /"d":\n/, /"d":\n/, /after\n/];
   for (const [k, want] of seen.entries()) { await run.until(want); await new Promise((r) => setTimeout(r, 30)); await run.until(want); run.step(k + 1 < seen.length ? k + 1 : 99); }
   await run.kill();
   assert.match(run.now(), /^before\n\[REDACTED: PEM private key\]\nbetween\n\{"d":\n"\[REDACTED: private JWK \("d"\)\]"\}\nafter\nINCOMPLETE/);
-  for (const text of run.states) for (const secret of [KEY[1], KEY[2], D.slice(0, 35)]) assert.ok(!text.includes(secret), text);
+  for (const text of run.states.filter(Boolean)) assert.match(text, /(^|\n)INCOMPLETE: .*\n$/, "on a line of its own, also inside a key");
+  for (const text of run.states) for (const secret of [...BODY, D.slice(0, 35)]) assert.ok(!text.includes(secret), text);
+});
+
+test("a letter whose bytes come in two pieces is kept, and half a letter at the end isn't dropped silently", () => {
+  const f = out();
+  save(f, 'const b = Buffer.from("₦1\\n"); process.stdout.write(b.subarray(0, 1)); setTimeout(() => { process.stdout.write(b.subarray(1)); process.stdout.write(b.subarray(0, 2)); }, 50)');
+  assert.equal(readFileSync(f, "utf8"), "₦1\n\ufffd\nexit: 0\n");
 });
 
 test("piece by piece gives exactly what the whole text gives, for any pieces", () => {
   const token = "f".repeat(40), id = "0123456789abcdef".repeat(2), whole = (text) => redact(text).replace(/\/accounts\/[0-9a-f]{32}/g, "/accounts/[account-id]");
-  const text = ["start", ...KEY, `a ${KEY[0]} on one line ${KEY[3]} b`, "", '"d"', ":", "", `"${D}"`, `{"kty":"EC","d":"${D}"}`, "ADMIN_TOKEN" + "=", "", "", "hunter2-hunter2", "BUYER_SALT", "=", "salt-salt", "ADMIN_TOKEN" + "=dev", "api" + "_token", "", ` : ${token}`,
-    `/accounts/${id}/d1`, "é ₦ 🔗", "plain ".repeat(50), ...KEY, "tail", KEY[0], KEY[1], "an end that never comes"].join("\n");
+  const text = ["start", ...KEY, `a ${KEY[0]} on one line ${KEY.at(-1)} b`, "", '"d"', ":", "", `"${D}"`, `{"kty":"EC","d":"${D}"}`, "ADMIN_TOKEN" + "=", "", "", "hunter2-hunter2", "BUYER_SALT", "=", "salt-salt", "ADMIN_TOKEN" + "=dev", "api" + "_token", "", ` : ${token}`,
+    `/accounts/${id}/d1`, "é ₦ 🔗", "plain ".repeat(50), ...KEY, "tail", ...KEY.slice(0, -1), "an end that never comes"].join("\n");
   let seed = 11; const dice = (n) => (seed = (seed * 1103515245 + 12345) % 2147483648) % n;
   for (let round = 0; round < 300; round++) {
     const c = saver.cleaner(), size = [1, 7, 40, 400][round % 4]; let got = "";
     for (let at = 0; at < text.length;) {
       const n = 1 + dice(size), piece = c.add(text.slice(at, at + n)); at += n; got += piece;
       assert.ok(got === "" || got.endsWith("\n") || got.endsWith("[REDACTED: PEM private key]"), "whole lines only");
-      for (const secret of [KEY[1], KEY[2], D.slice(0, 20), token.slice(0, 20), "hunter2", "salt-salt", id.slice(0, 20)]) assert.ok(!got.includes(secret), `${secret} in ${got}`);
+      for (const secret of [...BODY, D.slice(0, 20), token.slice(0, 20), "hunter2", "salt-salt", id.slice(0, 20)]) assert.ok(!got.includes(secret), `${secret} in ${got}`);
     }
     assert.equal(got + c.end(), whole(text), `round ${round}`);
   }

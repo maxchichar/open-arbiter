@@ -1,20 +1,20 @@
-✔ a failing command: non-zero exit, output saved with its exit code (114.592931ms)
-✔ a failing node --test run exits non-zero (232.261473ms)
-✔ a passing command exits 0 (118.552144ms)
-✔ a killed command is a failure (108.32701ms)
-✔ a missing command is a failure (67.466219ms)
-✔ secret-shaped output is redacted in the file, exit code unchanged (115.830072ms)
-✔ usage errors exit 2 (58.790118ms)
-✔ a Cloudflare account id in an API path is replaced (118.958273ms)
-✖ each line is in the file as it comes, and the last line says that there is no result yet (3120.39178ms)
-✖ cut off by SIGKILL, the file has every line so far, says it is incomplete, and has no exit line (3126.198811ms)
-✖ cut off by SIGTERM, the file has every line so far, says it is incomplete, and has no exit line (3124.114827ms)
-✖ cut off by SIGINT, the file has every line so far, says it is incomplete, and has no exit line (3106.758285ms)
-✖ an earlier run's file can't pass for this one (3170.322769ms)
-✖ a command that is cut off, by a signal or by `timeout`, is marked as incomplete too; others aren't (104.381763ms)
-✖ nothing is run if the file can't be written (112.72793ms)
-✖ a secret is never in the file, not even for a moment, however its lines arrive (39871.912013ms)
-✖ piece by piece gives exactly what the whole text gives, for any pieces (0.862503ms)
+✔ a failing command: non-zero exit, output saved with its exit code (137.823907ms)
+✔ a failing node --test run exits non-zero (333.062286ms)
+✔ a passing command exits 0 (161.373193ms)
+✔ a killed command is a failure (123.6185ms)
+✖ a missing command is a failure (89.825583ms)
+✔ secret-shaped output is redacted in the file, exit code unchanged (133.069056ms)
+✔ usage errors exit 2 (59.340962ms)
+✔ a Cloudflare account id in an API path is replaced (114.277613ms)
+✖ each line is in the file as it comes, and the last line says that there is no result yet (3134.710758ms)
+✖ cut off by SIGKILL, the file has every line so far, says it is incomplete, and has no exit line (3121.933704ms)
+✖ cut off by SIGTERM, the file has every line so far, says it is incomplete, and has no exit line (3123.580357ms)
+✖ cut off by SIGINT, the file has every line so far, says it is incomplete, and has no exit line (3108.548672ms)
+✖ an earlier run's file can't pass for this one (3157.886373ms)
+✖ a command that is cut off, by a signal or by `timeout`, is marked as incomplete too; others aren't (109.765571ms)
+✖ nothing is run if the file can't be written (111.507977ms)
+✔ a letter whose bytes come in two pieces is kept, and half a letter at the end isn't dropped silently (172.988931ms)
+✖ piece by piece gives exactly what the whole text gives, for any pieces (0.775275ms)
 ℹ tests 17
 ℹ suites 0
 ℹ pass 8
@@ -22,14 +22,35 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 56809.017878
+ℹ duration_ms 21393.251977
 
 ✖ failing tests:
 
-test at arbiter/test/save-output.test.mjs:94:1
-✖ each line is in the file as it comes, and the last line says that there is no result yet (3120.39178ms)
+test at arbiter/test/save-output.test.mjs:49:1
+✖ a missing command is a failure (89.825583ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^exit: 127 \(.*ENOENT.*\)\n$/. Input:
+  
+  'exit: -2\n'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/344072228546/scratchpad/red/arbiter/test/save-output.test.mjs:53:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'exit: -2\n',
+    expected: /^exit: 127 \(.*ENOENT.*\)\n$/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at arbiter/test/save-output.test.mjs:95:1
+✖ each line is in the file as it comes, and the last line says that there is no result yet (3134.710758ms)
   AssertionError [ERR_ASSERTION]: while the command still runs
-      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/arbiter/test/save-output.test.mjs:97:10)
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/344072228546/scratchpad/red/arbiter/test/save-output.test.mjs:98:10)
       at async Test.run (node:internal/test_runner/test:1453:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
     generatedMessage: false,
@@ -40,13 +61,13 @@ test at arbiter/test/save-output.test.mjs:94:1
     diff: 'simple'
   }
 
-test at arbiter/test/save-output.test.mjs:105:56
-✖ cut off by SIGKILL, the file has every line so far, says it is incomplete, and has no exit line (3126.198811ms)
+test at arbiter/test/save-output.test.mjs:106:56
+✖ cut off by SIGKILL, the file has every line so far, says it is incomplete, and has no exit line (3121.933704ms)
   AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^ok 1\nok 2\nINCOMPLETE: .*no result.*\n$/. Input:
   
   ''
   
-      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/arbiter/test/save-output.test.mjs:110:10)
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/344072228546/scratchpad/red/arbiter/test/save-output.test.mjs:111:10)
       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
       at async Test.run (node:internal/test_runner/test:1453:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
@@ -58,13 +79,13 @@ test at arbiter/test/save-output.test.mjs:105:56
     diff: 'simple'
   }
 
-test at arbiter/test/save-output.test.mjs:105:56
-✖ cut off by SIGTERM, the file has every line so far, says it is incomplete, and has no exit line (3124.114827ms)
+test at arbiter/test/save-output.test.mjs:106:56
+✖ cut off by SIGTERM, the file has every line so far, says it is incomplete, and has no exit line (3123.580357ms)
   AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^ok 1\nok 2\nINCOMPLETE: .*no result.*\n$/. Input:
   
   ''
   
-      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/arbiter/test/save-output.test.mjs:110:10)
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/344072228546/scratchpad/red/arbiter/test/save-output.test.mjs:111:10)
       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
       at async Test.run (node:internal/test_runner/test:1453:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
@@ -76,13 +97,13 @@ test at arbiter/test/save-output.test.mjs:105:56
     diff: 'simple'
   }
 
-test at arbiter/test/save-output.test.mjs:105:56
-✖ cut off by SIGINT, the file has every line so far, says it is incomplete, and has no exit line (3106.758285ms)
+test at arbiter/test/save-output.test.mjs:106:56
+✖ cut off by SIGINT, the file has every line so far, says it is incomplete, and has no exit line (3108.548672ms)
   AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^ok 1\nok 2\nINCOMPLETE: .*no result.*\n$/. Input:
   
   ''
   
-      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/arbiter/test/save-output.test.mjs:110:10)
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/344072228546/scratchpad/red/arbiter/test/save-output.test.mjs:111:10)
       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
       at async Test.run (node:internal/test_runner/test:1453:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
@@ -94,8 +115,8 @@ test at arbiter/test/save-output.test.mjs:105:56
     diff: 'simple'
   }
 
-test at arbiter/test/save-output.test.mjs:114:1
-✖ an earlier run's file can't pass for this one (3170.322769ms)
+test at arbiter/test/save-output.test.mjs:115:1
+✖ an earlier run's file can't pass for this one (3157.886373ms)
   AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^new\nINCOMPLETE: .*\n$/. Input:
   
   'an old and much longer line of an earlier run\n' +
@@ -120,7 +141,7 @@ test at arbiter/test/save-output.test.mjs:114:1
     'an old and much longer line of an earlier run\n' +
     'exit: 0\n'
   
-      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/arbiter/test/save-output.test.mjs:120:10)
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/344072228546/scratchpad/red/arbiter/test/save-output.test.mjs:121:10)
       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
       at async Test.run (node:internal/test_runner/test:1453:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
@@ -132,13 +153,13 @@ test at arbiter/test/save-output.test.mjs:114:1
     diff: 'simple'
   }
 
-test at arbiter/test/save-output.test.mjs:126:1
-✖ a command that is cut off, by a signal or by `timeout`, is marked as incomplete too; others aren't (104.381763ms)
+test at arbiter/test/save-output.test.mjs:127:1
+✖ a command that is cut off, by a signal or by `timeout`, is marked as incomplete too; others aren't (109.765571ms)
   AssertionError [ERR_ASSERTION]: The input did not match the regular expression /INCOMPLETE: the command was cut off.*\nexit: 1 \(signal SIGKILL\)\n$/. Input:
   
   'so far\nexit: 1 (signal SIGKILL)\n'
   
-      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/arbiter/test/save-output.test.mjs:129:10)
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/344072228546/scratchpad/red/arbiter/test/save-output.test.mjs:130:10)
       at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
       at Test.run (node:internal/test_runner/test:1446:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
@@ -154,13 +175,13 @@ test at arbiter/test/save-output.test.mjs:126:1
     diff: 'simple'
   }
 
-test at arbiter/test/save-output.test.mjs:141:1
-✖ nothing is run if the file can't be written (112.72793ms)
+test at arbiter/test/save-output.test.mjs:142:1
+✖ nothing is run if the file can't be written (111.507977ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
   
   true !== false
   
-      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/arbiter/test/save-output.test.mjs:145:10)
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/344072228546/scratchpad/red/arbiter/test/save-output.test.mjs:146:10)
       at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
       at Test.run (node:internal/test_runner/test:1446:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
@@ -176,31 +197,15 @@ test at arbiter/test/save-output.test.mjs:141:1
     diff: 'simple'
   }
 
-test at arbiter/test/save-output.test.mjs:148:1
-✖ a secret is never in the file, not even for a moment, however its lines arrive (39871.912013ms)
-  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^before\n\[REDACTED: PEM private key\]\nbetween\n\{"d":\n"\[REDACTED: private JWK \("d"\)\]"\}\nafter\nINCOMPLETE/. Input:
-  
-  'before\n[REDACTED: PEM private key]\nbetween\nexit: 0\n'
-  
-      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/arbiter/test/save-output.test.mjs:153:10)
-      at async Test.run (node:internal/test_runner/test:1453:7)
-      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
-    generatedMessage: true,
-    code: 'ERR_ASSERTION',
-    actual: 'before\n[REDACTED: PEM private key]\nbetween\nexit: 0\n',
-    expected: /^before\n\[REDACTED: PEM private key\]\nbetween\n\{"d":\n"\[REDACTED: private JWK \("d"\)\]"\}\nafter\nINCOMPLETE/,
-    operator: 'match',
-    diff: 'simple'
-  }
-
-test at arbiter/test/save-output.test.mjs:157:1
-✖ piece by piece gives exactly what the whole text gives, for any pieces (0.862503ms)
+test at arbiter/test/save-output.test.mjs:165:1
+✖ piece by piece gives exactly what the whole text gives, for any pieces (0.775275ms)
   TypeError [Error]: saver.cleaner is not a function
-      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/arbiter/test/save-output.test.mjs:163:21)
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/344072228546/scratchpad/red/arbiter/test/save-output.test.mjs:171:21)
       at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
       at Test.run (node:internal/test_runner/test:1446:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
       at Test.postRun (node:internal/test_runner/test:1588:19)
       at Test.run (node:internal/test_runner/test:1511:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
 exit: 1
