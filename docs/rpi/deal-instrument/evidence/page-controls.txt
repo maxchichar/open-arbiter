@@ -1,17 +1,17 @@
-harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-SEdrcB
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-3W7dOb
 
 === seed ===
 floors: committed fixtures (local or staging)
-Tundolari Foodstuff: ven_4Toyomr-Jg6uYj1S created (3 sealed listings)
-Okapemi Provisions: ven_BZcOYncTkvobF0x9 created (4 sealed listings)
-Zuvaleko Grains: ven_zIB5s5w8aXvqiRro created (3 sealed listings)
+Tundolari Foodstuff: ven_gCA56uZhgIHf1UGF created (3 sealed listings)
+Okapemi Provisions: ven_Ng8ZE4sg1LpSQ5Hi created (4 sealed listings)
+Zuvaleko Grains: ven_jFvPsUKjaJW3G5sj created (3 sealed listings)
 seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
 
 === seed again: nothing changes ===
 floors: committed fixtures (local or staging)
-Tundolari Foodstuff: ven_4Toyomr-Jg6uYj1S unchanged (3 sealed listings)
-Okapemi Provisions: ven_BZcOYncTkvobF0x9 unchanged (4 sealed listings)
-Zuvaleko Grains: ven_zIB5s5w8aXvqiRro unchanged (3 sealed listings)
+Tundolari Foodstuff: ven_gCA56uZhgIHf1UGF unchanged (3 sealed listings)
+Okapemi Provisions: ven_Ng8ZE4sg1LpSQ5Hi unchanged (4 sealed listings)
+Zuvaleko Grains: ven_jFvPsUKjaJW3G5sj unchanged (3 sealed listings)
 seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
 
 === page ===
@@ -40,7 +40,7 @@ check-headers: every rule is served
   NOTICED  chromium: the signature result is ignored: Locator expected to contain text 'signature doesn't match'
   NOTICED  chromium: the page is served without its policy: an inline script ran
   NOTICED  chromium: another site may frame the page: the page loaded inside another site's frame
-  NOTICED  chromium: a pasted receipt is sent to the server: checking a pasted receipt made requests: [('POST', 'http://127.0.0.1:8787/v1/receipts/verify', '{"receipt": {"type": "open-arbiter/receipt", "version": 2, "receipt_id": "rct_1tsMhBhXmXbmPbjP", "mandate_id": "man__pKS9hSh
+  NOTICED  chromium: a pasted receipt is sent to the server: checking a pasted receipt made requests: [('POST', 'http://127.0.0.1:8787/v1/receipts/verify', '{"receipt": {"type": "open-arbiter/receipt", "version": 2, "receipt_id": "rct_r6kbKpYCc2ZRkuLd", "mandate_id": "man_GkeBFuve
   NOTICED  chromium: a changed digit isn't checked again: Locator expected to have attribute 'invalid'
   NOTICED  chromium: a checkpoint that doesn't verify is drawn: a checkpoint that doesn't verify is drawn
   NOTICED  chromium: a copy button changes its width: the button changes its width
@@ -100,7 +100,7 @@ PAGE CONTROLS OK, chromium: 59 of 59
   NOTICED  firefox: the signature result is ignored: Locator expected to contain text 'signature doesn't match'
   NOTICED  firefox: the page is served without its policy: an inline script ran
   NOTICED  firefox: another site may frame the page: the page loaded inside another site's frame
-  NOTICED  firefox: a pasted receipt is sent to the server: checking a pasted receipt made requests: [('POST', 'http://127.0.0.1:8787/v1/receipts/verify', '{"receipt": {"type": "open-arbiter/receipt", "version": 2, "receipt_id": "rct_1tsMhBhXmXbmPbjP", "mandate_id": "man__pKS9hSh
+  NOTICED  firefox: a pasted receipt is sent to the server: checking a pasted receipt made requests: [('POST', 'http://127.0.0.1:8787/v1/receipts/verify', '{"receipt": {"type": "open-arbiter/receipt", "version": 2, "receipt_id": "rct_r6kbKpYCc2ZRkuLd", "mandate_id": "man_GkeBFuve
   NOTICED  firefox: a changed digit isn't checked again: Locator expected to have attribute 'invalid'
   NOTICED  firefox: a checkpoint that doesn't verify is drawn: a checkpoint that doesn't verify is drawn
   NOTICED  firefox: a copy button changes its width: the button changes its width
@@ -160,7 +160,7 @@ PAGE CONTROLS OK, firefox: 59 of 59
   NOTICED  webkit: the signature result is ignored: Locator expected to contain text 'signature doesn't match'
   NOTICED  webkit: the page is served without its policy: an inline script ran
   NOTICED  webkit: another site may frame the page: the page loaded inside another site's frame
-  NOTICED  webkit: a pasted receipt is sent to the server: checking a pasted receipt made requests: [('POST', 'http://127.0.0.1:8787/v1/receipts/verify', '{"receipt": {"type": "open-arbiter/receipt", "version": 2, "receipt_id": "rct_1tsMhBhXmXbmPbjP", "mandate_id": "man__pKS9hSh
+  NOTICED  webkit: a pasted receipt is sent to the server: checking a pasted receipt made requests: [('POST', 'http://127.0.0.1:8787/v1/receipts/verify', '{"receipt": {"type": "open-arbiter/receipt", "version": 2, "receipt_id": "rct_r6kbKpYCc2ZRkuLd", "mandate_id": "man_GkeBFuve
   NOTICED  webkit: a changed digit isn't checked again: Locator expected to have attribute 'invalid'
   NOTICED  webkit: a checkpoint that doesn't verify is drawn: a checkpoint that doesn't verify is drawn
   NOTICED  webkit: a copy button changes its width: the button changes its width
@@ -218,7 +218,7 @@ PAGE CONTROLS OK, firefox: 59 of 59
   NOTICED  webkit: an unreachable arbiter reads as not valid: Locator expected to have attribute 'unchecked'
 PAGE CONTROLS OK, webkit: 59 of 59
   NOTICED  nothing is compressed: arbiter /: 155.0 of 80 KB own files, 2.0 KB data, 14 requests; main content 1.18 s, usable 1.69 s: 155.0 KB of own files, over the budget of 80 KB
-  NOTICED  a far slower network: arbiter /: 76.7 of 80 KB own files, 1.7 KB data, 14 requests; main content 5.09 s, usable 7.80 s: largest content drawn after 5.1 s, over 2.5 s; usable after 7.8 s, over 5.0 s
+  NOTICED  a far slower network: arbiter /: 76.8 of 80 KB own files, 1.7 KB data, 14 requests; main content 4.97 s, usable 7.79 s: largest content drawn after 5.0 s, over 2.5 s; usable after 7.8 s, over 5.0 s
 LOAD CONTROLS OK
 
 harness results: {"seed":true,"page":true}
