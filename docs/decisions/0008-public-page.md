@@ -21,6 +21,16 @@ The arbiter had no page. Someone holding a receipt could check it only through O
 
 The page uses the shared design system (`design/`). Its stylesheet, fonts and marks are built with `npm run design` and committed; `npm test` checks that they match their sources. The policy gained one directive, `font-src 'self'`, approved by the owner, so the page can load its own two font files. Everything else in the policy is unchanged.
 
+## Changed on 30 Dec 2026: the deal instrument
+
+The page now opens with a deal that the visitor works: two limits, one price, and what the buyer can work out from it. Decisions 1 to 6 stand, and so does the policy, unchanged.
+
+- **The price comes from the real rule.** `ui/mechanism.js` is a built copy of `src/mechanism.js` (`node scripts/page-mechanism.mjs`), because the page can only load its own files. A test fails if the copy is out of date. It adds nothing to what is public: the source is open.
+- **The instrument makes no request and keeps nothing.** The limits set there are the visitor's own numbers and never reach the arbiter.
+- **The buyer's view gives nothing away.** The hidden limit isn't written into the drawing at all. A browser check compares the picture, pixel by pixel, for hidden limits across the band, with and without an agreement.
+- **One field takes a receipt number or a signed receipt.** Both ways of checking, and their messages, are the same as before.
+- The page ends with the name in capitals, with moving liquid in it. It moves only on the screen and stops for a button.
+
 ## Also changed
 
 `/.well-known/jwks.json` left out `retired_at` for the key that is signing now, even when its retirement was already scheduled (runbook R5). It is published now, so a reader learns the date before it arrives. With no date scheduled, the answer is byte for byte what it was.

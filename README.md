@@ -28,7 +28,8 @@ arbiter/                Cloudflare Worker + D1
   src/index.js          REST API + /mcp + /.well-known/jwks.json, CORS
   migrations/           numbered D1 migrations (ADR 0005); lock.json pins their hashes
   src/page.js           the public page at the root (browsers only; programs get JSON)
-  public/ui/            that page's files; verify.js is the receipt verifier, shared with the offline command
+  public/ui/            that page's files; verify.js is the receipt verifier, shared with the offline command;
+                        mechanism.js is a built copy of src/mechanism.js for the page's deal instrument
   scripts/              seed.mjs (demo sellers), e2e.mjs, keygen.mjs, verify-receipt.mjs (offline)
   test/                 unit tests on node:sqlite
 sites/oja/              the agentic website (static)
