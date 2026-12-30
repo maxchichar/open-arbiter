@@ -62,4 +62,6 @@ The new case tries all 177 seller's limits with three buyer's limits, moved befo
 
 **The example:** one ordinary request and check. The valid case is tested with a record of the same number, signed by the test's own key. The real one was read from production once and is valid with the key pinned for production (`verify-receipt.mjs`).
 
+**Every suite on `5e254ef`** (main `9c5cc24` merged, 30 Dec 2026), one harness at a time, exit 0 each: `npm test` (734 of 734), `test:m2`, `test:migrations-d1`, `test:worker`, the upstream linking and runtime tests, the runtime's diff, both guards, the network check, the design build, the history secret scan; in browsers `page` with the read-only rehearsal, `browser_check`, `crosssite`, `interop`, `quickstart`, `oja` and `tundolari`, and the deliberate breakages of `page`, `interop`, `quickstart`, `oja` and `tundolari`. The first `npm test` ended with 1 although all 734 passed: its guard saw the shared `.git/config` change, because another session made two worktrees at that moment. Alone it ended with 0.
+
 **Undo:** the branch isn't merged; after a deploy, `wrangler rollback` to the version before. No data, schema, price or receipt changes.
