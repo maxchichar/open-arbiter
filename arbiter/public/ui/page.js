@@ -1,6 +1,8 @@
 // The arbiter's public page: reads the public addresses below and shows what verify.js makes of the answers.
 // Everything is written as text, never as HTML; the page's policy blocks HTML writes as well.
 import { verifyReceipt, verifyCheckpoint, checkKeys, parseRecord, visible } from "./verify.js";
+import { resolve, unitStep, maxFloor } from "./mechanism.js";
+import { instrument } from "./deal.js";
 
 const $ = (id) => document.getElementById(id);
 /** An element with text or children. */
@@ -13,6 +15,8 @@ function el(tag, content, className) {
 const rows = (pairs) => el("dl", pairs.flatMap(([k, v]) => [el("dt", k), el("dd", v)]));
 const when = (iso) => `${iso.slice(0, 10)} ${iso.slice(11, 19)} UTC`;
 const count = (n) => n.toLocaleString("en-US");
+
+instrument($("deal"), { resolve, unitStep, maxFloor });
 
 /** A problem that a visitor can read. */
 class Problem extends Error {}

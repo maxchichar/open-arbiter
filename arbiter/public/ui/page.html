@@ -27,28 +27,42 @@
   </header>
 
   <main id="main">
-    <section class="wrap grid items-center gap-12 pt-14 pb-20 lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] lg:pt-24 lg:pb-28">
-      <div>
-        <h1>Two agents agree on a price without showing their limits.</h1>
-        <p class="lead mt-6">A seller seals the lowest price it accepts. A buyer seals the most it will pay. OpenArbiter works out one price by a fixed public rule and signs a receipt that anyone can check. No AI model decides a price.</p>
-        <p class="note mt-6"><strong>Settlement is simulated.</strong> No money moves here. A receipt shows what was agreed, not that anyone paid or delivered.</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a class="btn" href="#check">Check a receipt</a>
-          <a class="btn btn-outline" href="#use">Use it from your agent</a>
+    <section class="wrap try" aria-labelledby="top-h">
+      <h1 id="top-h">Two agents agree on a price without showing their limits.</h1>
+      <p class="lead">Each side seals its limit, a fixed public rule (not an AI model) works out one price, and the arbiter signs a receipt that anyone can check.</p>
+      <p class="note"><strong>Settlement is simulated.</strong> No money moves here.</p>
+
+      <div id="deal" class="deal" role="group" aria-label="The price rule, with your own numbers" data-ask="90000" data-view="both">
+        <div class="stage">
+          <svg class="board" viewBox="0 0 1000 380" preserveAspectRatio="none" role="img" aria-label="Two sealed limits, one agreed price of ₦83,200">
+            <path class="base" d="M0 330H1000"/>
+            <rect class="known" x="346.67" y="318" width="153.33" height="24"/>
+            <path class="ticks" d="M40 316v28M116.67 316v28M193.33 316v28M270 316v28M346.67 316v28M423.33 316v28M500 316v28M576.67 316v28M653.33 316v28M730 316v28M806.67 316v28M883.33 316v28M960 316v28"/>
+            <g class="arch"><path class="rise rise-l" d="M423.33 330L576.67 120"/><path class="rise rise-r" d="M730 330L576.67 120"/><path class="pin" d="M576.67 120V330"/></g>
+            <path class="pin-dot" d="M576.67 330h.01"/>
+            <g class="limit limit-l" transform="translate(423.33 330)"><path class="hold" d="M0 0h.01"/><path class="ring" d="M0 0h.01"/><path class="hole" d="M0 0h.01"/></g>
+            <g class="limit limit-r" transform="translate(730 330)"><path class="hold" d="M0 0h.01"/><path class="ring" d="M0 0h.01"/><path class="hole" d="M0 0h.01"/></g>
+          </svg>
+          <svg class="over" aria-hidden="true"><text class="price" x="57.67%" y="25%" text-anchor="middle">₦83,200</text></svg>
         </div>
+        <div class="limits">
+          <label for="floor">Seller’s lowest <output for="floor" data-amount="floor">₦80,000</output><span class="veil">hidden from the buyer</span></label>
+          <input id="floor" name="floor" type="range" min="72000" max="89600" step="100" value="80000" autocomplete="off">
+          <label for="max">Buyer’s highest <output for="max" data-amount="max">₦86,400</output></label>
+          <input id="max" name="max" type="range" min="72000" max="91200" step="100" value="86400" autocomplete="off">
+        </div>
+        <div class="told">
+          <p class="moved" data-moved>Drag either foot along the line.</p>
+          <label class="side"><input name="side" type="checkbox" role="switch" autocomplete="off">See what the buyer sees</label>
+          <p class="said" data-said>From this price, the buyer can work out that the seller’s lowest is above ₦78,400 and at most ₦81,600. That is two price steps.</p>
+          <p class="eg"><span class="own">Your own numbers. Nothing you set here leaves this page.</span> Example: one bag of rice, listed at ₦90,000. Each mark on the line is one price step of ₦1,600.</p>
+        </div>
+        <p class="sr-only" role="status" data-live></p>
+      </div><!-- the end of the instrument -->
+      <div class="acts">
+        <a class="btn" href="#use">Use it from your agent</a>
+        <a class="btn btn-outline" href="#check">Check a receipt</a>
       </div>
-      <figure class="deal-figure" aria-labelledby="fig-cap">
-        <svg viewBox="0 0 440 372" role="img" aria-label="Two sealed limits rise to one agreed price of ₦83,200">
-          <g class="ticks"><path d="M40 292H400"/><path d="M76 286v12M148 286v12M220 286v12M292 286v12M364 286v12"/></g>
-          <path class="rise rise-l" d="M76 272 L220 112" pathLength="1"/><path class="rise rise-r" d="M364 272 L220 112" pathLength="1"/>
-          <path class="pin" d="M220 128V292" pathLength="1"/><circle class="pin-dot" cx="220" cy="292" r="8"/>
-          <circle class="limit" cx="76" cy="280" r="11"/><circle class="limit" cx="364" cy="280" r="11"/>
-          <text class="price" x="220" y="62" text-anchor="middle">₦83,200</text><text class="cap" x="220" y="88" text-anchor="middle">agreed and signed</text>
-          <text class="who" x="40" y="330">Seller’s lowest</text><text class="cap" x="40" y="352">sealed</text>
-          <text class="who" x="400" y="330" text-anchor="end">Buyer’s highest</text><text class="cap" x="400" y="352" text-anchor="end">sealed</text>
-        </svg>
-        <figcaption id="fig-cap">Example: one bag of rice listed at ₦90,000. Each mark on the line is one price step of ₦1,600.</figcaption>
-      </figure>
     </section>
 
     <section id="check" class="border-y border-border bg-surface py-20" aria-labelledby="check-h">

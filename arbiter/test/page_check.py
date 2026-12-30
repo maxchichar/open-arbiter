@@ -29,7 +29,7 @@ FX = {} if LIVE else json.load(open(os.environ["PAGE_FIXTURES"]))
 BROWSERS = os.environ.get("BROWSERS", "chromium firefox webkit").split()
 CONTROLS = os.environ.get("PAGE_CONTROLS") == "1"
 ONLY = os.environ.get("PAGE_ONLY", "")  # part of a case's name
-FILES = ["page.js", "verify.js", "page.css", "page.html", "favicon.svg", "openarbiter-seal.svg", "openarbiter-seal-dark.svg", "fonts/Inter.woff2", "fonts/SpaceGrotesk.woff2"]
+FILES = ["page.js", "verify.js", "deal.js", "mechanism.js", "page.css", "page.html", "favicon.svg", "openarbiter-seal.svg", "openarbiter-seal-dark.svg", "fonts/Inter.woff2", "fonts/SpaceGrotesk.woff2"]
 OUT = sys.argv[1] if len(sys.argv) > 1 else None
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; "
        "object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'")
@@ -341,11 +341,17 @@ def fonts_and_banner(r):
         r.clean(page)
 
 
-# The words in the drawing, which axe can't judge: their real colour on the drawing's real background.
+# Firefox gives a foot's box four times its size (its stroke doesn't scale with the drawing), so axe thinks that it covers
+# the first slider's label. LABEL_ON_TOP asks the browser what is really there, and DRAWING measures the label's colour.
+BY_HAND = r"color-contrast (text$|label\[for=\"floor\"\]$|output\[data-amount=\"floor\"\]$|\.veil$)"
+LABEL_ON_TOP = """() => [...document.querySelectorAll('.limits label, .limits output')].map((e) => { e.scrollIntoView({ block: 'center', behavior: 'instant' });
+  const b = e.getBoundingClientRect(); return [0.02, 0.5, 0.98].every((k) => e.contains(document.elementFromPoint(b.left + b.width * k, b.top + b.height / 2)) || e === document.elementFromPoint(b.left + b.width * k, b.top + b.height / 2)); })"""
+# What axe can't judge in the drawing: the real colours of its price, feet, legs, line, pin and band on the page's real background.
 DRAWING = r"""() => {
   const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-  const back = lum(getComputedStyle(document.querySelector('.deal-figure')).backgroundColor);
-  return [...document.querySelectorAll('.deal-figure text')].map((t) => { const l = lum(getComputedStyle(t).fill); return [t.textContent, (Math.max(l, back) + 0.05) / (Math.min(l, back) + 0.05)]; });
+  const back = lum(getComputedStyle(document.body).backgroundColor), on = (c) => { const l = lum(c); return (Math.max(l, back) + 0.05) / (Math.min(l, back) + 0.05); };
+  return [['.price', 'fill', 4.5], ['.known', 'fill', 3], ['.pin', 'stroke', 3], ['.pin-dot', 'stroke', 3], ['.rise-l', 'stroke', 3], ['.rise-r', 'stroke', 3], ['.ring', 'stroke', 3], ['.base', 'stroke', 3], ['.ticks', 'stroke', 3], ['.limits label', 'color', 4.5], ['.limits output', 'color', 4.5], ['.veil', 'color', 4.5]]
+    .flatMap(([s, what, min]) => [...document.querySelectorAll(s)].map((e) => [s, on(getComputedStyle(e)[what]), min]));
 }"""
 
 
@@ -356,9 +362,14 @@ def accessible(r, scheme):
         page.locator("details summary").click()
         for state, record in (("valid", FX["valid"]["USDC"]["record"]), ("invalid", FX["altered"])):
             expect(r.paste(page, record)).to_have_attribute("data-verdict", state)
-            design.axe(page, f"{width} px, a receipt that is {state}", r"color-contrast.*(deal-figure|\.price|\.cap|\.who|text)")
-        for words, ratio in page.evaluate(DRAWING):
-            assert ratio >= 4.5, f"{words} in the drawing has {ratio:.2f}:1"
+            design.axe(page, f"{width} px, a receipt that is {state}", BY_HAND)
+        page.get_by_label("See what the buyer sees").check()
+        design.axe(page, f"{width} px, the buyer's view", BY_HAND)
+        assert page.evaluate(LABEL_ON_TOP) == [True] * 4, f"{width} px: the drawing covers a slider's label"
+        measured = page.evaluate(DRAWING)
+        assert len(measured) >= 14, measured
+        for part, ratio, least in measured:
+            assert ratio >= least, f"{part} in the drawing has {ratio:.2f}:1"
         r.clean(page, f"-{scheme}-{width}")
 
 
@@ -383,15 +394,235 @@ def keyboard_walk(r):
 
 
 def reduced_motion(r):
-    price = "(e) => getComputedStyle(e).opacity"
     page = r.open(wait=False)
     design.still(page, "the page")
-    assert page.locator(".deal-figure .price").evaluate(price) == "1"
+    # A change lands at once: the next thing the script can see is the end of it.
+    for floor, want in ((78_400, "₦81,600"), (89_000, "No agreement"), (80_000, "₦83,200")):
+        now, later = page.evaluate(SLIDE_AND_LOOK, ["floor", floor])
+        assert now == later and now["price"] == want, f"something travels for a visitor who asked for less motion: {now}, then {later}"
+    design.still(page, "the page")
     r.clean(page)
     page = r.open(reduced_motion="no-preference")
     design.settles(page, "the drawing")
-    assert page.locator(".deal-figure .price").evaluate(price) == "1"
     r.clean(page)
+
+
+# ---------- the deal instrument (docs/rpi/deal-instrument/plan.md) ----------
+LOOK = """() => { const a = (s, k) => document.querySelector(s).getAttribute(k), at = (s) => document.querySelector(s).getScreenCTM().e;
+  const [, pin, up] = a('.pin', 'd').match(/M([\\d.]+) ([\\d.]+)/).map(Number);
+  return { price: document.querySelector('.price').textContent, pin, up, left: at('.limit-l'), right: at('.limit-r'), band: [a('.known', 'x'), a('.known', 'width')], outcome: document.querySelector('#deal').dataset.outcome }; }"""
+SLIDE = "([name, value]) => { const e = document.querySelector(`[name=${name}]`); e.value = value; e.dispatchEvent(new Event('input', { bubbles: true })); }"
+SLIDE_AND_LOOK = f"async (a) => {{ ({SLIDE})(a); const now = ({LOOK})(); await new Promise((r) => setTimeout(r, 150)); return [now, ({LOOK})()]; }}"
+FRAME = "new Promise((r) => requestAnimationFrame(r))"
+
+
+DRAWN = """(e) => { for (let p = e; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity < 1) return false; } return e.getClientRects().length > 0; }"""
+
+
+def drawn(page, part):
+    """Whether a part of the drawing shows. Playwright's own to_be_visible() calls every upright line and every foot hidden: their boxes have no width."""
+    return page.locator(part).evaluate(DRAWN)
+
+
+def line_y(page):
+    return page.locator(".base").evaluate("(e) => { const q = e.getBoundingClientRect(); return q.top + q.height / 2; }")
+
+
+def a_foot_is_dragged(r):
+    """The foot stays under the finger, the price stays still inside a step, then clicks once."""
+    page = r.open(viewport={"width": 1280, "height": 900}, reduced_motion="no-preference")
+    page.locator("#deal").scroll_into_view_if_needed()
+    design.settles(page, "the drawing")
+    start, y, grip, log = page.evaluate(LOOK), line_y(page), 6, []
+    page.mouse.move(start["left"] + grip, y)
+    page.mouse.down()
+    for way in range(1, 91):
+        page.mouse.move(start["left"] + grip - way, y)
+        page.evaluate(FRAME)
+        now = page.evaluate(LOOK)
+        off = now["left"] - (start["left"] - way)
+        assert abs(off) < 0.5, f"the foot is {off:.1f} px from the finger"
+        log.append(now)
+    clicks = [i + 1 for i in range(1, len(log)) if log[i]["price"] != log[i - 1]["price"]]
+    assert start["price"] == "₦83,200" and log[-1]["price"] == "₦81,600" and len(clicks) == 1, f"{start['price']} to {log[-1]['price']}, changed at {clicks} px"
+    assert 70 <= clicks[0] <= 82, f"the price clicked after {clicks[0]} px; a step is 81 px here"
+    assert {q["pin"] for q in log[:clicks[0] - 1]} == {start["pin"]}, "the pin moved while the price was silent"
+    page.mouse.up()
+    expect(page.locator("[data-moved]")).to_have_text(re.compile(r"^You moved the seller’s limit by ₦1,[678]00\. The price moved from ₦83,200 to ₦81,600\.$"))
+    assert page.locator("[data-live]").inner_text().startswith("You moved the seller’s limit"), "the change isn't announced"
+    r.clean(page)
+
+
+def a_finger_drags_a_foot(r):
+    """Real touch events, as only Chromium can make them: the foot keeps the finger, and the page doesn't scroll under it."""
+    if r.browser.browser_type.name != "chromium":
+        return
+    page = r.open(viewport={"width": 390, "height": 800}, has_touch=True, is_mobile=True)
+    cdp = page.context.new_cdp_session(page)
+    touch = lambda kind, *points: cdp.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": [{"x": x, "y": y, "id": i} for i, (x, y) in enumerate(points)]})
+    start, y = page.evaluate(LOOK), line_y(page)
+    touch("touchStart", (start["left"] - 16, y + 14))  # off its centre, inside the 44 px that a finger needs
+    for way in range(3, 64, 3):
+        touch("touchMove", (start["left"] - 16 - way, y + 14 + way))  # a thumb wanders down as it goes
+        page.evaluate(FRAME)
+        off = page.evaluate(LOOK)["left"] - (start["left"] - way)
+        assert abs(off) < 1, f"the foot is {off:.0f} px from the finger after {way} px"
+    touch("touchEnd")
+    assert page.evaluate("scrollY") == 0, "the page scrolls under the finger"
+    start, y = page.evaluate(LOOK), line_y(page)
+    touch("touchStart", (start["left"], y))
+    touch("touchStart", (start["left"], y), (start["right"], y))
+    for way in range(5, 41, 5):
+        touch("touchMove", (start["left"] - way, y), (start["right"] + way, y))
+    page.evaluate(FRAME)
+    now = page.evaluate(LOOK)
+    assert abs(now["left"] - start["left"] + 40) < 1 and abs(now["right"] - start["right"] - 40) < 1, "two fingers don't move two feet"
+    touch("touchEnd")
+    touch("touchStart", (40, 500))
+    for way in range(20, 220, 20):
+        touch("touchMove", (40, 500 - way))
+    touch("touchEnd")
+    page.wait_for_timeout(200)
+    assert page.evaluate("scrollY") > 50, "a finger on the empty part of the drawing doesn't scroll the page"
+    r.clean(page)
+
+
+def the_price_holds_then_clicks(r):
+    """The brief's own numbers, on the slider: ₦78,500 changes nothing, ₦78,400 does."""
+    page = r.open()
+    for floor, price in ((78_500, "₦83,200"), (78_400, "₦81,600"), (80_000, "₦83,200"), (81_600, "₦83,200"), (81_700, "₦84,800")):
+        page.evaluate(SLIDE, ["floor", floor])
+        got = page.evaluate(LOOK)["price"]
+        assert got == price, f"the seller's limit at {floor}: {got}, expected {price}"
+    r.clean(page)
+
+
+def the_buyer_learns_no_more(r):
+    """In the buyer's view the picture itself, pixel by pixel, is the same for every hidden limit in the band, with and without a price."""
+    page = r.open(viewport={"width": 1280, "height": 900})
+    page.get_by_label("See what the buyer sees").check()
+    parts = [".limit-l", ".rise-l", ".known", ".limit-r", ".rise-r", ".pin"]
+    assert [drawn(page, q) for q in parts] == [False, False, True, True, True, True], [(q, drawn(page, q)) for q in parts]
+    for most, inside, outside, ends in ((86_400, (78_500, 79_100, 80_000, 81_600), 81_700, ("₦78,400", "₦81,600")), (80_500, (80_100, 84_000, 87_300, 89_600), 80_000, ("₦80,000", "₦89,600"))):
+        page.evaluate(SLIDE, ["max", most])
+        page.evaluate(SLIDE, ["floor", inside[0]])
+        page.evaluate("() => { window.__drawn = []; for (const e of document.querySelectorAll('.stage, [data-said]')) new MutationObserver((l) => window.__drawn.push(...l.map((m) => `${m.target.getAttribute('class')} ${m.attributeName}`))).observe(e, { subtree: true, childList: true, characterData: true, attributes: true }); }")
+        for floor in inside:
+            page.evaluate(SLIDE, ["floor", floor])
+        wrote = page.evaluate(f"async () => {{ await {FRAME}; return window.__drawn; }}")
+        assert wrote == [], f"the picture shows where in the band the seller's limit is: it writes {wrote[:3]}"
+        shots, words = [], []
+        for floor in (*inside, outside):
+            page.evaluate(SLIDE, ["floor", floor])
+            # Painted from nothing each time: Chromium's edges differ by a shade between a picture painted in pieces and one painted whole.
+            page.evaluate(f"async () => {{ const e = document.querySelector('.stage'); e.hidden = true; await {FRAME}; await {FRAME}; e.hidden = false; await {FRAME}; await {FRAME}; }}")
+            shots.append(page.locator(".stage").screenshot())
+            words.append((page.locator("[data-said]").inner_text(), page.locator(".board").get_attribute("aria-label")))
+        same = len(set(shots[:-1])) == 1 and len(set(words[:-1])) == 1
+        assert same, f"the picture shows where in the band the seller's limit is (the buyer's highest is {most})"
+        assert shots[-1] != shots[0] and words[-1] != words[0], "a limit outside the band looks the same: the check is blind"
+        assert all(end in text for end in ends for text in words[0]), words[0]
+    assert page.problems == [], page.problems  # not clean(): WebKit's own screenshot adds a <style>, which the policy refuses
+    page.close()
+
+
+def no_agreement(r):
+    page = r.open()
+    page.evaluate(SLIDE, ["max", 80_000])
+    page.evaluate(SLIDE, ["floor", 86_000])
+    got = page.evaluate(LOOK)
+    assert got["price"] == "No agreement" and got["up"] == 330, got
+    assert not drawn(page, ".pin") and not drawn(page, ".pin-dot") and drawn(page, ".rise-l") and drawn(page, ".limit-l"), "the pin stays without a price"
+    ink = page.evaluate("getComputedStyle(document.body).color")
+    for part, what in ((".price", "fill"), (".rise-l", "stroke"), (".rise-r", "stroke")):
+        assert page.locator(part).evaluate(f"(e) => getComputedStyle(e).{what}") == ink, f"{part} isn't in plain ink"
+    r.clean(page)
+
+
+def instrument_by_keyboard(r):
+    page = r.open(reduced_motion="no-preference")
+    page.evaluate("() => { window.__said = 0; new MutationObserver((l) => { window.__said += l.length; }).observe(document.querySelector('[data-live]'), { childList: true }); }")
+    for name, low, high in (("floor", 72_000, 89_600), ("max", 72_000, 91_200)):
+        slider = page.locator(f"[name={name}]")
+        slider.focus()
+        for key, want in (("Home", low), ("ArrowRight", low + 100), ("ArrowUp", low + 200), ("PageUp", low + 1_800), ("PageDown", low + 200), ("ArrowLeft", low + 100), ("ArrowDown", low), ("End", high)):
+            before = page.evaluate("window.__said")
+            page.keyboard.press(key)
+            assert int(slider.input_value()) == want, f"{name}, {key}: {slider.input_value()}, expected {want}"
+            assert slider.get_attribute("aria-valuetext") == f"₦{want:,}", f"{name}, {key}: a screen reader hears {slider.get_attribute('aria-valuetext')}"
+            now, later = page.evaluate(f"async () => {{ const a = ({LOOK})(); await new Promise((r) => setTimeout(r, 60)); return [a, ({LOOK})()]; }}")
+            assert now == later, f"{name}, {key}: the drawing glides after a key"
+            assert page.evaluate("window.__said") - before == 1, f"{name}, {key}: {page.evaluate('window.__said') - before} announcements for one change"
+    r.clean(page)
+
+
+def thumbs_under_feet(r):
+    """On every width, a press on a slider right below its foot leaves the limit where it is."""
+    for width in (320, 390, 768, 1280, 1920):
+        page = r.open(viewport={"width": width, "height": 900})
+        for name, side, value in (("floor", "left", 74_000), ("floor", "left", 88_300), ("max", "right", 73_500), ("max", "right", 90_900)):
+            page.evaluate(SLIDE, [name, value])
+            slider = page.locator(f"[name={name}]")
+            slider.scroll_into_view_if_needed()
+            box = slider.bounding_box()
+            page.mouse.click(page.evaluate(LOOK)[side], box["y"] + box["height"] / 2)
+            off = abs(int(slider.input_value()) - value)
+            assert off <= max(100, 160_000 / width), f"{width} px, {name} at {value}: its thumb is ₦{off} from its foot"
+        r.clean(page)
+
+
+def first_screen_on_a_phone(r):
+    page = r.open(viewport={"width": 390, "height": 800})
+    for part in (".price", ".limit-l", ".limit-r"):
+        q = page.locator(part).evaluate("(e) => { const q = e.getBoundingClientRect(); return [q.top, q.bottom]; }")
+        assert q[0] >= 0 and q[1] <= 800, f"{part} is below a phone's first screen: {q}"
+    for width in (320, 390, 1280):  # and the price never leaves the page's edges
+        page.set_viewport_size({"width": width, "height": 800})
+        for floor, most in ((72_000, 72_000), (89_600, 91_200), (89_600, 72_000), (73_000, 72_000), (89_600, 89_500)):
+            page.evaluate(SLIDE, ["floor", floor])
+            page.evaluate(SLIDE, ["max", most])
+            page.evaluate(FRAME)
+            q = page.locator(".price").evaluate("(e) => { const q = e.getBoundingClientRect(), s = e.closest('.stage').getBoundingClientRect(); return [q.left - s.left, s.right - q.right]; }")
+            assert min(q) >= -1.5, f"{width} px, limits {floor} and {most}: the price leaves the edge by {-min(q):.0f} px"
+    r.clean(page)
+
+
+def movement_settles_and_stops(r):
+    """A step, the fall and the rise: never past the end or backwards, in the time the plan gives, and then no more frames."""
+    page = r.open(reduced_motion="no-preference")
+    page.wait_for_timeout(700)  # the legs stand up once
+    # The drawing's own clock: a late frame counts for 32 ms at most, as it does there, so a busy computer doesn't change the answer.
+    log = """async (a) => { const seen = [], t0 = performance.now(); let clock = 0, last = 0; (SLIDE)(a);
+      while (performance.now() - t0 < 900) { const t = await new Promise((r) => requestAnimationFrame(r)); clock += last ? Math.min(32, t - last) : 16; last = t; const { pin, up } = (LOOK)(); seen.push([clock, pin, up]); } return seen; }""".replace("SLIDE", SLIDE).replace("LOOK", LOOK)
+    page.evaluate("() => { window.__frames = 0; const real = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (f) => { window.__frames++; return real(f); }; }")
+    for what, value, limit in (("a step", 78_400, 260), ("the fall", 89_000, 450), ("the rise", 80_000, 450)):
+        seen = page.evaluate(log, ["floor", value])
+        for k in (1, 2):
+            moves = [b[k] - a[k] for a, b in zip(seen, seen[1:])]
+            assert all(m >= -1e-6 for m in moves) or all(m <= 1e-6 for m in moves), f"{what}: it goes past its end, or backwards"
+        end = seen[-1]
+        late = max((t for t, *q in seen if max(abs(q[0] - end[1]), abs(q[1] - end[2])) > 2), default=0)
+        assert 0 < late <= limit, f"{what}: settled after {late:.0f} ms, expected at most {limit}"
+    before = page.evaluate("window.__frames")
+    page.wait_for_timeout(300)
+    assert page.evaluate("window.__frames") == before, "frames are still drawn when nothing moves"
+    # A change in the middle of a movement goes on from what is on the screen.
+    jump = page.evaluate("""async () => { (SLIDE)(['floor', 78400]); for (let i = 0; i < 4; i++) await FRAME; const a = (LOOK)().pin; (SLIDE)(['floor', 80000]); return [a, (LOOK)().pin]; }""".replace("SLIDE", SLIDE).replace("LOOK", LOOK).replace("FRAME", FRAME))
+    assert jump[0] == jump[1] and 500 < jump[0] < 576.6, f"an interrupted movement jumps: {jump}"
+    r.clean(page)
+
+
+def without_javascript(r):
+    page = r.open(wait=False, java_script_enabled=False)
+    page.wait_for_timeout(700)  # the legs stand up once, without a script too
+    for part in (".price", ".limit-l", ".limit-r", ".pin", ".pin-dot", ".rise-l", ".rise-r"):
+        assert drawn(page, part), f"{part} isn't drawn without JavaScript"
+    expect(page.locator(".price")).to_have_text("₦83,200")
+    for part in ("[name=floor]", "[name=max]", "[name=side]", "[data-moved]"):
+        expect(page.locator(part)).to_be_hidden()
+    for text in ("Settlement is simulated.", "Demo: no real payment", "Seller’s lowest ₦80,000", "Buyer’s highest ₦86,400", "one price step of ₦1,600"):
+        expect(page.get_by_text(text).first).to_be_visible()
+    page.close()
 
 
 def narrow_and_zoomed(r):
@@ -406,7 +637,8 @@ def narrow_and_zoomed(r):
 
 CASES = [served, keys_shown, receipt_by_number, four_currencies_and_version_1, refused, not_checked, hostile_title, nothing_sent, checkpoint_real,
          checkpoint_states_mocked, arbiter_down_mocked, another_receipt_mocked, newest_check_wins, policy_blocks, not_framed, small_screen_and_keyboard,
-         fonts_and_banner, accessible_in_light, accessible_in_dark, keyboard_walk, reduced_motion, narrow_and_zoomed]
+         a_foot_is_dragged, a_finger_drags_a_foot, the_price_holds_then_clicks, the_buyer_learns_no_more, no_agreement, instrument_by_keyboard, thumbs_under_feet, first_screen_on_a_phone,
+         movement_settles_and_stops, without_javascript, fonts_and_banner, accessible_in_light, accessible_in_dark, keyboard_walk, reduced_motion, narrow_and_zoomed]
 
 
 # ---------- a deployed arbiter, read only ----------
@@ -492,12 +724,25 @@ CONTROL_CASES = [
     ("the demo banner scrolls out of view", "demo banner is out of view", fonts_and_banner, change("/ui/page.css", (".top{z-index:40;position:sticky;top:0}", ""))),
     ("secondary text is too pale in light mode", "color-contrast", accessible_in_light, change("/ui/page.css", ("--muted-foreground:#525252", "--muted-foreground:#949494"))),
     ("links are the light mode's purple in dark mode", "color-contrast", accessible_in_dark, change("/ui/page.css", ("--link:#c4b5fd", "--link:#5b21b6"))),
-    ("the words in the drawing are too pale", "in the drawing has", accessible_in_light, change("/ui/page.css", (".deal-figure text{fill:var(--muted-foreground)", ".deal-figure text{fill:#aaa"))),
+    ("the line in the drawing is too pale", "in the drawing has", accessible_in_light, change("/ui/page.css", (".board .base,.board .ticks{stroke:var(--input)", ".board .base,.board .ticks{stroke:var(--border)"))),
+    ("a foot trails the finger", "px from the finger", a_foot_is_dragged, change("/ui/deal.js", ("held.set(input, to);", "held.set(input, to + 9);"))),
+    ("the price follows every movement", "changed at", a_foot_is_dragged, change("/ui/deal.js", ("price = offer ? offer.total_cents : null;", "price = offer ? (floor + max) / 2 : null;"))),
+    ("the page has a price rule of its own", "expected ₦81,600", the_price_holds_then_clicks, change("/ui/mechanism.js", ("(p+h)/2n*u", "(p+h)*u/2n"))),
+    ("the buyer's view shows where the hidden limit is", "shows where in the band", the_buyer_learns_no_more, change("/ui/deal.js", ('view === "buyer" ? max : (floor + max) / 2', "(floor + max) / 2"))),
+    ("no agreement looks like an error", "isn't in plain ink", no_agreement, change("/ui/page.css", (".price{fill:var(--foreground)", ".price{fill:var(--destructive)"))),
+    ("the drawing glides after a key", "glides after a key", instrument_by_keyboard, change("/ui/deal.js", ("shift(input, !byKey)", "shift(input, true)"))),
+    ("a screen reader hears a bare number", "a screen reader hears", instrument_by_keyboard, change("/ui/deal.js", ('input.setAttribute("aria-valuetext", naira(value));', ""))),
+    ("the sliders have another scale than the line", "from its foot", thumbs_under_feet, change("/ui/page.css", ("margin-left:calc(4% - var(--thumb) / 2)", "margin-left:0"))),
+    ("the drawing starts below a phone's first screen", "below a phone's first screen", first_screen_on_a_phone, change("/ui/page.css", (".stage{height:", ".stage{top:400px;height:"))),
+    ("the price runs off the edge", "leaves the edge", first_screen_on_a_phone, change("/ui/deal.js", ("Math.max(half, Math.min(wide - half, (p / 1000) * wide))", "(p / 1000) * wide"))),
+    ("the pin overshoots", "past its end, or backwards", movement_settles_and_stops, change("/ui/deal.js", ("value = to + (d + k * dt) * e;", "value = to - (d + k * dt) * e;"))),
+    ("frames are drawn for ever", "frames are still drawn", movement_settles_and_stops, change("/ui/deal.js", ("raf = moving ? requestAnimationFrame(frame) : 0;", "raf = requestAnimationFrame(frame);"))),
+    ("the page needs its script to draw the deal", "isn't drawn without JavaScript", without_javascript, change("/", ('<svg class="over" aria-hidden="true">', '<svg class="over" aria-hidden="true" hidden>'))),
     ("a field has no label", "label", accessible_in_light, change("/", ('<label for="rid">Receipt number</label>', '<p>Receipt number</p>'))),
     ("focus can't be seen", "no visible focus", keyboard_walk, change("/ui/page.css", (":focus-visible{outline:3px solid var(--ring);outline-offset:2px}", ":focus-visible{outline:none}"))),
     ("the banner covers the skip link", "focus is on #main, which is out of view or covered", keyboard_walk, change("/ui/page.css", ("z-index:60", "z-index:10"))),
-    ("the keyboard can't reach a button", "Tab reached", keyboard_walk, change("/", ('<a class="btn" href="#check">', '<a class="btn" tabindex="-1" href="#check">'))),
-    ("the drawing moves for everyone", "something moves", reduced_motion, change("/ui/page.css", ("@media (prefers-reduced-motion:no-preference){.rise", "@media all{.rise"))),
+    ("the keyboard can't reach a button", "Tab reached", keyboard_walk, change("/", ('<a class="btn" href="#use">', '<a class="btn" tabindex="-1" href="#check">'))),
+    ("the drawing moves for everyone", "something moves", reduced_motion, change("/ui/page.css", ("@media (prefers-reduced-motion:no-preference){.arch", "@media all{.arch"))),
     ("the page is wider than a small phone", "scrolls sideways", narrow_and_zoomed, change("/ui/page.css", (".wrap{width:100%;", ".wrap{width:100%;min-width:400px;"))),
     ("an unreachable arbiter reads as not valid", "attribute 'unchecked'", arbiter_down_mocked, change("/ui/page.js", ("show(\"unchecked\", \"Not checked\"", "show(\"invalid\", \"Not valid\""))),
 ]

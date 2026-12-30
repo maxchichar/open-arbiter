@@ -1,24 +1,50 @@
 /* The arbiter's public page. Its shared parts are in ../components.css; ids and data-verdict are set by page.js. */
 @layer components {
-  .deal-figure { @apply rounded-xl border border-border bg-surface p-5 sm:p-8; }
-  .deal-figure svg { @apply block h-auto w-full; }
-  .deal-figure figcaption { @apply mt-4 border-t border-border pt-4 text-sm text-muted-foreground; }
-  .deal-figure .ticks { fill: none; stroke: var(--input); stroke-width: 1.5; }
-  .rise { fill: none; stroke: var(--foreground); stroke-width: 12; stroke-linecap: round; }
-  .pin { stroke: var(--mark); stroke-width: 5; stroke-linecap: round; } .pin-dot { fill: var(--mark); }
-  .limit { fill: var(--surface); stroke: var(--foreground); stroke-width: 6; }
-  .deal-figure text { fill: var(--muted-foreground); font: 500 15px var(--face-text); }
-  .deal-figure .who { fill: var(--foreground); font-weight: 600; font-size: 16px; }
-  .deal-figure .price { fill: var(--foreground); font: 700 46px var(--face-display); letter-spacing: var(--tracking-heading); }
+  .top nav { @apply max-md:hidden; } /* a phone has one line: the mark and the name */
+  .try { @apply pt-7 pb-20 sm:pt-12 lg:pb-32; } .try h1 { @apply text-[clamp(2.1rem,4.4vw,3.25rem)]; } .try .lead { @apply mt-4 max-sm:text-base; } .note { @apply mt-2 max-sm:text-sm; }
+  .acts { @apply mt-10 flex flex-wrap gap-3; }
+
+  /* The deal instrument (deal.js). The drawing keeps its horizontal scale and takes its height from here; strokes and feet
+     are in screen pixels. A sealed limit is ink; what has been made public is --mark. */
+  .stage { @apply relative mt-6 sm:mt-8; height: clamp(15rem, 26vw, 22rem); }
+  .stage svg { @apply absolute inset-0 size-full overflow-visible; } .over { @apply pointer-events-none; }
+  .board path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .board .base, .board .ticks { stroke: var(--input); stroke-width: 2; stroke-linecap: butt; }
+  .rise { stroke: var(--foreground); stroke-width: 10; } .pin { stroke: var(--mark); stroke-width: 4; } .pin-dot { stroke: var(--mark); stroke-width: 14; }
+  .ring { stroke: var(--foreground); stroke-width: 30; } .hole { stroke: var(--background); stroke-width: 16; }
+  .limit { @apply block cursor-grab active:cursor-grabbing; touch-action: none; } .board .hold { stroke: transparent; stroke-width: 56; pointer-events: stroke; }
+  .known { fill: var(--mark); }
+  .price { fill: var(--foreground); font: 700 clamp(3.5rem, 7.5vw, 5.5rem) var(--face-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  [data-outcome=none] .price { font-size: clamp(2.5rem, 7.5vw, 5.5rem); }
+  [data-view=both] :is(.known, .said), [data-view=buyer] :is(.rise-l, .limit-l), [data-outcome=none] :is(.pin, .pin-dot) { opacity: 0; visibility: hidden; }
+
+  /* Each slider's track is as long as its part of the line, so that a thumb is always under its foot: the line runs from 4%
+     to 96% of the width, and the seller's limits end 1/12 of it earlier. */
+  .limits { --thumb: 1.75rem; }
+  .limits label { @apply flex items-baseline gap-2 text-base font-medium text-muted-foreground; } .limits output { @apply font-display font-bold text-foreground tabular-nums; }
+  .limits input { @apply m-0 h-11 cursor-pointer appearance-none border-0 bg-transparent p-0; margin-left: calc(4% - var(--thumb) / 2); width: calc(92% + var(--thumb)); }
+  .limits #floor { width: calc(92% * 11 / 12 + var(--thumb)); }
+  .limits input::-webkit-slider-runnable-track { height: 2px; background: var(--input); } .limits input::-moz-range-track { height: 2px; background: var(--input); }
+  .limits input::-webkit-slider-thumb { @apply appearance-none; box-sizing: border-box; width: var(--thumb); height: var(--thumb); margin-top: calc(1px - var(--thumb) / 2); border: 7px solid var(--foreground); border-radius: 50%; background: var(--background); }
+  .limits input::-moz-range-thumb { box-sizing: border-box; width: var(--thumb); height: var(--thumb); border: 7px solid var(--foreground); border-radius: 50%; background: var(--background); }
+  .veil { @apply hidden text-sm; } [data-view=buyer] .veil { @apply block; }
+  .told { @apply mt-3 grid gap-x-10 gap-y-3 lg:grid-cols-[minmax(0,1fr)_24rem]; grid-template-areas: "moved" "side" "said" "eg"; }
+  .moved { @apply max-w-[38ch] min-h-[3lh] font-display text-xl font-semibold text-pretty sm:min-h-[2lh] sm:text-2xl; grid-area: moved; }
+  .side { @apply flex min-h-11 cursor-pointer items-center gap-3 self-start text-base; grid-area: side; } .said { @apply max-w-[60ch] text-pretty; grid-area: said; } .eg { @apply text-sm text-muted-foreground; grid-area: eg; }
+  @media (min-width: 64rem) { .told { grid-template-areas: "moved side" "said eg"; } }
+  .side input { @apply relative m-0 h-7 min-h-0 w-12 flex-none cursor-pointer appearance-none rounded-full border-2 border-input bg-transparent p-0; }
+  .side input::before { @apply absolute top-0.5 left-0.5 size-5 rounded-full bg-foreground content-['']; } .side input:checked { @apply border-primary bg-primary; } .side input:checked::before { @apply translate-x-5 bg-primary-foreground; }
+  .deal:not([data-ready]) :is(.limits input, .side, .moved, .own) { visibility: hidden; } @media (scripting: none) { .deal :is(.limits input, .side, .moved, .own) { display: none; } }
+
   @media (prefers-reduced-motion: no-preference) {
-    .rise, .pin { stroke-dasharray: 1 1; animation: draw .7s cubic-bezier(.2, .7, .2, 1) both; } .pin { animation-delay: .55s; animation-duration: .4s; }
-    .pin-dot, .deal-figure .price, .deal-figure .price + .cap { animation: appear .4s cubic-bezier(.2, .7, .2, 1) .85s both; }
+    .arch { transform-origin: 0 330px; animation: stand .6s cubic-bezier(.23, 1, .32, 1) both; }
+    [data-glide=on] :is(.known, .said, .rise-l, .limit-l, .pin, .pin-dot) { transition: opacity .18s ease-out, visibility .18s; }
+    .side input::before { transition: transform .18s ease-out; }
   }
   .leak { @apply bg-band text-band-foreground; }
   .step-figure { @apply rounded-xl border border-band-foreground/25 p-6 sm:p-8; }
   .step-scale { @apply my-6 grid grid-cols-[1fr_3fr_1fr] gap-x-1 gap-y-2 font-display font-bold tabular-nums; } .step-scale i { @apply h-14 rounded-sm bg-band-foreground/15; }
   .step-scale b { @apply flex h-14 items-center justify-center rounded-sm bg-band-foreground px-2 text-center text-sm text-band; } .step-scale span { @apply text-lg; } .step-scale span:nth-of-type(1) { @apply col-start-1 col-end-3 pl-[13%]; } .step-scale span:nth-of-type(2) { @apply col-start-3 -ml-10; }
-  .note { @apply max-w-[60ch] border-l-4 border-mark pl-4 text-pretty; }
   .facts { @apply space-y-3; } .facts li { @apply border-l-2 border-primary pl-4 text-[.95rem] text-muted-foreground; }
   .scroll { @apply overflow-x-auto; } caption { @apply pb-3 text-left text-sm text-muted-foreground; }
   summary { @apply cursor-pointer font-semibold; } details p, details pre { @apply mt-3; } details pre { @apply whitespace-pre-wrap rounded-md border border-border bg-background p-4; }
@@ -28,5 +54,4 @@
   .result[data-verdict=valid] { @apply border-success bg-success-tint; } .result[data-verdict=valid] .verdict { @apply text-success; }
   .result[data-verdict=invalid] { @apply border-destructive bg-destructive-tint; } .result[data-verdict=invalid] .verdict { @apply text-destructive; }
 }
-@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes appear { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes stand { from { transform: scaleY(.01); } }

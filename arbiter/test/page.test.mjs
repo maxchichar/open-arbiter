@@ -17,11 +17,12 @@ import { checkHeaders, sitePaths } from "../../scripts/check-headers.mjs";
 import { createServer } from "node:http";
 import { brotliCompressSync } from "node:zlib";
 import { resolve as resolvePrice } from "../src/mechanism.js";
+import { knows, learned } from "../public/ui/deal.js";
 
 const PUBLIC = fileURLToPath(new URL("../public/", import.meta.url));
 const bytes = (f) => readFileSync(join(PUBLIC, f)), text = (f) => bytes(f).toString("utf8");
-const FILES = ["_headers", "ui/favicon.svg", "ui/fonts/Inter-OFL.txt", "ui/fonts/Inter.woff2", "ui/fonts/SpaceGrotesk-OFL.txt", "ui/fonts/SpaceGrotesk.woff2",
-  "ui/openarbiter-seal-dark.svg", "ui/openarbiter-seal.svg", "ui/page.css", "ui/page.html", "ui/page.js", "ui/verify.js"];
+const FILES = ["_headers", "ui/deal.js", "ui/favicon.svg", "ui/fonts/Inter-OFL.txt", "ui/fonts/Inter.woff2", "ui/fonts/SpaceGrotesk-OFL.txt", "ui/fonts/SpaceGrotesk.woff2",
+  "ui/mechanism.js", "ui/openarbiter-seal-dark.svg", "ui/openarbiter-seal.svg", "ui/page.css", "ui/page.html", "ui/page.js", "ui/verify.js"];
 const BROWSER = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8";
 
 let ip = 0;
@@ -107,20 +108,28 @@ test("check-headers --site arbiter passes on this Worker and notices a lost poli
   assert.match((await problems((r, p) => (p === "/wrangler.toml" ? new Response("name") : r))).join(), /wrangler\.toml: served/);
 });
 
+/** The page's own scripts. verify.js is the offline command's too and has its own tests; mechanism.js is built from src/. */
+const SCRIPTS = ["ui/page.js", "ui/deal.js", "ui/mechanism.js"];
+
 test("the page has no inline script, style or handler, and no HTML, eval or worker sink", () => {
-  const html = text("ui/page.html"), js = text("ui/page.js").replace(/^[ \t]*\/\/.*$/gm, "");
+  const html = text("ui/page.html");
   assert.doesNotMatch(html, /<style|\sstyle\s*=|\son[a-z]+\s*=|javascript:|<iframe|<object|<embed|<base/i);
   assert.deepEqual([...html.matchAll(/<script\b([^>]*)>([^<]*)<\/script>/g)].map((m) => [m[1].trim(), m[2]]), [['type="module" src="/ui/page.js"', ""]]);
   for (const m of html.matchAll(/\s(?:src|href)="([^"]+)"/g)) assert.match(m[1], /^(\/ui\/[\w./-]+|#[\w-]+|\/[\w./-]*|https:\/\/github\.com\/maxchichar\/open-arbiter[\w./#-]*)$/, m[1]);
-  assert.doesNotMatch(js, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|srcdoc|setHTMLUnsafe|parseFromString|createPolicy|new Worker|\beval\(|new Function|\.style\b|setAttribute\(\s*["'](?:style|on)/);
+  for (const f of SCRIPTS) {
+    const js = text(f).replace(/^[ \t]*\/\/.*$/gm, "");
+    assert.doesNotMatch(js, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|srcdoc|setHTMLUnsafe|parseFromString|createPolicy|new Worker|\beval\(|new Function|\.style\b|setAttribute\(\s*["'](?:style|on)|adoptedStyleSheets|CSSStyleSheet|insertRule|\bstyle:/, f);
+  }
 });
 
 // ---------- P3 ----------
 test("the page only reads five public addresses, and knows nothing of keys that write", () => {
-  const js = text("ui/page.js"), all = js + text("ui/page.html");
+  const js = text("ui/page.js"), all = SCRIPTS.map(text).join("") + text("ui/page.html");
   assert.deepEqual([...new Set([...js.matchAll(/read\((["`])([^"`]+)\1/g)].map((m) => m[2]))].sort(), ["/", "/.well-known/jwks.json", "/v1/audit/checkpoint", "/v1/receipts/${id}"]);
   assert.equal([...js.matchAll(/\bfetch\(/g)].length, 1, "one place that makes requests");
-  assert.doesNotMatch(js, /method\s*:|XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStorage|sessionStorage|document\.cookie/);
+  for (const f of SCRIPTS) assert.doesNotMatch(text(f), /method\s*:|XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStorage|sessionStorage|indexedDB|document\.cookie/, f);
+  // The instrument and the price rule: nothing that a visitor sets there can leave the page.
+  for (const f of ["ui/deal.js", "ui/mechanism.js"]) assert.doesNotMatch(text(f), /fetch|\bimport\b|https?:|\bopen\(|location|navigator|postMessage/, f);
   assert.doesNotMatch(all, /vk_|bt_|admin|authorization|receipts\/verify|mandate_id|offer_id|caller_origin/i);
 });
 
@@ -156,18 +165,36 @@ test("the page says OpenArbiter, one word, starts with the demo banner, and says
   assert.match(html, /Settlement is simulated\.<\/strong> No money moves here/);
 });
 
-test("the drawing's price is what the mechanism gives for the drawing's limits", () => {
-  const html = text("ui/page.html"), [ask, floor, max] = [9_000_000, 8_000_000, 8_640_000];
+test("the opening drawing is right before any script runs: both feet, the price and the buyer's range stand on their marks", () => {
+  const html = text("ui/page.html"), deal = html.slice(html.indexOf('<div id="deal"'), html.indexOf("<!-- the end of the instrument -->"));
+  const [ask, floor, max] = [9_000_000, 8_000_000, 8_640_000], naira = (kobo) => `₦${(kobo / 100).toLocaleString("en-US")}`;
+  assert.match(deal, /data-ask="90000" data-view="both"/);
   const { offers: [o] } = resolvePrice({ sku: "x", quantity: 1, max_total_cents: max, deliver_within_hours: 24 }, [{ vendor_id: "v", sku: "x", ask_cents: ask, floor_cents: floor, stock: 1, delivery_hours: 1 }]);
-  const price = `₦${(o.total_cents / 100).toLocaleString("en-US")}`;
-  assert.match(html, new RegExp(`one agreed price of ${price}"`));
-  assert.match(html, new RegExp(`<text class="price"[^>]*>${price}<`));
-  assert.match(html, /listed at ₦90,000\. Each mark on the line is one price step of ₦1,600\./);
-  // The marks: both limits and the price sit on the step they stand for.
-  const marks = [...html.match(/class="ticks">(.*?)<\/g>/)[1].matchAll(/M(\d+) 286v/g)].map((m) => Number(m[1]));
-  const at = (kobo) => marks[(kobo - floor) / o.unit_step_cents];
-  const limits = [...html.matchAll(/class="limit" cx="(\d+)"/g)].map((m) => Number(m[1])), pin = Number(html.match(/class="pin-dot" cx="(\d+)"/)[1]);
-  assert.deepEqual([...limits, pin], [at(floor), at(max), at(o.total_cents)]);
+  const price = naira(o.total_cents), step = o.unit_step_cents, range = learned({ ask, max, step, top: maxFloor(ask, { currency: "NGN" }), price: o.total_cents });
+  assert.match(deal, new RegExp(`one agreed price of ${price}"`));
+  assert.match(deal, new RegExp(`<text class="price"[^>]*>${price}<`));
+  assert.match(deal, new RegExp(`listed at ${naira(ask)}\\. Each mark on the line is one price step of ${naira(step)}\\.`));
+  assert.ok(deal.includes(knows(o.total_cents, range, step)), "the sentence about the buyer");
+  // The sliders: from ₦72,000 to the highest limit this listing can seal, and past the list price for the buyer.
+  const slider = (name) => { const tag = deal.match(new RegExp(`<input[^>]*name="${name}"[^>]*>`))[0]; return Object.fromEntries(["min", "max", "step", "value"].map((k) => [k, Number(tag.match(new RegExp(` ${k}="(\\d+)"`))[1]) * 100])); };
+  assert.deepEqual(slider("floor"), { min: 7_200_000, max: maxFloor(ask, { currency: "NGN" }), step: 10_000, value: floor });
+  assert.deepEqual(slider("max"), { min: 7_200_000, max: 9_120_000, step: 10_000, value: max });
+  for (const [name, value] of [["floor", floor], ["max", max]]) assert.match(deal, new RegExp(`data-amount="${name}">${naira(value)}<`));
+  // Each mark is found by its amount: one at every step from the sliders' start to their end.
+  const marks = [...deal.match(/class="ticks" d="([^"]+)"/)[1].matchAll(/M([\d.]+) \d+v\d+/g)].map((m) => Number(m[1]));
+  assert.equal(marks.length, (9_120_000 - 7_200_000) / step + 1);
+  const at = (kobo) => { const i = (kobo - 7_200_000) / step; assert.ok(Number.isInteger(i) && i in marks, `${naira(kobo)} has no mark`); return marks[i]; };
+  const gaps = marks.slice(1).map((m, i) => m - marks[i]);
+  assert.ok(Math.max(...gaps) - Math.min(...gaps) < 0.02, "the marks are evenly spaced");
+  const foot = (side) => Number(deal.match(new RegExp(`class="limit limit-${side}" transform="translate\\(([\\d.]+) 330\\)"`))[1]);
+  const [, pin] = deal.match(/class="pin" d="M([\d.]+) 120V330"/), [, dot] = deal.match(/class="pin-dot" d="M([\d.]+) 330h/);
+  assert.deepEqual([foot("l"), foot("r"), Number(pin), Number(dot)], [at(floor), at(max), at(o.total_cents), at(o.total_cents)]);
+  assert.match(deal, new RegExp(`class="rise rise-l" d="M${at(floor)} 330L${pin} 120"`));
+  assert.match(deal, new RegExp(`class="rise rise-r" d="M${at(max)} 330L${pin} 120"`));
+  const [, left, width] = deal.match(/class="known" x="([\d.]+)" y="\d+" width="([\d.]+)"/).map(Number);
+  assert.equal(left, at(range.from));
+  assert.ok(Math.abs(left + width - at(range.to)) < 0.02);
+  assert.ok(Math.abs(Number(deal.match(/class="price" x="([\d.]+)%"/)[1]) - pin / 10) < 0.01, "the price stands over the pin");
 });
 
 // ---------- P5 ----------
