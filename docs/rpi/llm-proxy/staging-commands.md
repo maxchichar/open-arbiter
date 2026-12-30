@@ -1,10 +1,10 @@
 # The free model on staging: command list
 
-**For approval. Nothing of it is done, and nothing is created before three things** (owner, 30 Dec 2026): Google billing is on with a budget alert, you have run the cost measurement, and you have approved this list with its numbers.
+**For approval. Nothing of it is done, and nothing is created before these** (owner, 30 Dec 2026): Google billing is on with a budget alert **and a monthly spend cap**, you have run the cost measurement, and you have approved this list with its numbers. Also decided: **separate keys for staging and production**, and **the free model goes off on staging as soon as its cost there is measured** (F21).
 
 **What it makes:** one new Worker, `oja-llm-staging`, with its own database and two secrets, and a new version of staging Oja whose chat works without a key. The arbiter, the storefront and production don't change.
 
-**Money:** Google bills you. The Worker's own caps: $2 a day for the site, $0.20 a day for one address.
+**Money:** Google bills you. Three limits, from the inside out: the Worker's own caps ($2 a day for the site, $0.20 a day for one address), Google's monthly spend cap (about $10), and the prepaid balance.
 
 **Names:** `L=https://oja-llm-staging.openarbiter.workers.dev`, `O=https://oja-staging.openarbiter.workers.dev`, `A=https://open-arbiter-staging.openarbiter.workers.dev`, `K=~/.config/open-arbiter/staging`, `E=~/oa-evidence/staging-free-model`. Every step is saved with `save-output.mjs`. `CLOUDFLARE_ACCOUNT_ID` is exported and never printed. Steps in **bold** change state.
 
@@ -13,10 +13,11 @@
 | Step | What | Good to know |
 | --- | --- | --- |
 | Y1 | In Google AI Studio: a project for staging alone, with billing on | New accounts usually pay in advance, at least $5. **The balance is shared by every project on the same billing account. At $0 all their keys stop, production's too** ([billing](https://aistudio.google.com/docs/billing)) |
-| Y2 | Google Cloud console: Billing, Cost management, Budgets & alerts, Create budget. I suggest $10 a month for this project | **The alert only sends a message. It doesn't stop spending** ([budgets](https://docs.cloud.google.com/billing/docs/how-to/budgets)), and the first one can take hours. A second limit that does stop it: AI Studio, Spend, Monthly spend cap, also $10. Google calls it experimental and about 10 minutes late |
-| Y3 | One key in that project. The API keys page must show it as limited to the Gemini API ([keys](https://ai.google.dev/gemini-api/docs/api-key)). Save it: `(umask 077; cat > ~/.config/open-arbiter/staging/provider-key)`, paste, Enter, Ctrl-D | Never in the chat, a file of the repository or a screenshot. `wc -c` on the file shows its length only |
-| Y4 | The measurement, in `~/open-arbiter/.claude/worktrees/p57-proxy`: `node arbiter/scripts/worker-harness.mjs --port 8787 measure`. It asks for the key without showing it. Make the one deal it describes in your browser, then press Enter | Runs on this computer and publishes nothing. At most $0.20 a run, because the cap for one address holds here too. The numbers are saved in `~/oa-evidence/llm-proxy/` |
-| Y5 | Tell me that Y1 to Y4 are done. I put the numbers here and in the plan; you approve the list or change it | |
+| Y2 | **The alert.** Google Cloud console: Billing, Cost management, Budgets & alerts, Create budget: about $10 a month for this project | **It only sends a message; it doesn't stop spending** ([budgets](https://docs.cloud.google.com/billing/docs/how-to/budgets)). The first one can take hours |
+| Y3 | **The monthly spend cap.** Google AI Studio, with this project chosen: Spend, Monthly spend cap, Edit spend cap: about $10 | This one does stop it. Google calls it experimental and about 10 minutes late, so a little more than $10 can be spent ([billing](https://aistudio.google.com/docs/billing)) |
+| Y4 | **A key for staging alone**, made in that project. Production gets another one, in a project of its own; neither is ever used for the other. The API keys page must show it as limited to the Gemini API ([keys](https://ai.google.dev/gemini-api/docs/api-key)). Save it: `(umask 077; cat > ~/.config/open-arbiter/staging/provider-key)`, paste, Enter, Ctrl-D | Never in the chat, a file of the repository or a screenshot. `wc -c` on the file shows its length only. The secret scan knows Google's keys since #90 |
+| Y5 | The measurement, with staging's key, in `~/open-arbiter/.claude/worktrees/p57-proxy`: `node arbiter/scripts/worker-harness.mjs --port 8787 measure`. It asks for the key without showing it. Make the one deal it describes in your browser, then press Enter | Runs on this computer and publishes nothing. At most $0.20 a run, because the cap for one address holds here too. The numbers are saved in `~/oa-evidence/llm-proxy/` |
+| Y6 | Tell me that Y1 to Y5 are done. I put the numbers here and in the plan; you approve the list or change it | |
 
 **The measurement's numbers:** not run yet.
 
@@ -54,19 +55,13 @@
 | F15 | `FREE_MODEL=off SITE_URL=$O python3 sites/oja/tests/free_model_check.py` | read; three messages, each refused before Google | in Chromium, Firefox and WebKit the chat says that the free model is off and how to go on with a key; 0 policy violations. **The kill switch, seen from the page** |
 | F16 | `VERIFY_ONLY=1 VERIFY_RECEIPTS=$R OJA_URL=$O OJA_DIST=dist/oja-staging python3 sites/oja/tests/browser_check.py` | read | all valid; 0 policy violations |
 | **F17** | `npm run deploy:llm -- staging`; at least 60 s later `node docs/rpi/llm-proxy/refusals.mjs $L $O on`, then **the count** below | **changes state**: switched on. The requests are refused before Google | `REFUSALS OK`; 0 calls, unless somebody else has used the chat |
-| F18 | **the live log** (below), running until F20 | read | connected |
+| F18 | **the live log** (below) | read | connected. It ends after 15 minutes: started again before F19 if you need more time, and always before F22 |
 | **F19** | **You**, in a private window at `$O/#assistant`: "I need 1 bag of beans within 120 hours and won't pay more than 118,000 naira in total.", confirm; then "Accept the cheapest offer.", confirm | **changes data**: about 10 calls on your key, one simulated deal | offers, two dialogs, a receipt with "Signature verified". Read the note beside the chat: it tells visitors who sees what they type. Tell me the times and anything odd |
-| F20 | **the count**; add up `usd` in the live log; `check-receipts.mjs staging` with the new receipt | read | both sums the same; every call `ok` and none open; the cost near Y4's; the receipt valid; no address, key or text of a message in the log |
-| **F21** | `node sites/oja/tests/fake-llm.mjs 8799` here, then `OJA_URL=$O OJA_DIST=dist/oja-staging python3 sites/oja/tests/browser_check.py`, then **the count** again | **changes data**: four simulated deals on a visitor's own key, answered by the scripted model | every receipt valid; 0 policy violations; **no new call in the count**: a visitor with a key never uses yours |
-| F22 | together: `cross-site.yml`, `load-check.yml -f where=staging`, `conformance.yml`, all with `--ref main` | read | green; X5b is the known gap; Oja's page within 95 KB (89.5 on 29 Dec) |
-| F23 | full verify; `check-receipts.mjs staging` with the five new receipts | read | `ok`, `n + 20` events unless somebody dealt meanwhile; five valid |
-| **F24** | `npm run deploy:llm -- staging --off`; at least 60 s later `refusals.mjs $L $O off` | **changes state**: switched off again | `REFUSALS OK`. I recommend this: staging is public, so anybody could spend up to $2 a day there, from the balance that production will share. Strike it if you want to go on trying |
-
-**The earlier receipts** (`R`): the 21 that were valid in the last staging run, from its saved output.
-
-```shell
-R=$(cat ~/oa-evidence/oja-focus-busy/{K7,K11-receipts}.txt | grep -ohE 'rct_[A-Za-z0-9_-]{16}' | sort -u | paste -sd,)
-```
+| F20 | **the count**; add up `usd` in the live log | read | both sums the same; every call `ok` and none open; the cost near Y5's; no address, key or text of a message in the log. **This is staging's measurement** |
+| **F21** | **at once:** `npm run deploy:llm -- staging --off`; at least 60 s later `refusals.mjs $L $O off`, then **the count** | **changes state**: switched off, and it stays off | `REFUSALS OK`; no call since F20, unless somebody else has used the chat. Any further try on staging needs your word |
+| **F22** | `node sites/oja/tests/fake-llm.mjs 8799` here, then `OJA_URL=$O OJA_DIST=dist/oja-staging python3 sites/oja/tests/browser_check.py` | **changes data**: four simulated deals on a visitor's own key, answered by the scripted model | every receipt valid; 0 policy violations; **no line in the live log while they run**: a visitor with a key never calls the free model |
+| F23 | together: `cross-site.yml`, `load-check.yml -f where=staging`, `conformance.yml`, all with `--ref main` | read | green; X5b is the known gap; Oja's page within 95 KB (89.5 on 29 Dec) |
+| F24 | full verify; `check-receipts.mjs staging` with the five new receipts; `curl $L/health` | read | `ok`, `n + 20` events unless somebody dealt meanwhile; five valid; `open` is false |
 
 **The count**, in `llm-proxy/`: no address and no hash in it.
 
@@ -96,13 +91,9 @@ bash -o pipefail -c "timeout 900 npx wrangler tail --env staging --format json |
 | F11, or after F13's undo | the same with F5's version |
 | F2, F7, F8, F9 | they can stay: without F17 the Worker spends nothing. Deleting the Worker, its database or a secret is a decision of its own |
 
-## Open before F1
-
-- **The secret scan doesn't know Google's keys.** It has no rule for them, or for `PROVIDER_KEY`, so it wouldn't stop a commit that holds one, and `save-output.mjs` wouldn't blank it out. I suggest a small pull request first, red tests first.
-
 ## Not shown until this runs
 
-- Google's real answers on a deployed Worker: token counts, signatures, a real 429 or 503. Y4 shows the first two on this computer.
+- Google's real answers on a deployed Worker: token counts, signatures, a real 429 or 503. Y5 shows the first two on this computer.
 - `refusals.mjs` was rehearsed on a local Worker ([output](evidence/refusals-rehearsal.txt)), and F15's check too ([output](evidence/free-model.txt)). The live log's command was tried only on a made-up line.
 
-After F24 a short report follows. Then the [production list](production-commands.md) comes to you with staging's numbers.
+After F24 a short report follows. Staging Oja keeps its new page: without a key, its chat says that the free model is off and how to go on with one. Then the [production list](production-commands.md) comes to you with staging's numbers.

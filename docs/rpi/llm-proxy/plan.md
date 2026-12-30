@@ -64,6 +64,8 @@ A Worker with its own database, in `llm-proxy/`. A request passes these steps in
 
 **Owner, 30 Dec 2026:** nothing is created until Google billing is on with a budget alert, the measurement has run, and the staging list is approved.
 
+**Owner, later on 30 Dec 2026:** Google's monthly spend cap, about $10, as well as the alert; separate keys for staging and production; the free model goes off on staging once its cost there is measured.
+
 ## Evidence (28 Dec 2026)
 
 | Criterion | Shown by |
@@ -78,4 +80,4 @@ A Worker with its own database, in `llm-proxy/`. A request passes these steps in
 
 **30 Dec 2026:** the production runs are finished, so the branch no longer waits for them. `main` at `9c5cc24` is merged into it, and the free model's checks passed again on that code: the caps with 50 calls at once, and a deal without a key in three browsers (`free-model.txt`). New: `refusals.mjs`, for the deployed Worker, rehearsed on a local one (`refusals-rehearsal.txt`). It stops before sending anything if the proxy is on when it should be off.
 
-**Open:** the secret scan has no rule for Google's keys.
+The secret scan recognises Google's keys since #90.
