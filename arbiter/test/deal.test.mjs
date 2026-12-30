@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { resolve, unitStep, maxFloor, checkListing } from "../src/mechanism.js";
 import * as built from "../public/ui/mechanism.js";
-import { learned, meets, moved, knows } from "../public/ui/deal.js";
+import { another, BUDGETS, hunted, learned, meets, moved } from "../public/ui/deal.js";
 import { bundle, BUILT } from "../../scripts/page-mechanism.mjs";
 
 const NGN = { currency: "NGN" };
@@ -65,35 +65,58 @@ test("the page's example: ₦1,500 lower changes nothing, ₦100 more moves the 
   for (const f of [LOW, 8_000_000, TOP]) assert.deepEqual(checkListing({ sku: "rice", ask_cents: ASK, floor_cents: f, delivery_hours: 1, stock: 1 }), []);
 });
 
-test("every price that the instrument can reach: nothing in the buyer's picture depends on where the hidden limit is", () => {
-  let hidden = 0;
-  for (let max = LOW; max <= HIGH; max += 10_000) {
-    const seen = new Map(); // what the buyer has: the outcome. What the picture is made of must be a function of it.
-    for (let floor = LOW; floor <= TOP; floor += 10_000) {
-      const price = priceOf(built, ASK, max, floor), range = known(max, price);
-      const picture = JSON.stringify([meets({ view: "buyer", floor, max, price }), range, knows(price, range, STEP)]);
-      if (!seen.has(price)) seen.set(price, picture);
-      assert.equal(picture, seen.get(price), `the buyer's highest ${max}, the seller's lowest ${floor}`);
-      hidden++;
-    }
-  }
-  assert.ok(hidden > 30_000);
-  // With both limits in view the legs lie down halfway between them, which would tell the buyer the hidden one.
-  assert.deepEqual(meets({ view: "both", floor: 8_800_000, max: 8_000_000, price: null }), { at: 8_400_000, up: false });
-  assert.deepEqual(meets({ view: "buyer", floor: 8_800_000, max: 8_000_000, price: null }), { at: 8_000_000, up: false });
+test("the legs stand on the price, and lie halfway between the limits without one", () => {
+  assert.deepEqual(meets(8_000_000, 8_640_000, 8_320_000), { at: 8_320_000, up: true });
+  assert.deepEqual(meets(8_800_000, 8_000_000, null), { at: 8_400_000, up: false });
 });
 
-test("the sentences say what happened, in amounts with their currency", () => {
-  assert.equal(moved("seller", -90_000, 8_320_000, 8_320_000), "You moved the seller’s limit by ₦900. The price stayed at ₦83,200.");
-  assert.equal(moved("seller", -160_000, 8_320_000, 8_160_000), "You moved the seller’s limit by ₦1,600. The price moved from ₦83,200 to ₦81,600.");
-  assert.equal(moved("buyer", 0, 8_320_000, 8_320_000), "The buyer’s limit is back where it was. The price stayed at ₦83,200.");
-  assert.equal(moved("buyer", -700_000, 8_320_000, null), "You moved the buyer’s limit by ₦7,000. The limits no longer meet, so there is no price.");
-  assert.equal(moved("seller", 20_000, null, null), "You moved the seller’s limit by ₦200. The limits still don’t meet.");
-  assert.equal(moved("seller", -900_000, null, 8_000_000), "You moved the seller’s limit by ₦9,000. The limits meet, and the price is ₦80,000.");
-  // In the buyer's view the amount of the hidden limit's move isn't given (null), nor that it came back.
-  assert.equal(moved("seller", null, 8_320_000, 8_320_000), "You moved the seller’s limit. The price stayed at ₦83,200.");
-  assert.equal(moved("seller", null, null, null), "You moved the seller’s limit. The limits still don’t meet.");
-  assert.equal(knows(8_320_000, known(8_640_000, 8_320_000), STEP), "From this price, the buyer can work out that the seller’s lowest is above ₦78,400 and at most ₦81,600. That is two price steps.");
-  assert.equal(knows(8_160_000, { from: 8_000_000, to: 8_160_000 }, STEP), "From this price, the buyer can work out that the seller’s lowest is above ₦80,000 and at most ₦81,600. That is one price step.");
-  assert.equal(knows(null, known(8_000_000, null), STEP), "With no agreement, the buyer can work out only that the seller’s lowest is above ₦80,000 and, as on any listing at this price, at most ₦89,600.");
+test("the hunt, for every limit that can be sealed here: never narrower than one step, never without the true limit, and one step wide within two deals", () => {
+  assert.deepEqual(BUDGETS, [86_400, 88_000, 80_000, 81_600, 84_800, 83_200, 89_600, 78_400, 76_800, 75_200, 73_600, 72_000], "the owner's budgets, in their order");
+  let limits = 0;
+  for (let floor = LOW; floor <= TOP; floor += 10_000, limits++) {
+    let known = { from: 0, to: TOP };
+    for (let n = 0; n < 200; n++) {
+      const asked = [], next = another(known, n, floor, { ask: ASK, step: STEP, top: TOP, resolve: (...terms) => { asked.push(terms); return built.resolve(...terms); } });
+      const where = `the seller's lowest ${floor}, deal ${n + 1}: ${next.from} to ${next.to}`;
+      // One real call of the price rule: the next quantity, the budget for one bag times the quantity, and enough in stock.
+      const [[mandate, [listing]]] = asked;
+      assert.deepEqual([asked.length, mandate.quantity, mandate.max_total_cents, listing.ask_cents, listing.floor_cents], [1, n + 1, BUDGETS[n % 12] * 100 * (n + 1), ASK, floor], where);
+      assert.ok(listing.stock >= mandate.quantity, where);
+      assert.deepEqual(built.resolve(...asked[0]), resolve(...asked[0]), where);
+      assert.ok(next.from < floor && floor <= next.to, `the true limit is lost: ${where}`);
+      assert.ok(next.to - next.from >= STEP, `narrower than one step: ${where}`);
+      assert.ok(next.from >= known.from && next.to <= known.to, `it knows less than before: ${where}`);
+      if (n >= 1) assert.equal(next.to - next.from, STEP, `not down to one step: ${where}`);
+      known = next;
+    }
+  }
+  assert.equal(limits, 177);
+});
+
+test("the hunt's words come from what the buyer has: two limits with the same outcomes give the same words at every deal", () => {
+  const all = { from: 0, to: TOP }, seen = new Map();
+  assert.deepEqual(hunted(all, 0, 0), { range: "at most ₦89,600", wide: "", count: "", enough: "", label: "The seller’s lowest is at most ₦89,600." });
+  for (let floor = LOW; floor <= TOP; floor += 10_000) {
+    let known = all, still = 0, outcomes = "", words = "";
+    for (let n = 0; n < 14; n++) {
+      const next = another(known, n, floor, { ask: ASK, step: STEP, top: TOP, resolve: (...terms) => { const got = built.resolve(...terms); outcomes += `${got.offers[0]?.total_cents} `; return got; } });
+      still = next.from === known.from && next.to === known.to ? still + 1 : 0;
+      known = next; words += JSON.stringify(hunted(known, n + 1, still));
+    }
+    if (seen.has(outcomes)) assert.equal(words, seen.get(outcomes)); else seen.set(outcomes, words);
+    assert.equal(seen.get(outcomes), words);
+  }
+  assert.equal(seen.size, 12, "sixteen limits or so behind each picture");
+  assert.deepEqual(hunted({ from: 7_840_000, to: 8_160_000 }, 1, 0), { range: "above ₦78,400, at most ₦81,600", wide: "₦3,200", count: "1 deal. Down to ₦3,200.", enough: "", label: "The seller’s lowest is above ₦78,400, at most ₦81,600." });
+  assert.equal(hunted({ from: 7_840_000, to: 8_000_000 }, 7, 5).count, "7 deals. Still ₦1,600.");
+  assert.deepEqual([2, 3].map((still) => hunted({ from: 7_840_000, to: 8_000_000 }, 5, still).enough), ["", "₦1,600. That’s as close as it gets."]);
+});
+
+test("the sentence says what came of it, in amounts with their currency", () => {
+  assert.equal(moved(-90_000, 8_320_000, 8_320_000), "Moved ₦900. Price unchanged.");
+  assert.equal(moved(0, 8_320_000, 8_320_000), "Price unchanged.");
+  assert.equal(moved(-160_000, 8_320_000, 8_160_000), "New price: ₦81,600.");
+  assert.equal(moved(-900_000, null, 8_000_000), "New price: ₦80,000.");
+  assert.equal(moved(-700_000, 8_320_000, null), "The limits don’t meet.");
+  assert.equal(moved(20_000, null, null), "Moved ₦200. Still no agreement.");
 });

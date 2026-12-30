@@ -17,12 +17,12 @@ import { checkHeaders, sitePaths } from "../../scripts/check-headers.mjs";
 import { createServer } from "node:http";
 import { brotliCompressSync, gzipSync } from "node:zlib";
 import { resolve as resolvePrice } from "../src/mechanism.js";
-import { knows, learned } from "../public/ui/deal.js";
+import { learned } from "../public/ui/deal.js";
 
 const PUBLIC = fileURLToPath(new URL("../public/", import.meta.url));
 const bytes = (f) => readFileSync(join(PUBLIC, f)), text = (f) => bytes(f).toString("utf8");
 const FILES = ["_headers", "ui/deal.js", "ui/favicon.svg", "ui/fonts/Inter-OFL.txt", "ui/fonts/Inter.woff2", "ui/fonts/SpaceGrotesk-OFL.txt", "ui/fonts/SpaceGrotesk.woff2",
-  "ui/mechanism.js", "ui/openarbiter-seal-dark.svg", "ui/openarbiter-seal.svg", "ui/page.css", "ui/page.html", "ui/page.js", "ui/verify.js"];
+  "ui/mechanism.js", "ui/name.js", "ui/openarbiter-seal-dark.svg", "ui/openarbiter-seal.svg", "ui/page.css", "ui/page.html", "ui/page.js", "ui/verify.js"];
 const BROWSER = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8";
 
 let ip = 0;
@@ -109,7 +109,7 @@ test("check-headers --site arbiter passes on this Worker and notices a lost poli
 });
 
 /** The page's own scripts. verify.js is the offline command's too and has its own tests; mechanism.js is built from src/. */
-const SCRIPTS = ["ui/page.js", "ui/deal.js", "ui/mechanism.js"];
+const SCRIPTS = ["ui/page.js", "ui/deal.js", "ui/mechanism.js", "ui/name.js"];
 
 test("the page has no inline script, style or handler, and no HTML, eval or worker sink", () => {
   const html = text("ui/page.html");
@@ -128,8 +128,8 @@ test("the page only reads five public addresses, and knows nothing of keys that 
   assert.deepEqual([...new Set([...js.matchAll(/read\((["`])([^"`]+)\1/g)].map((m) => m[2]))].sort(), ["/", "/.well-known/jwks.json", "/v1/audit/checkpoint", "/v1/receipts/${id}"]);
   assert.equal([...js.matchAll(/\bfetch\(/g)].length, 1, "one place that makes requests");
   for (const f of SCRIPTS) assert.doesNotMatch(text(f), /method\s*:|XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStorage|sessionStorage|indexedDB|document\.cookie/, f);
-  // The instrument and the price rule: nothing that a visitor sets there can leave the page.
-  for (const f of ["ui/deal.js", "ui/mechanism.js"]) assert.doesNotMatch(text(f), /fetch|\bimport\b|https?:|\bopen\(|location|navigator|postMessage/, f);
+  // The instrument, the hunt, the price rule and the name: nothing that a visitor does there can leave the page.
+  for (const f of ["ui/deal.js", "ui/mechanism.js", "ui/name.js"]) assert.doesNotMatch(text(f), /fetch|\bimport\b|https?:|\bopen\(|location|navigator|postMessage/, f);
   assert.doesNotMatch(all, /vk_|bt_|admin|authorization|receipts\/verify|mandate_id|offer_id|caller_origin/i);
 });
 
@@ -173,16 +173,54 @@ test("the page says OpenArbiter, one word, starts with the demo banner, and says
   assert.match(html, /Settlement is simulated\.<\/strong> No money moves here/);
 });
 
-test("the opening drawing is right before any script runs: both feet, the price and the buyer's range stand on their marks", () => {
+// ---------- few words, and nothing hidden by it (the owner's second round, 30 Dec 2026) ----------
+const words = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const MAIN = () => { const html = text("ui/page.html").replace(/<!--[\s\S]*?-->/g, ""); return html.slice(html.indexOf("<main"), html.indexOf("</main>")); };
+/** What shows without opening anything: closed parts keep their summary. */
+const unfolded = (html) => html.replace(/(<details>\s*<summary>[^<]*<\/summary>)[\s\S]*?<\/details>/g, "$1");
+
+test("at most 150 words show in main: not counted are labels, buttons, amounts, code, and what is folded away or only for a page without a script", () => {
+  const shown = words(unfolded(MAIN()).replace(/<(button|label|pre|noscript|template|svg)\b[\s\S]*?<\/\1>/g, " ").replace(/<p class="sr-only"[\s\S]*?<\/p>/g, " "));
+  const counted = shown.split(" ").filter((w) => /\p{L}/u.test(w));
+  assert.ok(counted.length > 60 && counted.length <= 150, `${counted.length} words: ${shown}`);
+});
+
+test("each screen is one heading of few words, at most one sentence under it, and at most one closed fine print, in the native element", () => {
+  const sections = [...MAIN().matchAll(/<section\b[\s\S]*?<\/section>/g)].map((m) => m[0]);
+  const headings = sections.map((s) => { const all = [...s.matchAll(/<h([12])[^>]*>([\s\S]*?)<\/h\1>/g)]; assert.equal(all.length, 1); return words(all[0][2]); });
+  assert.deepEqual(headings, ["Agree on a price. Keep your limit sealed.", "Now try to find it.", "What it can’t hide.", "Don’t trust it. Check it.", "Every step, chained.", "One call away."]);
+  for (const s of sections) {
+    assert.ok((s.match(/<details/g) ?? []).length <= 1 && (unfolded(s).match(/<p class="say">/g) ?? []).length <= 1);
+    assert.doesNotMatch(s, /<details [^>]*open|<details open/);
+    for (const [, name] of s.matchAll(/<summary>([^<]*)<\/summary>/g)) assert.equal(name, "The fine print");
+  }
+});
+
+test("what must stay visible is never folded: the banner, no money moves, the operator, and every place where a verdict or a warning appears", () => {
+  const html = unfolded(text("ui/page.html")), folded = [...MAIN().matchAll(/<details>[\s\S]*?<\/details>/g)].map((m) => m[0]).join(""), js = text("ui/page.js");
+  for (const said of ["Demo: no real payment", "Settlement is simulated. No money moves here.", "The operator can see both limits."]) assert.ok(words(html).includes(said), said);
+  for (const id of ["result", "key-trouble", "checkpoint", "receipt", "example"]) assert.ok(html.includes(` id="${id}"`) && !folded.includes(` id="${id}"`), `#${id} is folded away`);
+  assert.match(words(html), /Leave accept_offer out ?, and let your own code accept after a person agrees\./);
+  // The verdict, its reason and the two warnings go to those places and no others.
+  assert.match(js, /const box = \$\("result"\);/);
+  assert.match(js, /trouble\(\[`\$\{unusable\.length/);
+  assert.match(js, /showKeys\(\)\.catch\(\(e\) => \{ trouble\(/);
+});
+
+test("nothing on the page claims more than its fine print", () => {
+  const said = words(text("ui/page.html")) + SCRIPTS.map(text).join("\n");
+  assert.doesNotMatch(said, /nothing is revealed|zero[- ]knowledge|trustless|\bprivate\b|\bsecret(?!’s| itself)\b|impossible to find|unbreakable|guarantee|!(?=["`<\s]*$)/im);
+});
+
+test("the opening drawings are right before any script runs: both feet and the price stand on their marks, and the hunt starts knowing nothing but the listing", () => {
   const html = text("ui/page.html"), deal = html.slice(html.indexOf('<div id="deal"'), html.indexOf("<!-- the end of the instrument -->"));
   const [ask, floor, max] = [9_000_000, 8_000_000, 8_640_000], naira = (kobo) => `₦${(kobo / 100).toLocaleString("en-US")}`;
-  assert.match(deal, /data-ask="90000" data-view="both"/);
+  assert.match(deal, /data-ask="90000"/);
   const { offers: [o] } = resolvePrice({ sku: "x", quantity: 1, max_total_cents: max, deliver_within_hours: 24 }, [{ vendor_id: "v", sku: "x", ask_cents: ask, floor_cents: floor, stock: 1, delivery_hours: 1 }]);
-  const price = naira(o.total_cents), step = o.unit_step_cents, range = learned({ ask, max, step, top: maxFloor(ask, { currency: "NGN" }), price: o.total_cents });
+  const price = naira(o.total_cents), step = o.unit_step_cents, top = maxFloor(ask, { currency: "NGN" });
   assert.match(deal, new RegExp(`one agreed price of ${price}"`));
   assert.match(deal, new RegExp(`<text class="price"[^>]*>${price}<`));
-  assert.match(deal, new RegExp(`listed at ${naira(ask)}\\. Each mark on the line is one price step of ${naira(step)}\\.`));
-  assert.ok(deal.includes(knows(o.total_cents, range, step)), "the sentence about the buyer");
+  assert.match(html, new RegExp(`listed at ${naira(ask)}\\. Each mark on the line is one price step of ${naira(step)}\\.`));
   // The sliders: from ₦72,000 to the highest limit this listing can seal, and past the list price for the buyer.
   const slider = (name) => { const tag = deal.match(new RegExp(`<input[^>]*name="${name}"[^>]*>`))[0]; return Object.fromEntries(["min", "max", "step", "value"].map((k) => [k, Number(tag.match(new RegExp(` ${k}="(\\d+)"`))[1]) * 100])); };
   assert.deepEqual(slider("floor"), { min: 7_200_000, max: maxFloor(ask, { currency: "NGN" }), step: 10_000, value: floor });
@@ -199,10 +237,15 @@ test("the opening drawing is right before any script runs: both feet, the price 
   assert.deepEqual([foot("l"), foot("r"), Number(pin), Number(dot)], [at(floor), at(max), at(o.total_cents), at(o.total_cents)]);
   assert.match(deal, new RegExp(`class="rise rise-l" d="M${at(floor)} 330L${pin} 120"`));
   assert.match(deal, new RegExp(`class="rise rise-r" d="M${at(max)} 330L${pin} 120"`));
-  const [, left, width] = deal.match(/class="known" x="([\d.]+)" y="\d+" width="([\d.]+)"/).map(Number);
-  assert.equal(left, at(range.from));
-  assert.ok(Math.abs(left + width - at(range.to)) < 0.02);
   assert.ok(Math.abs(Number(deal.match(/class="price" x="([\d.]+)%"/)[1]) - pin / 10) < 0.01, "the price stands over the pin");
+  // The hunt has the same line. Its band runs from the line's end to the highest limit any listing at this price can seal, and its
+  // ring stands in the middle whatever the limit is. No amount but the listing's own is there.
+  const hunt = html.slice(html.indexOf('<div id="hunt"'), html.indexOf("<details>", html.indexOf('<div id="hunt"')));
+  assert.equal(hunt.match(/class="ticks" d="([^"]+)"/)[1], deal.match(/class="ticks" d="([^"]+)"/)[1]);
+  const [, left, width] = hunt.match(/class="known" x="(-?[\d.]+)" y="\d+" width="([\d.]+)"/).map(Number);
+  assert.ok(left === -40 && Math.abs(left + width - at(top)) < 0.02, `the band is from ${left} to ${left + width}`);
+  assert.match(hunt, /class="limit sealed" transform="translate\(500 60\)"/);
+  assert.deepEqual([...new Set(hunt.match(/₦[\d,]+/g))], [naira(top)]);
 });
 
 // ---------- P5 ----------
@@ -215,8 +258,8 @@ test("the page states ADR 0001's bound, with an example and a currency table tha
   assert.match(html, /any number of deals/i);
   assert.match(html, /1\.25% (?:to|and) 2\.5%/);
   assert.match(html, /operator can see/i, "what the bound doesn't cover");
-  // The two bands, on the instrument's own scale: what learned() says after the deal above, and after a second one on other terms.
-  const step = u, lowest = 7_200_000, most = 9_120_000, x = (kobo) => 40 + ((kobo - lowest) / (most - lowest)) * 920;
+  // What learned() says after the deal above, and after a second one on other terms.
+  const step = u;
   const after = (max) => {
     const { offers: [o] } = resolvePrice({ sku: "x", quantity: 1, max_total_cents: max, deliver_within_hours: 24 }, [{ vendor_id: "v", sku: "x", ask_cents: ask, floor_cents: floor, stock: 1, delivery_hours: 1 }]);
     return { price: o.total_cents, ...learned({ ask, max, step, top: maxFloor(ask, { currency: "NGN" }), price: o.total_cents }) };
@@ -226,15 +269,6 @@ test("the page states ADR 0001's bound, with an example and a currency table tha
   assert.equal(both.to - both.from, step, "a second deal really narrows it to one step");
   assert.ok(html.includes(`From a price of ${naira(one.price)}, the buyer can work out that it is above ${naira(one.from)} and at most ${naira(one.to)}: two steps.`));
   assert.ok(html.includes(`can narrow that to one step, above ${naira(both.from)} and at most ${naira(both.to)}. They never narrow it to less.`));
-  const strips = [...text("ui/page.html").matchAll(/<div class="strip (\w+)"[\s\S]*?<\/div>/g)].map(([s, name]) => ({
-    name, band: s.match(/class="known" x="([\d.]+)" y="\d+" width="([\d.]+)"/).slice(1).map(Number), ring: Number(s.match(/class="ring" d="M([\d.]+) /)[1]), ends: [...s.matchAll(/<b>([^<]+)<\/b>/g)].map((m) => m[1]),
-  }));
-  assert.deepEqual(strips.map((s) => s.name), ["two", "one"]);
-  for (const [s, range] of [[strips[0], one], [strips[1], both]]) {
-    assert.ok(Math.abs(s.band[0] - x(range.from)) < 0.01 && Math.abs(s.band[0] + s.band[1] - x(range.to)) < 0.02, `${s.name}: ${s.band}`);
-    assert.ok(Math.abs(s.ring - x(floor)) < 0.01, `${s.name}: the seller's lowest is at ${s.ring}`);
-    assert.deepEqual(s.ends, [naira(range.from), naira(range.to)]);
-  }
   const base = { NGN: "₦100", USD: "$0.01", EUR: "€0.01", USDC: "0.01 USDC" };
   for (const [code, row] of Object.entries(MECHANISM.currencies)) {
     assert.equal(row.grid_base / 10 ** row.decimals, Number(base[code].replace(/[^\d.]/g, "")), code);
@@ -248,7 +282,7 @@ test("every command on the page is the quickstart's own, whole or up to the step
   const html = text("ui/page.html"), guide = readFileSync(new URL("../../docs/quickstart.md", import.meta.url), "utf8");
   const blocks = Object.fromEntries([...guide.matchAll(/^```\w+ ([\w.-]+)\n([\s\S]*?)^```$/gm)].map((m) => [m[1], m[2].trimEnd()]));
   const shown = [...html.matchAll(/<code data-from="([^"]+)" data-what="[^"]+">([\s\S]*?)<\/code>/g)].map((m) => [m[1], m[2].replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")]);
-  assert.deepEqual(shown.map(([name]) => name), ["start", "deal.mjs", "run-deal", "catalog", "mandate", "mcp", "mcp-negotiate"]);
+  assert.deepEqual(shown.map(([name]) => name), ["deal.mjs", "mandate", "mcp", "start", "run-deal", "catalog", "mcp-negotiate"]);
   for (const [name, code] of shown) {
     // deal.mjs goes on to accept, which is binding: the page stops there and sends the reader to the guide.
     const want = name === "deal.mjs" ? blocks[name].slice(0, blocks[name].indexOf("// Accepting is binding.")).trimEnd() : blocks[name];
@@ -256,8 +290,10 @@ test("every command on the page is the quickstart's own, whole or up to the step
     assert.equal(code, want, `${name} is not what docs/quickstart.md says`);
   }
   assert.equal((html.match(/<pre/g) ?? []).length, shown.length + 1, "a command that isn't compared; the one other is the offline check");
-  const mcp = html.slice(html.indexOf("<h3>MCP</h3>"), html.indexOf("mcp-negotiate"));
-  assert.match(mcp.replace(/<[^>]+>/g, ""), /Leave accept_offer out, and let your own code accept after a person agrees\. Over MCP your model sees the buyer’s token/);
+  // The warning stands beside MCP, unfolded, in the same way of using it; the reason is in the fine print, before the call by hand.
+  const mcp = html.slice(html.indexOf("<h3>MCP</h3>"), html.indexOf("</section>", html.indexOf("<h3>MCP</h3>"))), way = mcp.slice(0, mcp.indexOf("<details>"));
+  assert.match(way.replace(/<[^>]+>/g, ""), /Leave accept_offer out, and let your own code accept after a person agrees\./);
+  assert.match(words(mcp.slice(way.length, mcp.indexOf('data-from="mcp-negotiate"'))), /Over MCP your model sees the buyer’s token, and a model that holds both can buy by itself\./);
   assert.match(guide, /\*\*Leave `accept_offer` out\*\*, and let your own code accept after a person agrees\./);
   for (const [, anchor] of html.matchAll(/quickstart\.md#([\w-]+)"/g)) {
     assert.ok([...guide.matchAll(/^#+ (.+)$/gm)].some(([, h]) => h.toLowerCase().replace(/[^\w\s-]/g, "").trim().replace(/\s/g, "-") === anchor), `the quickstart has no heading #${anchor}`);
@@ -270,18 +306,19 @@ test("the page asks for all its scripts at once: the preloads are exactly what p
 });
 
 // ---------- the name at the end ----------
-test("the liquid in the name loops without a jump: each wave moves by exactly one wavelength and always covers the letters", () => {
-  const html = text("ui/page.html"), css = text("ui/page.css"), waves = [...html.matchAll(/<path class="(flow-\w+)" d="M(-?[\d.]+) [\d.]+q([\d.]+) -?[\d.]+ ([\d.]+) 0((?:t[\d.]+ 0)+)V\d+H(-?[\d.]+)Z"\/>/g)];
-  assert.deepEqual(waves.map((w) => w[1]), ["flow-back", "flow-mid", "flow-front"]);
-  for (const [, name, from, control, half, more, back] of waves) {
-    const steps = [...more.matchAll(/t([\d.]+) 0/g)].map((m) => Number(m[1])), wavelength = 2 * half;
-    assert.ok(steps.every((s) => s === Number(half)) && Number(control) === half / 2, `${name}: an uneven wave`);
-    const [, moved] = css.match(new RegExp(`@keyframes ${name}\\{(?:to|100%)\\{transform:translate(?:X)?\\((\\d+)px\\)`)) ?? [];
-    assert.equal(Number(moved), wavelength, `${name} jumps when it starts again`);
-    assert.equal(from, back);
-    assert.ok(Number(from) + wavelength <= 0 && Number(from) + half * (steps.length + 1) >= 1000, `${name} leaves some letters empty`);
-  }
-  assert.equal((html.match(/OPENARBITER/g) ?? []).length, 2, "the capitals are for this one place: the glass and its outline");
+test("the name in capitals is for one place, plain without a script, and its drawing is hidden from screen readers", () => {
+  const html = text("ui/page.html");
+  assert.equal((html.match(/OPENARBITER/g) ?? []).length, 1);
+  const name = html.slice(html.indexOf('<div class="name">'), html.indexOf("</footer>"));
+  assert.match(name, /<svg viewBox="0 0 1000 170" aria-hidden="true"><text [^>]*>OPENARBITER<\/text><\/svg>\s*<canvas aria-hidden="true"><\/canvas>\s*<button type="button" aria-pressed="false">Pause the movement<\/button>/);
+  assert.doesNotMatch(html + text("ui/page.css") + text("ui/page.js"), /class="flow|\.flow\b|flow-(?:back|mid|front|edge|pause)|data-flow/, "the wave version is gone");
+});
+
+test("the name only listens: it never stops the page from scrolling", () => {
+  const js = text("ui/name.js");
+  assert.doesNotMatch(js, /preventDefault|stopPropagation|scrollTo|scrollBy|scrollIntoView|touchAction|overscroll/);
+  for (const [, what] of js.matchAll(/addEventListener\("(wheel|touch\w+)"/g)) assert.match(js, new RegExp(`addEventListener\\("${what}", .*\\{ passive: true \\}\\);`), what);
+  assert.match(text("ui/page.css"), /\.name canvas\{[^}]*touch-action:pan-y/);
 });
 
 // ---------- the published key set ----------
