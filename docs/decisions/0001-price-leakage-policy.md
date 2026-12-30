@@ -91,7 +91,7 @@ Until 2026-11-27 each caller (a salted hash of the IP address) could negotiate a
 
 A cap of 3 also locked out real shoppers: on Nigerian mobile networks many people share one public address (carrier-grade NAT), and 3 negotiations a day per item per address would be spent by strangers. The owner's decision:
 
-- **The cap is load protection.** It bounds how much negotiation work (D1 reads and writes, signing) one address can cause per item per day. It is an environment setting, `MANDATES_PER_ITEM_PER_DAY`, 20 by default and in staging and production (`arbiter/wrangler.toml`; `GET /` publishes it).
+- **The cap is load protection.** It bounds how much negotiation work (D1 reads and writes, signing) one address can cause per item per day. It is an environment setting, `MANDATES_PER_ITEM_PER_DAY`, 20 by default and on staging, 5 on production for the judging period since 30 Dec 2026 (`arbiter/wrangler.toml`; `GET /` publishes it).
 - **The leak bound is unchanged and does not depend on the cap.** The "cap: 20 deals" property test checks it at the deployed cap with the strongest strategy a buyer has.
 - **The identical-terms lock is unchanged:** the same item, quantity, deadline and sellers can be negotiated once per address, so a buyer cannot raise only the budget and re-bid.
 - **Distributed abuse** (many addresses) is a load problem, not a price problem. P6.5 evaluates Cloudflare Turnstile on the write endpoints for it.

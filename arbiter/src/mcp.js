@@ -25,7 +25,7 @@ export const TOOLS = [
       required: ["sku", "quantity", "max_total", "deliver_within_hours"],
       properties: {
         sku: { type: "string" },
-        quantity: { type: "integer", minimum: 1, maximum: 10000 },
+        quantity: { type: "integer", minimum: 1, maximum: 10000, description: "How many units. This arbiter may allow fewer per negotiation: quantity_over_limit then says how many." },
         max_total: { ...money, description: "Most the buyer will pay for the whole quantity, in major units of the item's currency, with at most its decimals (2, or 6 for USDC)." },
         currency: { type: "string", enum: Object.keys(MECHANISM.currencies), description: "The currency to negotiate in: the item's currency in the catalogue. Optional; NGN when left out. A deal is only ever with listings in this currency." },
         deliver_within_hours: { type: "integer", minimum: 0, maximum: 2160 },

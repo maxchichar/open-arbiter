@@ -7,7 +7,7 @@ import { requestIdFor, routeOf, errorFingerprint, logLine } from "./log.js";
 import { adminVerify, publicCheckpoint, runAuditCron, acknowledgeRewind } from "./audit.js";
 import { invalidateHealth, health, verifyKeysOf, signingJwkOf } from "./health.js";
 import { page, wantsPage } from "./page.js";
-import { enforceIpLimit, ipHash, ipLimit, mandateCap, MCP_BATCH_MAX } from "./quota.js";
+import { enforceIpLimit, ipHash, ipLimit, mandateCap, MCP_BATCH_MAX, quantityCap } from "./quota.js";
 const WRITE_TOOLS = new Set(["negotiate", "accept_offer"]);
 import { CATALOG_PAGE_MAX } from "./core.js";
 
@@ -53,6 +53,7 @@ function arbiterFor(env) {
     allowGeneratedKey: env.DEV === "1", // only local development may generate a key
     schemaVerified,
     mandateCap: mandateCap(env),
+    quantityCap: quantityCap(env),
   });
 }
 
@@ -120,7 +121,7 @@ async function route(req, env, rec) {
             mcp: `${url.origin}/mcp`, catalog: `${url.origin}/v1/catalog`, jwks: `${url.origin}/.well-known/jwks.json`, health: `${url.origin}/health`,
           },
           tools: TOOLS.map((t) => t.name),
-          limits: { negotiations_per_item_per_day: mandateCap(env), requests_per_ip_per_minute: ipLimit(env), catalog_page_max: CATALOG_PAGE_MAX },
+          limits: { negotiations_per_item_per_day: mandateCap(env), max_quantity_per_negotiation: quantityCap(env), requests_per_ip_per_minute: ipLimit(env), catalog_page_max: CATALOG_PAGE_MAX },
         }, 200, { vary: "Accept" });
       }
       if (req.method === "GET" && path === "/.well-known/jwks.json") return json(await arb.jwks());

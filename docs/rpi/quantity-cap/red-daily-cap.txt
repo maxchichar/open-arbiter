@@ -1,0 +1,180 @@
+TAP version 13
+# Subtest: [env.staging] is a separate Worker with its own D1, KV, cron, required secrets and no DEV
+ok 1 - [env.staging] is a separate Worker with its own D1, KV, cron, required secrets and no DEV
+  ---
+  duration_ms: 21.736124
+  type: 'test'
+  ...
+# Subtest: [env.production] is a separate Worker with its own D1, KV, cron, required secrets and no DEV
+ok 2 - [env.production] is a separate Worker with its own D1, KV, cron, required secrets and no DEV
+  ---
+  duration_ms: 3.289406
+  type: 'test'
+  ...
+# Subtest: staging, production and the local top level never share a database, KV namespace or name
+ok 3 - staging, production and the local top level never share a database, KV namespace or name
+  ---
+  duration_ms: 4.122766
+  type: 'test'
+  ...
+# Subtest: the top level is local only: placeholder ids, no workers.dev route, no secrets.required
+ok 4 - the top level is local only: placeholder ids, no workers.dev route, no secrets.required
+  ---
+  duration_ms: 2.061568
+  type: 'test'
+  ...
+# Subtest: [env.staging] has Workers Logs on (sampling 1) and ENVIRONMENT = "staging"
+ok 5 - [env.staging] has Workers Logs on (sampling 1) and ENVIRONMENT = "staging"
+  ---
+  duration_ms: 1.939877
+  type: 'test'
+  ...
+# Subtest: [env.production] has Workers Logs on (sampling 1) and ENVIRONMENT = "production"
+ok 6 - [env.production] has Workers Logs on (sampling 1) and ENVIRONMENT = "production"
+  ---
+  duration_ms: 1.325894
+  type: 'test'
+  ...
+# Subtest: the top level logs as ENVIRONMENT = "local"
+ok 7 - the top level logs as ENVIRONMENT = "local"
+  ---
+  duration_ms: 1.2554
+  type: 'test'
+  ...
+# Subtest: the runbook says how to read the logs
+ok 8 - the runbook says how to read the logs
+  ---
+  duration_ms: 0.984065
+  type: 'test'
+  ...
+# Subtest: the top level binds version metadata as CF_VERSION_METADATA
+ok 9 - the top level binds version metadata as CF_VERSION_METADATA
+  ---
+  duration_ms: 1.875155
+  type: 'test'
+  ...
+# Subtest: [env.staging] binds version metadata as CF_VERSION_METADATA
+ok 10 - [env.staging] binds version metadata as CF_VERSION_METADATA
+  ---
+  duration_ms: 1.765227
+  type: 'test'
+  ...
+# Subtest: [env.production] binds version metadata as CF_VERSION_METADATA
+ok 11 - [env.production] binds version metadata as CF_VERSION_METADATA
+  ---
+  duration_ms: 1.282983
+  type: 'test'
+  ...
+# Subtest: the top level binds IP_RATE_LIMIT, agreeing with IP_LIMIT_PER_60S
+ok 12 - the top level binds IP_RATE_LIMIT, agreeing with IP_LIMIT_PER_60S
+  ---
+  duration_ms: 1.445591
+  type: 'test'
+  ...
+# Subtest: [env.staging] binds IP_RATE_LIMIT, agreeing with IP_LIMIT_PER_60S
+ok 13 - [env.staging] binds IP_RATE_LIMIT, agreeing with IP_LIMIT_PER_60S
+  ---
+  duration_ms: 1.258616
+  type: 'test'
+  ...
+# Subtest: [env.production] binds IP_RATE_LIMIT, agreeing with IP_LIMIT_PER_60S
+ok 14 - [env.production] binds IP_RATE_LIMIT, agreeing with IP_LIMIT_PER_60S
+  ---
+  duration_ms: 1.005336
+  type: 'test'
+  ...
+# Subtest: the top level sets MANDATES_PER_ITEM_PER_DAY = "20"
+ok 15 - the top level sets MANDATES_PER_ITEM_PER_DAY = "20"
+  ---
+  duration_ms: 1.306076
+  type: 'test'
+  ...
+# Subtest: [env.staging] sets MANDATES_PER_ITEM_PER_DAY = "20"
+ok 16 - [env.staging] sets MANDATES_PER_ITEM_PER_DAY = "20"
+  ---
+  duration_ms: 1.050021
+  type: 'test'
+  ...
+# Subtest: [env.production] sets MANDATES_PER_ITEM_PER_DAY = "5"
+not ok 17 - [env.production] sets MANDATES_PER_ITEM_PER_DAY = "5"
+  ---
+  duration_ms: 2.694818
+  type: 'test'
+  location: '/home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/wrangler-env.test.mjs:119:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '20' !== '5'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '5'
+  actual: '20'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/wrangler-env.test.mjs:120:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: locally, the assistant is told the cap the local arbiter enforces, from config.js
+ok 18 - locally, the assistant is told the cap the local arbiter enforces, from config.js
+  ---
+  duration_ms: 19.954236
+  type: 'test'
+  ...
+# Subtest: each environment's build tells the assistant that environment's cap
+not ok 19 - each environment's build tells the assistant that environment's cap
+  ---
+  duration_ms: 7.79674
+  type: 'test'
+  location: '/home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/sites/oja/tests/daily-cap.test.mjs:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    5 on production for the judging period (owner, 2026-12-30)
+    + actual - expected
+    
+      [
+        20,
+    +   20
+    -   5
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 20
+    1: 5
+  actual:
+    0: 20
+    1: 20
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/sites/oja/tests/daily-cap.test.mjs:28:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: another cap in the arbiter's configuration changes the built text, and the tripwire checks it
+ok 20 - another cap in the arbiter's configuration changes the built text, and the tripwire checks it
+  ---
+  duration_ms: 44.565241
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 18
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2196.312586
+exit: 1

@@ -74,7 +74,7 @@ if (schema.status !== 0) { console.error(schema.stdout, schema.stderr); process.
 
 const server = spawn(wrangler, ["dev", "--local", "--port", String(port), "--ip", "127.0.0.1", "--persist-to", state, ...(want.includes("page") ? ["--assets", publicDir] : []),
   "--env-file", envFile, "--var", `ADMIN_TOKEN:${ADMIN}`, "--var", "BUYER_SALT:harness", "--var", "DEV:1",
-  ...(want.includes("quickstart") || process.env.PAGE_CONTROLS === "1" ? ["--var", "MANDATES_PER_ITEM_PER_DAY:200"] : []), // one address asks for every browser, and once per breakage
+  ...(want.includes("quickstart") || process.env.PAGE_CONTROLS === "1" ? ["--var", "MANDATES_PER_ITEM_PER_DAY:200", "--var", "MAX_QUANTITY_PER_MANDATE:10000"] : []), // one address asks for every browser, and once per breakage
   "--show-interactive-dev-session=false", "--log-level", "warn"], { cwd: arbiterDir, detached: true, stdio: ["ignore", "pipe", "pipe"] });
 let serverLog = "";
 server.stdout.on("data", (d) => { serverLog += d; });

@@ -25,6 +25,7 @@ test("locally, the assistant is told the cap the local arbiter enforces, from co
 });
 
 test("each environment's build tells the assistant that environment's cap", async () => {
+  assert.deepEqual([arbiterCap("staging"), arbiterCap("production")], [20, 5], "5 on production for the judging period (owner, 2026-12-30)");
   const root = mkdtempSync(join(tmpdir(), "oja-cap-"));
   try {
     for (const env of ["staging", "production"]) {

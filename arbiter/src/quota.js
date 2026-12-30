@@ -12,6 +12,7 @@ import { ArbiterError } from "./errors.js";
 import { sha256Hex } from "./crypto.js";
 import { DEPLOYED_ENVS } from "./health.js";
 import { MANDATE_CAP_DEFAULT } from "./core.js";
+import { LIMITS } from "./mechanism.js";
 
 export const IP_LIMIT_DEFAULT = 100; // requests per IP per 60 s, unless IP_LIMIT_PER_60S says otherwise
 export const IP_PERIOD_S = 60; // the binding allows 10 or 60
@@ -45,6 +46,19 @@ export function mandateCap(env) {
   const v = env?.MANDATES_PER_ITEM_PER_DAY;
   const n = typeof v === "string" && /^\d{1,4}$/.test(v) ? Number(v) : NaN;
   return n >= 1 && n <= 1000 ? n : MANDATE_CAP_DEFAULT;
+}
+
+export const QUANTITY_CAP_FALLBACK = 10;
+
+/**
+ * The most units one bid may ask for: MAX_QUANTITY_PER_MANDATE. Absent, it is the mechanism's own limit (no
+ * extra cap). A value that can't be used gives 10, so a typing mistake never removes the cap.
+ */
+export function quantityCap(env) {
+  const v = env?.MAX_QUANTITY_PER_MANDATE;
+  if (v === undefined) return LIMITS.maxQuantity;
+  const n = typeof v === "string" && /^\d{1,5}$/.test(v) ? Number(v) : NaN;
+  return n >= 1 && n <= LIMITS.maxQuantity ? n : QUANTITY_CAP_FALLBACK;
 }
 
 /** A fixed window per key. Refuses when count + delta would pass the limit. */

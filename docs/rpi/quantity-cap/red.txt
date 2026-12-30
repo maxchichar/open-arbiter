@@ -1,0 +1,3758 @@
+TAP version 13
+# {
+#   ts: '2026-12-30T01:06:21.163Z',
+#   level: 'info',
+#   request_id: '2a09184df1e902af95ee0f4f2cccb45b',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 7
+# }
+# {
+#   ts: '2026-12-30T01:06:21.166Z',
+#   level: 'info',
+#   request_id: '071d46a251bd4e1a988909da2ce9fdb4',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.169Z',
+#   level: 'info',
+#   request_id: '0336dd412ecbbf9d8d9f22a884877c74',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 3
+# }
+# {
+#   ts: '2026-12-30T01:06:21.171Z',
+#   level: 'info',
+#   request_id: '19e343da96e7c4b97854feaeb29852a5',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.175Z',
+#   level: 'info',
+#   request_id: '7869c77dd4c3d01653b7b143369f8394',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 4
+# }
+# {
+#   ts: '2026-12-30T01:06:21.178Z',
+#   level: 'info',
+#   request_id: '335c7c2901bc6630e803bc91b1ed50ad',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.179Z',
+#   level: 'info',
+#   request_id: 'a1a37f3695bc557da0093f7ffa55ed14',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.181Z',
+#   level: 'info',
+#   request_id: 'f5ea135a682e64c1c881f28d18e00e87',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.183Z',
+#   level: 'info',
+#   request_id: '27c6eb66ea7d62af9e0f74153dec8704',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.185Z',
+#   level: 'info',
+#   request_id: '121c4bdd5730fdeae945b8a00febc762',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.186Z',
+#   level: 'info',
+#   request_id: '169ca68717c0dd3dfdaa4150e71c1f0a',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.188Z',
+#   level: 'info',
+#   request_id: 'd2869afe29ed6c5e6a2a1c8ba4fcb07b',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.189Z',
+#   level: 'info',
+#   request_id: 'd60913e980601f82d2a32bf1227926cf',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.190Z',
+#   level: 'info',
+#   request_id: '827b663950edf1cbd87a577712b69ff4',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.191Z',
+#   level: 'info',
+#   request_id: '117262604bc61ed8917742a46f8fc0c8',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.193Z',
+#   level: 'info',
+#   request_id: '816ca1540aca2f26c16a7a0f6b91f476',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.194Z',
+#   level: 'info',
+#   request_id: 'da7b69508d0812953756cec2f20de132',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.195Z',
+#   level: 'info',
+#   request_id: 'c8ee599bd1795ebf4f940413e15a0ea1',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.196Z',
+#   level: 'info',
+#   request_id: '4982b6895775643dcf1abdf38b29ff25',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.199Z',
+#   level: 'info',
+#   request_id: 'a3c28bc9357ce588803e20571ed89925',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 3
+# }
+# {
+#   ts: '2026-12-30T01:06:21.200Z',
+#   level: 'info',
+#   request_id: '030c3284c78148ca9316e1c8e8f6cd69',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 429,
+#   code: 'rate_limited',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.201Z',
+#   level: 'info',
+#   request_id: 'c3c6597562edc7b30975045661a4a93b',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# Subtest: the default cap is 20 per item per IP per day
+ok 1 - the default cap is 20 per item per IP per day
+  ---
+  duration_ms: 114.408731
+  type: 'test'
+  ...
+# {
+#   ts: '2026-12-30T01:06:21.209Z',
+#   level: 'info',
+#   request_id: '3d870591233e0c63a0c99c016558277f',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.210Z',
+#   level: 'info',
+#   request_id: 'eccd8eaa84578a4414ded52517443e6c',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.213Z',
+#   level: 'info',
+#   request_id: 'c0cb480b5eec5872287ae27ba0bf1c19',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 429,
+#   code: 'rate_limited',
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.219Z',
+#   level: 'info',
+#   request_id: 'be9cb1c20957753802d3548e56dd0b66',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.221Z',
+#   level: 'info',
+#   request_id: '55293fdea44b6e1549d7c27c47d0de80',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.222Z',
+#   level: 'info',
+#   request_id: 'c571ab0ca1f07a39f37296da74fe624c',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.223Z',
+#   level: 'info',
+#   request_id: '6908db6c31646cb9a24430978291d679',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.225Z',
+#   level: 'info',
+#   request_id: 'afef1861deac1748ff9891d347aa2bc2',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.226Z',
+#   level: 'info',
+#   request_id: '1ecb566871296d16cacd99d255a15b5d',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.228Z',
+#   level: 'info',
+#   request_id: '972b413ba33c4395cdf9c040065ca996',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.229Z',
+#   level: 'info',
+#   request_id: 'a793bf5223e114ecb51c12682ecce95b',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.230Z',
+#   level: 'info',
+#   request_id: 'ecb36bb26ec1857857638f7b26c1f723',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.232Z',
+#   level: 'info',
+#   request_id: '0d85c1b682713c5321f77875980e62dd',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.233Z',
+#   level: 'info',
+#   request_id: 'b568b44beb27c094622b89ccf3f2e6da',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.235Z',
+#   level: 'info',
+#   request_id: 'f812885a19397443127329b38df56c64',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.236Z',
+#   level: 'info',
+#   request_id: '2896f9b4be5ac05fd37f5d0feb2726de',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.237Z',
+#   level: 'info',
+#   request_id: '35e17b15d015a907055d7abc9d5cacd4',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.239Z',
+#   level: 'info',
+#   request_id: '06431f1ca550a51f14eae38486112828',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.240Z',
+#   level: 'info',
+#   request_id: '166dd0d64040b30802a9b6399df7e602',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.242Z',
+#   level: 'info',
+#   request_id: '7b27b5d952791ce8a8723773d57a6b71',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.243Z',
+#   level: 'info',
+#   request_id: 'bcb14313d3a24a23308f5f938a7f3df2',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.244Z',
+#   level: 'info',
+#   request_id: 'b80cb92630c32415497542a1693b5e69',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.246Z',
+#   level: 'info',
+#   request_id: 'ca6594dbc8580dcf905436cec69fa1ee',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.248Z',
+#   level: 'info',
+#   request_id: '757503a987ce934058edc36da217206e',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 429,
+#   code: 'rate_limited',
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.255Z',
+#   level: 'info',
+#   request_id: '1520f911504bdb3b2533f69f77f9f2d7',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.257Z',
+#   level: 'info',
+#   request_id: 'e2b48f816e5f39f0e6b29b9bcfcd2860',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.258Z',
+#   level: 'info',
+#   request_id: 'e04e8c398b65b7078976eebe516c0a1a',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.259Z',
+#   level: 'info',
+#   request_id: '570a12ff415e8e1d4dc53b26f5584dc2',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.261Z',
+#   level: 'info',
+#   request_id: '17bd66051b30183fe721df078ca30c81',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.262Z',
+#   level: 'info',
+#   request_id: 'd832229c434f4f3216206a34ab816fd8',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.263Z',
+#   level: 'info',
+#   request_id: '113e681fd59d4fdb822f018ed9b97af8',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.266Z',
+#   level: 'info',
+#   request_id: 'eadb8446120814a5c5b8f83c9fed8612',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.268Z',
+#   level: 'info',
+#   request_id: '1857c547cf5c22ee0ce5a8e0e876040a',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.269Z',
+#   level: 'info',
+#   request_id: '01dea356104dede9d88799998efbdcaa',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.270Z',
+#   level: 'info',
+#   request_id: '4ad8deb98bbcb1e6fde10a0e9e846792',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.271Z',
+#   level: 'info',
+#   request_id: 'e26ed28a78284855c759471bfa55884f',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.273Z',
+#   level: 'info',
+#   request_id: '8ff44ecfeabf768a60d16e220123bec8',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.274Z',
+#   level: 'info',
+#   request_id: '84be735edc255f8df6059c7a5bd593c0',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.275Z',
+#   level: 'info',
+#   request_id: '232905ebbca3281c593624f1baab5aec',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.276Z',
+#   level: 'info',
+#   request_id: '83c669571338c96b99f022d53f2393a7',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.277Z',
+#   level: 'info',
+#   request_id: 'f34248754ca3b3a6469712a606542332',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.279Z',
+#   level: 'info',
+#   request_id: 'bcb65e3d3c7ef6a2062fa14d42aea2ae',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.280Z',
+#   level: 'info',
+#   request_id: '694df21c77887ff6baf5b1fcf93c441e',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.282Z',
+#   level: 'info',
+#   request_id: '8733e48f45aec239dfbf40a45d7366f5',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.283Z',
+#   level: 'info',
+#   request_id: '4410b26bc1f371cebc4221b1502d5424',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 429,
+#   code: 'rate_limited',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.288Z',
+#   level: 'info',
+#   request_id: 'b770a369854c3c981656791d772ea8ea',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.290Z',
+#   level: 'info',
+#   request_id: 'f2c387837d9ec5814cdb677490770ca7',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.291Z',
+#   level: 'info',
+#   request_id: 'eabcaffc1e9a9331a753a633bca0f066',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.292Z',
+#   level: 'info',
+#   request_id: 'da0fad74000eec17e224ed676928a752',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.293Z',
+#   level: 'info',
+#   request_id: '747630cb7b434d0caf30129ca1d3a042',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.295Z',
+#   level: 'info',
+#   request_id: 'bb72bb98e1d3093f506ca07e0cdfd724',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.296Z',
+#   level: 'info',
+#   request_id: '1491b3cd4c43a2cf84298bf15e4a8857',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.297Z',
+#   level: 'info',
+#   request_id: '299537bd72638b9f5ca1199c34336223',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.298Z',
+#   level: 'info',
+#   request_id: 'e16dee0b5a0fdf2a799c299999fde04d',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.299Z',
+#   level: 'info',
+#   request_id: '5f7e3745d7f3397e58c3ea0d5e087774',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.301Z',
+#   level: 'info',
+#   request_id: '2fa59cba064edf5cf58076417f6d5acd',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.302Z',
+#   level: 'info',
+#   request_id: '40387dcf370862a53ec8d742bffbaf55',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.303Z',
+#   level: 'info',
+#   request_id: '18a77b102a302fb7181ea1a97750584d',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.304Z',
+#   level: 'info',
+#   request_id: 'a15f323821fd5925e9928403fd50c528',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.306Z',
+#   level: 'info',
+#   request_id: '28d6cbd57900826e860f6ca5f5dc9d5c',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.307Z',
+#   level: 'info',
+#   request_id: '7619ac36d8d0a8145a3d05a61bbac1ab',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.309Z',
+#   level: 'info',
+#   request_id: '3223822cae5583e75925fd286a94b680',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.311Z',
+#   level: 'info',
+#   request_id: 'f4b659d2aa0890edcdecf6bd79369010',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.312Z',
+#   level: 'info',
+#   request_id: '18a396dcdee44bbab44b36c1fc191a4b',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.314Z',
+#   level: 'info',
+#   request_id: '80530133cb18a4fb05fbbe4c61bd1cff',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.316Z',
+#   level: 'info',
+#   request_id: '56b38c021c5c9b7289c84005675678b4',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 429,
+#   code: 'rate_limited',
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.326Z',
+#   level: 'info',
+#   request_id: '3a37b466e7fe1a21039d651e6af80d79',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 4
+# }
+# {
+#   ts: '2026-12-30T01:06:21.328Z',
+#   level: 'info',
+#   request_id: '95d27c66183b198724eb3d2ed34c8fbe',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.329Z',
+#   level: 'info',
+#   request_id: 'dcc06f18411fa088bb3a58b657fbe182',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.331Z',
+#   level: 'info',
+#   request_id: '056fb41ff18a6f844ef03f0ba5ef3214',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.333Z',
+#   level: 'info',
+#   request_id: '80502a35cc6899fb659982367792e28c',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.334Z',
+#   level: 'info',
+#   request_id: 'e33ab553a49601ca45bb1b019719aeed',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.335Z',
+#   level: 'info',
+#   request_id: '2d7ce717955c1c2cf538d8527fd542e4',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.336Z',
+#   level: 'info',
+#   request_id: '33b91ad21d88f58869a08023b050e23a',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.338Z',
+#   level: 'info',
+#   request_id: 'f5f20b0be259d6269ba3e2e12f0e1305',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.339Z',
+#   level: 'info',
+#   request_id: '149ce60378538526887abfbb11927352',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.340Z',
+#   level: 'info',
+#   request_id: 'b0bf3caf32291f100eea8eca2bbfe249',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.341Z',
+#   level: 'info',
+#   request_id: '2d1253e5b60ee81a4af71518bfa0955f',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.343Z',
+#   level: 'info',
+#   request_id: 'd073ad80ac240908734205155d3b3ab8',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.344Z',
+#   level: 'info',
+#   request_id: '61844a3a7e8c309b1197f46d099109f4',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.346Z',
+#   level: 'info',
+#   request_id: '877600407d149fe26836a47d59ad570d',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.347Z',
+#   level: 'info',
+#   request_id: '5952c9e98793a7ac085f03300e7f1e59',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.348Z',
+#   level: 'info',
+#   request_id: '00aabb9c9724d28729fbc80379c5b393',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.350Z',
+#   level: 'info',
+#   request_id: '9de08b041436c83ec38d9596c2b9cc4c',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.351Z',
+#   level: 'info',
+#   request_id: 'be8b66ac222e54ad30a1c457f580a715',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.352Z',
+#   level: 'info',
+#   request_id: 'd79709ac2b6279318340f0ac53316aa0',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.353Z',
+#   level: 'info',
+#   request_id: 'b6d585b9901330ecc1e57ecf95226f5b',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 429,
+#   code: 'rate_limited',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.359Z',
+#   level: 'info',
+#   request_id: '15622e171a4f399f1d9abc976e20c7e1',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.360Z',
+#   level: 'info',
+#   request_id: 'ff2569628e9e61d512d88a1b47708c97',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.361Z',
+#   level: 'info',
+#   request_id: '92ecb43960008eccd5b6bf8289b8a924',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.362Z',
+#   level: 'info',
+#   request_id: '9b4b4fed9b6757de58ec6a49b59641ce',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.363Z',
+#   level: 'info',
+#   request_id: 'da2f5ec48c3339b1f4dfd8ed30e3133d',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.364Z',
+#   level: 'info',
+#   request_id: 'a2d9e077871228537903eabc9e79de09',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.365Z',
+#   level: 'info',
+#   request_id: 'ab1950c608715b412ec981640aa3fa5c',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.366Z',
+#   level: 'info',
+#   request_id: '28c0ccb3354d04d51ce594c891122cb4',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.367Z',
+#   level: 'info',
+#   request_id: '635e6717dde4381a6413023c8626c6dd',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.368Z',
+#   level: 'info',
+#   request_id: 'd05a6e03e9b25c4face6c19749c4bdb7',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.369Z',
+#   level: 'info',
+#   request_id: 'bf06369bbd0f6234d45a2e0512e4b0e0',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.370Z',
+#   level: 'info',
+#   request_id: '8f9e574fae1487b7650c0e46bf84b58c',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.371Z',
+#   level: 'info',
+#   request_id: '3fd8eae67dc59017ed7dbf6c12bbf82d',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.372Z',
+#   level: 'info',
+#   request_id: '93f622f25310c84f2d3a02a12feb6c8c',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.373Z',
+#   level: 'info',
+#   request_id: '22de4fcdd9aab16fd23cf16206c0b896',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.375Z',
+#   level: 'info',
+#   request_id: '23d34a91d6926dd113c9bc34f27c9f3e',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.376Z',
+#   level: 'info',
+#   request_id: '745e8bd4e6284ff8a3ea4a486bafa0dc',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.378Z',
+#   level: 'info',
+#   request_id: '41d56b86d9687614838ff898393d65bf',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.378Z',
+#   level: 'info',
+#   request_id: '435632e86a726bc4fc04215d6fdf5e62',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.380Z',
+#   level: 'info',
+#   request_id: '5f61c0c9e3d1ae503c7ce519a2ff8945',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.381Z',
+#   level: 'info',
+#   request_id: '686c2fcc56d75e4b701525000e03efcd',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 429,
+#   code: 'rate_limited',
+#   duration_ms: 1
+# }
+# Subtest: MANDATES_PER_ITEM_PER_DAY sets the cap; an unusable value falls back to 20
+ok 2 - MANDATES_PER_ITEM_PER_DAY sets the cap; an unusable value falls back to 20
+  ---
+  duration_ms: 177.808445
+  type: 'test'
+  ...
+# {
+#   ts: '2026-12-30T01:06:21.386Z',
+#   level: 'info',
+#   request_id: '41f840a44360752423e853aa094fdba4',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.388Z',
+#   level: 'info',
+#   request_id: '76eeb7c79fca6479d094c9f172a39855',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 409,
+#   code: 'identical_terms',
+#   duration_ms: 1
+# }
+# Subtest: the identical-terms lock is unchanged, far below the cap
+ok 3 - the identical-terms lock is unchanged, far below the cap
+  ---
+  duration_ms: 6.943598
+  type: 'test'
+  ...
+# {
+#   ts: '2026-12-30T01:06:21.393Z',
+#   level: 'info',
+#   request_id: '8cd658bd1c4fe2978458564899ece4d6',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# Subtest: GET / publishes the limits an agent needs
+not ok 4 - GET / publishes the limits an agent needs
+  ---
+  duration_ms: 6.947666
+  type: 'test'
+  location: '/home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/mandate-cap.test.mjs:58:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+        catalog_page_max: 100,
+    -   max_quantity_per_negotiation: 10000,
+        negotiations_per_item_per_day: 7,
+        requests_per_ip_per_minute: 100000
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    negotiations_per_item_per_day: 7
+    max_quantity_per_negotiation: 10000
+    requests_per_ip_per_minute: 100000
+    catalog_page_max: 100
+  actual:
+    negotiations_per_item_per_day: 7
+    requests_per_ip_per_minute: 100000
+    catalog_page_max: 100
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/mandate-cap.test.mjs:61:10)
+    async Test.run (node:internal/test_runner/test:1453:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+  ...
+# {
+#   ts: '2026-12-30T01:06:21.177Z',
+#   level: 'info',
+#   request_id: '28a1f571219024a1275907232c3fadaa',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 12
+# }
+# {
+#   ts: '2026-12-30T01:06:21.185Z',
+#   level: 'info',
+#   request_id: '7e91f6f5d674686e96404388fc22a55e',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 2
+# }
+# Subtest: a browser gets the page at the root; every program still gets the same JSON
+not ok 5 - a browser gets the page at the root; every program still gets the same JSON
+  ---
+  duration_ms: 31.844367
+  type: 'test'
+  location: '/home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/page.test.mjs:35:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    undefined
+    + actual - expected
+    ... Skipped lines
+    
+      {
+        description: 'Deterministic, sealed-bid negotiation and signed receipts for the open agentic web.',
+        endpoints: {
+          catalog: 'https://arb.test/v1/catalog',
+          health: 'https://arb.test/health',
+    ...
+          catalog_page_max: 100,
+    -     max_quantity_per_negotiation: 10000,
+          negotiations_per_item_per_day: 20,
+          requests_per_ip_per_minute: 100
+        },
+        mechanism: {
+          buyer_weight: '1/2',
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    name: 'Open Arbiter'
+    description: 'Deterministic, sealed-bid negotiation and signed receipts for the open agentic web.'
+    mechanism:
+      name: 'open-arbiter/nash-midpoint-grid'
+      version: '4.0.0'
+      buyer_weight: '1/2'
+      seller_weight: '1/2'
+      grid_bps: 250
+      grid_rule: 'pow2'
+      tie: 'buyer'
+      currencies:
+        NGN:
+          id: 'iso4217:NGN'
+          decimals: 2
+          grid_base: 10000
+          max_amount: 1000000000
+        USD:
+          id: 'iso4217:USD'
+          decimals: 2
+          grid_base: 1
+          max_amount: 1000000000
+        EUR:
+          id: 'iso4217:EUR'
+          decimals: 2
+          grid_base: 1
+          max_amount: 1000000000
+        USDC:
+          id: 'eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913'
+          decimals: 6
+          grid_base: 10000
+          max_amount: 10000000000000
+    endpoints:
+      mcp: 'https://arb.test/mcp'
+      catalog: 'https://arb.test/v1/catalog'
+      jwks: 'https://arb.test/.well-known/jwks.json'
+      health: 'https://arb.test/health'
+    tools:
+      0: 'list_catalog'
+      1: 'negotiate'
+      2: 'accept_offer'
+      3: 'get_receipt'
+      4: 'verify_receipt'
+    limits:
+      negotiations_per_item_per_day: 20
+      max_quantity_per_negotiation: 10000
+      requests_per_ip_per_minute: 100
+      catalog_page_max: 100
+  actual:
+    name: 'Open Arbiter'
+    description: 'Deterministic, sealed-bid negotiation and signed receipts for the open agentic web.'
+    mechanism:
+      name: 'open-arbiter/nash-midpoint-grid'
+      version: '4.0.0'
+      buyer_weight: '1/2'
+      seller_weight: '1/2'
+      grid_bps: 250
+      grid_rule: 'pow2'
+      tie: 'buyer'
+      currencies:
+        NGN:
+          id: 'iso4217:NGN'
+          decimals: 2
+          grid_base: 10000
+          max_amount: 1000000000
+        USD:
+          id: 'iso4217:USD'
+          decimals: 2
+          grid_base: 1
+          max_amount: 1000000000
+        EUR:
+          id: 'iso4217:EUR'
+          decimals: 2
+          grid_base: 1
+          max_amount: 1000000000
+        USDC:
+          id: 'eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913'
+          decimals: 6
+          grid_base: 10000
+          max_amount: 10000000000000
+    endpoints:
+      mcp: 'https://arb.test/mcp'
+      catalog: 'https://arb.test/v1/catalog'
+      jwks: 'https://arb.test/.well-known/jwks.json'
+      health: 'https://arb.test/health'
+    tools:
+      0: 'list_catalog'
+      1: 'negotiate'
+      2: 'accept_offer'
+      3: 'get_receipt'
+      4: 'verify_receipt'
+    limits:
+      negotiations_per_item_per_day: 20
+      requests_per_ip_per_minute: 100
+      catalog_page_max: 100
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/page.test.mjs:47:12)
+    async Test.run (node:internal/test_runner/test:1453:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3)
+  ...
+# {
+#   ts: '2026-12-30T01:06:21.197Z',
+#   level: 'info',
+#   request_id: '1894b809465835b7bd0275477eaf6196',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 3
+# }
+# {
+#   ts: '2026-12-30T01:06:21.201Z',
+#   level: 'info',
+#   request_id: 'e44b10ad6f09f4dac04e3d811dba1df8',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.206Z',
+#   level: 'info',
+#   request_id: '5adb0695af214192209e99f2c3e026ec',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# Subtest: both answers say that they depend on Accept, so no cache mixes them up
+ok 6 - both answers say that they depend on Accept, so no cache mixes them up
+  ---
+  duration_ms: 15.564062
+  type: 'test'
+  ...
+# Subtest: which Accept headers want the page
+ok 7 - which Accept headers want the page
+  ---
+  duration_ms: 0.453684
+  type: 'test'
+  ...
+# {
+#   ts: '2026-12-30T01:06:21.211Z',
+#   level: 'info',
+#   request_id: 'e2936d5473613b882a46b2ae1c5e5971',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.216Z',
+#   level: 'info',
+#   request_id: '817226c41d627eebe9df148f16550a07',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.220Z',
+#   level: 'info',
+#   request_id: '1db80eabbbb30e40b52224c2e1089eac',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# Subtest: without its files, or when one can't be read, the root still answers with the JSON
+ok 8 - without its files, or when one can't be read, the root still answers with the JSON
+  ---
+  duration_ms: 14.254667
+  type: 'test'
+  ...
+# {
+#   ts: '2026-12-30T01:06:21.225Z',
+#   level: 'info',
+#   request_id: 'd793dc36edab9b65e4127affe6dddefc',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'HEAD',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.230Z',
+#   level: 'info',
+#   request_id: 'fecd1d0916c0e0c0f81c09e2ea279c5f',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.234Z',
+#   level: 'info',
+#   request_id: 'fa737bd2db964d2f696c8f52336f2785',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/v1/catalog',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.239Z',
+#   level: 'info',
+#   request_id: 'e3afffe36061492bde1c5f8bf248775a',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/.well-known/jwks.json',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.243Z',
+#   level: 'info',
+#   request_id: '51f0601436a745ca4c33ff996dea39c7',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/v1/audit/checkpoint',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.247Z',
+#   level: 'info',
+#   request_id: '149762d5e4238ecbc93bb6f718ea549d',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.251Z',
+#   level: 'info',
+#   request_id: 'ba79328c1bef60c983489a4d72f501bc',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# Subtest: only GET and HEAD, only the root: no other address became a page
+ok 9 - only GET and HEAD, only the root: no other address became a page
+  ---
+  duration_ms: 30.766674
+  type: 'test'
+  ...
+# {
+#   ts: '2026-12-30T01:06:21.256Z',
+#   level: 'info',
+#   request_id: '8ee2cba1874f60fac013dbc0191d1707',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# Subtest: the page's CSP: only its own origin, no framing, Trusted Types with no policy at all; set by the Worker itself
+ok 10 - the page's CSP: only its own origin, no framing, Trusted Types with no policy at all; set by the Worker itself
+  ---
+  duration_ms: 4.870789
+  type: 'test'
+  ...
+# {
+#   ts: '2026-12-30T01:06:21.284Z',
+#   level: 'info',
+#   request_id: 'a33b6ea655698203f78eaa981282cbe2',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.302Z',
+#   level: 'info',
+#   request_id: '9ac9205bd6c4a23d65c7cda84130159c',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.338Z',
+#   level: 'info',
+#   request_id: 'cf5076a5e428f9bd825c79cb779b1ffe',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.343Z',
+#   level: 'info',
+#   request_id: '6b3126561f9f23902b43509b6908e2a6',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.349Z',
+#   level: 'info',
+#   request_id: 'e7321094f1910ea064d8f2a7ae247561',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.355Z',
+#   level: 'info',
+#   request_id: '504a2342e0994837f82ce70cd62ff72d',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.360Z',
+#   level: 'info',
+#   request_id: '5a8fdef24b0eb86fd3734d7ae792429e',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.365Z',
+#   level: 'info',
+#   request_id: '60dfd26db6bd2db87dd681b9c048e943',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.371Z',
+#   level: 'info',
+#   request_id: '52bb9226ff0cd1f9ba5f925606a5371c',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.375Z',
+#   level: 'info',
+#   request_id: '45a026517a242fad45b604c471927844',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.388Z',
+#   level: 'info',
+#   request_id: 'f8c7c0b652e70a329d7e3f8927995464',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.394Z',
+#   level: 'info',
+#   request_id: '8306d24b90dfd0f036ee519e3f539d81',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.411Z',
+#   level: 'info',
+#   request_id: '56166c07e6672d50594767b094b3430b',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.419Z',
+#   level: 'info',
+#   request_id: '5f02b4e8d8de96f38948662954e7982b',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.422Z',
+#   level: 'info',
+#   request_id: '50c198fe74f3580ccb7543ca88fb9fdc',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.426Z',
+#   level: 'info',
+#   request_id: '3cfe77efcbe9d5baa2bd9ff4e20aa279',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.429Z',
+#   level: 'info',
+#   request_id: '6924746271af937b582b657af35e4c88',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.432Z',
+#   level: 'info',
+#   request_id: '28fe1cfd2d18f2fb5ef142d1a21674f9',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.436Z',
+#   level: 'info',
+#   request_id: 'cc1102f5987bfc6c14038e7d14abe617',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.440Z',
+#   level: 'info',
+#   request_id: 'f3235d385bd13254c8c838bdf31ebf1a',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.444Z',
+#   level: 'info',
+#   request_id: '108f08ad86dfed18fbbb90d3c636f656',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.448Z',
+#   level: 'info',
+#   request_id: 'ead15664724f1cf078ff92f2475bee90',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.459Z',
+#   level: 'info',
+#   request_id: '81e2ced386e7e9d6162ba42f40738ca1',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.463Z',
+#   level: 'info',
+#   request_id: '02fb1d7bc81ce4255382ebd677edaf6a',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.469Z',
+#   level: 'info',
+#   request_id: '7ab44d1b4032a6a424a3f12cdb4d0acf',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.473Z',
+#   level: 'info',
+#   request_id: '0ba7d4025215dd688b56c4cc79a4b7a3',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.476Z',
+#   level: 'info',
+#   request_id: '4231a8be3e6f2aa5ed283133f091f4ec',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.479Z',
+#   level: 'info',
+#   request_id: 'b7fe28a5a7dc13c1ef89d26e90169c6e',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.483Z',
+#   level: 'info',
+#   request_id: '124efdfe2b5220a09bcfa47a62f483bc',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.486Z',
+#   level: 'info',
+#   request_id: '38b398b772602d9a5b0b95a3d5a7900b',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.492Z',
+#   level: 'info',
+#   request_id: '233a021f8eab0b237f5e369a5bdfce57',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.497Z',
+#   level: 'info',
+#   request_id: '77265ba42e81445771c987acda78ddb0',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.508Z',
+#   level: 'info',
+#   request_id: '66dd6d1e3d3a539f512c27beee71548e',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.511Z',
+#   level: 'info',
+#   request_id: '6276934ae72ac047826678f4cd17126b',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.515Z',
+#   level: 'info',
+#   request_id: '9a1785f6e5f4355c8f60650e29719350',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.519Z',
+#   level: 'info',
+#   request_id: '95c22b75b2458826409dc891ad18d914',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.524Z',
+#   level: 'info',
+#   request_id: '4f940c8f146590d4a2e0bbf704183088',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.528Z',
+#   level: 'info',
+#   request_id: '43011727390919c78ca348300ca0db94',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.531Z',
+#   level: 'info',
+#   request_id: '35cd1507546e1975866d568db1833d47',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.534Z',
+#   level: 'info',
+#   request_id: '441ae75a20724fbb8793488549cb5471',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.539Z',
+#   level: 'info',
+#   request_id: 'fd779f511ec09abc4d84d4b4a0b92999',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.543Z',
+#   level: 'info',
+#   request_id: '9f633eba36efc99ff302648aadc9c820',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.556Z',
+#   level: 'info',
+#   request_id: '3e7f75af4e5237f838e449136c4b9625',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.559Z',
+#   level: 'info',
+#   request_id: 'e2365e5c094f3c6659049c1051cc2658',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.563Z',
+#   level: 'info',
+#   request_id: 'bdfc14e5484693f92ec90a8161eb49e6',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.567Z',
+#   level: 'info',
+#   request_id: '61e3abb3661ac06c98168df8036921fe',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.570Z',
+#   level: 'info',
+#   request_id: '2c3695224dba51a0c6615f1ca69e528a',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.575Z',
+#   level: 'info',
+#   request_id: 'ebe562820fd91dacfa5b5ae9e7cad44e',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.579Z',
+#   level: 'info',
+#   request_id: '2465b5d10cb496830a5eeba03942e645',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.583Z',
+#   level: 'info',
+#   request_id: '80e0675fd2b3454c9e75675340cbb932',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: 'unmatched',
+#   status: 404,
+#   code: 'not_found',
+#   duration_ms: 1
+# }
+# Subtest: check-headers --site arbiter passes on this Worker and notices a lost policy, a page for programs and a published source file
+ok 11 - check-headers --site arbiter passes on this Worker and notices a lost policy, a page for programs and a published source file
+  ---
+  duration_ms: 326.80558
+  type: 'test'
+  ...
+# Subtest: the page has no inline script, style or handler, and no HTML, eval or worker sink
+ok 12 - the page has no inline script, style or handler, and no HTML, eval or worker sink
+  ---
+  duration_ms: 1.651116
+  type: 'test'
+  ...
+# Subtest: the page only reads five public addresses, and knows nothing of keys that write
+ok 13 - the page only reads five public addresses, and knows nothing of keys that write
+  ---
+  duration_ms: 0.75594
+  type: 'test'
+  ...
+# Subtest: exactly these files are published, all under /ui/, where no API address lives
+ok 14 - exactly these files are published, all under /ui/, where no API address lives
+  ---
+  duration_ms: 1.378206
+  type: 'test'
+  ...
+# Subtest: every file that the page or its stylesheet names is published, and so is every published file named
+ok 15 - every file that the page or its stylesheet names is published, and so is every published file named
+  ---
+  duration_ms: 0.913631
+  type: 'test'
+  ...
+# Subtest: the mark is the owner's own files, byte for byte, so their content credentials still hold
+ok 16 - the mark is the owner's own files, byte for byte, so their content credentials still hold
+  ---
+  duration_ms: 0.39885
+  type: 'test'
+  ...
+# Subtest: everything a first visit loads is at most 80 KB compressed
+ok 17 - everything a first visit loads is at most 80 KB compressed
+  ---
+  duration_ms: 104.604143
+  type: 'test'
+  ...
+# Subtest: the page says OpenArbiter, one word, starts with the demo banner, and says that no money moves
+ok 18 - the page says OpenArbiter, one word, starts with the demo banner, and says that no money moves
+  ---
+  duration_ms: 0.369073
+  type: 'test'
+  ...
+# Subtest: the drawing's price is what the mechanism gives for the drawing's limits
+ok 19 - the drawing's price is what the mechanism gives for the drawing's limits
+  ---
+  duration_ms: 15.488116
+  type: 'test'
+  ...
+# Subtest: the page states ADR 0001's bound, with an example and a currency table that the mechanism confirms
+ok 20 - the page states ADR 0001's bound, with an example and a currency table that the mechanism confirms
+  ---
+  duration_ms: 1.011607
+  type: 'test'
+  ...
+# {
+#   ts: '2026-12-30T01:06:21.717Z',
+#   level: 'info',
+#   request_id: '9fd0aa4de7afdbe6d50df0d0c40561c4',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/.well-known/jwks.json',
+#   status: 200,
+#   code: null,
+#   duration_ms: 4
+# }
+# {
+#   ts: '2026-12-30T01:06:21.720Z',
+#   level: 'info',
+#   request_id: 'a8198cf6c98cc14bd73dc3fe23465443',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/.well-known/jwks.json',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# Subtest: the published key set gives retired_at for every key that has one, the key signing today included
+ok 21 - the published key set gives retired_at for every key that has one, the key signing today included
+  ---
+  duration_ms: 9.016818
+  type: 'test'
+  ...
+# Subtest: every environment serves the same files the same way, through wrangler's own reading of the config
+ok 22 - every environment serves the same files the same way, through wrangler's own reading of the config
+  ---
+  duration_ms: 842.493772
+  type: 'test'
+  ...
+# {
+#   ts: '2026-12-30T01:06:22.292Z',
+#   level: 'info',
+#   request_id: '1cac4d99ff971cdb26b10cca3b6cc072',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 6
+# }
+# {
+#   ts: '2026-12-30T01:06:22.294Z',
+#   level: 'info',
+#   request_id: 'ecca7a1222c22b860e7a2975505416e5',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# Subtest: at the cap a bid is taken; one unit over is refused with its own code and the maximum
+not ok 23 - at the cap a bid is taken; one unit over is refused with its own code and the maximum
+  ---
+  duration_ms: 25.313936
+  type: 'test'
+  location: '/home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/quantity-cap.test.mjs:35:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    201 !== 422
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 422
+  actual: 201
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/quantity-cap.test.mjs:39:10)
+    async Test.run (node:internal/test_runner/test:1453:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3)
+  ...
+# {
+#   ts: '2026-12-30T01:06:22.302Z',
+#   level: 'info',
+#   request_id: 'cd2087107ab6cf2aeca9b79ec6fc3169',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# Subtest: a refused quantity writes nothing and doesn't count against the daily cap
+not ok 24 - a refused quantity writes nothing and doesn't count against the daily cap
+  ---
+  duration_ms: 6.781309
+  type: 'test'
+  location: '/home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/quantity-cap.test.mjs:46:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'quantity_over_limit'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'quantity_over_limit'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/quantity-cap.test.mjs:49:52)
+    async Test.run (node:internal/test_runner/test:1453:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+  ...
+# {
+#   ts: '2026-12-30T01:06:22.308Z',
+#   level: 'info',
+#   request_id: '83b95e90dcf2287f0cfcc6c3b8ee89aa',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 400,
+#   code: 'invalid',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:22.309Z',
+#   level: 'info',
+#   request_id: '57e7b0de38d3d1d059a081b502cd4948',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 400,
+#   code: 'invalid',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:22.310Z',
+#   level: 'info',
+#   request_id: 'ab887926963042e9b0595e432c0ea5e1',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 400,
+#   code: 'invalid',
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:22.310Z',
+#   level: 'info',
+#   request_id: '7884a3d0742c8d1ccc5c4b27e1b1db0c',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 400,
+#   code: 'invalid',
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:22.311Z',
+#   level: 'info',
+#   request_id: '88914a65ab5c5608a594959d2f87875c',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 400,
+#   code: 'invalid',
+#   duration_ms: 1
+# }
+# Subtest: a quantity that is no quantity is still 400 invalid
+ok 25 - a quantity that is no quantity is still 400 invalid
+  ---
+  duration_ms: 8.149626
+  type: 'test'
+  ...
+# {
+#   ts: '2026-12-30T01:06:22.316Z',
+#   level: 'info',
+#   request_id: '0ff8e4352a215a32375b640be0a5bb5f',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:22.321Z',
+#   level: 'info',
+#   request_id: 'cc57c52832b7e9fa02a4fe21d39a8f49',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:22.322Z',
+#   level: 'info',
+#   request_id: '114b84fff9c79b49ce98cbd26d5a50ee',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# Subtest: the setting: absent means the mechanism's own limit; an unusable value means 10, never no cap
+not ok 26 - the setting: absent means the mechanism's own limit; an unusable value means 10, never no cap
+  ---
+  duration_ms: 10.774907
+  type: 'test'
+  location: '/home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/quantity-cap.test.mjs:59:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    undefined !== 3
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/quantity-cap.test.mjs:64:10)
+    async Test.run (node:internal/test_runner/test:1453:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+  ...
+# {
+#   ts: '2026-12-30T01:06:22.329Z',
+#   level: 'info',
+#   request_id: '7863da0a2d82dda44a390aaccd52a41d',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/mcp',
+#   status: 200,
+#   code: null,
+#   duration_ms: 3,
+#   mcp: [ { code: null, method: 'tools/call', tool: 'negotiate' } ]
+# }
+# Subtest: over MCP the same refusal is a tool error, and nothing is written
+not ok 27 - over MCP the same refusal is a tool error, and nothing is written
+  ---
+  duration_ms: 7.153879
+  type: 'test'
+  location: '/home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/quantity-cap.test.mjs:72:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/quantity-cap.test.mjs:76:10)
+    async Test.run (node:internal/test_runner/test:1453:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+  ...
+# {
+#   ts: '2026-12-30T01:06:22.334Z',
+#   level: 'info',
+#   request_id: '51344c1cc31e73dd2fae0ce9a99e9ad8',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:22.335Z',
+#   level: 'info',
+#   request_id: '606f80019e9f5925175da96732dfa816',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 200,
+#   code: null,
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:22.338Z',
+#   level: 'info',
+#   request_id: '705caaf89d001b00c2458589aa5d421e',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates/:id/resolve',
+#   status: 200,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:22.343Z',
+#   level: 'info',
+#   request_id: 'e08881b091e688310077e8932df4cf53',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/offers/:id/accept',
+#   status: 200,
+#   code: null,
+#   duration_ms: 4
+# }
+# Subtest: what was agreed before the cap came stays good: the retry, the offer and the purchase
+ok 28 - what was agreed before the cap came stays good: the retry, the offer and the purchase
+  ---
+  duration_ms: 13.448561
+  type: 'test'
+  ...
+# {
+#   ts: '2026-12-30T01:06:22.348Z',
+#   level: 'info',
+#   request_id: '2054d7aaf34e7424e0742e40a19dd656',
+#   env: 'staging',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# Subtest: GET / publishes the cap
+not ok 29 - GET / publishes the cap
+  ---
+  duration_ms: 5.316358
+  type: 'test'
+  location: '/home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/quantity-cap.test.mjs:94:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    undefined !== 10
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 10
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/quantity-cap.test.mjs:96:10)
+    async Test.run (node:internal/test_runner/test:1453:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+  ...
+# Subtest: the top level sets MAX_QUANTITY_PER_MANDATE = "10"
+not ok 30 - the top level sets MAX_QUANTITY_PER_MANDATE = "10"
+  ---
+  duration_ms: 15.350023
+  type: 'test'
+  location: '/home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/quantity-cap.test.mjs:101:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    undefined !== '10'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '10'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/quantity-cap.test.mjs:102:12)
+    Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+    Test.run (node:internal/test_runner/test:1446:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+    Test.postRun (node:internal/test_runner/test:1588:19)
+    Test.run (node:internal/test_runner/test:1511:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+  ...
+# Subtest: [env.staging] sets MAX_QUANTITY_PER_MANDATE = "10"
+not ok 31 - [env.staging] sets MAX_QUANTITY_PER_MANDATE = "10"
+  ---
+  duration_ms: 2.676459
+  type: 'test'
+  location: '/home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/quantity-cap.test.mjs:101:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    undefined !== '10'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '10'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/quantity-cap.test.mjs:102:12)
+    Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+    Test.run (node:internal/test_runner/test:1446:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+    Test.postRun (node:internal/test_runner/test:1588:19)
+    Test.run (node:internal/test_runner/test:1511:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+  ...
+# Subtest: [env.production] sets MAX_QUANTITY_PER_MANDATE = "10"
+not ok 32 - [env.production] sets MAX_QUANTITY_PER_MANDATE = "10"
+  ---
+  duration_ms: 1.47489
+  type: 'test'
+  location: '/home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/quantity-cap.test.mjs:101:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    undefined !== '10'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '10'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/arbiter/test/quantity-cap.test.mjs:102:12)
+    Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+    Test.run (node:internal/test_runner/test:1446:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+    Test.postRun (node:internal/test_runner/test:1588:19)
+    Test.run (node:internal/test_runner/test:1511:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+  ...
+# {
+#   ts: '2026-12-30T01:06:21.205Z',
+#   level: 'info',
+#   request_id: '5b92c514abb0224cc457553bc0d3c11a',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/vendors',
+#   status: 201,
+#   code: null,
+#   duration_ms: 8
+# }
+# {
+#   ts: '2026-12-30T01:06:21.211Z',
+#   level: 'info',
+#   request_id: '7519bcb077df19aac57f6e68a2d21edc',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'PUT',
+#   route: '/v1/listings',
+#   status: 200,
+#   code: null,
+#   duration_ms: 4
+# }
+# {
+#   ts: '2026-12-30T01:06:21.213Z',
+#   level: 'info',
+#   request_id: '4c498bd593341d9217ee9abfae522855',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/vendors',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.216Z',
+#   level: 'info',
+#   request_id: '16a70802e51ed27f691a3ee8b3e7a2de',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'PUT',
+#   route: '/v1/listings',
+#   status: 200,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.218Z',
+#   level: 'info',
+#   request_id: 'd2f97b156e6d0e4da7c002ce38da6837',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/v1/catalog',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.223Z',
+#   level: 'info',
+#   request_id: '66855f641b14e0a027065ce5bcf8beb6',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.227Z',
+#   level: 'info',
+#   request_id: '72aa9acd1aad54eb6e1b216ee9bb9495',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates/:id/resolve',
+#   status: 200,
+#   code: null,
+#   duration_ms: 3
+# }
+# {
+#   ts: '2026-12-30T01:06:21.230Z',
+#   level: 'info',
+#   request_id: 'ef9f4e252c5e409254aab94aa9a6e210',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 409,
+#   code: 'identical_terms',
+#   duration_ms: 2
+# }
+# Subtest: identical terms: Oja says what to change, in its own words, and nothing about sellers
+ok 33 - identical terms: Oja says what to change, in its own words, and nothing about sellers
+  ---
+  duration_ms: 88.893953
+  type: 'test'
+  ...
+# {
+#   ts: '2026-12-30T01:06:21.238Z',
+#   level: 'info',
+#   request_id: '60204cb1feb7c03d252d72028c937df1',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/vendors',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.240Z',
+#   level: 'info',
+#   request_id: 'ef0b90ff5251a4af522786c4591310c4',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'PUT',
+#   route: '/v1/listings',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.241Z',
+#   level: 'info',
+#   request_id: '9f7eb63fb49f7f47c9dfe02712b9975e',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/vendors',
+#   status: 201,
+#   code: null,
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.243Z',
+#   level: 'info',
+#   request_id: '973ecccc4e156770ee5141ea46cf475c',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'PUT',
+#   route: '/v1/listings',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.243Z',
+#   level: 'info',
+#   request_id: '74aea6c7e596d7f12868598afb4791ed',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/v1/catalog',
+#   status: 200,
+#   code: null,
+#   duration_ms: 0
+# }
+# {
+#   ts: '2026-12-30T01:06:21.246Z',
+#   level: 'info',
+#   request_id: 'e03f7093b59ee8a77e601bf4db609cd8',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.248Z',
+#   level: 'info',
+#   request_id: '443300f9689966fc3449bdd7bc5bad28',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates/:id/resolve',
+#   status: 200,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.250Z',
+#   level: 'info',
+#   request_id: '64594e3f77d2a1d8f181d566a47a0027',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.252Z',
+#   level: 'info',
+#   request_id: '2f97c1a1d5070f1296bdf704a1432042',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates/:id/resolve',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.254Z',
+#   level: 'info',
+#   request_id: 'e735a085ab684a04e3af46cf15fdf9ba',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 429,
+#   code: 'rate_limited',
+#   duration_ms: 1
+# }
+# Subtest: daily cap: Oja says the limit for this item is reached today, and nothing about sellers
+ok 34 - daily cap: Oja says the limit for this item is reached today, and nothing about sellers
+  ---
+  duration_ms: 22.253876
+  type: 'test'
+  ...
+# {
+#   ts: '2026-12-30T01:06:21.261Z',
+#   level: 'info',
+#   request_id: '13153b519ddae72b699c6c7aac8f1355',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/vendors',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.262Z',
+#   level: 'info',
+#   request_id: 'b8312bcdbd0969fd7e0aa84e83560ab7',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'PUT',
+#   route: '/v1/listings',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.263Z',
+#   level: 'info',
+#   request_id: 'ec3b8e7365cf5fba84536ea5b8fc8067',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/vendors',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.265Z',
+#   level: 'info',
+#   request_id: 'e5d52bd64f3ca6da8a10f7f989f20a19',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'PUT',
+#   route: '/v1/listings',
+#   status: 200,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.266Z',
+#   level: 'info',
+#   request_id: 'a2e1d3b30e4ee66e7dd99aa161e9ac70',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/v1/catalog',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.268Z',
+#   level: 'info',
+#   request_id: '13a86cd6dd461952cde56e3ecc05177c',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.270Z',
+#   level: 'info',
+#   request_id: '5c245258b0cfdb0efb117b3f7d0493c6',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates/:id/resolve',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# Subtest: too many units in one bid: the page as it is says the maximum, and nothing about sellers
+not ok 35 - too many units in one bid: the page as it is says the maximum, and nothing about sellers
+  ---
+  duration_ms: 17.782247
+  type: 'test'
+  location: '/home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/sites/oja/tests/refusal-messages.test.mjs:66:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   true,
+    +   undefined
+    -   false,
+    -   'quantity_over_limit'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: false
+    1: 'quantity_over_limit'
+  actual:
+    0: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/quantity-cap/sites/oja/tests/refusal-messages.test.mjs:69:10)
+    async Test.run (node:internal/test_runner/test:1453:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+  ...
+# {
+#   ts: '2026-12-30T01:06:21.279Z',
+#   level: 'info',
+#   request_id: '59dec44e40fabdf8303698018448be3f',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/vendors',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.281Z',
+#   level: 'info',
+#   request_id: '288adb5e7e9a036dbaf205d4526ecceb',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'PUT',
+#   route: '/v1/listings',
+#   status: 200,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.282Z',
+#   level: 'info',
+#   request_id: '2695f092bcb3f666622c9c4f214a39d3',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/vendors',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.283Z',
+#   level: 'info',
+#   request_id: '8333b6d8e7a95bd3d98d3268d519b62f',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'PUT',
+#   route: '/v1/listings',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.284Z',
+#   level: 'info',
+#   request_id: '6f03a5f6916f5053755219a9d72d55b9',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/v1/catalog',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.289Z',
+#   level: 'info',
+#   request_id: 'c8871c997819c5c333fb898f4c87c042',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 201,
+#   code: null,
+#   duration_ms: 3
+# }
+# {
+#   ts: '2026-12-30T01:06:21.291Z',
+#   level: 'info',
+#   request_id: 'fcc10813f179b8fe597d3cbd1e06860a',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates/:id/resolve',
+#   status: 200,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.293Z',
+#   level: 'info',
+#   request_id: 'fb0d06c53034bfbaac5e8ed2e30d64c7',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 409,
+#   code: 'identical_terms',
+#   duration_ms: 1
+# }
+# Subtest: the agent's negotiate action gets the same text as the page
+ok 36 - the agent's negotiate action gets the same text as the page
+  ---
+  duration_ms: 21.049031
+  type: 'test'
+  ...
+# {
+#   ts: '2026-12-30T01:06:21.301Z',
+#   level: 'info',
+#   request_id: '9fec6958e9a0e44e4ccb5560876712f2',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/vendors',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.303Z',
+#   level: 'info',
+#   request_id: 'a71193fe66a9caf24a10cec1d53e37c6',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'PUT',
+#   route: '/v1/listings',
+#   status: 200,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.304Z',
+#   level: 'info',
+#   request_id: '843147b106b4363d27214788f04da193',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/vendors',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.306Z',
+#   level: 'info',
+#   request_id: '68012ecf4ff0ef62af57967368f031b1',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'PUT',
+#   route: '/v1/listings',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.307Z',
+#   level: 'info',
+#   request_id: 'd983faa1b7dd940e298382fac2e0a74b',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/v1/catalog',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.313Z',
+#   level: 'info',
+#   request_id: '7c2743a67627b65a03cb54329778a44c',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/vendors',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.315Z',
+#   level: 'info',
+#   request_id: 'be84a51ee92bdd1d944af6e78ac34c66',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'PUT',
+#   route: '/v1/listings',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.316Z',
+#   level: 'info',
+#   request_id: '9f283f2f4b9c2e8bf549ce92541375c4',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/vendors',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.318Z',
+#   level: 'info',
+#   request_id: '81a0018b17b644e8d5978dcafc938716',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'PUT',
+#   route: '/v1/listings',
+#   status: 200,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.318Z',
+#   level: 'info',
+#   request_id: '848646ab3bc40b2d75168036741b395e',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/v1/catalog',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# Subtest: an arbiter's own message for these codes never reaches the page or the agent
+ok 37 - an arbiter's own message for these codes never reaches the page or the agent
+  ---
+  duration_ms: 25.6574
+  type: 'test'
+  ...
+# {
+#   ts: '2026-12-30T01:06:21.326Z',
+#   level: 'info',
+#   request_id: '058b223f1e9660e28fb055c0fe049b81',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/vendors',
+#   status: 201,
+#   code: null,
+#   duration_ms: 2
+# }
+# {
+#   ts: '2026-12-30T01:06:21.327Z',
+#   level: 'info',
+#   request_id: '30876c3b777a250c170a195697138c2f',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'PUT',
+#   route: '/v1/listings',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.328Z',
+#   level: 'info',
+#   request_id: '94996ac5a1fb635d10f43848d3c83324',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/vendors',
+#   status: 201,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.330Z',
+#   level: 'info',
+#   request_id: '5d16a932ea15f88d02a0c2c52c12207d',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'PUT',
+#   route: '/v1/listings',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.331Z',
+#   level: 'info',
+#   request_id: '6a56cac95f5a2dc7c1c776f1ceba6910',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'GET',
+#   route: '/v1/catalog',
+#   status: 200,
+#   code: null,
+#   duration_ms: 1
+# }
+# {
+#   ts: '2026-12-30T01:06:21.332Z',
+#   level: 'info',
+#   request_id: '328ef4917e44db053cd2a4dd2bb7c153',
+#   env: 'unknown',
+#   version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+#   method: 'POST',
+#   route: '/v1/mandates',
+#   status: 400,
+#   code: 'invalid',
+#   duration_ms: 0
+# }
+# Subtest: other refusals keep the arbiter's reason (the page's checks and the arbiter's own validation)
+ok 38 - other refusals keep the arbiter's reason (the page's checks and the arbiter's own validation)
+  ---
+  duration_ms: 13.083185
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 27
+# fail 11
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1582.854108
+exit: 1
