@@ -256,6 +256,52 @@ def checkpoint_real(r):
     r.clean(page)
 
 
+def log_marks(r):
+    """One mark for each entry of a checkpoint whose signature is right, 60 at most, and it says so. None otherwise."""
+    page = r.open()
+    entries = call("GET", "/v1/audit/checkpoint")["checkpoint"]["payload"]["event_count"]
+    marks = "() => ['entries', 'newest'].map((id) => (document.getElementById(id).getAttribute('d').match(/M/g) || []).length)"
+    assert page.evaluate(marks) == [min(60, entries) - 1, 1], f"{entries} entries: {page.evaluate(marks)}"
+    note = page.locator("#entries-note").inner_text()
+    assert note.startswith(f"The last 60 of {entries:,} entries" if entries > 60 else f"{entries} entr"), note
+    r.clean(page)
+    page = r.open({"/v1/audit/checkpoint": answer({"status": "ok", "checkpoint": FX["checkpoint"]})})
+    many = FX["checkpoint"]["payload"]["event_count"]
+    assert page.evaluate(marks) == [min(60, many) - 1, 1], f"{many} entries: {page.evaluate(marks)}"
+    r.clean(page)
+    page = r.open({"/v1/audit/checkpoint": answer({"status": "ok", "checkpoint": FX["checkpoint_altered"]})})
+    assert page.evaluate(marks) == [0, 0] and page.locator("#entries-note").inner_text() == "", "a checkpoint that doesn't verify is drawn"
+    r.clean(page)
+
+
+def copy_buttons(r):
+    """Whole keys and hashes, a button that answers in its place, and, without the right to copy, a selection instead."""
+    page = r.open()
+    # The clipboard itself isn't the same in the three browsers without a permission; what the page hands to it is.
+    page.evaluate("() => { window.__copied = []; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t) => { if (window.__refuse) throw new Error('no'); window.__copied.push(t); } } }); }")
+    now = call("GET", "/v1/audit/checkpoint")["checkpoint"]["payload"]["head_hash"]
+    hash_button = page.locator("#checkpoint").get_by_role("button", name="Copy Newest hash")
+    width = hash_button.bounding_box()["width"]
+    hash_button.press("Enter")
+    expect(page.locator("#copied")).to_have_text("Newest hash: copied")
+    done = page.locator("#checkpoint button[data-done=copied]")
+    expect(done.get_by_text("Copied", exact=True)).to_be_visible()
+    expect(done.get_by_text("Copy", exact=True)).to_be_hidden()
+    assert done.bounding_box()["width"] == width, "the button changes its width"
+    expect(page.locator("#checkpoint button[data-done]")).to_have_count(0)
+    page.locator("#key-list button").first.click()
+    expect(page.locator("#copied")).to_have_text(re.compile("^Key .*: copied$"))
+    copied = page.evaluate("window.__copied")
+    published = {k["kid"]: k for k in call("GET", "/.well-known/jwks.json")["keys"]}
+    key = json.loads(copied[1])
+    assert copied[0] == now and len(copied) == 2 and all(published[key["kid"]].get(f) == key[f] for f in key), copied
+    page.evaluate("window.__refuse = true")
+    page.locator("#checkpoint button").click()
+    expect(page.locator("#copied")).to_have_text("Newest hash: selected")
+    assert page.evaluate("String(getSelection())").strip() == now, "the hash isn't selected"
+    r.clean(page)
+
+
 def checkpoint_states_mocked(r):
     where = "/v1/audit/checkpoint"
     for data, text, not_text in (
@@ -267,6 +313,7 @@ def checkpoint_states_mocked(r):
         page = r.open({where: answer(data)})
         expect(page.locator("#checkpoint")).to_contain_text(text)
         expect(page.locator("#checkpoint")).not_to_contain_text(not_text)
+        assert page.locator("#checkpoint .alarm").count() == (data["status"] == "rewound"), "the warning about the log isn't in its own frame"
         r.clean(page)
 
 
@@ -452,7 +499,7 @@ DRAWN = """(e) => { for (let p = e; p && p !== document.body; p = p.parentElemen
 
 def drawn(page, part):
     """Whether a part of the drawing shows. Playwright's own to_be_visible() calls every upright line and every foot hidden: their boxes have no width."""
-    return page.locator(part).evaluate(DRAWN)
+    return page.locator(f"#deal {part}").evaluate(DRAWN)
 
 
 def line_y(page):
@@ -532,7 +579,7 @@ def the_buyer_learns_no_more(r):
     """In the buyer's view the picture itself, pixel by pixel, is the same for every hidden limit in the band, with and without a price."""
     page = r.open(viewport={"width": 1280, "height": 900})
     page.get_by_label("See what the buyer sees").check()
-    parts = [".limit-l", ".rise-l", "#deal .known", ".limit-r", ".rise-r", ".pin"]
+    parts = [".limit-l", ".rise-l", ".known", ".limit-r", ".rise-r", ".pin"]
     assert [drawn(page, q) for q in parts] == [False, False, True, True, True, True], [(q, drawn(page, q)) for q in parts]
     for most, inside, outside, ends in ((86_400, (78_500, 79_100, 80_000, 81_600), 81_700, ("₦78,400", "₦81,600")), (80_500, (80_100, 84_000, 87_300, 89_600), 80_000, ("₦80,000", "₦89,600"))):
         page.evaluate(SLIDE, ["max", most])
@@ -666,7 +713,7 @@ def narrow_and_zoomed(r):
         r.clean(page)
 
 
-CASES = [served, keys_shown, receipt_by_number, four_currencies_and_version_1, refused, not_checked, hostile_title, change_one_digit, nothing_sent, checkpoint_real,
+CASES = [served, keys_shown, receipt_by_number, four_currencies_and_version_1, refused, not_checked, hostile_title, change_one_digit, nothing_sent, checkpoint_real, log_marks, copy_buttons,
          checkpoint_states_mocked, arbiter_down_mocked, another_receipt_mocked, newest_check_wins, policy_blocks, not_framed, small_screen_and_keyboard,
          a_foot_is_dragged, a_finger_drags_a_foot, the_price_holds_then_clicks, the_buyer_learns_no_more, no_agreement, instrument_by_keyboard, thumbs_under_feet, first_screen_on_a_phone,
          movement_settles_and_stops, without_javascript, fonts_and_banner, accessible_in_light, accessible_in_dark, keyboard_walk, reduced_motion, narrow_and_zoomed]

@@ -19,8 +19,7 @@
       <nav aria-label="On this page">
         <a href="#leak">What a deal reveals</a>
         <a href="#check">Check a receipt</a>
-        <a href="#keys">Keys</a>
-        <a href="#log">Log</a>
+        <a href="#keys">Keys and log</a>
         <a href="#use">Use it</a>
       </nav>
     </div>
@@ -119,21 +118,24 @@
       </div>
     </section>
 
-    <section class="border-t border-border bg-surface py-20">
-      <div class="wrap grid gap-16 lg:grid-cols-2">
-        <section id="keys" class="min-w-0" aria-labelledby="keys-h">
-          <h2 id="keys-h">Public keys</h2>
-          <p class="mt-3 muted">Every receipt names the key that signed it. A retired key signs nothing new, and still vouches for the receipts it signed before it retired. Your browser checks that each id is the hash of its key; one that isn’t is marked as unusable.</p>
-          <div id="key-list" class="scroll card mt-6" role="region" aria-label="Table of public keys" tabindex="0"><p>loading…</p></div>
-          <p class="small muted mt-3">As data: <a href="/.well-known/jwks.json">/.well-known/jwks.json</a></p>
-        </section>
-        <section id="log" class="min-w-0" aria-labelledby="log-h">
-          <h2 id="log-h">Latest checkpoint of the log</h2>
-          <p class="mt-3 muted">Each step of a negotiation goes into a log in which every entry holds the hash of the one before it. A checkpoint is the arbiter's signature on the log's length and newest hash. Save one, and a later change to that part of the log can be noticed.</p>
-          <div id="checkpoint" class="card mt-6"><p>loading…</p></div>
-          <p class="small muted mt-3">One is made at 02:00 UTC after a day with new entries, so an older date is normal. As data: <a href="/v1/audit/checkpoint">/v1/audit/checkpoint</a></p>
-        </section>
+    <section id="keys" class="wrap part" aria-labelledby="keys-h">
+      <h2 id="keys-h">Keys and log</h2>
+      <div class="proofs">
+        <div>
+          <h3>Public keys</h3>
+          <p>Every receipt names the key that signed it. A retired key signs nothing new, and still vouches for the receipts it signed before it retired. Your browser checks that each id is the hash of its key; one that isn’t is marked as unusable.</p>
+          <p class="small">As data: <a href="/.well-known/jwks.json">/.well-known/jwks.json</a></p>
+        </div>
+        <div id="key-list" class="scroll" role="region" aria-label="Table of public keys" tabindex="0"><p>loading…</p></div>
+        <div id="log">
+          <h3>The log</h3>
+          <p>Each step of a negotiation goes into a log in which every entry holds the hash of the one before it. A checkpoint is the arbiter’s signature on the log’s length and newest hash. Save one, and a later change to that part of the log can be noticed.</p>
+          <p class="small">One is made at 02:00 UTC after a day with new entries, so an older date is normal. As data: <a href="/v1/audit/checkpoint">/v1/audit/checkpoint</a></p>
+        </div>
+        <div id="checkpoint"><p>loading…</p></div>
       </div>
+      <svg class="board marks" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 20H1000"/><path id="entries" class="ticks" d=""/><path id="newest" class="pin" d=""/></svg>
+      <p id="entries-note" class="small muted"></p>
     </section>
 
     <section id="use" class="wrap grid gap-12 py-20 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:py-28" aria-labelledby="use-h">
@@ -164,6 +166,7 @@
         <p class="small muted mt-4">The price rule running now: <strong id="mechanism" class="text-foreground">loading…</strong></p>
       </div>
     </section>
+    <p id="copied" class="sr-only" role="status"></p>
     <noscript><p class="wrap note">The receipt check, the keys and the checkpoint on this page need JavaScript. The same data is at the addresses named above.</p></noscript>
   </main>
 

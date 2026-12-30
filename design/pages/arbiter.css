@@ -50,7 +50,13 @@
   .two .ends { column-gap: 15.3333%; } .one .ends { column-gap: 7.6667%; }
   .scroll { @apply overflow-x-auto; } caption { @apply pb-3 text-left text-sm text-muted-foreground; }
   .uses { @apply divide-y divide-border border-y border-border; } .uses > div { @apply grid gap-1 py-4 sm:grid-cols-[12rem_minmax(0,1fr)]; } .uses dt { @apply font-semibold; } .uses dd { @apply text-muted-foreground; overflow-wrap: anywhere; }
-  .card dl, .result dl { @apply mt-3 grid grid-cols-1 gap-x-6 gap-y-1 text-[.95rem] sm:grid-cols-[max-content_minmax(0,1fr)] sm:gap-y-2; } .card dt, .result dt { @apply text-muted-foreground; } .card dd, .result dd { @apply font-medium; overflow-wrap: anywhere; }
+  .proofs { @apply mt-10 grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-y-20; } .proofs h3 ~ p { @apply mt-3 max-w-[60ch] text-muted-foreground text-pretty; } .proofs > #log { @apply max-lg:mt-10; }
+  #key-list, #checkpoint { @apply min-h-56; } #key-list th:first-child { @apply w-2/5; } #key-list code, #checkpoint code { word-break: break-all; }
+  .copy { @apply inline-grid min-h-11 cursor-pointer items-center rounded-md border border-input px-3 text-sm font-semibold hover:bg-sunken; } code + .copy { @apply mt-2 grid w-max; }
+  .copy > :not(.sr-only) { grid-area: 1 / 1; } .copy:not([data-done]) > :nth-child(n + 2):not(.sr-only), .copy[data-done] > :first-child, .copy[data-done=copied] > :nth-child(3), .copy[data-done=selected] > :nth-child(2) { visibility: hidden; }
+  .alarm { @apply mb-4 rounded-lg border-2 border-destructive bg-destructive-tint p-5 text-lg font-semibold text-destructive; }
+  .marks { @apply mt-12 mb-3 block h-10 w-full; }
+  #checkpoint dl, .result dl { @apply mt-3 grid grid-cols-1 gap-x-6 gap-y-1 text-[.95rem] sm:grid-cols-[max-content_minmax(0,1fr)] sm:gap-y-2; } #checkpoint dt, .result dt { @apply text-muted-foreground; } #checkpoint dd, .result dd { @apply font-medium; overflow-wrap: anywhere; }
   .checking { @apply mt-8 grid items-start gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]; } .proof { @apply space-y-4 lg:col-start-2 lg:row-start-1 lg:row-end-3; } .proof p { @apply max-w-[60ch] text-pretty; }
   pre { @apply whitespace-pre-wrap rounded-md border border-border bg-surface p-4; }
   .result { @apply rounded-lg border-2 border-dashed border-input p-6 sm:p-8; } .result > * + * { @apply mt-3; } .result > .btn { @apply mt-6; }

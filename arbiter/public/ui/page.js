@@ -16,6 +16,23 @@ const rows = (pairs) => el("dl", pairs.flatMap(([k, v]) => [el("dt", k), el("dd"
 const when = (iso) => `${iso.slice(0, 10)} ${iso.slice(11, 19)} UTC`;
 const count = (n) => n.toLocaleString("en-US");
 
+/** A button that copies a text. It answers in its own place: the three labels lie on top of each other, so its width never changes. */
+function copier(text, what, shown) {
+  const b = el("button", [...["Copy", "Copied", "Selected"].map((s) => el("span", s)), el("span", ` ${what}`, "sr-only")], "copy");
+  b.type = "button";
+  let back = 0;
+  b.addEventListener("click", async () => {
+    let done = "copied";
+    // Without the right to copy, select the text, so that the visitor's own keys can.
+    try { await navigator.clipboard.writeText(text); } catch { getSelection().selectAllChildren(shown); done = "selected"; }
+    b.dataset.done = done;
+    $("copied").textContent = `${what}: ${done}`;
+    clearTimeout(back);
+    back = setTimeout(() => { delete b.dataset.done; $("copied").textContent = ""; }, 2_000);
+  });
+  return b;
+}
+
 instrument($("deal"), { resolve, unitStep, maxFloor });
 
 /** A problem that a visitor can read. */
@@ -139,26 +156,40 @@ $("receipt").addEventListener("keydown", (e) => {
 
 // ---------- keys, checkpoint, price rule ----------
 const STATES = { active: "In use", retiring: "In use, retires", retired: "Retired", unusable: "Can't be used: its id isn't its own hash, or its fields can't be read" };
+/** A key's two halves in full, and a button for the key as programs take it (the client's pinnedKeys, or the offline command's --keys). */
+function whole({ kid, x, y, retired_at }) {
+  const code = el("code", [x, el("br", []), y]);
+  return [code, copier(JSON.stringify({ kty: "EC", crv: "P-256", x, y, kid, ...(retired_at ? { retired_at } : {}) }), `Key ${kid}`, code)];
+}
 async function showKeys() {
   const list = await checkKeys(await keys());
   if (!list.length) throw new Problem("The arbiter publishes no key.");
-  const cell = (k) => el("td", `${STATES[k.state]}${k.retired_at ? ` ${when(k.retired_at)}` : ""}`, k.ok ? "" : "bad");
+  const name = (k) => Object.assign(el("th", [el("code", k.kid), el("p", `${STATES[k.state]}${k.retired_at ? ` ${when(k.retired_at)}` : ""}`, k.ok ? "muted" : "bad")]), { scope: "row" });
   $("key-list").replaceChildren(el("table", [
-    el("thead", el("tr", ["Key id", "State", "Public key (P-256: x, y)"].map((t) => Object.assign(el("th", t), { scope: "col" })))),
-    el("tbody", list.map((k) => el("tr", [Object.assign(el("th", el("code", k.kid)), { scope: "row" }), cell(k), el("td", k.ok ? [el("code", k.x), el("br", []), el("code", k.y)] : "")]))),
+    el("thead", el("tr", ["Key id and state", "Public key (P-256: x, y)"].map((t) => Object.assign(el("th", t), { scope: "col" })))),
+    el("tbody", list.map((k) => el("tr", [name(k), el("td", k.ok ? whole(k) : "")]))),
   ]));
+}
+
+/** One mark for each entry, the newest in purple. The number comes from a checkpoint whose signature is right. */
+function drawLog(entries) {
+  const MOST = 60, shown = Math.min(MOST, entries), x = (i) => ((i + 0.5) * 1000) / MOST;
+  $("entries").setAttribute("d", Array.from({ length: Math.max(0, shown - 1) }, (_, i) => `M${x(i).toFixed(1)} 10v20`).join(""));
+  if (shown) $("newest").setAttribute("d", `M${x(shown - 1).toFixed(1)} 2v36`);
+  $("entries-note").textContent = `${entries > MOST ? `The last ${MOST} of ${count(entries)} entries` : `${count(entries)} ${entries === 1 ? "entry" : "entries"}`} at this checkpoint, one mark each. The newest is purple.`;
 }
 
 async function showCheckpoint() {
   const { status, checkpoint } = await read("/v1/audit/checkpoint");
   const box = $("checkpoint"), parts = [];
-  if (status !== "ok") parts.push(el("p", "⚠ This arbiter has recorded that its log went backwards: it no longer matches a checkpoint signed earlier. Don't rely on the log until the operator explains it.", "bad"));
+  if (status !== "ok") parts.push(el("p", "⚠ This arbiter has recorded that its log went backwards: it no longer matches a checkpoint signed earlier. Don't rely on the log until the operator explains it.", "alarm"));
   if (!checkpoint) return box.replaceChildren(...parts, el("p", "There is no checkpoint yet. The first one is made at 02:00 UTC after the first entries."));
   const v = await verifyCheckpoint(checkpoint, await keys());
   if (!v.valid) return box.replaceChildren(...parts, el("p", "✗ The latest checkpoint doesn't verify.", "bad"), el("p", v.reason));
-  const f = v.facts;
+  const f = v.facts, hash = el("code", f.head_hash);
+  drawLog(f.event_count);
   box.replaceChildren(...parts, el("p", "✓ Signature checked in your browser.", "good"), rows([
-    ["Environment", f.env], ["Made", when(f.at)], ["Entries in the log", count(f.event_count)], ["Newest hash", el("code", f.head_hash)], ["Key", v.key.kid],
+    ["Environment", f.env], ["Made", when(f.at)], ["Entries in the log", count(f.event_count)], ["Newest hash", [hash, copier(f.head_hash, "Newest hash", hash)]], ["Key", v.key.kid],
   ]));
 }
 
