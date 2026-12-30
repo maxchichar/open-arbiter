@@ -113,3 +113,11 @@ Production is untouched: `fc8ad6b`, version `67af4037-f441-4344-97d2-7867b31667a
 **For #89's staging list:** it names `414f8938…` as the version it expects and `/ui/v/5436a201222f58ce/` as the page's folder, and its single deploy counts on the page not changing. Both are different now. A deploy of `main` to staging also brings the old page back until this branch is merged.
 
 **Still open:** the owner's test on a phone and with a screen reader ([checklist](owner-check.md)). Not tested so far: a real phone, real Safari, a real screen reader, and whether somebody new understands the first two screens in ten seconds.
+
+## `main` merged in (30 Dec 2026)
+
+At the owner's request, `6afbb58` takes in #89 (at most ten units per bid; five negotiations per item a day on production, 20 on staging) and #90 (the wider secret scan). No conflicts. The Worker's code and settings and both other sites are the same as on `main`. The page needed no change: it reads the daily limit from the arbiter that serves it, so it says 5 on production and 20 on staging. It doesn't mention the ten units.
+
+Every suite passed again on `6afbb58`, exit 0 each: `npm test` 758 of 758, `test:m2`, `test:migrations-d1`, `test:worker`, the upstream tests, the runtime's diff, the guards, the network check, the design build, the history secret scan, and `page` (with the read-only rehearsal), `browser`, `crosssite`, `interop`, `quickstart`, `oja` and `tundolari`, with the deliberate breakages of those that have them.
+
+Nothing was deployed: staging still runs `95318ab`, without #89. From here the main session does all deployments, and #91 stays a draft until the owner's own test.
