@@ -97,3 +97,19 @@ The behaviour is as given. Added: it goes back to the plain name if the squares 
 - `page_check.py`: 48 cases (were 42) and 59 breakages (were 48). The movement checks now pull a foot, because a slider is only for keys. "Under the thumb" puts the unseen slider on top for the test.
 - `design/tests/page_checks.py`, shared with Oja and the storefront: a control that can't be seen itself may name the part that shows its focus, which must be in view and on top; a link over two lines is looked for at its first line. Both sites' checks run it, and the first full run of the suites failed in them, because they use the same probe without naming a stand-in; it takes that now.
 - `design/tests/load_check.py`: the arbiter's page counts as usable when the newest checkpoint can be copied, which needs the keys and a checked signature. It was the key table, which is in the fine print now.
+
+## Staging, second round (30 Dec 2026, 02:23 to 02:37 UTC)
+
+Runbook R8's two steps, from `95318ab`. `main` had moved on (#89, the quantity cap, and #90). It was **not** merged in first, because #89's staging list waits for its own approval; the Worker's code and settings are the ones that staging had before.
+
+- Files first: version `08050e02-c35d-4056-989d-1a7d9e5aaafe`. Then the page: `d048e2df-5e99-4882-abb0-5ceedccb037a`, folder `/ui/v/67bc4c94fc3315f8/`. After each: every file as built, every header rule served, `/health` ok.
+- A watcher during the switch: 53 visits got the old page, 10 the new one, none a file of another version.
+- The read-only check: Chromium and WebKit 10 of 10. **Firefox 8 of 10 at first:** two cases in a row waited over 8 s for the page itself. Then 12 fresh loads took 1.0 to 1.8 s and the whole Firefox run passed 10 of 10. The cause is unknown; both timeouts fell within the same 16 seconds.
+- The load check from GitHub's runner (emulated 3G): 78.2 KB of 80 as deployed, main content at 1.00 s, usable at 1.73 s. **1.8 KB is what's left**, so the next addition has to remove something.
+- Undo: in `arbiter/`, `npx wrangler rollback a6d832ff-8744-4dcf-9266-3af70ad53d1a --env staging` (the first round), or `414f8938-515a-4b37-a21e-698f69c7b7f3` (before this branch).
+
+Production is untouched: `fc8ad6b`, version `67af4037-f441-4344-97d2-7867b31667ac`.
+
+**For #89's staging list:** it names `414f8938…` as the version it expects and `/ui/v/5436a201222f58ce/` as the page's folder, and its single deploy counts on the page not changing. Both are different now. A deploy of `main` to staging also brings the old page back until this branch is merged.
+
+**Still open:** the owner's test on a phone and with a screen reader ([checklist](owner-check.md)). Not tested so far: a real phone, real Safari, a real screen reader, and whether somebody new understands the first two screens in ten seconds.
