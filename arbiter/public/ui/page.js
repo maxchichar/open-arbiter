@@ -228,7 +228,13 @@ showCheckpoint().catch((e) => $("checkpoint").replaceChildren(el("p", why(e), "b
 showRules().catch((e) => fill("", () => [el("span", why(e), "bad")]));
 
 // ---------- three ways to use it ----------
-for (const code of document.querySelectorAll("[data-from]")) code.closest(".code").append(copier(code.textContent, code.dataset.what, code));
+for (const code of document.querySelectorAll("[data-from]")) {
+  // Its lines are never broken, so it may scroll sideways: by keyboard too.
+  const pre = code.parentElement, what = code.dataset.what;
+  pre.tabIndex = 0;
+  pre.setAttribute("role", "group"); pre.setAttribute("aria-label", what);
+  pre.parentElement.append(copier(code.textContent, what, code));
+}
 
 /** The three ways as tabs, named by their headings. Without this script they stand under each other. */
 function tabs(box) {

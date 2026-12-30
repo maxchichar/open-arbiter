@@ -145,44 +145,74 @@
       <div id="ways">
         <div class="way">
           <h3>JavaScript</h3>
-          <div class="code"><pre><code data-from="deal.mjs" data-what="deal.mjs">import { writeFileSync } from "node:fs";
-import { ArbiterClient } from "./arbiter-client.js";
+          <div class="code"><pre><span class="note">// Catalogue: Oja’s demo market. Any site can list its own goods.
+</span><code data-from="deal.mjs" data-what="deal.mjs">import { ArbiterClient } from "./arbiter-client.js";
 
-const arbiter = new ArbiterClient("http://127.0.0.1:8787");
+const arbiter = new ArbiterClient(
+  "https://open-arbiter-production.openarbiter.workers.dev");
 
-const asked = await arbiter.negotiate({ sku: "rice-50kg", quantity: 2, maxTotal: 176000, deliverWithinHours: 48 });
+const asked = await arbiter.negotiate({
+  sku: "rice-50kg",
+  quantity: 2,
+  maxTotal: 176000, // naira
+  deliverWithinHours: 48, // change this to ask again
+});
 if (!asked.ok) throw new Error(asked.reason);
-if (!asked.outcome.agreement) throw new Error(asked.outcome.message);
 
-const best = asked.outcome.offers[0];
-console.log(`${best.vendor_name}: ${best.currency} ${best.total} for ${best.quantity} (list price ${best.list_total})`);</code></pre></div>
+const { agreement, message, offers } = asked.outcome;
+if (!agreement) throw new Error(message);
+
+const best = offers[0];
+console.log(best.vendor_name, best.currency, best.total);</code></pre></div>
         </div>
         <div class="way">
           <h3>HTTP</h3>
-          <div class="code"><pre><code data-from="mandate" data-what="negotiation request">curl -s http://127.0.0.1:8787/v1/mandates -H 'content-type: application/json' \
-  -d '{"sku":"rice-50kg","quantity":1,"max_total_cents":8800000,"deliver_within_hours":48}'</code></pre></div>
+          <div class="code"><pre><span class="note"># Catalogue: Oja’s demo market. Any site can list its own goods.
+</span><code data-from="mandate" data-what="negotiation request">A=https://open-arbiter-production.openarbiter.workers.dev
+# Kobo: 17600000 is ₦176,000.
+# Change the hours to ask again.
+curl -s "$A/v1/mandates" \
+  -H 'content-type: application/json' \
+  -d '{
+    "sku": "rice-50kg",
+    "quantity": 2,
+    "max_total_cents": 17600000,
+    "deliver_within_hours": 72
+  }'</code></pre></div>
         </div>
         <div class="way">
           <h3>MCP</h3>
-          <div class="code"><pre><code data-from="mcp" data-what="MCP settings">{ "url": "http://127.0.0.1:8787/mcp", "tools": ["list_catalog", "negotiate"] }</code></pre></div>
+          <div class="code"><pre><span class="note">// Catalogue: Oja’s demo market. Any site can list its own goods.
+</span><code data-from="mcp" data-what="MCP settings">{
+  "url":
+    "https://open-arbiter-production.openarbiter.workers.dev/mcp",
+  "tools": ["list_catalog", "negotiate"]
+}</code></pre></div>
           <p><strong>Leave <code>accept_offer</code> out</strong>, and let your own code accept after a person agrees.</p>
         </div>
       </div>
-      <p>First, <a href="https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md#1-start-an-arbiter">start an arbiter on your machine</a>.</p>
+      <p>These ask the public arbiter, <a href="https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md#1-start-an-arbiter">or run your own</a>.</p>
       <details>
         <summary>The fine print</summary>
-        <p>Make your first deals on your own machine, because the log here is kept for good. You need Node 24 or later and git. It is ready when it prints its address:</p>
-        <div class="code"><pre><code data-from="start" data-what="start commands">git clone https://github.com/maxchichar/open-arbiter &amp;&amp; cd open-arbiter &amp;&amp; npm install
+        <p>The examples only ask for a price. That uses up no stock, but it stays in the public arbiter’s log for good. It takes at most 10 units a bid and 5 bids per item a day from one address, and answers the same question only once: to ask again, change the quantity or the hours, not only the maximum.</p>
+        <p><strong>Your own arbiter</strong> is for trying things freely. You need Node 24 or later and git. It is ready when it prints its address, which then goes into the examples:</p>
+        <div class="code"><pre><code data-from="start" data-what="start commands">git clone https://github.com/maxchichar/open-arbiter
+cd open-arbiter &amp;&amp; npm install
 node arbiter/scripts/worker-harness.mjs --port 8787 --serve seed</code></pre></div>
         <p><strong>JavaScript.</strong> Copy <code>sites/oja/js/arbiter-client.js</code> into your project. It has no dependencies. It makes the buyer’s secret itself and keeps it out of your page’s state and your model’s context. Then run it:</p>
         <div class="code"><pre><code data-from="run-deal" data-what="run command">node deal.mjs</code></pre></div>
         <p>This prints an offer. Accepting it is binding, so a person says yes first: <a href="https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md#2-make-a-deal">the quickstart goes on from here</a>.</p>
         <p><strong>HTTP.</strong> Look at what is on offer:</p>
-        <div class="code"><pre><code data-from="catalog" data-what="catalogue request">curl -s 'http://127.0.0.1:8787/v1/catalog?sku=rice-50kg'</code></pre></div>
-        <p>Then seal what you want and the most you will pay. <code>max_total_cents</code> is in the smallest unit of the currency, so the call above says ₦88,000. Asking for offers and accepting one need the token in its answer: <a href="https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md#over-http">the quickstart has both requests</a>.</p>
+        <div class="code"><pre><code data-from="catalog" data-what="catalogue request">A=https://open-arbiter-production.openarbiter.workers.dev
+curl -s "$A/v1/catalog?sku=rice-50kg"</code></pre></div>
+        <p>Then seal what you want and the most you will pay. <code>max_total_cents</code> is in the smallest unit of the currency, so the call above says ₦176,000. Asking for offers and accepting one need the token in its answer: <a href="https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md#over-http">the quickstart has both requests</a>.</p>
         <p><strong>MCP.</strong> Over MCP your model sees the buyer’s token, and a model that holds both can buy by itself. The same call by hand (amounts here are in naira, not kobo):</p>
-        <div class="code"><pre><code data-from="mcp-negotiate" data-what="MCP request">curl -s http://127.0.0.1:8787/mcp -H 'content-type: application/json' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"negotiate","arguments":{"sku":"rice-50kg","quantity":3,"max_total":264000,"deliver_within_hours":48}}}'</code></pre></div>
+        <div class="code"><pre><code data-from="mcp-negotiate" data-what="MCP request">A=https://open-arbiter-production.openarbiter.workers.dev
+curl -s "$A/mcp" -H 'content-type: application/json' -d '{
+  "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+  "params": { "name": "negotiate", "arguments": {
+    "sku": "rice-50kg", "quantity": 3, "max_total": 264000,
+    "deliver_within_hours": 48 } } }'</code></pre></div>
         <dl class="uses">
           <div><dt>What is on offer</dt><dd><a href="/v1/catalog">/v1/catalog</a></dd></div>
           <div><dt>MCP address</dt><dd><code>/mcp</code> on this host (POST only)</dd></div>

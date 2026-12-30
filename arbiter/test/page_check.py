@@ -404,6 +404,8 @@ def code_scrolls(r):
             block = page.locator("#ways .way").nth(i).locator("pre")
             wide = block.evaluate("(e) => e.scrollWidth - e.clientWidth")
             assert wide <= 0 if width == 1280 else wide > 0, f"{width} px, {name}: {wide} px to scroll"
+            rows = block.locator(".note").evaluate("(e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight))")
+            assert rows == 1 if width == 1280 else rows <= 3, f"{width} px, {name}: the comment above takes {rows} lines"
             if width == 390:
                 block.focus()
                 page.keyboard.press("ArrowRight")

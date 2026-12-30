@@ -328,7 +328,7 @@ test("above each example stands whose catalogue it is; your own arbiter comes se
   const html = text("ui/page.html"), ways = html.slice(html.indexOf('<div id="ways">'), html.indexOf("<details>", html.indexOf('<div id="ways">')));
   // Inside the block, so that it reads as a comment, but outside what is copied: JSON has no comments.
   const notes = [...ways.matchAll(/<pre><span class="note">(\S+) ([^<]+)\n<\/span><code data-from="([\w.-]+)"/g)].map((m) => m.slice(1));
-  const says = "The catalogue is Oja’s demo market; any site can list its own goods.";
+  const says = "Catalogue: Oja’s demo market. Any site can list its own goods.";
   assert.deepEqual(notes, [["//", says, "deal.mjs"], ["#", says, "mandate"], ["//", says, "mcp"]]);
   assert.match(ways, /<p>These ask the public arbiter, <a href="[^"]+quickstart\.md#1-start-an-arbiter">or run your own<\/a>\.<\/p>/);
   assert.doesNotMatch(words(html), /First, start an arbiter|Make your first deals on your own machine/);
