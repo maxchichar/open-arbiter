@@ -261,6 +261,21 @@ test("the page asks for all its scripts at once: the preloads are exactly what p
   assert.deepEqual(links, [...text("ui/page.js").matchAll(/from "\.\/([^"]+)"/g)].map((m) => m[1]).sort());
 });
 
+// ---------- the name at the end ----------
+test("the liquid in the name loops without a jump: each wave moves by exactly one wavelength and always covers the letters", () => {
+  const html = text("ui/page.html"), css = text("ui/page.css"), waves = [...html.matchAll(/<path class="(flow-\w+)" d="M(-?[\d.]+) [\d.]+q([\d.]+) -?[\d.]+ ([\d.]+) 0((?:t[\d.]+ 0)+)V\d+H(-?[\d.]+)Z"\/>/g)];
+  assert.deepEqual(waves.map((w) => w[1]), ["flow-back", "flow-mid", "flow-front"]);
+  for (const [, name, from, control, half, more, back] of waves) {
+    const steps = [...more.matchAll(/t([\d.]+) 0/g)].map((m) => Number(m[1])), wavelength = 2 * half;
+    assert.ok(steps.every((s) => s === Number(half)) && Number(control) === half / 2, `${name}: an uneven wave`);
+    const [, moved] = css.match(new RegExp(`@keyframes ${name}\\{(?:to|100%)\\{transform:translate(?:X)?\\((\\d+)px\\)`)) ?? [];
+    assert.equal(Number(moved), wavelength, `${name} jumps when it starts again`);
+    assert.equal(from, back);
+    assert.ok(Number(from) + wavelength <= 0 && Number(from) + half * (steps.length + 1) >= 1000, `${name} leaves some letters empty`);
+  }
+  assert.equal((html.match(/OPENARBITER/g) ?? []).length, 2, "the capitals are for this one place: the glass and its outline");
+});
+
 // ---------- the published key set ----------
 test("the published key set gives retired_at for every key that has one, the key signing today included", async () => {
   const soon = "2099-01-01T00:00:00Z", listed = [{ ...A.pub, retired_at: soon }, { ...OLD.pub, retired_at: iso(1_700_000_000) }];

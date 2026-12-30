@@ -70,6 +70,23 @@
   .result[data-verdict=valid] { @apply border-solid border-success bg-success-tint; } .result[data-verdict=valid] .verdict { @apply text-success; }
   .result[data-verdict=invalid] { @apply border-solid border-destructive bg-destructive-tint; } .result[data-verdict=invalid] .verdict { @apply text-destructive; } .changed strong { @apply whitespace-nowrap; }
   @media (prefers-reduced-motion: no-preference) { .tabs::after { transition: transform .18s ease-out; } .seal { animation: seal .24s ease-out; } }
+
+  /* The page's last thing: the name with purple liquid in it. The one use of the name in capitals, and the one movement that
+     starts by itself; it moves only on the screen, and stops for the button. Each keyframe moves its wave by exactly one wavelength. */
+  .flow { @apply mt-24 px-4 lg:mt-40; } .flow svg { @apply block h-auto w-full overflow-hidden; } .flow text { font: 700 172px var(--face-display); }
+  .flow-empty { fill: var(--sunken); } .flow-back { fill: var(--mark); opacity: .45; } .flow-mid { fill: var(--primary-hover); opacity: .8; } .flow-front { fill: var(--primary); }
+  .flow-edge { fill: none; stroke: var(--mark); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .flow-pause { @apply mt-4 hidden min-h-11 cursor-pointer items-center rounded-md px-3 text-sm text-muted-foreground hover:bg-sunken aria-pressed:bg-sunken aria-pressed:text-foreground; }
+  @media (prefers-reduced-motion: no-preference) {
+    .flow path { animation: flow-back 11s linear infinite; animation-play-state: paused; }
+    .flow .flow-mid { animation-name: flow-mid; animation-duration: 8s; animation-direction: reverse; }
+    .flow .flow-front { animation-name: flow-front; animation-duration: 6s; }
+    .flow[data-flow=on] path { animation-play-state: running; }
+    @media (scripting: enabled) { .flow-pause { @apply inline-flex; } }
+  }
 }
 @keyframes stand { from { transform: scaleY(.01); } }
 @keyframes seal { from { opacity: 0; transform: scale(.96); } }
+@keyframes flow-back { to { transform: translateX(500px); } }
+@keyframes flow-mid { to { transform: translateX(400px); } }
+@keyframes flow-front { to { transform: translateX(250px); } }

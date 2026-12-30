@@ -329,6 +329,43 @@ def three_ways(r):
     page.close()
 
 
+FLOWING = """async () => { const w = [...document.querySelectorAll('.flow path')], at = () => w.map((e) => getComputedStyle(e).transform);
+  for (let i = 0; i < 3; i++) await new Promise((r) => requestAnimationFrame(r));  // a change of play state counts from the next frame
+  const a = at(); await new Promise((r) => setTimeout(r, 200)); const b = at(); return a.map((v, i) => v !== b[i]); }"""
+
+
+def the_name_at_the_end(r):
+    """The one endless movement: on the screen only, and until the visitor stops it by mouse, key or finger."""
+    page = r.open(reduced_motion="no-preference", has_touch=True)
+    flow, button = page.locator(".flow"), page.get_by_role("button", name="Pause the movement")
+    assert page.evaluate(FLOWING) == [False] * 3, "the name moves while nobody can see it"
+    into_view = lambda: flow.evaluate("(e) => e.scrollIntoView({ block: 'end', behavior: 'instant' })")
+    for how, stop in (("mouse", button.click), ("key", lambda: button.press("Space")), ("finger", button.tap)):
+        into_view()
+        expect(flow).to_have_attribute("data-flow", "on")
+        assert page.evaluate(FLOWING) == [True] * 3, f"before the {how}: a wave stands still"
+        stop()
+        expect(button).to_have_attribute("aria-pressed", "true")
+        assert page.evaluate(FLOWING) == [False] * 3, f"the {how} doesn't stop the movement"
+        stop()
+        expect(button).to_have_attribute("aria-pressed", "false")
+    into_view()
+    assert page.evaluate(FLOWING) == [True] * 3
+    page.evaluate("scrollTo({ top: 0, behavior: 'instant' })")
+    expect(flow).to_have_attribute("data-flow", "off")
+    assert page.evaluate(FLOWING) == [False] * 3, "the name moves while nobody can see it"
+    r.clean(page)
+    for options in ({"reduced_motion": "reduce"}, {"reduced_motion": "no-preference", "java_script_enabled": False}):
+        page = r.open(wait=False, **options)
+        into_view = page.locator(".flow").evaluate("(e) => e.scrollIntoView({ block: 'end', behavior: 'instant' })")
+        expect(page.locator(".flow-pause")).to_be_hidden()  # there is nothing to pause
+        for part in (".flow-back", ".flow-mid", ".flow-front", ".flow-edge"):
+            expect(page.locator(part)).to_be_visible()
+        if options.get("java_script_enabled", True):
+            assert page.evaluate(FLOWING) == [False] * 3, "the name moves for a visitor who asked for less motion"
+        page.close()
+
+
 def checkpoint_states_mocked(r):
     where = "/v1/audit/checkpoint"
     for data, text, not_text in (
@@ -449,14 +486,14 @@ def fonts_and_banner(r):
 
 # Firefox gives a foot's box four times its size (its stroke doesn't scale with the drawing), so axe thinks that it covers
 # the first slider's label. LABEL_ON_TOP asks the browser what is really there, and DRAWING measures the label's colour.
-BY_HAND = r"color-contrast (text$|label\[for=\"floor\"\]$|output\[data-amount=\"floor\"\]$|\.veil$)"
+BY_HAND = r"color-contrast (\.price$|\.flow-edge$|label\[for=\"floor\"\]$|output\[data-amount=\"floor\"\]$|\.veil$)"
 LABEL_ON_TOP = """() => [...document.querySelectorAll('.limits label, .limits output')].map((e) => { e.scrollIntoView({ block: 'center', behavior: 'instant' });
   const b = e.getBoundingClientRect(); return [0.02, 0.5, 0.98].every((k) => e.contains(document.elementFromPoint(b.left + b.width * k, b.top + b.height / 2)) || e === document.elementFromPoint(b.left + b.width * k, b.top + b.height / 2)); })"""
 # What axe can't judge in the drawing: the real colours of its price, feet, legs, line, pin and band on the page's real background.
 DRAWING = r"""() => {
   const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
   const back = lum(getComputedStyle(document.body).backgroundColor), on = (c) => { const l = lum(c); return (Math.max(l, back) + 0.05) / (Math.min(l, back) + 0.05); };
-  return [['.price', 'fill', 4.5], ['.known', 'fill', 3], ['.pin', 'stroke', 3], ['.pin-dot', 'stroke', 3], ['.rise-l', 'stroke', 3], ['.rise-r', 'stroke', 3], ['.ring', 'stroke', 3], ['.base', 'stroke', 3], ['.ticks', 'stroke', 3], ['.limits label', 'color', 4.5], ['.limits output', 'color', 4.5], ['.veil', 'color', 4.5]]
+  return [['.price', 'fill', 4.5], ['.known', 'fill', 3], ['.pin', 'stroke', 3], ['.pin-dot', 'stroke', 3], ['.rise-l', 'stroke', 3], ['.rise-r', 'stroke', 3], ['.ring', 'stroke', 3], ['.base', 'stroke', 3], ['.ticks', 'stroke', 3], ['.limits label', 'color', 4.5], ['.limits output', 'color', 4.5], ['.veil', 'color', 4.5], ['.flow-edge', 'stroke', 3]]
     .flatMap(([s, what, min]) => [...document.querySelectorAll(s)].map((e) => [s, on(getComputedStyle(e)[what]), min]));
 }"""
 
@@ -472,7 +509,7 @@ def accessible(r, scheme):
         design.axe(page, f"{width} px, the buyer's view", BY_HAND)
         assert page.evaluate(LABEL_ON_TOP) == [True] * 4, f"{width} px: the drawing covers a slider's label"
         measured = page.evaluate(DRAWING)
-        assert len(measured) >= 14, measured
+        assert len(measured) >= 15, measured
         for part, ratio, least in measured:
             assert ratio >= least, f"{part} in the drawing has {ratio:.2f}:1"
         r.clean(page, f"-{scheme}-{width}")
@@ -740,7 +777,7 @@ def narrow_and_zoomed(r):
         r.clean(page)
 
 
-CASES = [served, keys_shown, receipt_by_number, four_currencies_and_version_1, refused, not_checked, hostile_title, change_one_digit, nothing_sent, checkpoint_real, log_marks, copy_buttons, three_ways,
+CASES = [served, keys_shown, receipt_by_number, four_currencies_and_version_1, refused, not_checked, hostile_title, change_one_digit, nothing_sent, checkpoint_real, log_marks, copy_buttons, three_ways, the_name_at_the_end,
          checkpoint_states_mocked, arbiter_down_mocked, another_receipt_mocked, newest_check_wins, policy_blocks, not_framed, small_screen_and_keyboard,
          a_foot_is_dragged, a_finger_drags_a_foot, the_price_holds_then_clicks, the_buyer_learns_no_more, no_agreement, instrument_by_keyboard, thumbs_under_feet, first_screen_on_a_phone,
          movement_settles_and_stops, without_javascript, fonts_and_banner, accessible_in_light, accessible_in_dark, keyboard_walk, reduced_motion, narrow_and_zoomed]
@@ -826,6 +863,8 @@ CONTROL_CASES = [
     ("a checkpoint that doesn't verify is drawn", "is drawn", log_marks, change("/ui/page.js", ('if (!v.valid) return box.replaceChildren(...parts, el("p", "✗ The latest', 'if (!v.valid) drawLog(9); if (!v.valid) return box.replaceChildren(...parts, el("p", "✗ The latest'))),
     ("a copy button changes its width", "changes its width", copy_buttons, change("/ui/page.js", ("b.dataset.done = done;", "b.dataset.done = done; b.style.paddingInline = '3rem';"))),
     ("the arrow keys don't change the tab", "ArrowRight", three_ways, change("/ui/page.js", ("pick(to); all[to].focus();", "all[to].focus();"))),
+    ("the button doesn't stop the name", "doesn't stop the movement", the_name_at_the_end, change("/ui/page.js", ('seen && pause.getAttribute("aria-pressed") === "false"', "seen"))),
+    ("the name moves where nobody sees it", "while nobody can see it", the_name_at_the_end, change("/ui/page.js", ("seen = e.isIntersecting;", "seen = true;"))),
     ("the seal is shown for any answer", "shows a seal", change_one_digit, change("/ui/page.js", ('show("invalid", "✗ Not valid",', 'show("invalid", "✗ Not valid", seal(),'))),
     ("the answer's receipt number isn't compared", "Not the receipt you asked for", another_receipt_mocked, change("/ui/page.js", ("if (id !== undefined && v.facts.receipt_id !== id)", "if (false)"))),
     ("a rewound log isn't mentioned", "log went backwards", checkpoint_states_mocked, change("/ui/page.js", ("if (status !== \"ok\")", "if (false)"))),

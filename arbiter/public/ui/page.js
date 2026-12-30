@@ -235,3 +235,13 @@ function tabs(box) {
   pick(0);
 }
 tabs($("ways"));
+
+// ---------- the name at the end of the page ----------
+const flow = document.querySelector(".flow"), pause = flow.querySelector(".flow-pause");
+let seen = false; // it moves only while it is on the screen
+const pour = () => { flow.dataset.flow = seen && pause.getAttribute("aria-pressed") === "false" ? "on" : "off"; };
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; pour(); }).observe(flow);
+pause.addEventListener("click", () => {
+  pause.setAttribute("aria-pressed", String(pause.getAttribute("aria-pressed") === "false"));
+  pour();
+});
