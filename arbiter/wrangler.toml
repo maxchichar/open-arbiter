@@ -63,7 +63,7 @@ ENVIRONMENT = "local"
 # higher here; staging and production use the default, 100. IP_RATE_LIMIT below says the same.
 IP_LIMIT_PER_60S = "1000"
 # Negotiations per item per address per 24 h: load protection (ADR 0001: the price leakage bound
-# does not depend on it). 20 everywhere since 2026-11-27 (carrier-grade NAT).
+# does not depend on it). 20 since 2026-11-27 (carrier-grade NAT); production has 5 for the judging period.
 # MAX_QUANTITY_PER_MANDATE: units one bid may ask for (422 quantity_over_limit), so that one deal can't empty a
 # demo listing. It holds for every listing of the environment. Without it: the mechanism's limit, 10,000.
 MANDATES_PER_ITEM_PER_DAY = "20"
@@ -133,7 +133,8 @@ required = ["ADMIN_TOKEN", "ARBITER_SIGNING_JWK", "BUYER_SALT"]
 [env.production.vars]
 ENVIRONMENT = "production"
 IP_LIMIT_PER_60S = "100"
-MANDATES_PER_ITEM_PER_DAY = "20"
+# Judging period (owner, 2026-12-30): 5, not 20; docs/runbooks/judging.md says how to raise it. Oja's build reads it.
+MANDATES_PER_ITEM_PER_DAY = "5"
 MAX_QUANTITY_PER_MANDATE = "10"
 
 [[env.production.ratelimits]]

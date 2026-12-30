@@ -25,7 +25,16 @@ It prints ten lines such as `Okapemi Provisions: palm-oil-25l: 173 -> 200, not w
 
 If it stops halfway, report before running it again. What was written stays, and each listing is written whole or not at all ([its record](../rpi/restock/commands.md)).
 
-One bid takes at most 10 units ([the cap](../rpi/quantity-cap/README.md)), but one address may make 20 bids per item and day, so a listing can still sell out between two checks. If one has fallen by more than 100 since the day before, say so to the owner too.
+One bid takes at most 10 units ([the cap](../rpi/quantity-cap/README.md)), and one address may make 5 bids per item in 24 hours, so 50 units. Several addresses together can still sell a listing out between two checks. If one has fallen by more than 100 since the day before, say so to the owner too.
+
+## After 19 Jan: the daily cap, if wanted
+
+Production allows 5 negotiations per item per address in 24 hours for the judging period; before it was 20. To raise it again, on the owner's decision:
+
+1. In a pull request, set `MANDATES_PER_ITEM_PER_DAY` back to `"20"` in `[env.production.vars]` of `arbiter/wrangler.toml`, with the two tests that name it (`wrangler-env.test.mjs`, `daily-cap.test.mjs`) and the sentences about the judging period in the README, `CLAUDE.md` and ADR 0001.
+2. After the merge, with the owner's approval of a list: deploy production's arbiter, **then production's Oja**, whose assistant is told the number by its build. The [list that lowered it](../rpi/quantity-cap/production-commands.md) has the steps.
+
+The cap of 10 units per bid is separate and may stay.
 
 ## Log
 

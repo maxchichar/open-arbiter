@@ -10,15 +10,19 @@ Tier: critical (a rule in `arbiter/src/`). Request: owner, 30 Dec 2026, before t
 - A bid over it gets `422 quantity_over_limit` with `max_quantity`, over MCP a tool error with the same words. It is refused before anything is written, so it leaves no record and doesn't count against the daily limit.
 - `GET /` publishes it as `limits.max_quantity_per_negotiation`.
 
-**What stays:** the mechanism, prices, receipts, the leakage bound, the database (no migration). A bid made before the cap can still be retried, resolved and bought. Oja and the storefront need no deploy: Oja shows the arbiter's sentence as it is (tested).
+**What stays:** the mechanism, prices, receipts, the leakage bound, the database (no migration). A bid made before the cap can still be retried, resolved and bought. The quantity cap needs no deploy of Oja or the storefront: Oja shows the arbiter's sentence as it is (tested).
 
 **Choices**
 
 - **For the whole environment, not per listing.** Every listing on staging and production is a demo listing. A cap per listing needs a new column, so a migration on production days before judging. If a real seller joins, this setting has to be looked at again.
 - **Checked in the Worker, not by the database.** It concerns one request's own number, so concurrent requests can't get round it.
 
-**What it doesn't do.** 20 bids of 10 are 200 units, so one address can still empty a listing within a day, in 20 deals instead of 2, and several addresses faster. That's what the [daily stock check](../../runbooks/judging.md) is for.
+**Five a day on production** (owner, 30 Dec, added to this change). `MANDATES_PER_ITEM_PER_DAY` is `"5"` there and stays 20 on staging, so one address takes at most 50 units of an item in 24 hours. Oja's assistant is told the number by its build, so production's Oja is deployed too; only `js/config.js` changes in it.
 
-**Evidence:** red first ([red](red.txt)); all unit tests ([green](green.txt)); seed, e2e and concurrency on a real local Worker ([worker](worker.txt)); the cap broken in eight ways, each noticed ([controls](controls.txt)); `npm run test:m2` passed. `concurrency.mjs` now varies the hours instead of the quantity, because it asks 25 different questions about one item.
+- **The price of it:** people behind one address (an office, a mobile network) share five negotiations per item a day, and a bid without agreement counts. After that they are told that the limit for this item is reached.
+
+**What it doesn't do.** Several addresses together can still empty a listing. That's what the [daily stock check](../../runbooks/judging.md) is for.
+
+**Evidence:** red first ([red](red.txt), [the daily cap](red-daily-cap.txt)); all unit tests ([green](green.txt)); seed, e2e and concurrency on a real local Worker ([worker](worker.txt)); the cap broken in eight ways, each noticed ([controls](controls.txt)); `npm run test:m2` passed. `concurrency.mjs` now varies the hours instead of the quantity, because it asks 25 different questions about one item.
 
 **Release:** nothing is deployed. [Staging list](staging-commands.md), then [production list](production-commands.md), each on the owner's approval, before 7 Jan 2027.
