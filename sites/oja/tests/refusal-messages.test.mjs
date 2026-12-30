@@ -63,6 +63,14 @@ test("daily cap: Oja says the limit for this item is reached today, and nothing 
   revealsNothing(third.reason, vendorIds);
 });
 
+test("too many units in one bid: the page as it is says the maximum, and nothing about sellers", async () => {
+  const { m, vendorIds } = await setup({ MAX_QUANTITY_PER_MANDATE: "10" });
+  const r = await m.negotiate({ ...BID, quantity: 11, max_total: 990_000 });
+  assert.deepEqual([r.ok, r.code], [false, "quantity_over_limit"]);
+  assert.match(r.reason, /At most 10 units/);
+  revealsNothing(r.reason.replaceAll("10", ""), vendorIds);
+});
+
 test("the agent's negotiate action gets the same text as the page", async () => {
   const { m } = await setup();
   const before = App.page;

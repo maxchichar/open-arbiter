@@ -40,7 +40,7 @@ test("a browser gets the page at the root; every program still gets the same JSO
   assert.equal(await page.text(), text("ui/page.html"));
   const want = { name: "Open Arbiter", description: "Deterministic, sealed-bid negotiation and signed receipts for the open agentic web.", mechanism: JSON.parse(JSON.stringify(MECHANISM)),
     endpoints: { mcp: "https://arb.test/mcp", catalog: "https://arb.test/v1/catalog", jwks: "https://arb.test/.well-known/jwks.json", health: "https://arb.test/health" },
-    tools: TOOLS.map((t) => t.name), limits: { negotiations_per_item_per_day: 20, requests_per_ip_per_minute: 100, catalog_page_max: 100 } };
+    tools: TOOLS.map((t) => t.name), limits: { negotiations_per_item_per_day: 20, max_quantity_per_negotiation: 10000, requests_per_ip_per_minute: 100, catalog_page_max: 100 } };
   for (const accept of [undefined, "*/*", "application/json", "application/json, text/event-stream", "application/json, text/plain, */*", "application/json, text/html;q=0.5", "text/html;q=0"]) {
     const r = await get("/", { accept });
     assert.match(r.headers.get("content-type"), /^application\/json/, String(accept));

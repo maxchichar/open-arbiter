@@ -1,0 +1,20 @@
+ok   nothing (must pass): all tests pass
+ok   our names for Google's key are unknown: NOTICED by "piece by piece gives exactly what the whole text gives, for any pieces" and 1 more
+ok   the tests' made-up key isn't known as one: NOTICED by "a key given to one of our names for Google's key is found, whatever its shape"
+ok   no rule for the older kind: NOTICED by "Google API keys are found, wherever they stand" and 2 more
+ok   the older kind may be shorter: NOTICED by "what only looks like a Google key isn't reported"
+ok   the older kind may be part of a longer run: NOTICED by "what only looks like a Google key isn't reported" and 1 more
+ok   no rule for the newer kind: NOTICED by "Google API keys are found, wherever they stand" and 1 more
+ok   the newer kind may be short: NOTICED by "what only looks like a Google key isn't reported"
+ok   the newer kind may follow a letter: NOTICED by "what only looks like a Google key isn't reported"
+ok   the newer kind isn't seen after an escape: NOTICED by "Google API keys are found, wherever they stand"
+ok   the newer kind isn't seen after a colour: NOTICED by "Google API keys are found, wherever they stand"
+ok   the newer kind isn't seen in an encoded address: NOTICED by "Google API keys are found, wherever they stand"
+ok   no rule for a service account's key id: NOTICED by "piece by piece gives exactly what the whole text gives, for any pieces" and 2 more
+ok   any 40 hex digits count as a key id: NOTICED by "piece by piece gives exactly what the whole text gives, for any pieces" and 5 more
+ok   a key file inside another text isn't seen: NOTICED by "a Google service account's key file is found, also in one line, inside another text, or without its private key"
+ok   the private key itself isn't seen: NOTICED by "a secret is never in the file, not even for a moment, however its lines arrive" and 4 more
+ok   overlapping findings: the later end counts: NOTICED by "two findings in the same place are redacted as one: nothing of the secret stays, and nothing else goes"
+ok   overlapping findings: each is replaced: NOTICED by "piece by piece gives exactly what the whole text gives, for any pieces" and 1 more
+17 of 17 breakages noticed
+exit: 0

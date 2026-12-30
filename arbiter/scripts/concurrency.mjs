@@ -40,7 +40,7 @@ const N = CAP + 5;
   for (let r = 0; r < 8; r++) {
     const sku = `probe-${tag}-cap${r}`;
     const rs = await Promise.all(Array.from({ length: N }, (_, i) => call("POST", "/v1/mandates", {
-      body: { sku, quantity: i + 1, max_total_cents: 1_000_000, deliver_within_hours: 48 },
+      body: { sku, quantity: 1, max_total_cents: 1_000_000, deliver_within_hours: 48 + i },
     })));
     // A 429 here must be the anti-probing cap, not the per-IP request limit (P1.7).
     if (rs.some((r) => r.status === 429 && r.data?.error !== "rate_limited")) ipLimited = true;
