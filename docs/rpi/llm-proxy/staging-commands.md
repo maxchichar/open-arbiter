@@ -43,7 +43,7 @@
 | --- | --- | --- | --- |
 | F4 | HEAD = `origin/main` = `D`, clean; CI on `D`; `npm ci`; `npm audit`; `npm run design -- --check` | read; installs packages here | clean, green, 0 advisories |
 | F5 | `curl $A/health`; full verify; save `$O/` and `$O/vendor`; in `sites/oja/`: `npx wrangler deployments list --env staging` | read | healthy at `8fae1a1`; `ok`, event count `n` (294 on 29 Dec); Oja `feddc331-2abe-4487-b95a-7de1f9ef047e`, the undo target |
-| F6 | `npm run deploy:llm -- staging --off --dry-run`; `npm run deploy:oja -- staging --files --dry-run` | read: uploads nothing | `DAILY_USD` is `0`; the new folder is `/v/c6cb5afdbd9de86b/` (computed with `main` at `9c5cc24`; again if `main` has moved); no production value in the build |
+| F6 | `npm run deploy:llm -- staging --off --dry-run`; `npm run deploy:oja -- staging --files --dry-run` | read: uploads nothing | `DAILY_USD` is `0`; the new folder is `/v/c6cb5afdbd9de86b/` (computed with `main` at `ede1357`; again if `main` has moved); no production value in the build |
 | **F7** | in `llm-proxy/`: `npx wrangler d1 migrations apply oja-llm-staging --remote --env staging` | **changes state**: two tables in the new, empty database | `npx wrangler d1 migrations list oja-llm-staging --remote --env staging`: none pending |
 | **F8** | in `llm-proxy/`, one at a time: `npx wrangler secret put PROVIDER_KEY --env staging < $K/provider-key`; `npx wrangler secret put IP_SALT --env staging < $K/ip-salt` | **changes state**: the first also makes an empty Worker | `npx wrangler secret list --env staging`: both names, no value |
 | **F9** | `npm run deploy:llm -- staging --off` | **changes state**: the Worker, **switched off** | record the version |
