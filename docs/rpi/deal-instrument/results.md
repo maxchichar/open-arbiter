@@ -65,3 +65,32 @@ The new case tries all 177 seller's limits with three buyer's limits, moved befo
 **Every suite on `5e254ef`** (main `9c5cc24` merged, 30 Dec 2026), one harness at a time, exit 0 each: `npm test` (734 of 734), `test:m2`, `test:migrations-d1`, `test:worker`, the upstream linking and runtime tests, the runtime's diff, both guards, the network check, the design build, the history secret scan; in browsers `page` with the read-only rehearsal, `browser_check`, `crosssite`, `interop`, `quickstart`, `oja` and `tundolari`, and the deliberate breakages of `page`, `interop`, `quickstart`, `oja` and `tundolari`. The first `npm test` ended with 1 although all 734 passed: its guard saw the shared `.git/config` change, because another session made two worktrees at that moment. Alone it ended with 0.
 
 **Undo:** the branch isn't merged; after a deploy, `wrangler rollback` to the version before. No data, schema, price or receipt changes.
+
+# Second round (30 Dec 2026): less text, more action
+
+**Words that show in `main`:** 621 on the page that is live on production, 770 after the first round, 107 now, 116 after some deals, 147 at most (with a valid receipt as well), all by the same count. Labels, buttons, amounts, code and folded text aren't counted; "The fine print" is.
+
+**Sizes:** a first visit 73.3 KB of 80 (was 74.1), the style 6.7 KB of 8 (was 7.6), `name.js` 2.1 KB, all compressed.
+
+**The name's cost:** its script takes 3.0 ms a frame (median) on a phone screen with the processor slowed six times, and every frame arrives in time (17 ms), with a finger on it and rings travelling. On a 1280 px screen of density 2, slowed four times, 22 ms between frames. No squares had to go. This is Chromium's own slowdown, not a real phone.
+
+**Loading and response** on the phone profile: the largest text at 0.65 s, no layout shift, the slowest of 13 or 14 presses 64 ms at most in [three runs](evidence/vitals-round2.txt). A run before them had one press of 200 ms, which didn't come back.
+
+## What the second round's own checks found
+
+- **"Make another deal" slid away.** Two buttons came after the first press, and the next press in the same place was "Open it". Now all three are there from the start.
+- **A valid receipt made a request** for the picture of the seal, which had moved out of the page's end. It loads with the page again, so checking a pasted receipt still sends nothing.
+- **The band could pass the end of the line** for limits near ₦72,000. The hunt's line is a little longer on both sides.
+- **The squares didn't glow lighter in light mode**: `--mark` is the liquid's own purple there. They use a mix of `--primary` and `--primary-foreground`.
+- At 320 px the last sentence wrapped and pushed the buttons down; the price stood 2 px over the edge in Firefox; table heads were 12 px.
+
+## Changed in the owner's script for the name
+
+The behaviour is as given. Added: it goes back to the plain name if the squares can't be made, it follows a change of the "less motion" setting while the page is open, a rebuild clears rings and stretch, and the lighter purple above. Left out: the function's return value, because the checks look from outside (pixels and frames).
+
+## Tests changed in this round
+
+- `deal.test.mjs`: the buyer's view and its sentences are gone with the switch; in their place every limit that can be sealed (177), 200 deals each, against the real rule.
+- `page.test.mjs`: the word count, one heading and one fine print per screen, what is never folded, claims, and the name. The bound's example is checked against the rule as before; the drawings that stood beside it are gone.
+- `page_check.py`: 48 cases (were 42) and 59 breakages (were 48). The movement checks now pull a foot, because a slider is only for keys. "Under the thumb" puts the unseen slider on top for the test.
+- `design/tests/page_checks.py`, shared with Oja and the storefront: a control that can't be seen itself may name the part that shows its focus, which must be in view and on top; a link over two lines is looked for at its first line. Both sites' checks run it.

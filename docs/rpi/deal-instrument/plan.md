@@ -73,3 +73,21 @@ Below it, on the same line and with the same band: **2** the bound as the headin
 **Changed on purpose:** the list of published files (and `check-headers.mjs`, `hashed.mjs`), the sink and network checks (now on more files), the drawing's price test, and `page_check.py`.
 
 **Undo:** revert the branch. No data, address, policy or price changes.
+
+# Second round (30 Dec 2026): less text, more action
+
+The owner's brief replaces the matching parts above: at most 150 visible words, one idea per screen, a hunt for the sealed limit in place of the switch to the buyer's view, three sizes of text, and a name made of squares. Everything else stands: the policy, 80 KB and 8 KB, the claims, no change to `arbiter/src/`, `verify.js` or `sites/`.
+
+| Requirement | How | Evidence |
+| --- | --- | --- |
+| 150 words, exact claims kept | one closed `<details>` per screen | `page.test.mjs` counts the file; `page_check.py` counts what shows, also after deals and with a receipt |
+| Some sentences are never folded | outside every `<details>` | both, and each warning is provoked |
+| The hunt: one step, no further, never wrong | `another()` calls `resolve()` for quantity 1, 2, 3…, with the owner's budgets | `deal.test.mjs`: 177 limits, 200 deals each |
+| The picture must not leak | the limit is in one closure and reaches the page only through the band | `page_check.py`: the whole document for all 177 limits, every frame, the pixels, what a screen reader is told; four breakages |
+| The name | the owner's script | parts and returns, sleeps, still picture, swipe scrolls; seven breakages |
+
+**Facts checked against the brief's wording.** The heading "Agree on a price. Keep your limit sealed." has eight words, one more than the brief's own limit; it is the owner's wording and stays. "Reading and dealing need no account" is what the quickstart says of reading and negotiating. The budgets do what the brief says of them.
+
+**Choices the brief leaves open.** The first screen's switch, band and long sentence are gone, because the hunt shows the same thing. Its sliders lie unseen over the line, so the drawing is the one object. The hunt's three buttons are there from the start: if two of them came later, the first would slide away under the finger. The range under the band ("above ₦78,400, at most ₦80,000") is there because nobody can read an amount off the line.
+
+**Undo:** revert this round's commits; the first round stands by itself.

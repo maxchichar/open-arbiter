@@ -1,92 +1,68 @@
-/* The arbiter's public page. Its shared parts are in ../components.css; ids and data-verdict are set by page.js. */
+/* The arbiter's public page. Its shared parts are in ../components.css; ids and data-verdict are set by page.js.
+   Three sizes of text: headings of 48 to 96 px, a sentence of 20 to 24 px, and 16 px (code 14). */
 @layer components {
-  .top nav { @apply max-md:hidden; } .top nav a { @apply min-h-11; } /* a phone has one line: the mark and the name */
-  .try { @apply pt-7 pb-16 sm:pt-6 lg:pb-28; } .try h1 { @apply text-[clamp(2.1rem,3.9vw,3.25rem)]; } .try .lead { @apply mt-4 max-sm:text-base; } .note { @apply mt-2 max-sm:text-sm; }
-  .acts { @apply mt-10 flex flex-wrap gap-3; }
+  .screen { @apply grid min-h-[92svh] content-center justify-items-center py-24 text-center; grid-template-columns: minmax(0, 1fr); }
+  .first { @apply content-start pt-8 pb-16 sm:pt-10 sm:pb-24; } .first .deal { @apply mt-8; }
+  .screen h1, .screen h2 { @apply max-w-[12em] text-[clamp(3rem,6.4vw,6rem)] leading-none font-bold tracking-[-.035em]; } .screen > * > span { @apply inline-block; }
+  .say { @apply mt-5 text-xl text-pretty sm:text-2xl; } .screen > .say { @apply max-w-[52ch] text-muted-foreground; } .say strong { @apply font-semibold text-foreground; }
+  .acts { @apply mt-6 flex min-h-11 flex-wrap justify-center gap-3; } [data-open] [data-show] { visibility: hidden; }
+  details { @apply mt-16 w-full max-w-[44rem] text-left; } summary { @apply mx-auto flex min-h-11 w-max cursor-pointer items-center rounded-md px-4 text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground; }
+  details > * + *, #facts > * + *, #checkpoint-facts > * + * { @apply mt-4; } details[open] > summary { @apply mb-6; }
 
-  /* The deal instrument (deal.js). The drawing keeps its horizontal scale and takes its height from here; strokes and feet
-     are in screen pixels. A sealed limit is ink; what has been made public is --mark. */
-  .stage { @apply relative mt-6; height: clamp(15rem, min(26vw, 34vh), 22rem); }
+  /* The deal instrument and the hunt (deal.js). A drawing keeps its horizontal scale and takes its height from here; strokes
+     and feet are in screen pixels. A sealed limit is ink; what has been made public is --mark. */
+  .deal { @apply mt-8 w-full; } .stage { @apply relative; height: clamp(15rem, min(26vw, 34vh), 24rem); }
   .stage svg { @apply absolute inset-0 size-full overflow-visible; } .over { @apply pointer-events-none; }
   .board path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
   .board .base, .board .ticks { stroke: var(--input); stroke-width: 2; stroke-linecap: butt; }
   .rise { stroke: var(--foreground); stroke-width: 10; } .pin { stroke: var(--mark); stroke-width: 4; } .pin-dot { stroke: var(--mark); stroke-width: 14; }
   .ring { stroke: var(--foreground); stroke-width: 30; } .hole { stroke: var(--background); stroke-width: 16; }
-  .limit { @apply block cursor-grab active:cursor-grabbing; touch-action: none; } .board .hold { stroke: transparent; stroke-width: 56; pointer-events: stroke; }
-  .known { fill: var(--mark); }
-  .price { fill: var(--foreground); font: 700 clamp(3.5rem, 7.5vw, 5.5rem) var(--face-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-  [data-outcome=none] .price { font-size: clamp(2.5rem, 7.5vw, 5.5rem); }
-  [data-view=both] .said, [data-view=buyer] :is(.rise-l, .limit-l) { @apply hidden; } [data-view=both] .known, [data-outcome=none] :is(.pin, .pin-dot) { opacity: 0; visibility: hidden; }
+  .limit-l, .limit-r { @apply block cursor-grab active:cursor-grabbing; touch-action: none; }
+  .board :is(.hold, .track) { stroke: transparent; stroke-width: 56; pointer-events: stroke; } .track { @apply cursor-pointer; }
+  .known { fill: var(--mark); } .sealed .hole { stroke: transparent; } [data-open] .sealed .hole { stroke: var(--background); }
+  .price { fill: var(--foreground); font: 700 clamp(3.5rem, 8vw, 6rem) var(--face-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  [data-outcome=none] .price { font-size: clamp(2.5rem, 8vw, 6rem); } [data-outcome=none] :is(.pin, .pin-dot) { opacity: 0; visibility: hidden; }
 
-  /* Each slider's track is as long as its part of the line, so that a thumb is always under its foot: the line runs from 4%
-     to 96% of the width, and the seller's limits end 1/12 of it earlier. */
-  .limits { --thumb: 1.75rem; }
-  .limits label { @apply flex items-baseline gap-2 text-base font-medium text-muted-foreground; } .limits output { @apply font-display font-bold text-foreground tabular-nums; }
-  .limits input { @apply m-0 h-11 cursor-pointer appearance-none border-0 bg-transparent p-0; margin-left: calc(4% - var(--thumb) / 2); width: calc(92% + var(--thumb)); }
-  .limits #floor { width: calc(92% * 11 / 12 + var(--thumb)); }
-  .limits input::-webkit-slider-runnable-track { height: 2px; background: var(--input); } .limits input::-moz-range-track { height: 2px; background: var(--input); }
-  .limits input::-webkit-slider-thumb { @apply appearance-none; box-sizing: border-box; width: var(--thumb); height: var(--thumb); margin-top: calc(1px - var(--thumb) / 2); border: 7px solid var(--foreground); border-radius: 50%; background: var(--background); }
-  .limits input::-moz-range-thumb { box-sizing: border-box; width: var(--thumb); height: var(--thumb); border: 7px solid var(--foreground); border-radius: 50%; background: var(--background); }
-  .veil { @apply hidden text-sm; } [data-view=buyer] .veil { @apply block; } .veil span { @apply max-sm:hidden; }
-  .told { @apply mt-3 sm:mt-1 grid gap-x-10 gap-y-3 lg:grid-cols-[minmax(0,1fr)_24rem]; grid-template-areas: "moved" "side" "said" "eg"; }
-  .moved { @apply max-w-[38ch] min-h-[3lh] font-display text-xl font-semibold text-pretty sm:min-h-[2lh] sm:text-2xl; grid-area: moved; }
-  .side { @apply flex min-h-11 cursor-pointer items-center gap-3 self-start text-base; grid-area: side; } .said { @apply max-w-[60ch] min-h-[3lh] text-pretty; grid-area: said; } .eg { @apply text-sm text-muted-foreground; grid-area: eg; }
-  @media (min-width: 64rem) { .told { grid-template-areas: "moved side" "said eg"; } }
-  .side input { @apply relative m-0 h-7 min-h-0 w-12 flex-none cursor-pointer appearance-none rounded-full border-2 border-input bg-transparent p-0; }
-  .side input::before { @apply absolute top-0.5 left-0.5 size-5 rounded-full bg-foreground content-['']; } .side input:checked { @apply border-primary bg-primary; } .side input:checked::before { @apply translate-x-5 bg-primary-foreground; }
-  .deal:not([data-ready]) :is(.limits input, .side, .moved, .own) { visibility: hidden; } @media (scripting: none) { .deal :is(.limits input, .side, .moved, .own) { display: none; } }
+  /* The sliders lie unseen over the line, each as long as its part of it, so that a screen reader finds a thumb where its foot
+     is: the line runs from 4% to 96% of the width, and the seller's limits end 1/12 of it earlier. The foot shows the focus. */
+  .stage input { --thumb: 1.75rem; @apply pointer-events-none absolute m-0 h-11 min-h-0 border-0 p-0 opacity-0; top: calc(86.842% - 1.375rem); left: calc(4% - var(--thumb) / 2); width: calc(92% + var(--thumb)); }
+  .stage #floor { width: calc(92% * 11 / 12 + var(--thumb)); }
+  .stage input::-webkit-slider-thumb { @apply appearance-none; width: var(--thumb); height: var(--thumb); } .stage input::-moz-range-thumb { box-sizing: border-box; width: var(--thumb); height: var(--thumb); }
+  #floor:focus-visible ~ .board .limit-l .hold, #max:focus-visible ~ .board .limit-r .hold { stroke: var(--ring); }
+  .limits { @apply mt-1 flex justify-between gap-4; } .limits label { @apply text-left text-base font-medium text-muted-foreground last:text-right; } p.limits { @apply block text-base font-medium text-muted-foreground; } .limits :is(output, strong) { @apply block font-display font-bold text-foreground tabular-nums; }
+  .moved { @apply min-h-[2lh] sm:min-h-[1lh]; } #hunt .say { @apply min-h-[1lh]; } #hunt .say + .say { @apply mt-1 max-[24rem]:min-h-[2lh]; }
+  .deal:not([data-ready]) :is(input, .moved, .btn) { visibility: hidden; }
 
   @media (prefers-reduced-motion: no-preference) {
     .arch { transform-origin: 0 330px; animation: stand .6s cubic-bezier(.23, 1, .32, 1) both; }
-    [data-glide=on] :is(.known, .pin, .pin-dot) { transition: opacity .18s ease-out, visibility .18s; }
-    .side input::before { transition: transform .18s ease-out; }
+    [data-glide=on] :is(.pin, .pin-dot) { transition: opacity .18s ease-out, visibility .18s; }
+    .tabs::after { transition: transform .18s ease-out; } .seal { animation: seal .24s ease-out; }
   }
 
-  .part { @apply py-16 lg:py-20; } .pair { @apply mt-10 grid gap-x-16 gap-y-8 md:grid-cols-2; } .pair p { @apply max-w-[60ch] text-pretty; } .plain li { @apply max-w-[44ch] text-lg text-pretty; }
-  .bound { @apply max-w-[22ch] text-[clamp(1.9rem,4.4vw,3.25rem)] leading-[1.08] font-bold; }
-  /* The same line, at the same scale as the instrument's. A band's ends stand under it: its left edge is at 34.6667% of the width. */
-  .strips { @apply mt-12 space-y-12; } .strips p { @apply max-w-[60ch] text-pretty; } .strip { @apply mt-4; } .strip svg { @apply block h-12 w-full overflow-visible; } .strip .ring { stroke-width: 18; } .strip .hole { stroke-width: 8; }
-  .strips .ends { @apply mt-1 grid max-w-none font-display tabular-nums; grid-template-columns: 34.6667% 1fr; } .ends b { @apply first:text-right; }
-  .two .ends { column-gap: 15.3333%; } .one .ends { column-gap: 7.6667%; }
-  .scroll { @apply overflow-x-auto; } caption { @apply pb-3 text-left text-sm text-muted-foreground; }
-  .ways { @apply mt-10 max-w-[52rem] space-y-4; } .way { @apply space-y-4; } .way[hidden] { @apply hidden; } #ways:not([data-tabbed]) .way + .way { @apply mt-12; } [data-tabbed] h3 { @apply hidden; }
-  .code { @apply grid items-start rounded-md border border-border bg-surface sm:grid-cols-[minmax(0,1fr)_auto]; } .code pre { @apply border-0 bg-transparent; } .code .copy { @apply m-2 justify-self-start bg-background max-sm:ml-4 max-sm:-mt-1 max-sm:mb-4; }
-  .tabs { @apply relative my-6 grid grid-cols-3 border-b border-border sm:w-96; } .tab { @apply flex min-h-11 cursor-pointer items-center justify-center font-semibold text-muted-foreground; } .tab[aria-selected=true] { @apply text-foreground; }
+  .plain { @apply mt-12 space-y-5 text-[clamp(1.6rem,3.6vw,2.6rem)] leading-tight font-medium tracking-[-.02em] text-balance; }
+  .scroll { @apply overflow-x-auto; } thead th { @apply text-base; } caption { @apply pb-3 text-left text-muted-foreground; }
+  form { @apply mt-10 w-full max-w-[34rem]; } form label { @apply text-left text-base; } details pre, .code { @apply rounded-md bg-surface; } details pre { @apply p-4; } pre { @apply whitespace-pre-wrap; } .screen code { @apply text-sm; }
+  .code { @apply grid items-start text-left sm:grid-cols-[minmax(0,1fr)_auto]; } .code pre { @apply p-4; } .code .copy { @apply m-2 justify-self-start bg-background max-sm:ml-4 max-sm:-mt-1 max-sm:mb-4; }
+  #ways { @apply mt-10 mb-6 w-full max-w-[46rem] space-y-10; } .way { @apply space-y-4; } .way[hidden] { @apply hidden; } [data-tabbed] h3 { @apply hidden; }
+  .tabs { @apply relative mx-auto mb-6 grid w-full max-w-96 grid-cols-3 border-b border-border; } .tab { @apply flex min-h-11 cursor-pointer items-center justify-center font-semibold text-muted-foreground; } .tab[aria-selected=true] { @apply text-foreground; }
   .tabs::after { @apply absolute -bottom-px left-0 h-0.5 w-1/3 bg-foreground content-['']; } .tabs[data-at="1"]::after { transform: translateX(100%); } .tabs[data-at="2"]::after { transform: translateX(200%); }
-  .caution { @apply border-y border-border py-4 text-lg; }
-  .uses { @apply my-16 divide-y divide-border border-y border-border; } .uses > div { @apply grid gap-1 py-4 sm:grid-cols-[14rem_minmax(0,1fr)]; } .uses dt { @apply font-semibold; } .uses dd { @apply text-muted-foreground; overflow-wrap: anywhere; }
-  .proofs { @apply mt-10 grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-y-20; } .proofs h3 ~ p { @apply mt-3 max-w-[60ch] text-muted-foreground text-pretty; } .proofs > #log { @apply max-lg:mt-10; }
-  #key-list, #checkpoint { @apply min-h-56; } #key-list th:first-child { @apply w-2/5; } #key-list th code { @apply whitespace-nowrap; } #key-list code, #checkpoint code { word-break: break-all; }
-  .copy { @apply inline-grid min-h-11 cursor-pointer items-center rounded-md border border-input px-3 text-sm font-semibold hover:bg-sunken; } code + .copy { @apply mt-2 grid w-max; }
+  .uses > div { @apply grid gap-1 border-t border-border py-3 sm:grid-cols-[14rem_minmax(0,1fr)]; } .uses dt { @apply font-semibold; } dd { overflow-wrap: anywhere; } .uses dd, details dt { @apply text-muted-foreground; }
+  #key-list { @apply min-h-40; } #key-list th:first-child { @apply w-2/5; } #key-list th code { @apply whitespace-nowrap; } #key-list code, #checkpoint-facts code { word-break: break-all; }
+  .copy { @apply inline-grid min-h-11 cursor-pointer items-center rounded-md border border-input px-4 text-base font-semibold hover:bg-sunken; } code + .copy { @apply mt-2 grid w-max; }
   .copy > :not(.sr-only) { grid-area: 1 / 1; } .copy:not([data-done]) > :nth-child(n + 2):not(.sr-only), .copy[data-done] > :first-child, .copy[data-done=copied] > :nth-child(3), .copy[data-done=selected] > :nth-child(2) { visibility: hidden; }
-  .alarm { @apply mb-4 rounded-lg border-2 border-destructive bg-destructive-tint p-5 text-lg font-semibold text-destructive; }
-  .marks { @apply mt-12 mb-3 block h-10 w-full; } .marks:has(+ :empty) { visibility: hidden; }
-  #checkpoint dl, .result dl { @apply mt-3 grid grid-cols-1 gap-x-6 gap-y-1 text-[.95rem] sm:grid-cols-[max-content_minmax(0,1fr)] sm:gap-y-2; } #checkpoint dt, .result dt { @apply text-muted-foreground; } #checkpoint dd, .result dd { @apply font-medium; overflow-wrap: anywhere; }
-  .checking { @apply mt-8 grid items-start gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]; } .proof { @apply space-y-4 lg:col-start-2 lg:row-start-1 lg:row-end-3; } .proof p { @apply max-w-[60ch] text-pretty; }
-  pre code { font-size: inherit; } pre { @apply whitespace-pre-wrap rounded-md border border-border bg-surface p-4; }
-  .result { @apply rounded-lg border-2 border-dashed border-input p-6 sm:p-8; } .result > * + * { @apply mt-3; } .result > .btn { @apply mt-6; }
-  .verdict { @apply font-display text-2xl font-bold; } .seal { @apply float-right mt-0! ml-4; } .seal img { @apply size-20 sm:size-28; }
-  .total { @apply text-muted-foreground; } .total strong { @apply block font-display text-[clamp(2rem,5vw,3rem)] leading-tight font-bold text-foreground tabular-nums; overflow-wrap: anywhere; }
-  .result[data-verdict=valid] { @apply border-solid border-success bg-success-tint; } .result[data-verdict=valid] .verdict { @apply text-success; }
-  .result[data-verdict=invalid] { @apply border-solid border-destructive bg-destructive-tint; } .result[data-verdict=invalid] .verdict { @apply text-destructive; } .changed strong { @apply whitespace-nowrap; }
-  @media (prefers-reduced-motion: no-preference) { .tabs::after { transition: transform .18s ease-out; } .seal { animation: seal .24s ease-out; } }
+  .alarm { @apply mx-auto mt-6 max-w-[34rem] text-xl font-semibold text-pretty text-destructive; }
+  #log { @apply mt-14 w-full; } .marks { @apply block h-16 w-full; } #checkpoint { @apply min-h-28 space-y-5; }
+  .result dl { @apply mx-auto w-fit; } .result dl, details dl:not(.uses) { @apply grid gap-x-6 gap-y-1 text-left sm:grid-cols-[max-content_minmax(0,1fr)] sm:gap-y-2; }
+  .result { @apply mt-12 w-full max-w-[40rem] space-y-4; } .result dt { @apply text-muted-foreground; } .verdict { @apply font-display text-[clamp(3rem,6.4vw,6rem)] leading-none font-bold tracking-[-.035em]; }
+  .seal { @apply block; } .seal img { @apply mx-auto; } .total strong { @apply font-display text-2xl font-bold tabular-nums; overflow-wrap: anywhere; } .changed strong { @apply whitespace-nowrap; }
+  [data-verdict=valid] .verdict { @apply text-success; } [data-verdict=invalid] .verdict { @apply text-destructive; }
 
-  /* The page's last thing: the name with purple liquid in it. The one use of the name in capitals, and the one movement that
-     starts by itself; it moves only on the screen, and stops for the button. Each keyframe moves its wave by exactly one wavelength. */
-  .flow { @apply mt-24 px-4 lg:mt-40; } .flow svg { @apply block h-auto w-full overflow-hidden; } .flow text { font: 700 172px var(--face-display); }
-  .flow-empty { fill: var(--sunken); } .flow-back { fill: var(--mark); opacity: .45; } .flow-mid { fill: var(--primary-hover); opacity: .8; } .flow-front { fill: var(--primary); }
-  .flow-edge { fill: none; stroke: var(--mark); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-  .flow-pause { @apply mt-4 hidden min-h-11 cursor-pointer items-center rounded-md px-3 text-sm text-muted-foreground hover:bg-sunken aria-pressed:bg-sunken aria-pressed:text-foreground; }
-  @media (prefers-reduced-motion: no-preference) {
-    .flow path { animation: flow-back 11s linear infinite; animation-play-state: paused; }
-    .flow .flow-mid { animation-name: flow-mid; animation-duration: 8s; animation-direction: reverse; }
-    .flow .flow-front { animation-name: flow-front; animation-duration: 6s; }
-    .flow[data-flow=on] path { animation-play-state: running; }
-    @media (scripting: enabled) { .flow-pause { @apply inline-flex; } }
-  }
+  /* The page's last thing: the name, made of small squares with liquid in them (name.js). The one use of the name in capitals. */
+  .foot { @apply mt-0 pb-6 text-center text-base; }
+  .name { @apply mt-16 px-4; } .name svg { @apply w-full; fill: var(--primary); } .name text { font: 700 172px var(--face-display); }
+  .name canvas { @apply hidden w-full; aspect-ratio: 1000 / 230; touch-action: pan-y; color: var(--mark); color: color-mix(in srgb, var(--primary) 60%, var(--primary-foreground)); } .name button { @apply mx-auto hidden min-h-11 cursor-pointer px-4; }
+  .name[data-ready] svg { @apply hidden; } .name[data-ready] canvas { @apply block; }
+  @media (prefers-reduced-motion: no-preference) { .name[data-ready] button { @apply block; } }
 }
 @keyframes stand { from { transform: scaleY(.01); } }
 @keyframes seal { from { opacity: 0; transform: scale(.96); } }
-@keyframes flow-back { to { transform: translateX(500px); } }
-@keyframes flow-mid { to { transform: translateX(400px); } }
-@keyframes flow-front { to { transform: translateX(250px); } }

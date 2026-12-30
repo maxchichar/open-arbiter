@@ -25,7 +25,7 @@ export const SITES = {
     pages: [{ file: "index.html", at: "/" }, { file: "404.html", at: "/no-such-page", status: 404 }],
   },
   // The page is the Worker's answer at the root, with the Worker's own policy (arbiter/src/page.js).
-  arbiter: { under: "ui/", own: ["page.css", "page.js", "verify.js", "deal.js", "mechanism.js", "fonts"], plain: [], fixed: [], pages: [{ file: "ui/page.html", at: "/" }] },
+  arbiter: { under: "ui/", own: ["page.css", "page.js", "verify.js", "deal.js", "mechanism.js", "name.js", "fonts"], plain: [], fixed: [], pages: [{ file: "ui/page.html", at: "/" }] },
 };
 export const HIDDEN = new Set(["/_headers", "/.assetsignore", "/.oja-build"]); // for Cloudflare or this computer, never served
 

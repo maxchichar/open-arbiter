@@ -1,5 +1,5 @@
-// The deal instrument. Two limits go in, the real price rule answers, and the drawing follows.
-// It makes no request, keeps nothing, and never writes a style: positions are SVG attributes.
+// The deal instrument and the hunt for its hidden limit. The real price rule answers, and the drawings follow.
+// They make no request, keep nothing, and never write a style: positions are SVG attributes.
 // The functions above instrument() are pure; arbiter/test/deal.test.mjs holds them to arbiter/src/mechanism.js.
 
 const naira = (kobo) => `₦${(kobo / 100).toLocaleString("en-US")}`;
@@ -15,28 +15,39 @@ export function learned({ ask, max, step, top, price }) {
   return { from: Math.max(0, 2 * p - hi - 1) * step, to: Math.min(2 * p - hi + 1, hi) * step };
 }
 
-/**
- * Where the legs meet, and whether they stand. Without a price they lie on the line, halfway between the limits. The
- * buyer's view puts them at the buyer's own limit instead: halfway would tell the buyer where the hidden one is.
- */
-export const meets = ({ view, floor, max, price }) =>
-  price !== null ? { at: price, up: true } : { at: view === "buyer" ? max : (floor + max) / 2, up: false };
+/** Where the legs meet, and whether they stand. Without a price they lie on the line, halfway between the limits. */
+export const meets = (floor, max, price) => (price !== null ? { at: price, up: true } : { at: (floor + max) / 2, up: false });
 
-/**
- * What the visitor just did, and what the price made of it. `was` and `price` are null when there was, or is, none.
- * `by` is null for the seller's limit in the buyer's view: how far it moved, or that it came back, would tell where it is.
- */
-export function moved(who, by, was, price) {
-  const did = by === null ? `You moved the ${who}’s limit.` : by ? `You moved the ${who}’s limit by ${naira(Math.abs(by))}.` : `The ${who}’s limit is back where it was.`;
-  if (price === null) return `${did} ${was === null ? "The limits still don’t meet." : "The limits no longer meet, so there is no price."}`;
-  if (was === null) return `${did} The limits meet, and the price is ${naira(price)}.`;
-  return `${did} The price ${was === price ? "stayed at" : `moved from ${naira(was)} to`} ${naira(price)}.`;
+/** What came of moving a limit by `by`. `was` and `price` are null when there was, or is, no price. */
+export function moved(by, was, price) {
+  if (price !== null && price !== was) return `New price: ${naira(price)}.`;
+  const did = by ? `Moved ${naira(Math.abs(by))}. ` : "";
+  if (price !== null) return `${did}Price unchanged.`;
+  return was === null ? `${did}Still no agreement.` : "The limits don’t meet.";
 }
 
-/** The range from learned(), in words. */
-export function knows(price, { from, to }, step) {
-  if (price === null) return `With no agreement, the buyer can work out only that the seller’s lowest is above ${naira(from)} and, as on any listing at this price, at most ${naira(to)}.`;
-  return `From this price, the buyer can work out that the seller’s lowest is above ${naira(from)} and at most ${naira(to)}. That is ${to - from > step ? "two price steps" : "one price step"}.`;
+/** The buyer's most for one bag, in naira: in this order, then again. Each deal asks for one bag more than the last, because the same terms are the same negotiation. */
+export const BUDGETS = [86_400, 88_000, 80_000, 81_600, 84_800, 83_200, 89_600, 78_400, 76_800, 75_200, 73_600, 72_000];
+
+/** What a buyer who has made n deals knows after one more: `known` narrowed by what that deal tells. */
+export function another(known, n, floor, { ask, step, top, resolve }) {
+  const quantity = n + 1, max = BUDGETS[n % BUDGETS.length] * 100;
+  const { offers: [offer] } = resolve({ sku: "x", quantity, max_total_cents: max * quantity, deliver_within_hours: 1 },
+    [{ vendor_id: "v", sku: "x", ask_cents: ask, floor_cents: floor, stock: quantity, delivery_hours: 1 }]);
+  const told = learned({ ask, max, step, top, price: offer ? offer.total_cents / quantity : null });
+  return { from: Math.max(known.from, told.from), to: Math.min(known.to, told.to) };
+}
+
+/** The hunt's words, from what the buyer has and nothing else. `still` is how many deals have not narrowed it. */
+export function hunted({ from, to }, n, still) {
+  const wide = naira(to - from), range = `${from ? `above ${naira(from)}, ` : ""}at most ${naira(to)}`;
+  return {
+    range,
+    wide: n ? wide : "",
+    count: n ? `${n} ${n === 1 ? "deal" : "deals"}. ${still ? "Still" : "Down to"} ${wide}.` : "",
+    enough: still > 2 ? `${wide}. That’s as close as it gets.` : "",
+    label: `The seller’s lowest is ${range}.`,
+  };
 }
 
 /** A value that settles without overshoot. Solved exactly, so 60 and 120 Hz screens agree. */
@@ -45,6 +56,7 @@ function settle(value, response) {
   let v = 0, to = value;
   return {
     get now() { return value; },
+    get to() { return to; },
     aim(next) { to = next; },
     jump(next) { value = to = next; v = 0; },
     step(dt) {
@@ -56,98 +68,112 @@ function settle(value, response) {
   };
 }
 
-export function instrument(root, { resolve, unitStep, maxFloor }) {
+const HUNDRED = 10_000; // ₦100, in kobo: the sliders' own step
+const LEFT = 40, WIDTH = 920, BASE = 330, PEAK = 120;
+const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Only what changed is written, so a part that stays the same isn’t even painted again.
+const set = (el, attrs) => { for (const [k, v] of Object.entries(attrs)) if (el.getAttribute(k) !== String(v)) el.setAttribute(k, v); };
+const put = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+
+/** Draws until every spring has settled. */
+function animate(springs, draw) {
+  let raf = 0, last = 0;
+  function frame(t) {
+    const dt = last ? Math.min(0.032, (t - last) / 1000) : 0.016; last = t;   // a first frame has nothing to count from
+    const moving = springs.map((s) => s.step(dt)).some(Boolean);              // step them all, always
+    draw();
+    raf = moving ? requestAnimationFrame(frame) : 0;
+  }
+  return {
+    go() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } },
+    stop() { cancelAnimationFrame(raf); raf = 0; },
+  };
+}
+
+/** The large amount: it stands over a place on the line and stops at the edges. */
+function amount(digits, stage, redraw) {
+  let wide = 0, half = 0;
+  const measure = () => { wide = stage.clientWidth; half = digits.getComputedTextLength() / 2 + 2; };   // the tight letters reach a little further
+  const again = () => { measure(); redraw(); };
+  new ResizeObserver(again).observe(stage);
+  document.fonts.ready.then(again);
+  return {
+    say(text) { if (digits.textContent !== text) { digits.textContent = text; measure(); } },
+    over(x) { if (wide) set(digits, { x: Math.max(half, Math.min(wide - half, (x / 1000) * wide)) }); },
+  };
+}
+
+/** The listing that both drawings are about, on one scale. */
+function listing(root, { unitStep, maxFloor }) {
+  const ask = Number(root.dataset.ask) * 100, buyer = root.querySelector("[name=max]"), low = Number(buyer.min) * 100, high = Number(buyer.max) * 100;
+  return { ask, low, high, step: unitStep(ask, { currency: "NGN" }), top: maxFloor(ask, { currency: "NGN" }), x: (kobo) => LEFT + ((kobo - low) / (high - low)) * WIDTH };
+}
+
+/** `sealed` is told the seller's limit, at the start and at every change. */
+export function instrument(root, rule, sealed) {
   const q = (s) => root.querySelector(s), svg = q("svg"), stage = svg.parentElement, seller = q("[name=floor]"), buyer = q("[name=max]");
-  const [legL, legR, pinLine, pinDot, footL, footR, band, digits] = [".rise-l", ".rise-r", ".pin", ".pin-dot", ".limit-l", ".limit-r", ".known", ".price"].map(q);
-  const ask = Number(root.dataset.ask) * 100, step = unitStep(ask, { currency: "NGN" }), top = maxFloor(ask, { currency: "NGN" });
-  const [low, high] = [Number(buyer.min) * 100, Number(buyer.max) * 100];
-  const LEFT = 40, WIDTH = 920, BASE = 330, PEAK = 120;
-  const x = (kobo) => LEFT + ((kobo - low) / (high - low)) * WIDTH;
-  const kobo = (input) => Math.round(input.value * 100);
-  // Only what changed is written, so a part that stays the same isn’t even painted again.
-  const set = (el, attrs) => { for (const [k, v] of Object.entries(attrs)) if (el.getAttribute(k) !== String(v)) el.setAttribute(k, v); };
-  const put = (s, text) => { if (q(s).textContent !== text) q(s).textContent = text; };
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const pin = settle(0, 0.22), rise = settle(PEAK, 0.34);
-  let raf = 0, last = 0, price = null, wide = 0, half = 0;
+  const [legL, legR, pinLine, pinDot, footL, footR] = [".rise-l", ".rise-r", ".pin", ".pin-dot", ".limit-l", ".limit-r"].map(q);
+  const { ask, low, high, step, x } = listing(root, rule), kobo = (input) => Math.round(input.value * 100);
+  const pin = settle(0, 0.22), rise = settle(PEAK, 0.34), motion = animate([pin, rise], draw), price = amount(q(".price"), stage, draw);
+  let agreed = null;
 
   // A foot under a finger stands exactly there; its limit is the nearest ₦100. Otherwise it stands on its limit.
   const held = new Map(), foot = (input) => held.get(input) ?? x(kobo(input));
 
   function draw() {
     const a = foot(seller), b = foot(buyer), p = pin.now, y = rise.now;
-    // In the buyer's view the seller's leg and foot have no place in the drawing, not even the one they had before.
-    if (root.dataset.view === "both") {
-      set(legL, { d: `M${a} ${BASE}L${p} ${y}` });
-      set(footL, { transform: `translate(${a} ${BASE})` });
-    } else { legL.removeAttribute("d"); footL.removeAttribute("transform"); }
+    set(legL, { d: `M${a} ${BASE}L${p} ${y}` });
     set(legR, { d: `M${b} ${BASE}L${p} ${y}` });
     set(pinLine, { d: `M${p} ${y}V${BASE}` });
     set(pinDot, { d: `M${p} ${BASE}h.01` });
+    set(footL, { transform: `translate(${a} ${BASE})` });
     set(footR, { transform: `translate(${b} ${BASE})` });
-    // The price stands over the meeting point and stops at the edges.
-    if (wide) set(digits, { x: Math.max(half, Math.min(wide - half, (p / 1000) * wide)) });
+    price.over(p);
   }
-  function frame(t) {
-    const dt = last ? Math.min(0.032, (t - last) / 1000) : 0.016; last = t;   // a first frame has nothing to count from
-    const moving = [pin.step(dt), rise.step(dt)].some(Boolean);   // step both, always
-    draw();
-    raf = moving ? requestAnimationFrame(frame) : 0;
-  }
-  function measure() { wide = stage.clientWidth; half = digits.getComputedTextLength() / 2; }
 
-  function update(glide, jump = !glide || still.matches) {
-    const floor = kobo(seller), max = kobo(buyer), view = root.dataset.view;
-    const { offers: [offer] } = resolve({ sku: "x", quantity: 1, max_total_cents: max, deliver_within_hours: 1 },
+  function update(glide) {
+    const floor = kobo(seller), max = kobo(buyer);
+    const { offers: [offer] } = rule.resolve({ sku: "x", quantity: 1, max_total_cents: max, deliver_within_hours: 1 },
       [{ vendor_id: "v", sku: "x", ask_cents: ask, floor_cents: floor, stock: 1, delivery_hours: 1 }]);
-    price = offer ? offer.total_cents : null;
-    const range = learned({ ask, max, step, top, price }), { at, up } = meets({ view, floor, max, price });
-    const said = offer ? naira(price) : "No agreement";
+    agreed = offer ? offer.total_cents : null;
+    const { at, up } = meets(floor, max, agreed), said = offer ? naira(agreed) : "No agreement", jump = !glide || still();
     root.dataset.outcome = offer ? "agreed" : "none";
-    root.dataset.glide = glide && !still.matches ? "on" : "off";
-    if (digits.textContent !== said) { digits.textContent = said; measure(); }
-    set(band, { x: x(range.from), width: Math.max(0, x(range.to) - x(range.from)) });
-    set(svg, { "aria-label": `${view === "buyer" ? "What the buyer sees: the buyer’s own limit, " : "Two sealed limits, "}${offer ? `one agreed price of ${said}` : "no agreement"}${view === "buyer" ? `, and a band from ${naira(range.from)} to ${naira(range.to)} where the seller’s lowest could be` : ""}` });
-    put("[data-said]", knows(price, range, step));
+    root.dataset.glide = jump ? "off" : "on";
+    price.say(said);
+    set(svg, { "aria-label": `Two sealed limits, ${offer ? `one agreed price of ${said}` : "no agreement"}` });
     for (const [input, value] of [[seller, floor], [buyer, max]]) {
       input.setAttribute("aria-valuetext", naira(value));
       q(`[data-amount=${input.name}]`).textContent = naira(value);
     }
     const flat = rise.now === BASE && !up;                         // it lies there already: stay with the foot
     pin.aim(x(at)); rise.aim(up ? PEAK : BASE);
-    if (flat) pin.jump(x(at));
-    if (jump) {
-      cancelAnimationFrame(raf); raf = 0;
-      pin.jump(x(at)); rise.jump(up ? PEAK : BASE);
-      return draw();
-    }
+    if (flat || jump) pin.jump(x(at));
+    if (jump) { motion.stop(); rise.jump(up ? PEAK : BASE); }
     draw();                                                        // the foot stays under the finger
-    if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
+    sealed(floor);
+    if (!jump) motion.go();
   }
 
   // What happened is told from where the hand took hold, not from the last pixel.
   // `stood` is where each limit was after the last change: a screen reader can move a slider without a press or a focus first.
   let from = null;
   const stood = new Map([seller, buyer].map((input) => [input, kobo(input)]));
-  const say = (text) => { q("[data-moved]").textContent = text; };
-  const take = (input) => { from = { input, value: stood.get(input), price }; };
+  const take = (input) => { from = { input, value: stood.get(input), price: agreed }; };
   function shift(input, glide) {
     if (from?.input !== input) take(input);
     stood.set(input, kobo(input));
     update(glide);
-    const secret = input === seller && root.dataset.view === "buyer";
-    say(moved(input === seller ? "seller" : "buyer", secret ? null : kobo(input) - from.value, from.price, price));
+    put(q("[data-moved]"), moved(kobo(input) - from.value, from.price, agreed));
   }
-  const announce = () => { q("[data-live]").textContent = `${q("[data-moved]").textContent} ${root.dataset.view === "buyer" ? q("[data-said]").textContent : ""}`; };
+  const announce = () => { q("[data-live]").textContent = q("[data-moved]").textContent; };
+  /** A foot goes to a place on the line; its slider takes the nearest amount. */
+  const place = (input, to) => { input.value = (low + ((to - LEFT) / WIDTH) * (high - low)) / 100; shift(input, true); };
 
-  // The sliders are the real controls. Keys place the drawing at once; a pointer lets it glide.
-  let byKey = false;
-  root.addEventListener("keydown", () => { byKey = true; }, true);
-  root.addEventListener("pointerdown", () => { byKey = false; }, true);
+  // The sliders are the real controls: they lie over the line, unseen, and keys and screen readers use them. Keys place the
+  // drawing at once; a pointer lets it glide.
   for (const input of [seller, buyer]) {
     input.addEventListener("focus", () => { if (!held.has(input)) take(input); });
-    input.addEventListener("pointerdown", () => take(input));
-    input.addEventListener("input", () => shift(input, !byKey));
+    input.addEventListener("input", () => shift(input, false));
     input.addEventListener("change", announce);                    // once per change, not once per pixel
     input.addEventListener("keydown", (e) => {                     // Page Up and Page Down: one price step, in every browser
       const by = { PageUp: step, PageDown: -step }[e.key];
@@ -158,23 +184,21 @@ export function instrument(root, { resolve, unitStep, maxFloor }) {
       shift(input, false); announce();
     });
   }
-  // The feet can be dragged as well. A foot only moves its slider.
+  const across = (e) => new DOMPoint(e.clientX, 0).matrixTransform(svg.getScreenCTM().inverse()).x;
   for (const [el, input] of [[footL, seller], [footR, buyer]]) {
     // touch-action (page.css) isn't certain on a part of an SVG: without this the browser may take the finger to scroll.
     el.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
     el.addEventListener("pointerdown", (e) => {
       if (e.button || held.has(input)) return;
       e.preventDefault();
-      const at = (ev) => new DOMPoint(ev.clientX, 0).matrixTransform(svg.getScreenCTM().inverse()).x;
-      const grip = at(e) - foot(input), ends = [x(input.min * 100), x(input.max * 100)];  // where on the foot it was taken
+      const grip = across(e) - foot(input), ends = [x(input.min * 100), x(input.max * 100)];  // where on the foot it was taken
       el.setPointerCapture(e.pointerId);
       take(input); held.set(input, foot(input));
       const move = (ev) => {
         if (ev.pointerId !== e.pointerId) return;
-        const to = Math.max(ends[0], Math.min(ends[1], at(ev) - grip));
+        const to = Math.max(ends[0], Math.min(ends[1], across(ev) - grip));
         held.set(input, to);
-        input.value = (low + ((to - LEFT) / WIDTH) * (high - low)) / 100;
-        shift(input, true);
+        place(input, to);
       };
       const end = (ev) => {
         if (ev.pointerId !== e.pointerId) return;
@@ -184,18 +208,68 @@ export function instrument(root, { resolve, unitStep, maxFloor }) {
       for (const [name, f] of [["pointermove", move], ["pointerup", end], ["pointercancel", end]]) el.addEventListener(name, f);
     });
   }
-  q("[name=side]").addEventListener("change", (e) => {
-    root.dataset.view = e.target.checked ? "buyer" : "both";
-    from = null;
-    // The buyer's view is there at once: a movement from the other view's picture would start where the hidden limit put it.
-    update(!byKey, byKey || still.matches || e.target.checked);
-    say(e.target.checked ? "This is all the buyer has. Now move the seller’s limit inside the purple band." : "Both limits again. Drag either foot along the line.");
-    announce();
+  // Without dragging: a press on the line brings the nearer foot there.
+  q(".track").addEventListener("click", (e) => {
+    const to = across(e), input = Math.abs(to - foot(seller)) <= Math.abs(to - foot(buyer)) ? seller : buyer;
+    take(input); place(input, to); announce();
   });
 
   update(false);
-  new ResizeObserver(() => { measure(); draw(); }).observe(stage);
-  document.fonts.ready.then(() => { measure(); draw(); });
   root.dataset.ready = "";
-  return { asleep: () => raf === 0 };
+}
+
+/** The buyer's side: the limit is sealed, and every deal narrows where it could be, down to one price step and no further. */
+export function hunt(root, deal, rule) {
+  const q = (s) => root.querySelector(s), svg = q("svg");
+  const { ask, low, step, top, x } = listing(deal, rule), all = { from: 0, to: top };
+  // The line ends just past the lowest step that any limit here can be narrowed to. Below that there is only "at most".
+  const edge = (kobo) => Math.max(-LEFT, x(kobo));
+  const [band, ring, open, reseal] = [".known", ".sealed", "[data-show]", "[data-seal]"].map(q);
+  // The one place that knows the limit. Nothing below writes it, or anything worked out from it, but through `known`, until it is opened.
+  let limit = 0, given = null, known = all, n = 0, same = 0;
+  const left = settle(-LEFT, 0.25), right = settle(x(top), 0.25), ringX = settle(500, 0.4), ringY = settle(60, 0.4);
+  const motion = animate([left, right, ringX, ringY], draw), wide = amount(q(".price"), svg.parentElement, draw);
+
+  function draw() {
+    set(band, { x: left.now, width: Math.max(0, right.now - left.now) });
+    set(ring, { transform: `translate(${ringX.now} ${ringY.now})` });
+    wide.over((left.now + right.now) / 2);
+  }
+  function show(glide) {
+    const words = hunted(known, n, same);
+    left.aim(edge(known.from)); right.aim(edge(known.to));
+    wide.say(words.wide);
+    put(q("[data-range]"), words.range); put(q("[data-count]"), words.count); put(q("[data-enough]"), words.enough);
+    set(svg, { "aria-label": words.label });
+    if (glide && !still()) return motion.go();
+    motion.stop();
+    for (const s of [left, right, ringX, ringY]) s.jump(s.to);
+    draw();
+  }
+  function seal(kobo, glide) {
+    limit = kobo; known = all; n = same = 0;
+    delete root.dataset.open;
+    ringX.aim(500); ringY.aim(60);
+    show(glide);
+  }
+
+  q("[data-deal]").addEventListener("click", () => {
+    const next = another(known, n, limit, { ask, step, top, resolve: rule.resolve });
+    same = next.from === known.from && next.to === known.to ? same + 1 : 0;
+    known = next; n++;
+    show(true);
+  });
+  open.addEventListener("click", () => {
+    reseal.focus();                                                // before its own button goes
+    root.dataset.open = "";
+    ringX.aim(x(limit)); ringY.aim(BASE);
+    show(true);
+    put(q("[data-count]"), `It was ${naira(limit)}.`);
+  });
+  reseal.addEventListener("click", () => {
+    seal(low + Math.floor(Math.random() * ((top - low) / HUNDRED + 1)) * HUNDRED, true);
+  });
+  root.dataset.ready = "";
+  // It hunts for the limit that the visitor sealed in the instrument. Move that one, and the hunt starts again.
+  return (kobo) => { if (kobo !== given) seal(given = kobo, false); };
 }

@@ -18,9 +18,9 @@ with sync_playwright() as p:
     g = page.evaluate("() => ({ l: document.querySelector('.limit-l').getScreenCTM().e, y: (b => b.top + b.height / 2)(document.querySelector('.base').getBoundingClientRect()) })")
     t = lambda k, *q: cdp.send("Input.dispatchTouchEvent", {"type": k, "touchPoints": [{"x": x, "y": y} for x, y in q]})
     t("touchStart", (g["l"], g["y"])); [t("touchMove", (g["l"] + d, g["y"])) for d in (*range(0, 120, 4), *range(120, -60, -4))]; t("touchEnd")
-    page.locator("[name=side]").tap(); page.wait_for_timeout(300)
+    [(page.locator("[data-deal]").tap(), page.wait_for_timeout(150)) for _ in range(5)]
     page.locator("[name=floor]").focus(); [page.keyboard.press(k) for k in ("PageUp", "PageUp", "End", "Home", "ArrowRight")]
-    page.locator("#receipt").fill(json.dumps(deal)); page.locator("#check-form button").tap(); page.wait_for_timeout(400)
+    page.locator("#receipt").fill(json.dumps(deal)); page.locator("#check-form button[type=submit]").tap(); page.wait_for_timeout(400)
     page.get_by_role("button", name="Change one digit").tap(); page.wait_for_timeout(400); page.get_by_role("button", name="Put it back").tap(); page.wait_for_timeout(300)
     page.get_by_role("tab", name="MCP").tap(); page.wait_for_timeout(200)
     for y in range(0, 9000, 600): page.evaluate(f"scrollTo({{ top: {y}, behavior: 'instant' }})"); page.wait_for_timeout(60)

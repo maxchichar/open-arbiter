@@ -2,7 +2,8 @@
 // Everything is written as text, never as HTML; the page's policy blocks HTML writes as well.
 import { CURRENCIES, checkKeys, decimalAmount, parseRecord, verifyCheckpoint, verifyReceipt, visible } from "./verify.js";
 import { resolve, unitStep, maxFloor } from "./mechanism.js";
-import { instrument } from "./deal.js";
+import { hunt, instrument } from "./deal.js";
+import { liquidName } from "./name.js";
 
 const $ = (id) => document.getElementById(id);
 /** An element with text or children. */
@@ -17,14 +18,19 @@ const when = (iso) => `${iso.slice(0, 10)} ${iso.slice(11, 19)} UTC`;
 const count = (n) => n.toLocaleString("en-US");
 
 /** A button that copies a text. It answers in its own place: the three labels lie on top of each other, so its width never changes. */
-function copier(text, what, shown) {
-  const b = el("button", [...["Copy", "Copied", "Selected"].map((s) => el("span", s)), el("span", ` ${what}`, "sr-only")], "copy");
+function copier(text, what, shown, label) {
+  const b = el("button", [...[label ?? "Copy", "Copied", "Selected"].map((s) => el("span", s)), ...(label ? [] : [el("span", ` ${what}`, "sr-only")])], "copy");
   b.type = "button";
   let back = 0;
   b.addEventListener("click", async () => {
     let done = "copied";
     // Without the right to copy, select the text, so that the visitor's own keys can.
-    try { await navigator.clipboard.writeText(text); } catch { getSelection().selectAllChildren(shown); done = "selected"; }
+    try { await navigator.clipboard.writeText(text); } catch {
+      const folded = shown.closest("details");
+      if (folded) folded.open = true;
+      getSelection().selectAllChildren(shown);
+      done = "selected";
+    }
     b.dataset.done = done;
     $("copied").textContent = `${what}: ${done}`;
     clearTimeout(back);
@@ -33,7 +39,8 @@ function copier(text, what, shown) {
   return b;
 }
 
-instrument($("deal"), { resolve, unitStep, maxFloor });
+const rule = { resolve, unitStep, maxFloor };
+instrument($("deal"), rule, hunt($("hunt"), $("deal"), rule));
 
 /** A problem that a visitor can read. */
 class Problem extends Error {}
@@ -63,6 +70,7 @@ let turn = 0; // the newest check wins, whatever order the answers arrive in
 let hand = false; // the visitor's focus was on a button in the box, and belongs on the one that takes its place
 function show(verdict, title, ...body) {
   const box = $("result");
+  $("facts").replaceChildren();
   hand ||= box.contains(document.activeElement);
   box.dataset.verdict = verdict;
   box.replaceChildren(el("p", title, "verdict"), ...body);
@@ -77,12 +85,8 @@ function button(label, act) {
   b.addEventListener("click", act);
   return b;
 }
-/** The official seal, as the end of the page shows it. It stands beside a valid receipt and nowhere else. */
-function seal() {
-  const picture = document.querySelector(".foot picture").cloneNode(true);
-  picture.className = "seal";
-  return picture;
-}
+/** The official seal. It stands over a valid receipt and nowhere else. It loads with the page: a check makes no request for it. */
+const seal = () => $("seal").firstElementChild.cloneNode(true);
 
 /** A copy of a record that has just been found valid, with the first digit of its agreed total changed. */
 function oneDigitChanged(record, { currency, total }) {
@@ -103,29 +107,31 @@ async function check(getRecord) {
     clearTimeout(slow);
     if (!v.valid) {
       return show("invalid", "✗ Not valid",
-        ...(changed ? [el("p", ["Only a copy was changed: its agreed total now reads ", el("strong", changed.now), " instead of ", el("strong", changed.was), "."], "changed")] : []),
-        el("p", v.reason), el("p", "Nothing this record says is shown, because no key vouches for it."),
+        ...(changed ? [el("p", ["A copy now reads ", el("strong", changed.now), " instead of ", el("strong", changed.was), "."], "changed")] : []),
+        el("p", v.reason),
         ...(changed ? [button("Put it back", () => check(() => changed.back))] : []));
     }
     // A signed receipt for another deal is not the answer to this number.
     if (id !== undefined && v.facts.receipt_id !== id) return show("invalid", "✗ Not the receipt you asked for", el("p", "The arbiter answered with a different receipt."));
     const f = v.facts;
     show("valid", "✓ Valid", seal(), el("p", "Signed by this arbiter's key and unchanged since."),
-      el("p", ["Agreed total ", el("strong", `${f.currency} ${f.total}`)], "total"),
+      el("p", [el("strong", `${f.currency} ${f.total}`)], "total"),
       rows([
         ["Item", `${count(f.item.quantity)} × ${f.item.title} (per ${f.item.unit})`],
         ["Seller", f.seller.origin ? `${f.seller.name}, ${f.seller.origin}` : f.seller.name],
+        ["Receipt", `${f.receipt_id} (version ${f.version})`],
+      ]),
+      el("p", "This doesn't show that anyone paid or delivered."),
+      button("Change one digit", () => { const { copy, now, was } = oneDigitChanged(record, f); check(() => ({ record: copy, changed: { now, was, back: { record, id } } })); }));
+    $("facts").replaceChildren(el("p", `The rest of receipt ${f.receipt_id}:`), rows([
         ["List price", `${f.currency} ${f.list_total}`],
         ["Price step", `${f.currency} ${f.price_step} per ${f.item.unit}`],
         ["Issued", when(f.issued_at)],
-        ["Receipt", `${f.receipt_id} (version ${f.version})`],
         ["Price rule", f.mechanism],
         ["Currency id", f.currency_id],
         ["Settlement", f.settlement],
         ["Key", v.key.retired_at ? `${v.key.kid} (retired ${when(v.key.retired_at)}, after this receipt)` : v.key.kid],
-      ]),
-      el("p", "This shows who signed what. It doesn't show that anyone paid or delivered."),
-      button("Change one digit", () => { const { copy, now, was } = oneDigitChanged(record, f); check(() => ({ record: copy, changed: { now, was, back: { record, id } } })); }));
+    ]));
   } catch (e) {
     if (mine === turn) show("unchecked", "Not checked", el("p", why(e)));
   } finally {
@@ -166,22 +172,29 @@ function whole({ kid, x, y, retired_at }) {
   const code = el("code", [x, el("br", []), y]);
   return [code, copier(JSON.stringify({ kty: "EC", crv: "P-256", x, y, kid, ...(retired_at ? { retired_at } : {}) }), `Key ${kid}`, code)];
 }
+function trouble(content) {
+  $("key-trouble").replaceChildren(...(Array.isArray(content) ? ["⚠ ", ...content] : ["⚠ ", content]));
+  $("key-trouble").hidden = false;
+}
 async function showKeys() {
   const list = await checkKeys(await keys());
   if (!list.length) throw new Problem("The arbiter publishes no key.");
   const name = (k) => Object.assign(el("th", [el("code", k.kid), el("p", `${STATES[k.state]}${k.retired_at ? ` ${when(k.retired_at)}` : ""}`, k.ok ? "muted" : "bad")]), { scope: "row" });
+  // The keys are folded away; a problem with one never is.
+  const unusable = list.filter((k) => !k.ok);
+  if (unusable.length) trouble([`${unusable.length === 1 ? "A published key" : `${unusable.length} published keys`} can't be used: `, ...unusable.flatMap((k, i) => [i ? ", " : "", el("code", k.kid)])]);
   $("key-list").replaceChildren(el("table", [
     el("thead", el("tr", ["Key id and state", "Public key (P-256: x, y)"].map((t) => Object.assign(el("th", t), { scope: "col" })))),
     el("tbody", list.map((k) => el("tr", [name(k), el("td", k.ok ? whole(k) : "")]))),
   ]));
 }
 
-/** One mark for each entry, the newest in purple. The number comes from a checkpoint whose signature is right. */
+/** One mark for each entry, the newest in purple, and how many there are. The number comes from a checkpoint whose signature is right. */
 function drawLog(entries) {
   const MOST = 60, shown = Math.min(MOST, entries), x = (i) => ((i + 0.5) * 1000) / MOST;
   $("entries").setAttribute("d", Array.from({ length: Math.max(0, shown - 1) }, (_, i) => `M${x(i).toFixed(1)} 10v20`).join(""));
   if (shown) $("newest").setAttribute("d", `M${x(shown - 1).toFixed(1)} 2v36`);
-  $("entries-note").textContent = `${entries > MOST ? `The last ${MOST} of ${count(entries)} entries` : `${count(entries)} ${entries === 1 ? "entry" : "entries"}`} at this checkpoint, one mark each. The newest is purple.`;
+  return el("p", entries > MOST ? `The last ${MOST} of ${count(entries)} entries.` : `${count(entries)} ${entries === 1 ? "entry" : "entries"}.`);
 }
 
 async function showCheckpoint() {
@@ -191,24 +204,28 @@ async function showCheckpoint() {
   if (!checkpoint) return box.replaceChildren(...parts, el("p", "There is no checkpoint yet. The first one is made at 02:00 UTC after the first entries."));
   const v = await verifyCheckpoint(checkpoint, await keys());
   if (!v.valid) return box.replaceChildren(...parts, el("p", "✗ The latest checkpoint doesn't verify.", "bad"), el("p", v.reason));
-  const f = v.facts, hash = el("code", f.head_hash);
-  drawLog(f.event_count);
-  box.replaceChildren(...parts, el("p", "✓ Signature checked in your browser.", "good"), rows([
-    ["Environment", f.env], ["Made", when(f.at)], ["Newest hash", [hash, copier(f.head_hash, "Newest hash", hash)]], ["Key", v.key.kid],
-  ]));
+  const f = v.facts, whole = el("code", JSON.stringify(checkpoint));
+  box.replaceChildren(...parts, drawLog(f.event_count), copier(whole.textContent, "Newest checkpoint", whole, "Copy the newest checkpoint"));
+  $("checkpoint-facts").replaceChildren(el("p", "✓ Signature checked in your browser.", "good"), rows([
+    ["Environment", f.env], ["Made", when(f.at)], ["Newest hash", el("code", f.head_hash)], ["Key", v.key.kid],
+  ]), el("pre", whole));
 }
 
 async function showRules() {
   const { mechanism, tools, limits } = await read("/"), day = limits?.negotiations_per_item_per_day, minute = limits?.requests_per_ip_per_minute;
   if (typeof mechanism?.name !== "string" || typeof mechanism.version !== "string" || !Array.isArray(tools) || !Number.isInteger(day) || !Number.isInteger(minute)) throw new Problem("The arbiter's answer can't be read.");
-  $("mechanism").textContent = visible(`${mechanism.name} ${mechanism.version}`);
-  $("tools").replaceChildren(...tools.flatMap((t, i) => [i ? ", " : "", el("code", visible(t))]));
-  $("limits").textContent = `${count(day)} negotiations per item per day, and ${count(minute)} requests per minute, from one address`;
+  fill("mechanism", () => [visible(`${mechanism.name} ${mechanism.version}`)]);
+  fill("tools", () => tools.flatMap((t, i) => [i ? ", " : "", el("code", visible(t))]));
+  fill("limits", () => [`${count(day)} negotiations per item per day, and ${count(minute)} requests per minute, from one address`]);
+}
+/** Fills every place that shows one of the running rules. */
+function fill(name, content) {
+  for (const place of document.querySelectorAll(name ? `[data-rule=${name}]` : "[data-rule]")) place.replaceChildren(...content());
 }
 
-for (const [part, ...ids] of [[showKeys, "key-list"], [showCheckpoint, "checkpoint"], [showRules, "mechanism", "tools", "limits"]]) {
-  part().catch((e) => { for (const id of ids) $(id).replaceChildren(el(ids.length > 1 ? "span" : "p", why(e), "bad")); });
-}
+showKeys().catch((e) => { trouble(`The keys can't be shown. ${why(e)}`); $("key-list").replaceChildren(el("p", why(e), "bad")); });
+showCheckpoint().catch((e) => $("checkpoint").replaceChildren(el("p", why(e), "bad")));
+showRules().catch((e) => fill("", () => [el("span", why(e), "bad")]));
 
 // ---------- three ways to use it ----------
 for (const code of document.querySelectorAll("[data-from]")) code.closest(".code").append(copier(code.textContent, code.dataset.what, code));
@@ -241,12 +258,4 @@ function tabs(box) {
 }
 tabs($("ways"));
 
-// ---------- the name at the end of the page ----------
-const flow = document.querySelector(".flow"), pause = flow.querySelector(".flow-pause");
-let seen = false; // it moves only while it is on the screen
-const pour = () => { flow.dataset.flow = seen && pause.getAttribute("aria-pressed") === "false" ? "on" : "off"; };
-new IntersectionObserver(([e]) => { seen = e.isIntersecting; pour(); }).observe(flow);
-pause.addEventListener("click", () => {
-  pause.setAttribute("aria-pressed", String(pause.getAttribute("aria-pressed") === "false"));
-  pour();
-});
+liquidName(document.querySelector(".name"));
