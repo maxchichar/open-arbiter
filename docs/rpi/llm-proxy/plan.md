@@ -19,6 +19,9 @@ Tier: **critical** (a server that holds the owner's provider key and spends mone
 | The highest output length covers thinking and answer together | [Google on thinking](https://ai.google.dev/gemini-api/docs/thinking), 28 Dec |
 | The model thinks at "minimal" unless asked otherwise | [Google on the model](https://aistudio.google.com/docs/whats-new-gemini-3.6), 28 Dec |
 | The runtime calls the proxy with `Content-Type` only, shows a `text/plain` refusal as written (300 characters), and sends Gemini's signature back in `tool_calls[].extra_content` | `sites/oja/runtime/llm.js` |
+| A Cloud Billing budget only sends alerts; it doesn't stop spending | [Google Cloud on budgets](https://docs.cloud.google.com/billing/docs/how-to/budgets), 30 Dec |
+| New accounts usually pay in advance. At a balance of $0 the keys of every project on that billing account stop. AI Studio has a monthly spend cap for a project, experimental, about 10 minutes late | [Google on billing](https://aistudio.google.com/docs/billing), 30 Dec |
+| A key made in AI Studio is limited to the Gemini API by default; an older one can be limited on the API keys page | [Google on keys](https://ai.google.dev/gemini-api/docs/api-key), from a search's summary on 30 Dec: the page itself couldn't be read |
 | **Not found:** how the OpenAI-style answer counts thinking, and whether a failed request is billed | the measurement shows the first; the second is assumed free for an answer of 4xx or 5xx |
 
 ## Design
@@ -57,7 +60,9 @@ A Worker with its own database, in `llm-proxy/`. A request passes these steps in
 1. **Done.** The Worker, local: this plan's steps 1 to 8.
 2. **Done.** Oja: manifest, build, policy, note, network model; browser checks with the scripted model.
 3. **Command ready, waits for the owner.** The measurement: `node arbiter/scripts/worker-harness.mjs --port 8787 measure` asks for the owner's key without showing it, and reports calls, tokens and cost. The key is in a private temporary file while it runs, which is deleted at the end.
-4. **Drafts.** [Staging list](staging-commands.md) and [production list](production-commands.md), for approval. The numbers of slice 3 go in first.
+4. **The [staging list](staging-commands.md) is ready for the numbers of slice 3**, then for approval. The [production list](production-commands.md) is a draft until staging has passed.
+
+**Owner, 30 Dec 2026:** nothing is created until Google billing is on with a budget alert, the measurement has run, and the staging list is approved.
 
 ## Evidence (28 Dec 2026)
 
@@ -71,4 +76,6 @@ A Worker with its own database, in `llm-proxy/`. A request passes these steps in
 
 **Not shown yet:** anything with the real Google service. The scripted model proves the path, not Google's token counts, its signatures in a real answer, or a real 503.
 
-**This branch isn't merged before the production run of the redesign and #78:** that list needs `main` to stay where it is.
+**30 Dec 2026:** the production runs are finished, so the branch no longer waits for them. `main` at `9c5cc24` is merged into it, and the free model's checks passed again on that code: the caps with 50 calls at once, and a deal without a key in three browsers (`free-model.txt`). New: `refusals.mjs`, for the deployed Worker, rehearsed on a local one (`refusals-rehearsal.txt`). It stops before sending anything if the proxy is on when it should be off.
+
+**Open:** the secret scan has no rule for Google's keys.

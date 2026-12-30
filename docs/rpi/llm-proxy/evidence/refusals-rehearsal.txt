@@ -1,0 +1,19 @@
+== switched off
+  ok   health: {"service":"oja-llm","environment":"local","open":false}
+  ok   Oja's own origin: 503, readable by http://127.0.0.1:8080: The free model is off at the moment. To use the assistant, add your own key in ⚙ AI model settings.
+  ok   another origin: 503, readable by no page: The free model is off at the moment. To use the assistant, add your own key in ⚙ AI model settings.
+  ok   no origin: 503, readable by no page: The free model is off at the moment. To use the assistant, add your own key in ⚙ AI model settings.
+  ok   a made-up key: 503, readable by http://127.0.0.1:8080: The free model is off at the moment. To use the assistant, add your own key in ⚙ AI model settings.
+  ok   over 64 KB: 503, readable by http://127.0.0.1:8080: The free model is off at the moment. To use the assistant, add your own key in ⚙ AI model settings.
+REFUSALS OK
+== switched on
+  ok   health: {"service":"oja-llm","environment":"local","open":true}
+  ok   another origin: 403, readable by no page: This model is only for Oja's own page.
+  ok   no origin: 403, readable by no page: This model is only for Oja's own page.
+  ok   a made-up key: 400, readable by http://127.0.0.1:8080: The free model takes no key. Your key belongs only with your own AI provider.
+  ok   over 64 KB: 413, readable by http://127.0.0.1:8080: This chat has grown too long for the free model. Start a New chat, or add your own key in ⚙ AI model settings.
+REFUSALS OK
+== control: the script expects 'off' and must fail
+REFUSALS FAILED: not in the expected state; nothing was sent
+== calls in the database: 0
+exit: 0
