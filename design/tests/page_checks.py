@@ -82,7 +82,7 @@ def long_chat_by_keyboard(page):
 
 FOCUSED = """(standIns) => { let e = document.activeElement; if (!e || e === document.body) return null;
   // A control that lies unseen under a drawing names the part of it that shows the focus: that part must be in view and on top, at its middle.
-  const s = getComputedStyle(e), own = e, part = standIns[e.id]; if (part) e = document.querySelector(part);
+  const s = getComputedStyle(e), own = e, part = standIns?.[e.id]; if (part) e = document.querySelector(part);
   const q = part ? e.getBoundingClientRect() : e.getClientRects()[0] ?? e.getBoundingClientRect(), at = part ? [q.left + q.width / 2, q.top + q.height / 2] : [q.left + Math.min(q.width / 2, 12), q.top + Math.min(q.height / 2, 12)], top = document.elementFromPoint(...at);
   return { name: own.id || own.getAttribute('href') || own.textContent.trim().slice(0, 40), order: [...document.querySelectorAll('*')].indexOf(own), outline: s.outlineStyle !== 'none' ? parseFloat(s.outlineWidth) : 0,
     box: `top ${Math.round(q.top)}, bottom ${Math.round(q.bottom)} of ${innerHeight}, under it ${top?.tagName}.${top?.className}, page at ${Math.round(scrollY)}`,

@@ -48,7 +48,7 @@ ASSISTANT = "#assistant-status:has-text('needs your AI provider key')"  # what a
 # budget: this site's own files, compressed. usable: what shows that the page's script has run and read its data.
 # assistant: what shows that the chat is ready too, where the page is usable before it. The same limit holds for both.
 PAGES = {
-    "arbiter": {"target": "http://127.0.0.1:8787", "pages": {"/": {"budget": 80, "usable": "#key-list table"}}},
+    "arbiter": {"target": "http://127.0.0.1:8787", "pages": {"/": {"budget": 80, "usable": "#checkpoint button"}}},
     "oja": {"target": os.path.join(REPO, "sites/oja"), "headers": "sites/oja/_headers", "pages": {
         "/": {"budget": 95, "usable": ".item-card", "assistant": ASSISTANT}, "/vendor.html": {"budget": 70, "usable": "#arbiter-health:has-text('healthy')"}}},
     # The page's own text needs no script, so what counts as usable is the assistant, which comes last.
