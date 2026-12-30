@@ -113,7 +113,7 @@ From the [production plan](https://github.com/maxchichar/open-arbiter/blob/main/
 
 ## Quality of the Idea
 
-Many agents can chat about a price. The new part here is what happens to the limits and to the proof.
+Many agents can chat about a price. What matters here is what happens to the limits, and what is left as proof.
 
 - **It says what it leaks.** Any agreed price says something about the limits behind it. Here that is bounded: however many deals someone makes, they narrow a seller's lowest price to no less than one price step. A step is 1.25% to 2.5% of the unit's list price, and more for very cheap items. The bound is stated, proved and tested, instead of a promise that nothing leaks ([ADR 0001](https://github.com/maxchichar/open-arbiter/blob/main/docs/decisions/0001-price-leakage-policy.md)).
 - **No model decides money.** The AI helps you say what you want. The price comes from [one file of plain code](https://github.com/maxchichar/open-arbiter/blob/main/arbiter/src/mechanism.js), and your confirmation from the page.
