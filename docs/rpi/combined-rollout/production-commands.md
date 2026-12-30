@@ -15,7 +15,7 @@ No migration, secret, key, listing, stock or KV change. **No deal is made on pro
 **Before it can start, each with your approval**
 
 1. You have tested staging and accept #91's look.
-2. #91 is merged into `main` with green CI. `D` = that commit. The code is the one on staging: `git diff --stat <staging's commit> D -- arbiter sites design scripts package.json package-lock.json` shows nothing.
+2. #91 is merged into `main` with green CI. `D` = that commit. The code is the one on staging: `git diff --stat 7735bf4 D -- arbiter sites design scripts package.json package-lock.json` shows nothing.
 3. You say yes to this list.
 
 **Names:** `A=https://open-arbiter-production.openarbiter.workers.dev`, `O=https://oja-production.openarbiter.workers.dev`, `K=~/.config/open-arbiter/production`, `E=~/oa-evidence/combined-production`. Each step is saved with `save-output.mjs`; `CLOUDFLARE_ACCOUNT_ID` is exported and never printed. Steps in **bold** change state.
@@ -24,7 +24,7 @@ No migration, secret, key, listing, stock or KV change. **No deal is made on pro
 | --- | --- | --- | --- |
 | Q0 | `git rev-parse HEAD origin/main`; `git status --porcelain`; CI of `D`; `npm ci`; the diff of point 2 | read; installs packages here | `D`, clean, green, no difference |
 | Q1 | `$A/health`; save `$A/`, `$A/v1/catalog`, `$O/`, `$O/vendor`; full verify; `npx wrangler deployments list --env production` in `arbiter/` and in `sites/oja/`; `SEED_KEYS_OUT=$K/seed-keys.json node arbiter/scripts/restock.mjs $A --stock 200 --dry-run` | read, with the admin token and the demo sellers' own keys | arbiter `67af4037-f441-4344-97d2-7867b31667ac` and Oja `66542367-41b1-4a9a-8ffe-3a38c5d281bd`, **the undo targets**; `ok`, event count `n`; every listing near 200 |
-| Q2 | `npm run deploy:arbiter -- production --files --dry-run`, the same without `--files`, `npm run deploy:oja -- production --files --dry-run` | read | the arbiter's new folder is `/ui/v/1528b78f39ff6d0a/`, as on staging, Oja's `/v/7dec51783a811e38/`; `MANDATES_PER_ITEM_PER_DAY ("5")` and `MAX_QUANTITY_PER_MANDATE ("10")`; production's bindings only |
+| Q2 | `npm run deploy:arbiter -- production --files --dry-run`, the same without `--files`, `npm run deploy:oja -- production --files --dry-run` | read | the arbiter's new folder is `/ui/v/0da3fca65b61d81f/`, as on staging, Oja's `/v/7dec51783a811e38/`; `MANDATES_PER_ITEM_PER_DAY ("5")` and `MAX_QUANTITY_PER_MANDATE ("10")`; production's bindings only |
 | **Q3** | `npm run deploy:arbiter -- production --confirm-production --files` | **changes state**: the arbiter's new code with the caps; still the old page | record the version |
 | Q4 | `$A/health`; `$A/` as JSON; `$A/` as a page against Q1's copy; `node scripts/check-served.mjs arbiter production`; `node scripts/check-headers.mjs $A dist/arbiter-production/_headers --site arbiter`. **At least 60 s after Q3** | read | git = `D`, key `b737437804620e87`; 10 units, 5 a day; the old page byte for byte; every new file as built; no finding but the files "left out by this step" |
 | Q5 | a bid for 11 kegs of palm oil, over HTTP and over `/mcp`; full verify. **Only after Q4 has shown the cap: without it, this would be a real bid** | refused, so nothing is written | 422 `quantity_over_limit`, `max_quantity` 10; over MCP `isError`; still `n` events |

@@ -1,6 +1,6 @@
 # Your own test: phone and screen reader
 
-Page: <https://open-arbiter-staging.openarbiter.workers.dev/>. It takes about 15 minutes. **Staging has the combined build since 30 Dec 2026, 03:50 UTC:** this page, with your notes on "One call away", and the caps (at most 10 units a bid). No run so far used a real phone, Safari or a screen reader, so note anything that differs, with the phone and browser.
+Page: <https://open-arbiter-staging.openarbiter.workers.dev/>. It takes about 15 minutes. **Staging has the combined build since 30 Dec 2026, 04:19 UTC:** this page, with your notes on "One call away", and the caps (at most 10 units a bid). No run so far used a real phone, Safari or a screen reader, so note anything that differs, with the phone and browser.
 
 ## On the phone, by touch
 
