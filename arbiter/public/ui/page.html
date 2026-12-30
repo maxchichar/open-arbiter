@@ -48,9 +48,9 @@
           <svg class="over" aria-hidden="true"><text class="price" x="57.67%" y="25%" text-anchor="middle">₦83,200</text></svg>
         </div>
         <div class="limits">
-          <label for="floor">Seller’s lowest <output for="floor" data-amount="floor">₦80,000</output><span class="veil">hidden<span> from the buyer</span></span></label>
+          <label for="floor">Seller’s lowest <output for="floor" aria-live="off" data-amount="floor">₦80,000</output><span class="veil">hidden<span> from the buyer</span></span></label>
           <input id="floor" name="floor" type="range" min="72000" max="89600" step="100" value="80000" autocomplete="off">
-          <label for="max">Buyer’s highest <output for="max" data-amount="max">₦86,400</output></label>
+          <label for="max">Buyer’s highest <output for="max" aria-live="off" data-amount="max">₦86,400</output></label>
           <input id="max" name="max" type="range" min="72000" max="91200" step="100" value="86400" autocomplete="off">
         </div>
         <div class="told">
@@ -109,7 +109,8 @@
         <form id="check-form">
           <label for="receipt">A receipt number, or the whole signed receipt</label>
           <textarea id="receipt" name="receipt" class="font-mono text-sm!" rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder='rct_…  or  { "receipt": …, "signature": …, "key_id": … }'></textarea>
-          <button type="submit" class="btn mt-4">Check</button>
+          <button type="submit" class="btn mt-4 mr-2">Check</button>
+          <button type="button" id="example" value="rct_KF7Qt8z4X2JKeTrT" class="btn btn-outline mt-4">Try an example</button>
         </form>
         <div id="result" class="result" role="status" aria-live="polite" hidden></div>
         <div class="proof">

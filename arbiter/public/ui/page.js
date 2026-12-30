@@ -147,6 +147,11 @@ $("check-form").addEventListener("submit", (e) => {
     return { record };
   });
 });
+// The example is one production receipt, and an ordinary check of its number: an arbiter without it says so.
+$("example").addEventListener("click", (e) => {
+  $("receipt").value = e.currentTarget.value;
+  $("check-form").requestSubmit();
+});
 // Enter checks a number; in a pasted record it stays a new line.
 $("receipt").addEventListener("keydown", (e) => {
   if (e.key !== "Enter" || e.shiftKey || e.isComposing || /[{\n]/.test(e.target.value)) return;

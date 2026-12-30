@@ -8,7 +8,7 @@ Branch `deal-instrument`, from `main` at `8a5ba84`. Nothing was pushed, deployed
 | --- | --- |
 | Someone new can say what it does after ten seconds | **Not tested.** It needs a person who hasn't seen it |
 | ₦80,000 to ₦78,500 leaves ₦83,200; ₦78,400 gives ₦81,600 | Pass, 3 browsers and unit tests |
-| Buyer's view: the hidden limit changes nothing in the picture | Pass. No attribute written, and the picture is the same pixel for pixel, with and without an agreement |
+| Buyer's view: the hidden limit changes nothing in the picture | Pass. Every limit with the same outcome gives the same document, frames included, and the same pixels, with and without an agreement (tightened after the owner's question, below) |
 | Arrow keys, Home, End, Page Up and Down on both sliders; the amount and one summary per change for a screen reader | Pass for the keys, `aria-valuetext` and one announcement. **Not tested** with a real screen reader |
 | Reduced motion: nothing travels | Pass |
 | Footer name reads in light and dark at 320 and 1920 px, loops without a jump, stops off screen, stops by mouse, touch and key | Pass. The loop is checked by geometry: each wave moves by exactly one wavelength. Legibility judged from pictures |
@@ -20,7 +20,7 @@ Branch `deal-instrument`, from `main` at `8a5ba84`. Nothing was pushed, deployed
 | LCP under 2.5 s, INP under 200 ms, CLS under 0.1 on a slowed phone | 1.24 s, 96 ms and 0 ([vitals.txt](evidence/vitals.txt)): emulated in Chromium against a local arbiter, not on a real phone |
 | Every honest sentence still there | Pass |
 | A program gets the same JSON at the root | Pass; `arbiter/src/` is unchanged |
-| No change in `arbiter/src/`, `verify.js`, `brand/`, `sites/`, `design/components.css` | Pass |
+| No change in `arbiter/src/`, `verify.js`, `brand/`, `sites/`, `design/components.css` | Pass; `brand/README.md` has the one line that the owner approved |
 
 Evidence: [unit tests](evidence/npm-test.txt), [page in three browsers, headers and load](evidence/page.txt), [43 deliberate breakages, all noticed](evidence/page-controls.txt), [the read-only check for a deployed arbiter, rehearsed](evidence/page-rehearse.txt). A finger is emulated, and only in Chromium. Safari on a real iPhone is **not tested**.
 
@@ -44,10 +44,22 @@ Evidence: [unit tests](evidence/npm-test.txt), [page in three browsers, headers 
 
 Opened: the frontend-design, d3motion and Lumen-No-Cursor skills; Emil Kowalski's `gestures`, `emil-design-eng` and `break-ui`; Open UI's `AI.md` and two of its recordings; the PlanetScale, Linear, Mercury and Stripe files of awesome-design-md, for DESIGN.md's nine sections. No code was copied. Not opened: Base UI, Radix and the "look at once" list. A true before-and-after slider wasn't in the recordings; a photo slider stood in for it.
 
-## For the owner
+## After the owner's answers (30 Dec 2026)
 
-1. One production receipt number for "Try an example". The button is left out until then.
-2. Whether `brand/README.md` should record the name in capitals at the end of the page as an exception.
-3. The deployment (runbook R8, two steps, staging first).
+**Decided:** the example receipt is `rct_KF7Qt8z4X2JKeTrT` (production only); `brand/README.md` names the capitals in the footer; staging is approved, production and merging are not.
+
+**The owner asked for one more look at the buyer's view, and it did tell hidden limits apart.** The earlier check compared the picture, and only for limits moved after the switch. Found and fixed:
+
+| Where | What it told | Now |
+| --- | --- | --- |
+| `d` and `transform` of the hidden leg and foot | the limit at the moment of the switch, to anyone who reads the page's elements | both attributes are removed |
+| The pointer | the hidden foot could still be found: the grab cursor appeared exactly over it (`pointer-events: stroke` ignores `visibility`) | the parts aren't displayed at all |
+| "You moved the seller's limit by ₦1,500", on the page and in the live region | how far the hidden limit is from where it was; "is back where it was" told the same | in the buyer's view: "You moved the seller's limit." and what the price did |
+| The first frames after the switch, if the legs were still falling | the halfway point, and so the hidden limit | the buyer's view is there at once |
+| The amount beside each slider (`output` is a live region) | nothing new, but a screen reader could read it out at every movement, beside the one summary | silent; the slider itself says its amount |
+
+The new case tries all 177 seller's limits with three buyer's limits, moved before and after the switch, and compares the whole document except the seller's own amount. [Red before the fix](evidence/leak-red.txt). Each leak that can come back alone has its own breakage.
+
+**The example:** one ordinary request and check. The valid case is tested with a record of the same number, signed by the test's own key. The real one was read from production once and is valid with the key pinned for production (`verify-receipt.mjs`).
 
 **Undo:** the branch isn't merged; after a deploy, `wrangler rollback` to the version before. No data, schema, price or receipt changes.

@@ -22,9 +22,12 @@ export function learned({ ask, max, step, top, price }) {
 export const meets = ({ view, floor, max, price }) =>
   price !== null ? { at: price, up: true } : { at: view === "buyer" ? max : (floor + max) / 2, up: false };
 
-/** What the visitor just did, and what the price made of it. `was` and `price` are null when there was, or is, none. */
+/**
+ * What the visitor just did, and what the price made of it. `was` and `price` are null when there was, or is, none.
+ * `by` is null for the seller's limit in the buyer's view: how far it moved, or that it came back, would tell where it is.
+ */
 export function moved(who, by, was, price) {
-  const did = by ? `You moved the ${who}’s limit by ${naira(Math.abs(by))}.` : `The ${who}’s limit is back where it was.`;
+  const did = by === null ? `You moved the ${who}’s limit.` : by ? `You moved the ${who}’s limit by ${naira(Math.abs(by))}.` : `The ${who}’s limit is back where it was.`;
   if (price === null) return `${did} ${was === null ? "The limits still don’t meet." : "The limits no longer meet, so there is no price."}`;
   if (was === null) return `${did} The limits meet, and the price is ${naira(price)}.`;
   return `${did} The price ${was === price ? "stayed at" : `moved from ${naira(was)} to`} ${naira(price)}.`;
@@ -73,11 +76,11 @@ export function instrument(root, { resolve, unitStep, maxFloor }) {
 
   function draw() {
     const a = foot(seller), b = foot(buyer), p = pin.now, y = rise.now;
-    // In the buyer's view the seller's limit isn't written into the drawing at all, so nothing there can give it away.
+    // In the buyer's view the seller's leg and foot have no place in the drawing, not even the one they had before.
     if (root.dataset.view === "both") {
       set(legL, { d: `M${a} ${BASE}L${p} ${y}` });
       set(footL, { transform: `translate(${a} ${BASE})` });
-    }
+    } else { legL.removeAttribute("d"); footL.removeAttribute("transform"); }
     set(legR, { d: `M${b} ${BASE}L${p} ${y}` });
     set(pinLine, { d: `M${p} ${y}V${BASE}` });
     set(pinDot, { d: `M${p} ${BASE}h.01` });
@@ -93,7 +96,7 @@ export function instrument(root, { resolve, unitStep, maxFloor }) {
   }
   function measure() { wide = stage.clientWidth; half = digits.getComputedTextLength() / 2; }
 
-  function update(glide) {
+  function update(glide, jump = !glide || still.matches) {
     const floor = kobo(seller), max = kobo(buyer), view = root.dataset.view;
     const { offers: [offer] } = resolve({ sku: "x", quantity: 1, max_total_cents: max, deliver_within_hours: 1 },
       [{ vendor_id: "v", sku: "x", ask_cents: ask, floor_cents: floor, stock: 1, delivery_hours: 1 }]);
@@ -113,7 +116,7 @@ export function instrument(root, { resolve, unitStep, maxFloor }) {
     const flat = rise.now === BASE && !up;                         // it lies there already: stay with the foot
     pin.aim(x(at)); rise.aim(up ? PEAK : BASE);
     if (flat) pin.jump(x(at));
-    if (!glide || still.matches) {
+    if (jump) {
       cancelAnimationFrame(raf); raf = 0;
       pin.jump(x(at)); rise.jump(up ? PEAK : BASE);
       return draw();
@@ -132,7 +135,8 @@ export function instrument(root, { resolve, unitStep, maxFloor }) {
     if (from?.input !== input) take(input);
     stood.set(input, kobo(input));
     update(glide);
-    say(moved(input === seller ? "seller" : "buyer", kobo(input) - from.value, from.price, price));
+    const secret = input === seller && root.dataset.view === "buyer";
+    say(moved(input === seller ? "seller" : "buyer", secret ? null : kobo(input) - from.value, from.price, price));
   }
   const announce = () => { q("[data-live]").textContent = `${q("[data-moved]").textContent} ${root.dataset.view === "buyer" ? q("[data-said]").textContent : ""}`; };
 
@@ -183,7 +187,8 @@ export function instrument(root, { resolve, unitStep, maxFloor }) {
   q("[name=side]").addEventListener("change", (e) => {
     root.dataset.view = e.target.checked ? "buyer" : "both";
     from = null;
-    update(!byKey);
+    // The buyer's view is there at once: a movement from the other view's picture would start where the hidden limit put it.
+    update(!byKey, byKey || still.matches || e.target.checked);
     say(e.target.checked ? "This is all the buyer has. Now move the seller’s limit inside the purple band." : "Both limits again. Drag either foot along the line.");
     announce();
   });

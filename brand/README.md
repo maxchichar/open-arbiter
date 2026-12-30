@@ -43,5 +43,6 @@ Headings and wordmark: Space Grotesk 600 to 700, letter-spacing -0.02em. Body: I
 
 - Keep clear space around the mark of at least a quarter of its width.
 - Don't recolour the mark outside these colours, stretch it, add shadows or gradients, or put it on busy photos.
+- The footer's large liquid name is written OPENARBITER; everywhere else it is OpenArbiter.
 - Use `favicon.svg` below 48 px; the full seal from 48 px up.
 - The files are plain SVG with no scripts, styles or fonts, so they work under the sites' strict CSP.

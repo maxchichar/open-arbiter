@@ -702,25 +702,20 @@ def the_buyer_learns_no_more(r):
     page.close()
 
 
-# Everything in the document, hidden parts and all, but the seller's own slider's amount; and what a pointer finds along the line.
+# Everything in the document, hidden parts and all, but the seller's own slider's amount.
 BUYER_SEES = """() => { const all = document.documentElement.cloneNode(true);
   all.querySelector('[data-amount=floor]').textContent = ''; all.querySelector('#floor').removeAttribute('aria-valuetext');
   return all.outerHTML; }"""
-ALONG_THE_LINE = """() => { const b = document.querySelector('#deal .base').getBoundingClientRect(), found = [];
-  for (let x = b.left + 5; x < b.right; x += 15) { const e = document.elementFromPoint(x, b.top + b.height / 2); found.push(e ? `${e.getAttribute('class')} ${getComputedStyle(e).cursor}` : 'nothing'); }
-  return found.join(', '); }"""
 EVERY_LIMIT = f"""([start, maxes]) => {{ const q = (s) => document.querySelector(s), floor = q('[name=floor]'), max = q('[name=max]'), side = q('[name=side]'), groups = [];
-  const all = ({BUYER_SEES}), along = ({ALONG_THE_LINE}), fire = (e, ...names) => names.forEach((n) => e.dispatchEvent(new Event(n, {{ bubbles: true }})));
+  const all = ({BUYER_SEES}), fire = (e, ...names) => names.forEach((n) => e.dispatchEvent(new Event(n, {{ bubbles: true }})));
   const put = (e, v) => {{ e.value = v; fire(e, 'input', 'change'); }}, view = (on) => {{ if (side.checked !== on) {{ side.checked = on; fire(side, 'change'); }} }};
-  q('#deal').scrollIntoView();
   for (const most of maxes) for (const before of [true, false]) {{
     const seen = new Map();
     for (let f = +floor.min; f <= +floor.max; f += 100) {{
       view(false); put(max, most); put(floor, start);
       if (before) {{ put(floor, f); view(true); }} else {{ view(true); put(floor, f); }}
-      const outcome = q('.price').textContent, sees = all() + (f % 700 ? '' : along()), key = outcome + (f % 700 ? '' : ' and a pointer');
-      const first = seen.get(key);
-      if (!first) {{ seen.set(key, {{ f, sees, n: 1 }}); continue; }}
+      const outcome = q('.price').textContent, sees = all(), first = seen.get(outcome);
+      if (!first) {{ seen.set(outcome, {{ f, sees, n: 1 }}); continue; }}
       first.n++;
       let i = 0; while (i < sees.length && sees[i] === first.sees[i]) i++;
       if (i < sees.length || sees.length !== first.sees.length) return {{ leak: `the buyer's highest is ${{most}}, ${{outcome}}, ${{before ? 'moved, then switched' : 'switched, then moved'}}: with a seller's lowest of ${{first.f}} the page has "${{first.sees.slice(Math.max(0, i - 70), i + 30)}}", with ${{f}} "${{sees.slice(Math.max(0, i - 70), i + 30)}}"` }};
@@ -732,7 +727,7 @@ EVERY_LIMIT = f"""([start, maxes]) => {{ const q = (s) => document.querySelector
 
 def the_buyers_view_is_the_same_for_every_hidden_limit(r):
     """Two seller's limits with the same outcome give the same buyer's view: every attribute, text and data- attribute, seen or hidden, the live
-    region, what a pointer finds, what a screen reader is told, and every frame after the switch. All 177 limits, moved before and after it."""
+    region, what a screen reader is told, and every frame after the switch. All 177 limits, moved before and after it."""
     page = r.open(viewport={"width": 1280, "height": 900})
     got = page.evaluate(EVERY_LIMIT, [80_000, [86_400, 84_900, 80_500]])
     assert "leak" not in got, f"the buyer's view tells hidden limits apart: {got['leak']}"
@@ -745,18 +740,22 @@ def the_buyers_view_is_the_same_for_every_hidden_limit(r):
         for floor in floors:
             page = r.open(viewport={"width": 1280, "height": 900}, reduced_motion="no-preference")
             page.locator("#deal").scroll_into_view_if_needed()
-            for name, value in (("max", most), ("floor", floor)):
-                page.evaluate(SLIDE, [name, value])
-            page.wait_for_timeout(900)
-            page.evaluate(f"() => {{ window.__frames = new Set(); document.querySelector('[name=side]').addEventListener('change', () => {{ const see = {BUYER_SEES}, f = () => {{ window.__frames.add(see()); requestAnimationFrame(f); }}; f(); }}); }}")
-            page.get_by_label("See what the buyer sees").click()
+            page.evaluate(SLIDE, ["max", most])
+            page.wait_for_timeout(700)
+            # The switch is pressed while the legs still move from the seller's last change; from then on, every frame is looked at.
+            page.evaluate(f"""async (floor) => {{ const see = {BUYER_SEES}, side = document.querySelector('[name=side]'), f = () => {{ window.__frames.add(see()); requestAnimationFrame(f); }};
+              window.__frames = new Set(); ({SLIDE})(['floor', floor]); await {FRAME}; await {FRAME}; side.click(); f(); }}""", floor)
             page.wait_for_timeout(700)
             frames.append(page.evaluate("[...window.__frames]"))
-            told.append([line for line in page.locator("#deal").aria_snapshot().splitlines() if "Seller’s lowest" not in line])
-            assert any("See what the buyer sees" in line for line in told[-1]), told[-1]
+            lines = page.locator("#deal").aria_snapshot().splitlines()
+            lines.remove(f"  - status: ₦{floor:,}")  # the seller's own amount, beside the seller's own slider
+            told.append([line for line in lines if 'slider "Seller’s lowest' not in line])
+            assert len(lines) - len(told[-1]) == 1 and any("What the buyer sees" in line for line in told[-1]), lines
+            spoken = page.evaluate("[...document.querySelectorAll('#deal :is(output, [role=status], [role=alert], [aria-live])')].filter((e) => e.getAttribute('aria-live') !== 'off').map((e) => e.outerHTML)")
+            assert len(spoken) == 1 and "data-live" in spoken[0], f"a live region reads out the hidden limit: {spoken}"
             r.clean(page)
         assert told[0] == told[1], f"a screen reader in the buyer's view tells hidden limits apart: {told}"
-        assert frames[0] == frames[1], f"the buyer's view starts from the hidden limit: {len(frames[0])} and {len(frames[1])} different frames after the switch"
+        assert frames[0] == frames[1] and len(frames[0]) == 1, f"the buyer's view starts from the hidden limit: {len(frames[0])} and {len(frames[1])} different frames after the switch"
 
 
 def the_line_tells_what_happened(r):
@@ -1033,6 +1032,11 @@ CONTROL_CASES = [
     ("the price follows every movement", "changed at", a_foot_is_dragged, change("/ui/deal.js", ("price = offer ? offer.total_cents : null;", "price = offer ? (floor + max) / 2 : null;"))),
     ("the page has a price rule of its own", "expected ₦81,600", the_price_holds_then_clicks, change("/ui/mechanism.js", ("(p+h)/2n*u", "(p+h)*u/2n"))),
     ("the buyer's view shows where the hidden limit is", "shows where in the band", the_buyer_learns_no_more, change("/ui/deal.js", ('view === "buyer" ? max : (floor + max) / 2', "(floor + max) / 2"))),
+    ("the hidden leg keeps the place it had", "tells hidden limits apart", the_buyers_view_is_the_same_for_every_hidden_limit, change("/ui/deal.js", ('else { legL.removeAttribute("d"); footL.removeAttribute("transform"); }', ""))),
+    ("the sentence says how far the hidden limit moved", "tells hidden limits apart", the_buyers_view_is_the_same_for_every_hidden_limit, change("/ui/deal.js", ("secret ? null : ", ""))),
+    ("the buyer's view glides in from the halfway point", "starts from the hidden limit", the_buyers_view_is_the_same_for_every_hidden_limit, change("/ui/deal.js", ("byKey || still.matches || e.target.checked", "byKey || still.matches"))),
+    ("the hidden amount is read out as it changes", "reads out the hidden limit", the_buyers_view_is_the_same_for_every_hidden_limit, change("/", ('for="floor" aria-live="off"', 'for="floor"'))),
+    ("the example isn't fetched and checked", "no such record", the_example, change("/ui/page.js", ('$("receipt").value = e.currentTarget.value;\n  $("check-form").requestSubmit();', '$("receipt").value = e.currentTarget.value;'))),
     ("the sentence measures from the wrong place", "from 80000 to 79100", the_line_tells_what_happened, change("/ui/deal.js", ("value: stood.get(input), price", "value: kobo(input), price"))),
     ("the hidden limit's note wraps", "moves the instrument", the_buyers_view_moves_nothing, change("/", ("hidden<span> from the buyer</span>", "hidden from the buyer, like every sealed limit"))),
     ("a button is too small for a finger", "too small for a finger", touch_targets, change("/ui/page.css", (".tab{min-height:", ".tab{min-height:0;--x:"))),

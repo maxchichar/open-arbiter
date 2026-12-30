@@ -43,7 +43,7 @@ Below it, on the same line and with the same band: **2** the bound as the headin
 | --- | --- | --- | --- | --- | --- |
 | drags a foot inside its step | foot and its leg | where it was | under the finger, 1:1 | it is their hand | the price, the pin and the other leg, all still |
 | crosses a step | meeting point and pin | one mark | the next possible price, 0.22 s | the rule now gives another price | both feet; the digits change at once |
-| asks for the buyer's view | seller's foot and leg | drawn | gone, 180 ms fade | the buyer never had them | the price, the buyer's leg, the band where the limit could be |
+| asks for the buyer's view | seller's foot and leg | drawn | gone at once (the band fades in, 180 ms) | the buyer never had them | the price, the buyer's leg, the band where the limit could be |
 | moves the hidden limit in the band | slider's thumb | where it was | under the finger | it is their hand | the whole picture, unchanged: the proof |
 | pushes the limits past each other | meeting point | its height | flat on the line, 0.34 s | nothing holds it up | both feet and "No agreement", in plain ink |
 | uses the keyboard, or asked for less motion | everything | before | after, at once | a key press isn't a drag | the same as above |

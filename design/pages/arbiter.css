@@ -16,7 +16,7 @@
   .known { fill: var(--mark); }
   .price { fill: var(--foreground); font: 700 clamp(3.5rem, 7.5vw, 5.5rem) var(--face-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
   [data-outcome=none] .price { font-size: clamp(2.5rem, 7.5vw, 5.5rem); }
-  [data-view=both] .said { @apply hidden; } [data-view=both] .known, [data-view=buyer] :is(.rise-l, .limit-l), [data-outcome=none] :is(.pin, .pin-dot) { opacity: 0; visibility: hidden; }
+  [data-view=both] .said, [data-view=buyer] :is(.rise-l, .limit-l) { @apply hidden; } [data-view=both] .known, [data-outcome=none] :is(.pin, .pin-dot) { opacity: 0; visibility: hidden; }
 
   /* Each slider's track is as long as its part of the line, so that a thumb is always under its foot: the line runs from 4%
      to 96% of the width, and the seller's limits end 1/12 of it earlier. */
@@ -38,7 +38,7 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .arch { transform-origin: 0 330px; animation: stand .6s cubic-bezier(.23, 1, .32, 1) both; }
-    [data-glide=on] :is(.known, .rise-l, .limit-l, .pin, .pin-dot) { transition: opacity .18s ease-out, visibility .18s; }
+    [data-glide=on] :is(.known, .pin, .pin-dot) { transition: opacity .18s ease-out, visibility .18s; }
     .side input::before { transition: transform .18s ease-out; }
   }
 

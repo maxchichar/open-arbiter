@@ -27,7 +27,8 @@ The page now opens with a deal that the visitor works: two limits, one price, an
 
 - **The price comes from the real rule.** `ui/mechanism.js` is a built copy of `src/mechanism.js` (`node scripts/page-mechanism.mjs`), because the page can only load its own files. A test fails if the copy is out of date. It adds nothing to what is public: the source is open.
 - **The instrument makes no request and keeps nothing.** The limits set there are the visitor's own numbers and never reach the arbiter.
-- **The buyer's view gives nothing away.** The hidden limit isn't written into the drawing at all. A browser check compares the picture, pixel by pixel, for hidden limits across the band, with and without an agreement.
+- **The buyer's view doesn't tell hidden limits apart.** Two seller's limits with the same outcome give the same document: every attribute, text and `data-` attribute, the live region, what a screen reader is told, and every frame after the switch. Only the seller's own slider holds the amount. A browser check does this for every limit that the slider can take, with and without an agreement.
+- **"Try an example" is an ordinary check** of one production receipt that the owner chose (`rct_KF7Qt8z4X2JKeTrT`). An arbiter without it, such as staging, answers "Not checked: this arbiter has no such record."
 - **One field takes a receipt number or a signed receipt.** Both ways of checking, and their messages, are the same as before.
 - The page ends with the name in capitals, with moving liquid in it. It moves only on the screen and stops for a button.
 
