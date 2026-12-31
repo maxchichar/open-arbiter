@@ -25,4 +25,4 @@ Tier: critical (a rule in `arbiter/src/`). Request: owner, 30 Dec 2026, before t
 
 **Evidence:** red first ([red](red.txt), [the daily cap](red-daily-cap.txt)); all unit tests ([green](green.txt)); seed, e2e and concurrency on a real local Worker ([worker](worker.txt)); the cap broken in eight ways, each noticed ([controls](controls.txt)); `npm run test:m2` passed. `concurrency.mjs` now varies the hours instead of the quantity, because it asks 25 different questions about one item.
 
-**Release:** nothing is deployed. [Staging list](staging-commands.md), then [production list](production-commands.md), each on the owner's approval, before 7 Jan 2027.
+**Release:** on staging since 30 Dec 2026, together with the arbiter's new page ([record](../combined-rollout/staging-results.md)). Production waits for the owner's approval of [one list](../combined-rollout/production-commands.md), before 7 Jan 2027.

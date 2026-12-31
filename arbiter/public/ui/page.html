@@ -8,6 +8,10 @@
   <link rel="icon" href="/ui/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/ui/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/ui/page.css">
+  <link rel="modulepreload" href="/ui/deal.js">
+  <link rel="modulepreload" href="/ui/mechanism.js">
+  <link rel="modulepreload" href="/ui/name.js">
+  <link rel="modulepreload" href="/ui/verify.js">
   <script type="module" src="/ui/page.js"></script>
 </head>
 <body>
@@ -16,149 +20,234 @@
     <p class="demo-banner" role="note">Demo: no real payment</p>
     <div class="wrap bar">
       <span class="brand"><img src="/ui/favicon.svg" alt="" width="30" height="30">OpenArbiter</span>
-      <nav aria-label="On this page">
-        <a href="#check">Check a receipt</a>
-        <a href="#leak">What a deal reveals</a>
-        <a href="#keys">Keys</a>
-        <a href="#log">Log</a>
-        <a href="#use">Use it</a>
-      </nav>
+      <a class="btn" href="#use"><span>Use it<span class="max-sm:hidden"> from your agent</span></span></a>
     </div>
   </header>
 
   <main id="main">
-    <section class="wrap grid items-center gap-12 pt-14 pb-20 lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] lg:pt-24 lg:pb-28">
-      <div>
-        <h1>Two agents agree on a price without showing their limits.</h1>
-        <p class="lead mt-6">A seller seals the lowest price it accepts. A buyer seals the most it will pay. OpenArbiter works out one price by a fixed public rule and signs a receipt that anyone can check. No AI model decides a price.</p>
-        <p class="note mt-6"><strong>Settlement is simulated.</strong> No money moves here. A receipt shows what was agreed, not that anyone paid or delivered.</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a class="btn" href="#check">Check a receipt</a>
-          <a class="btn btn-outline" href="#use">Use it from your agent</a>
+    <section class="wrap screen first" aria-labelledby="top-h">
+      <h1 id="top-h"><span>Agree on a price.</span> <span>Keep your limit sealed.</span></h1>
+      <p class="say"><strong>Settlement is simulated.</strong> No money moves here.</p>
+      <div id="deal" class="deal" role="group" aria-label="The price rule, with your own numbers" data-ask="90000">
+        <div class="stage">
+          <input id="floor" name="floor" type="range" min="72000" max="89600" step="100" value="80000" autocomplete="off">
+          <input id="max" name="max" type="range" min="72000" max="91200" step="100" value="86400" autocomplete="off">
+          <svg class="board" viewBox="0 0 1000 380" preserveAspectRatio="none" role="img" aria-label="Two sealed limits, one agreed price of ₦83,200">
+            <path class="base" d="M0 330H1000"/><path class="ticks" d="M40 316v28M116.67 316v28M193.33 316v28M270 316v28M346.67 316v28M423.33 316v28M500 316v28M576.67 316v28M653.33 316v28M730 316v28M806.67 316v28M883.33 316v28M960 316v28"/><path class="track" d="M40 330H960"/>
+            <g class="arch"><path class="rise rise-l" d="M423.33 330L576.67 120"/><path class="rise rise-r" d="M730 330L576.67 120"/><path class="pin" d="M576.67 120V330"/></g>
+            <path class="pin-dot" d="M576.67 330h.01"/>
+            <g class="limit limit-l" transform="translate(423.33 330)"><path class="hold" d="M0 0h.01"/><path class="ring" d="M0 0h.01"/><path class="hole" d="M0 0h.01"/></g>
+            <g class="limit limit-r" transform="translate(730 330)"><path class="hold" d="M0 0h.01"/><path class="ring" d="M0 0h.01"/><path class="hole" d="M0 0h.01"/></g>
+          </svg>
+          <svg class="over" aria-hidden="true"><text class="price" x="57.67%" y="22%" text-anchor="middle">₦83,200</text></svg>
         </div>
-      </div>
-      <figure class="deal-figure" aria-labelledby="fig-cap">
-        <svg viewBox="0 0 440 372" role="img" aria-label="Two sealed limits rise to one agreed price of ₦83,200">
-          <g class="ticks"><path d="M40 292H400"/><path d="M76 286v12M148 286v12M220 286v12M292 286v12M364 286v12"/></g>
-          <path class="rise rise-l" d="M76 272 L220 112" pathLength="1"/><path class="rise rise-r" d="M364 272 L220 112" pathLength="1"/>
-          <path class="pin" d="M220 128V292" pathLength="1"/><circle class="pin-dot" cx="220" cy="292" r="8"/>
-          <circle class="limit" cx="76" cy="280" r="11"/><circle class="limit" cx="364" cy="280" r="11"/>
-          <text class="price" x="220" y="62" text-anchor="middle">₦83,200</text><text class="cap" x="220" y="88" text-anchor="middle">agreed and signed</text>
-          <text class="who" x="40" y="330">Seller’s lowest</text><text class="cap" x="40" y="352">sealed</text>
-          <text class="who" x="400" y="330" text-anchor="end">Buyer’s highest</text><text class="cap" x="400" y="352" text-anchor="end">sealed</text>
-        </svg>
-        <figcaption id="fig-cap">Example: one bag of rice listed at ₦90,000. Each mark on the line is one price step of ₦1,600.</figcaption>
-      </figure>
+        <div class="limits">
+          <label for="floor">Seller’s lowest <output for="floor" aria-live="off" data-amount="floor">₦80,000</output></label>
+          <label for="max">Buyer’s highest <output for="max" aria-live="off" data-amount="max">₦86,400</output></label>
+        </div>
+        <p class="say moved" data-moved>Drag a limit.</p>
+        <p class="sr-only" role="status" data-live></p>
+      </div><!-- the end of the instrument -->
+      <details>
+        <summary>The fine print</summary>
+        <p>Each side seals its limit, a fixed public rule (not an AI model) works out one price, and the arbiter signs a receipt that anyone can check.</p>
+        <p>These are your own numbers. Nothing you set here leaves this page. Example: one bag of rice, listed at ₦90,000. Each mark on the line is one price step of ₦1,600.</p>
+        <p>A step is between 1.25% and 2.5% of the list price of one unit. For very cheap items it is the currency’s smallest step, which can be a larger share. This listing can’t seal a lowest price above ₦89,600, the last whole step at or below its list price.</p>
+      </details>
     </section>
 
-    <section id="check" class="border-y border-border bg-surface py-20" aria-labelledby="check-h">
-      <div class="wrap">
-        <h2 id="check-h">Check a receipt</h2>
-        <p class="lead mt-3">The check runs in your browser with the keys below. A receipt you paste isn't sent anywhere.</p>
-        <div class="mt-10 grid gap-6 lg:grid-cols-2">
-          <form id="by-id" class="card flex flex-col">
-            <label for="rid">Receipt number</label>
-            <input id="rid" name="rid" class="font-mono" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="rct_…" aria-describedby="rid-help">
-            <p id="rid-help" class="small muted mt-2 mb-6">Fetches the signed receipt from this arbiter, then checks it.</p>
-            <button type="submit" class="mt-auto self-start">Fetch and check</button>
-          </form>
-          <form id="by-text" class="card flex flex-col">
-            <label for="text">Or paste a signed receipt</label>
-            <textarea id="text" name="text" class="font-mono text-sm!" rows="4" autocomplete="off" spellcheck="false" placeholder='{ "receipt": …, "signature": …, "key_id": … }' aria-describedby="text-help"></textarea>
-            <p id="text-help" class="small muted mt-2 mb-6">The whole JSON record, version 1 or 2, in any of the four currencies.</p>
-            <button type="submit" class="mt-auto self-start">Check</button>
-          </form>
+    <section id="find" class="wrap screen" aria-labelledby="find-h">
+      <h2 id="find-h">Now try to find it.</h2>
+      <div id="hunt" class="deal" role="group" aria-label="The buyer’s side: where the seller’s lowest could be">
+        <div class="stage">
+          <svg class="board" viewBox="0 0 1000 380" preserveAspectRatio="none" role="img" aria-label="The seller’s lowest is at most ₦89,600.">
+            <path class="base" d="M-40 330H1040"/><rect class="known" x="-40" y="318" width="923.33" height="24"/><path class="ticks" d="M40 316v28M116.67 316v28M193.33 316v28M270 316v28M346.67 316v28M423.33 316v28M500 316v28M576.67 316v28M653.33 316v28M730 316v28M806.67 316v28M883.33 316v28M960 316v28"/>
+            <g class="limit sealed" transform="translate(500 60)"><path class="ring" d="M0 0h.01"/><path class="hole" d="M0 0h.01"/></g>
+          </svg>
+          <svg class="over" aria-hidden="true"><text class="price" x="42.17%" y="62%" text-anchor="middle"></text></svg>
         </div>
-        <div id="result" class="result" role="status" aria-live="polite" hidden></div>
-        <details class="mt-8 max-w-[70ch]">
-          <summary>What this check proves, and what it doesn't</summary>
-          <p>“Valid” means that the holder of the key signed exactly this record while the key was in use. This page takes the keys from the arbiter itself, so it shows that a receipt matches what the arbiter publishes today.</p>
-          <p>For an answer that doesn't rest on this server, use the offline command. It uses the keys pinned in the public source code, runs the same checking code as this page, and makes no network request:</p>
-          <pre><code>node arbiter/scripts/verify-receipt.mjs receipt.json</code></pre>
-        </details>
+        <p class="limits">Seller’s lowest <strong data-range>at most ₦89,600</strong></p>
+        <p class="say" role="status" data-count></p>
+        <p class="say" role="status" data-enough></p>
+        <div class="acts">
+          <button type="button" class="btn" data-deal>Make another deal</button>
+          <button type="button" class="btn btn-outline" data-seal>Seal a new limit</button>
+          <button type="button" class="btn btn-outline" data-show>Open it</button>
+        </div>
       </div>
+      <details>
+        <summary>The fine print</summary>
+        <p>Any number of deals narrows a seller’s lowest price to no less than one price step. An agreed price always says something about the limits behind it. Here that amount has a <a href="https://github.com/maxchichar/open-arbiter/blob/main/docs/decisions/0001-price-leakage-policy.md">published bound</a>.</p>
+        <p>An example. The seller’s sealed lowest is ₦79,000. From a price of ₦83,200, the buyer can work out that it is above ₦78,400 and at most ₦81,600: two steps. More deals, on other terms, can narrow that to one step, above ₦78,400 and at most ₦80,000. They never narrow it to less.</p>
+        <p>The bound also holds when the seller changes its list price: the smallest step used then counts.</p>
+        <p>This is a simulation on this page. It uses the arbiter’s real price rule, asks for one bag more each time, and sends nothing. The real arbiter also limits how many negotiations a buyer can start: <span data-rule="limits">loading…</span>.</p>
+      </details>
     </section>
 
-    <section id="leak" class="leak" aria-labelledby="leak-h">
-      <div class="wrap grid gap-12 py-20 lg:grid-cols-2 lg:py-28">
-        <div>
-          <h2 id="leak-h">What a deal reveals</h2>
-          <p class="mt-5 text-lg text-pretty">Any agreed price says something about the limits behind it. Here that amount has a published bound: <strong>any number of deals narrows a seller's lowest price to no less than one price step.</strong> It also holds when the seller changes its list price; the smallest step used then counts.</p>
-          <p class="mt-4 text-pretty">A step is between 1.25% and 2.5% of the list price of one unit. For very cheap items it is the smallest step in the table, which can be a larger share.</p>
-        </div>
-        <div class="step-figure">
-          <h3>Example</h3>
-          <div class="step-scale" aria-hidden="true"><i></i><b>somewhere in this step</b><i></i><span>₦78,400</span><span>₦80,000</span></div>
-          <p>A bag of rice is listed at ₦90,000, so one step is ₦1,600. The seller's sealed lowest price is ₦79,000. However many deals a buyer makes, all it can learn is that the lowest price is above ₦78,400 and at most ₦80,000.</p>
-          <p class="mt-3">This listing can’t seal a lowest price above ₦89,600, the last whole step at or below its list price.</p>
-        </div>
-      </div>
+    <section id="cover" class="wrap screen" aria-labelledby="cover-h">
+      <h2 id="cover-h">What it can’t hide.</h2>
+      <ul class="plain">
+        <li>One step can be reached.</li>
+        <li>A deal tells something about the buyer too.</li>
+        <li>Moving your limit can show.</li>
+        <li>The operator can see both limits.</li>
+      </ul>
+      <details>
+        <summary>The fine print</summary>
+        <p>One step can be reached. The bound says what is left, not that a deal reveals less.</p>
+        <p>One deal narrows a buyer’s highest price to no less than one step times the quantity.</p>
+        <p>If a seller moves its lowest price to another step, later deals can show that it moved.</p>
+        <p>The arbiter’s operator can see both limits. They are sealed from the other side, not from the operator.</p>
+      </details>
     </section>
 
-    <section class="wrap grid gap-12 py-20 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]" aria-labelledby="cover-h">
-      <div>
-        <h3 id="cover-h" class="text-xl!">What the bound doesn't cover</h3>
-        <ul class="facts mt-5">
-          <li>One step can be reached. The bound says what is left, not that a deal reveals less.</li>
-          <li>One deal narrows a buyer's highest price to no less than one step times the quantity.</li>
-          <li>If a seller moves its lowest price to another step, later deals can show that it moved.</li>
-          <li>The arbiter's operator can see both limits. They are sealed from the other side, not from the operator.</li>
-        </ul>
+    <section id="check" class="wrap screen" aria-labelledby="check-h">
+      <h2 id="check-h"><span>Don’t trust it.</span> <span>Check it.</span></h2>
+      <p class="say">Checked in your browser, with this arbiter’s published keys.</p>
+      <form id="check-form">
+        <label for="receipt">A receipt number, or the whole signed receipt</label>
+        <textarea id="receipt" name="receipt" class="font-mono" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="rct_…"></textarea>
+        <div class="acts">
+          <button type="button" id="example" value="rct_KF7Qt8z4X2JKeTrT" class="btn">Try an example</button>
+          <button type="submit" class="btn btn-outline">Check</button>
+        </div>
+      </form>
+      <div id="result" class="result" role="status" aria-live="polite" hidden></div>
+      <details>
+        <summary>The fine print</summary>
+        <p>“Valid” means that the holder of the key signed exactly this record while the key was in use. It doesn’t show that anyone paid or delivered. When a receipt isn’t valid, nothing that it says is shown, because no key vouches for it.</p>
+        <div id="facts"></div>
+        <p>The check runs in your browser. A receipt you paste isn’t sent anywhere; a receipt number is looked up on this arbiter first.</p>
+        <p>This page takes the keys from the arbiter itself, so it shows that a receipt matches what the arbiter publishes today. For an answer that doesn’t rest on this server, use the offline command. It uses the keys pinned in the public source code, runs the same checking code as this page, and makes no network request:</p>
+        <pre><code>node arbiter/scripts/verify-receipt.mjs receipt.json</code></pre>
+      </details>
+    </section>
+
+    <section id="keys" class="wrap screen" aria-labelledby="keys-h">
+      <h2 id="keys-h">Every step, chained.</h2>
+      <p id="key-trouble" class="alarm" role="status" hidden></p>
+      <div id="log">
+        <svg class="board marks" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 20H1000"/><path id="entries" class="ticks" d=""/><path id="newest" class="pin" d=""/></svg>
+        <div id="checkpoint" class="say"></div>
       </div>
-      <div>
+      <details>
+        <summary>The fine print</summary>
+        <p>Each step of a negotiation goes into a log in which every entry holds the hash of the one before it. A checkpoint is the arbiter’s signature on the log’s length and newest hash. Save one, and a later change to that part of the log can be noticed. One is made at 02:00 UTC after a day with new entries, so an older date is normal. As data: <a href="/v1/audit/checkpoint">/v1/audit/checkpoint</a></p>
+        <div id="checkpoint-facts"></div>
+        <p>Every receipt names the key that signed it. A retired key signs nothing new, and still vouches for the receipts it signed before it retired. Your browser checks that each id is the hash of its key; one that isn’t is marked as unusable. As data: <a href="/.well-known/jwks.json">/.well-known/jwks.json</a></p>
+        <div id="key-list" class="scroll" role="region" aria-label="Table of public keys" tabindex="0"><p>loading…</p></div>
+      </details>
+    </section>
+
+    <section id="use" class="wrap screen" aria-labelledby="use-h">
+      <h2 id="use-h">One call away.</h2>
+      <p class="say">Reading and dealing need no account.</p>
+      <div id="ways">
+        <div class="way">
+          <h3>JavaScript</h3>
+          <div class="code"><pre><span class="note">// Catalogue: Oja’s demo market. Any site can list its own goods.
+</span><code data-from="deal.mjs" data-what="deal.mjs">import { ArbiterClient } from "./arbiter-client.js";
+
+const arbiter = new ArbiterClient(
+  "https://open-arbiter-production.openarbiter.workers.dev");
+
+const asked = await arbiter.negotiate({
+  sku: "rice-50kg",
+  quantity: 2,
+  maxTotal: 176000, // naira
+  deliverWithinHours: 48, // change this to ask again
+});
+if (!asked.ok) throw new Error(asked.reason);
+
+const { agreement, message, offers } = asked.outcome;
+if (!agreement) throw new Error(message);
+
+const best = offers[0];
+console.log(best.vendor_name, best.currency, best.total);</code></pre></div>
+        </div>
+        <div class="way">
+          <h3>HTTP</h3>
+          <div class="code"><pre><span class="note"># Catalogue: Oja’s demo market. Any site can list its own goods.
+</span><code data-from="mandate" data-what="negotiation request">A=https://open-arbiter-production.openarbiter.workers.dev
+# Kobo: 17600000 is ₦176,000.
+# Change the hours to ask again.
+curl -s "$A/v1/mandates" \
+  -H 'content-type: application/json' \
+  -d '{
+    "sku": "rice-50kg",
+    "quantity": 2,
+    "max_total_cents": 17600000,
+    "deliver_within_hours": 72
+  }'</code></pre></div>
+        </div>
+        <div class="way">
+          <h3>MCP</h3>
+          <div class="code"><pre><span class="note">// Catalogue: Oja’s demo market. Any site can list its own goods.
+</span><code data-from="mcp" data-what="MCP settings">{
+  "url":
+    "https://open-arbiter-production.openarbiter.workers.dev/mcp",
+  "tools": ["list_catalog", "negotiate"]
+}</code></pre></div>
+          <p><strong>Leave <code>accept_offer</code> out</strong>, and let your own code accept after a person agrees.</p>
+        </div>
+      </div>
+      <p>These ask the public arbiter, <a href="https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md#1-start-an-arbiter">or run your own</a>.</p>
+      <details>
+        <summary>The fine print</summary>
+        <p>The examples only ask for a price. That uses up no stock, but it stays in the public arbiter’s log for good. It takes at most 10 units a bid and 5 bids per item a day from one address, and answers the same question only once: to ask again, change the quantity or the hours, not only the maximum.</p>
+        <p><strong>Your own arbiter</strong> is for trying things freely. You need Node 24 or later and git. It is ready when it prints its address, which then goes into the examples:</p>
+        <div class="code"><pre><code data-from="start" data-what="start commands">git clone https://github.com/maxchichar/open-arbiter
+cd open-arbiter &amp;&amp; npm install
+node arbiter/scripts/worker-harness.mjs --port 8787 --serve seed</code></pre></div>
+        <p><strong>JavaScript.</strong> Copy <code>sites/oja/js/arbiter-client.js</code> into your project. It has no dependencies. It makes the buyer’s secret itself and keeps it out of your page’s state and your model’s context. Then run it:</p>
+        <div class="code"><pre><code data-from="run-deal" data-what="run command">node deal.mjs</code></pre></div>
+        <p>This prints an offer. Accepting it is binding, so a person says yes first: <a href="https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md#2-make-a-deal">the quickstart goes on from here</a>.</p>
+        <p><strong>HTTP.</strong> Look at what is on offer:</p>
+        <div class="code"><pre><code data-from="catalog" data-what="catalogue request">A=https://open-arbiter-production.openarbiter.workers.dev
+curl -s "$A/v1/catalog?sku=rice-50kg"</code></pre></div>
+        <p>Then seal what you want and the most you will pay. <code>max_total_cents</code> is in the smallest unit of the currency, so the call above says ₦176,000. Asking for offers and accepting one need the token in its answer: <a href="https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md#over-http">the quickstart has both requests</a>.</p>
+        <p><strong>MCP.</strong> Over MCP your model sees the buyer’s token, and a model that holds both can buy by itself. The same call by hand (amounts here are in naira, not kobo):</p>
+        <div class="code"><pre><code data-from="mcp-negotiate" data-what="MCP request">A=https://open-arbiter-production.openarbiter.workers.dev
+curl -s "$A/mcp" -H 'content-type: application/json' -d '{
+  "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+  "params": { "name": "negotiate", "arguments": {
+    "sku": "rice-50kg", "quantity": 3, "max_total": 264000,
+    "deliver_within_hours": 48 } } }'</code></pre></div>
+        <dl class="uses">
+          <div><dt>What is on offer</dt><dd><a href="/v1/catalog">/v1/catalog</a></dd></div>
+          <div><dt>MCP address</dt><dd><code>/mcp</code> on this host (POST only)</dd></div>
+          <div><dt>Tools</dt><dd data-rule="tools">loading…</dd></div>
+          <div><dt>Limits</dt><dd data-rule="limits">loading…</dd></div>
+          <div><dt>Price rule running now</dt><dd data-rule="mechanism">loading…</dd></div>
+          <div><dt>Sellers</dt><dd>get a key from the operator</dd></div>
+          <div><dt>For programs</dt><dd>This address, read by a program, answers with JSON: the price rule, the tools and the limits</dd></div>
+          <div><dt>Source code</dt><dd><a href="https://github.com/maxchichar/open-arbiter">github.com/maxchichar/open-arbiter</a>, with the <a href="https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md">whole quickstart</a></dd></div>
+        </dl>
         <div class="scroll" role="region" aria-labelledby="cur-cap" tabindex="0">
           <table>
-            <caption id="cur-cap">The four currencies. There is no conversion between them anywhere.</caption>
-            <thead><tr><th scope="col">Currency</th><th scope="col">Decimals</th><th scope="col">Smallest step</th><th scope="col">Id signed in each receipt</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">NGN</th><td>2</td><td>₦100</td><td><code>iso4217:NGN</code></td></tr>
-              <tr><th scope="row">USD</th><td>2</td><td>$0.01</td><td><code>iso4217:USD</code></td></tr>
-              <tr><th scope="row">EUR</th><td>2</td><td>€0.01</td><td><code>iso4217:EUR</code></td></tr>
-              <tr><th scope="row">USDC</th><td>6</td><td>0.01 USDC</td><td><code>eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code></td></tr>
-            </tbody>
-          </table>
+          <caption id="cur-cap">The four currencies. There is no conversion between them anywhere.</caption>
+          <thead><tr><th scope="col">Currency</th><th scope="col">Decimals</th><th scope="col">Smallest step</th><th scope="col">Id signed in each receipt</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">NGN</th><td>2</td><td>₦100</td><td><code>iso4217:NGN</code></td></tr>
+            <tr><th scope="row">USD</th><td>2</td><td>$0.01</td><td><code>iso4217:USD</code></td></tr>
+            <tr><th scope="row">EUR</th><td>2</td><td>€0.01</td><td><code>iso4217:EUR</code></td></tr>
+            <tr><th scope="row">USDC</th><td>6</td><td>0.01 USDC</td><td><code>eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code></td></tr>
+          </tbody>
+        </table>
         </div>
-        <p class="small muted mt-4">The price rule running now: <strong id="mechanism" class="text-foreground">loading…</strong></p>
-      </div>
+      </details>
     </section>
-
-    <section class="border-t border-border bg-surface py-20">
-      <div class="wrap grid gap-16 lg:grid-cols-2">
-        <section id="keys" class="min-w-0" aria-labelledby="keys-h">
-          <h2 id="keys-h">Public keys</h2>
-          <p class="mt-3 muted">Every receipt names the key that signed it. A retired key signs nothing new, and still vouches for the receipts it signed before it retired. Your browser checks that each id is the hash of its key; one that isn’t is marked as unusable.</p>
-          <div id="key-list" class="scroll card mt-6" role="region" aria-label="Table of public keys" tabindex="0"><p>loading…</p></div>
-          <p class="small muted mt-3">As data: <a href="/.well-known/jwks.json">/.well-known/jwks.json</a></p>
-        </section>
-        <section id="log" class="min-w-0" aria-labelledby="log-h">
-          <h2 id="log-h">Latest checkpoint of the log</h2>
-          <p class="mt-3 muted">Each step of a negotiation goes into a log in which every entry holds the hash of the one before it. A checkpoint is the arbiter's signature on the log's length and newest hash. Save one, and a later change to that part of the log can be noticed.</p>
-          <div id="checkpoint" class="card mt-6"><p>loading…</p></div>
-          <p class="small muted mt-3">One is made at 02:00 UTC after a day with new entries, so an older date is normal. As data: <a href="/v1/audit/checkpoint">/v1/audit/checkpoint</a></p>
-        </section>
-      </div>
-    </section>
-
-    <section id="use" class="wrap grid gap-12 py-20 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:py-28" aria-labelledby="use-h">
-      <div>
-        <h2 id="use-h">Use it from your site or agent</h2>
-        <p class="mt-3 muted">Any website or agent can negotiate through this arbiter, by HTTP or by MCP. Reading and negotiating need no account. Sellers get a key from the operator.</p>
-      </div>
-      <dl class="uses">
-        <div><dt>What is on offer</dt><dd><a href="/v1/catalog">/v1/catalog</a></dd></div>
-        <div><dt>MCP address</dt><dd><code>/mcp</code> on this host (POST only)</dd></div>
-        <div><dt>For programs</dt><dd>This address, read by a program, answers with JSON: the price rule, the tools and the limits</dd></div>
-        <div><dt>Quickstart</dt><dd><a href="https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md">A first deal on your own machine</a>, by JavaScript, HTTP or MCP</dd></div>
-        <div><dt>Source code</dt><dd><a href="https://github.com/maxchichar/open-arbiter">github.com/maxchichar/open-arbiter</a></dd></div>
-      </dl>
-    </section>
-    <noscript><p class="wrap note">The receipt check, the keys and the checkpoint on this page need JavaScript. The same data is at the addresses named above.</p></noscript>
+    <p id="copied" class="sr-only" role="status"></p>
+    <noscript><p class="wrap">The deals, the receipt check, the keys and the checkpoint on this page need JavaScript. The same data is at the addresses in the fine print.</p></noscript>
+    <div id="seal" hidden><picture class="seal"><source srcset="/ui/openarbiter-seal-dark.svg" media="(prefers-color-scheme: dark)"><img src="/ui/openarbiter-seal.svg" alt="" width="112" height="112"></picture></div>
   </main>
 
-  <footer class="foot mt-0!">
-    <div class="wrap flex flex-wrap items-center gap-5">
-      <picture><source srcset="/ui/openarbiter-seal-dark.svg" media="(prefers-color-scheme: dark)"><img src="/ui/openarbiter-seal.svg" alt="" width="64" height="64"></picture>
-      <p class="max-w-[60ch]">OpenArbiter is open source. This page only reads public data: it sets no cookie and stores nothing.</p>
+  <footer class="foot">
+    <p class="wrap">OpenArbiter is open source. This page only reads public data: it sets no cookie and stores nothing.</p>
+    <div class="name">
+      <svg viewBox="0 0 1000 170" aria-hidden="true"><text x="6" y="146" textLength="988" lengthAdjust="spacingAndGlyphs">OPENARBITER</text></svg>
+      <canvas aria-hidden="true"></canvas>
+      <button type="button" aria-pressed="false">Pause the movement</button>
     </div>
   </footer>
 </body>

@@ -21,6 +21,18 @@ The arbiter had no page. Someone holding a receipt could check it only through O
 
 The page uses the shared design system (`design/`). Its stylesheet, fonts and marks are built with `npm run design` and committed; `npm test` checks that they match their sources. The policy gained one directive, `font-src 'self'`, approved by the owner, so the page can load its own two font files. Everything else in the policy is unchanged.
 
+## Changed on 30 Dec 2026: the deal instrument
+
+The page now opens with a deal that the visitor works: two limits and one price; then they try to find the seller's limit. Decisions 1 to 6 stand, and so does the policy, unchanged.
+
+- **The price comes from the real rule.** `ui/mechanism.js` is a built copy of `src/mechanism.js` (`node scripts/page-mechanism.mjs`), because the page can only load its own files. A test fails if the copy is out of date. It adds nothing to what is public: the source is open.
+- **The instrument makes no request and keeps nothing.** The limits set there are the visitor's own numbers and never reach the arbiter.
+- **The hunt doesn't tell sealed limits apart.** The second screen lets the visitor play the buyer: each deal runs the real rule on other terms and narrows the band to one price step, never less. Two sealed limits with the same outcomes give the same document: every attribute, text and `data-` attribute, what is announced, every frame and every pixel. A browser check does this for every limit that this listing can seal. (The first version had a switch to the buyer's view instead.)
+- **Few words, and the exact ones kept.** At most 150 words show; the full claims are in one closed "The fine print" per screen. Verdicts, warnings, the simulated settlement and what the operator can see are never folded away. Tests hold both.
+- **"Try an example" is an ordinary check** of one production receipt that the owner chose (`rct_KF7Qt8z4X2JKeTrT`). An arbiter without it, such as staging, answers "Not checked: this arbiter has no such record."
+- **One field takes a receipt number or a signed receipt.** Both ways of checking, and their messages, are the same as before.
+- The page ends with the name in capitals, made of small squares with liquid in them, drawn on a canvas by `ui/name.js`. It moves only while it can be seen, stops for a button, and never blocks scrolling.
+
 ## Also changed
 
 `/.well-known/jwks.json` left out `retired_at` for the key that is signing now, even when its retirement was already scheduled (runbook R5). It is published now, so a reader learns the date before it arrives. With no date scheduled, the answer is byte for byte what it was.

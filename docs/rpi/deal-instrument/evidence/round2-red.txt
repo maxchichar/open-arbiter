@@ -1,0 +1,1269 @@
+file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/deal.test.mjs:9
+import { another, BUDGETS, hunted, learned, meets, moved } from "../public/ui/deal.js";
+                  ^^^^^^^
+SyntaxError: The requested module '../public/ui/deal.js' does not provide an export named 'BUDGETS'
+    at ModuleJobSync.instantiateSync (node:internal/modules/esm/module_job:635:19)
+    at node:internal/modules/esm/loader:375:11
+    at TracingChannel.traceSync (node:diagnostics_channel:557:14)
+    at ModuleLoader.importForEntryPoint (node:internal/modules/esm/loader:372:21)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:184:34)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.15.1
+✖ arbiter/test/deal.test.mjs (49.016824ms)
+{
+  ts: '2026-12-30T01:43:26.572Z',
+  level: 'info',
+  request_id: 'ccc45591da93243b04bb562cecfa7bc6',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 8
+}
+{
+  ts: '2026-12-30T01:43:26.576Z',
+  level: 'info',
+  request_id: '211ef8f806c23382156b7ed730a54401',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T01:43:26.579Z',
+  level: 'info',
+  request_id: '55789cb872840b3a28009b0fa7781f37',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.581Z',
+  level: 'info',
+  request_id: 'dcf13076fc01fc286934116e9fcc3bd8',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.584Z',
+  level: 'info',
+  request_id: '1dc00f97af16812115bccbdae15b291b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T01:43:26.586Z',
+  level: 'info',
+  request_id: '76ebcea8eef7034e4b04495e74c2d8be',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.588Z',
+  level: 'info',
+  request_id: '5db35cbaa6c398972708d7d8150aa412',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.591Z',
+  level: 'info',
+  request_id: '375e33df025f758a202a453debc7af9a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ a browser gets the page at the root; every program still gets the same JSON (30.874764ms)
+{
+  ts: '2026-12-30T01:43:26.595Z',
+  level: 'info',
+  request_id: '8e1de06c9702723010dd03c1654f9814',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T01:43:26.597Z',
+  level: 'info',
+  request_id: '7812dca40140b0ca2862df4537a9a97f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.599Z',
+  level: 'info',
+  request_id: 'cae2783f13ce794f1c82040554580313',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+✔ both answers say that they depend on Accept, so no cache mixes them up (7.418606ms)
+✔ which Accept headers want the page (0.209965ms)
+{
+  ts: '2026-12-30T01:43:26.602Z',
+  level: 'info',
+  request_id: 'f627ffd20922d21d02b5805b9005a948',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T01:43:26.604Z',
+  level: 'info',
+  request_id: '2565f5ea5cc315985d3a2835b4849948',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.606Z',
+  level: 'info',
+  request_id: '94e462aa0e096841350bb0adafa20e46',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+✔ without its files, or when one can't be read, the root still answers with the JSON (6.950516ms)
+{
+  ts: '2026-12-30T01:43:26.609Z',
+  level: 'info',
+  request_id: 'e2bbc36ddd50e6f413d666587bc585be',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'HEAD',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T01:43:26.611Z',
+  level: 'info',
+  request_id: '095b4c03fdc7e7bbe383b152d5e84bd9',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.613Z',
+  level: 'info',
+  request_id: 'be7d3001c3a3744700868d7588846a75',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.616Z',
+  level: 'info',
+  request_id: '7018c0072084d6e7348afb92fe16284f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/.well-known/jwks.json',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T01:43:26.618Z',
+  level: 'info',
+  request_id: 'f2322725b0fd17db5dac5b73af6d62cc',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/audit/checkpoint',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.620Z',
+  level: 'info',
+  request_id: 'de693e4f3dc2a8ffacb5e96882ad77f6',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.622Z',
+  level: 'info',
+  request_id: '0c2659066992579b299b50ee583d4302',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+✔ only GET and HEAD, only the root: no other address became a page (16.21233ms)
+{
+  ts: '2026-12-30T01:43:26.625Z',
+  level: 'info',
+  request_id: 'c5688899d2689d4c9541e4d6e676c9f0',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+✔ the page's CSP: only its own origin, no framing, Trusted Types with no policy at all; set by the Worker itself (2.869899ms)
+{
+  ts: '2026-12-30T01:43:26.641Z',
+  level: 'info',
+  request_id: '0f90bebd49fcb4fb995235423da09539',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T01:43:26.650Z',
+  level: 'info',
+  request_id: 'd82f3c2f1dae44ac812b4a0a6a6e258e',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T01:43:26.666Z',
+  level: 'info',
+  request_id: 'a64aaa91b21cdb69e0e46a7d659667e9',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.669Z',
+  level: 'info',
+  request_id: 'bb29d20174feb10a782b7122f22dc79d',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.672Z',
+  level: 'info',
+  request_id: 'c5fc5a78644bb78251c6e0a241d94610',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T01:43:26.674Z',
+  level: 'info',
+  request_id: '2052561153e2985f8355589a26720c3a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.677Z',
+  level: 'info',
+  request_id: '58e2b76910069fe27b41a7d9e7a79e5a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.680Z',
+  level: 'info',
+  request_id: 'ad04d390c8fe81b524b4e9f6d2846b5c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T01:43:26.682Z',
+  level: 'info',
+  request_id: 'd6550af9662dc5f168c2c6965c509901',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.685Z',
+  level: 'info',
+  request_id: '0a46f715ccac903f6494bb0690358705',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.692Z',
+  level: 'info',
+  request_id: '094954822e904f40e879c0a9c38bde2f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T01:43:26.695Z',
+  level: 'info',
+  request_id: 'b9088a502138376c407de9ce9c8def7f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.708Z',
+  level: 'info',
+  request_id: '2d33cadbc1f9831f61a7705b28a53790',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.710Z',
+  level: 'info',
+  request_id: '16289f6c001b662ea1c15aff14eb1290',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.713Z',
+  level: 'info',
+  request_id: '6b5aa3bbd9a0ef70b32e0522b44669c9',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T01:43:26.715Z',
+  level: 'info',
+  request_id: '315a01c0beae55ede850e058eb7144d9',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.717Z',
+  level: 'info',
+  request_id: 'ee9bd0d405c9068f5fd356f2b1bfb6e7',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.719Z',
+  level: 'info',
+  request_id: 'ec4db52d38b251c54fd7622ac7e36af2',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.721Z',
+  level: 'info',
+  request_id: '15658e4d8a94c7846abfbbc4b97502b3',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.724Z',
+  level: 'info',
+  request_id: 'ce97b974eebc92b2866f0e6b00cc3219',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.728Z',
+  level: 'info',
+  request_id: 'db0c597aaab042713d840437cdb133c7',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.731Z',
+  level: 'info',
+  request_id: 'ee73edd9a5daf44fe5cddf83d7cba4df',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.742Z',
+  level: 'info',
+  request_id: '889ccc7bbed624e935074d12a625ac40',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.744Z',
+  level: 'info',
+  request_id: 'b10250a9f2ae7f39c3428b14e39d50ef',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.747Z',
+  level: 'info',
+  request_id: 'f9a3b6eb486fbfe2e03478c50a8477ad',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T01:43:26.749Z',
+  level: 'info',
+  request_id: '5217ff5bc856588ce8a78e506bfeb4a3',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.751Z',
+  level: 'info',
+  request_id: 'eb4a90916c6355b9a177fedde5d77553',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.754Z',
+  level: 'info',
+  request_id: 'b4d148eea0c143b76e815a1d1a0b8b6b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.756Z',
+  level: 'info',
+  request_id: '0a670cb26cb0d429cb90231a6e6fa7a6',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.758Z',
+  level: 'info',
+  request_id: '3ad8a2ed9e17f58ec476e3222fabafb8',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.762Z',
+  level: 'info',
+  request_id: '82224751603c2d6ddd5ca5267176bcc2',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.765Z',
+  level: 'info',
+  request_id: 'a12d40fb071f3852babedaca11a3469a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.775Z',
+  level: 'info',
+  request_id: '95ae9680bbeed7ed94c2323262f06a55',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.777Z',
+  level: 'info',
+  request_id: 'a5a41ede2bc792b937298d4c4ef3a02c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.779Z',
+  level: 'info',
+  request_id: 'e2a77d69bc6b234f68b02707ef3f26a1',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.782Z',
+  level: 'info',
+  request_id: 'a25f374aebf37b1035418e9a2f2f2fd1',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.784Z',
+  level: 'info',
+  request_id: '9b22a1b6383f0176ad27b1a1c02faf39',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.786Z',
+  level: 'info',
+  request_id: '6efafe74493a342ef664cfd5fb386339',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.788Z',
+  level: 'info',
+  request_id: 'fd316cab8239ac14c49f680600b7e872',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.790Z',
+  level: 'info',
+  request_id: '9e956d4ad41b7ca293172515afcf3d9c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.794Z',
+  level: 'info',
+  request_id: 'a29ca2f01fa7ea320a0fb4fea433e85f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.797Z',
+  level: 'info',
+  request_id: '09d4c4eb4d0cc8a7eba48370be2d9fb3',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T01:43:26.807Z',
+  level: 'info',
+  request_id: 'a0807f0d9922be90a8f0a670e7e866ad',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T01:43:26.809Z',
+  level: 'info',
+  request_id: '495ffeae33d2eb30125d19ae3d49b851',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.811Z',
+  level: 'info',
+  request_id: 'c3a6d591b0fdaddfdce41417a3c1af1b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.813Z',
+  level: 'info',
+  request_id: 'a3d44c5bfb9eea3e004839ae712502eb',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.816Z',
+  level: 'info',
+  request_id: '1dcd09aeba29db0e546090640fe69f88',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T01:43:26.818Z',
+  level: 'info',
+  request_id: '90c9601880807067baed4c8e443e8903',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.820Z',
+  level: 'info',
+  request_id: 'bfcdbc6d9f8a258b94073d3faae76f70',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T01:43:26.822Z',
+  level: 'info',
+  request_id: '7461ecc31c60a11f2c85d565095dceb8',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+✔ check-headers --site arbiter passes on this Worker and notices a lost policy, a page for programs and a published source file (197.052681ms)
+✖ the page has no inline script, style or handler, and no HTML, eval or worker sink (1.72755ms)
+✖ the page only reads five public addresses, and knows nothing of keys that write (0.310764ms)
+✖ the one receipt number on the page is the owner's example, on a button of its own; no other receipt is named (0.331484ms)
+✖ exactly these files are published, all under /ui/, where no API address lives (1.571807ms)
+✖ every file that the page or its stylesheet names is published, and so is every published file named (0.82906ms)
+✔ the mark is the owner's own files, byte for byte, so their content credentials still hold (0.267954ms)
+✖ everything a first visit loads is at most 80 KB compressed, and its style 8 KB (21.386333ms)
+✔ the page says OpenArbiter, one word, starts with the demo banner, and says that no money moves (0.245892ms)
+✖ at most 150 words show in main: not counted are labels, buttons, amounts, code, and what is folded away or only for a page without a script (1.667346ms)
+✖ each screen is one heading of few words, at most one sentence under it, and at most one closed fine print, in the native element (0.706129ms)
+✖ what must stay visible is never folded: the banner, no money moves, the operator, and every place where a verdict or a warning appears (2.153281ms)
+✖ nothing on the page claims more than its fine print (0.341712ms)
+✖ the opening drawings are right before any script runs: both feet and the price stand on their marks, and the hunt starts knowing nothing but the listing (12.572402ms)
+✔ the page states ADR 0001's bound, with an example and a currency table that the mechanism confirms (0.922606ms)
+✖ every command on the page is the quickstart's own, whole or up to the step that buys, and its warning stands beside MCP (0.617021ms)
+✔ the page asks for all its scripts at once: the preloads are exactly what page.js imports (0.275879ms)
+✖ the name in capitals is for one place, plain without a script, and its drawing is hidden from screen readers (0.255651ms)
+✖ the name only listens: it never stops the page from scrolling (0.113313ms)
+{
+  ts: '2026-12-30T01:43:26.878Z',
+  level: 'info',
+  request_id: 'bf19f6d8ed048268faa8d84296ef2f47',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/.well-known/jwks.json',
+  status: 200,
+  code: null,
+  duration_ms: 6
+}
+{
+  ts: '2026-12-30T01:43:26.881Z',
+  level: 'info',
+  request_id: '093beca9963c9ff382c72c998a4ea0ff',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/.well-known/jwks.json',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ the published key set gives retired_at for every key that has one, the key signing today included (10.927598ms)
+✔ every environment serves the same files the same way, through wrangler's own reading of the config (631.554539ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 13
+ℹ fail 15
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1095.722198
+
+✖ failing tests:
+
+test at arbiter/test/deal.test.mjs:1:1
+✖ arbiter/test/deal.test.mjs (49.016824ms)
+  'test failed'
+
+test at arbiter/test/page.test.mjs:114:1
+✖ the page has no inline script, style or handler, and no HTML, eval or worker sink (1.72755ms)
+  Error: ENOENT: no such file or directory, open '/tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/public/ui/name.js'
+      at Object.openSync (node:fs:785:18)
+      at readFileSync (node:fs:631:35)
+      at bytes (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:23:22)
+      at text (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:23:67)
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:120:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/public/ui/name.js'
+  }
+
+test at arbiter/test/page.test.mjs:126:1
+✖ the page only reads five public addresses, and knows nothing of keys that write (0.310764ms)
+  Error: ENOENT: no such file or directory, open '/tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/public/ui/name.js'
+      at Object.openSync (node:fs:785:18)
+      at readFileSync (node:fs:631:35)
+      at bytes (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:23:22)
+      at text (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:23:67)
+      at Array.map (<anonymous>)
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:127:48)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/public/ui/name.js'
+  }
+
+test at arbiter/test/page.test.mjs:136:1
+✖ the one receipt number on the page is the owner's example, on a button of its own; no other receipt is named (0.331484ms)
+  Error: ENOENT: no such file or directory, open '/tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/public/ui/name.js'
+      at Object.openSync (node:fs:785:18)
+      at readFileSync (node:fs:631:35)
+      at bytes (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:23:22)
+      at text (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:23:67)
+      at Array.map (<anonymous>)
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:137:49)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/public/ui/name.js'
+  }
+
+test at arbiter/test/page.test.mjs:143:1
+✖ exactly these files are published, all under /ui/, where no API address lives (1.571807ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      '_headers',
+      'ui/deal.js',
+      'ui/favicon.svg',
+      'ui/fonts/Inter-OFL.txt',
+  ...
+      'ui/mechanism.js',
+  -   'ui/name.js',
+      'ui/openarbiter-seal-dark.svg',
+      'ui/openarbiter-seal.svg',
+      'ui/page.css',
+      'ui/page.html',
+      'ui/page.js',
+  
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:145:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '_headers', 'ui/deal.js', 'ui/favicon.svg', 'ui/fonts/Inter-OFL.txt', 'ui/fonts/Inter.woff2', 'ui/fonts/SpaceGrotesk-OFL.txt', 'ui/fonts/SpaceGrotesk.woff2', 'ui/mechanism.js', 'ui/openarbiter-seal-dark.svg', 'ui/openarbiter-seal.svg', 'ui/page.css', 'ui/page.html', 'ui/page.js', 'ui/verify.js' ],
+    expected: [ '_headers', 'ui/deal.js', 'ui/favicon.svg', 'ui/fonts/Inter-OFL.txt', 'ui/fonts/Inter.woff2', 'ui/fonts/SpaceGrotesk-OFL.txt', 'ui/fonts/SpaceGrotesk.woff2', 'ui/mechanism.js', 'ui/name.js', 'ui/openarbiter-seal-dark.svg', 'ui/openarbiter-seal.svg', 'ui/page.css', 'ui/page.html', 'ui/page.js', 'ui/verify.js' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/page.test.mjs:149:1
+✖ every file that the page or its stylesheet names is published, and so is every published file named (0.82906ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'ui/deal.js',
+      'ui/favicon.svg',
+      'ui/fonts/Inter.woff2',
+      'ui/fonts/SpaceGrotesk.woff2',
+      'ui/mechanism.js',
+  -   'ui/name.js',
+      'ui/openarbiter-seal-dark.svg',
+      'ui/openarbiter-seal.svg',
+      'ui/page.css',
+      'ui/page.js',
+      'ui/verify.js'
+  
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:154:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'ui/deal.js', 'ui/favicon.svg', 'ui/fonts/Inter.woff2', 'ui/fonts/SpaceGrotesk.woff2', 'ui/mechanism.js', 'ui/openarbiter-seal-dark.svg', 'ui/openarbiter-seal.svg', 'ui/page.css', 'ui/page.js', 'ui/verify.js' ],
+    expected: [ 'ui/deal.js', 'ui/favicon.svg', 'ui/fonts/Inter.woff2', 'ui/fonts/SpaceGrotesk.woff2', 'ui/mechanism.js', 'ui/name.js', 'ui/openarbiter-seal-dark.svg', 'ui/openarbiter-seal.svg', 'ui/page.css', 'ui/page.js', 'ui/verify.js' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/page.test.mjs:161:1
+✖ everything a first visit loads is at most 80 KB compressed, and its style 8 KB (21.386333ms)
+  Error: ENOENT: no such file or directory, open '/tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/public/ui/name.js'
+      at Object.openSync (node:fs:785:18)
+      at readFileSync (node:fs:631:35)
+      at bytes (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:23:22)
+      at file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:164:162
+      at Array.reduce (<anonymous>)
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:164:80)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/public/ui/name.js'
+  }
+
+test at arbiter/test/page.test.mjs:182:1
+✖ at most 150 words show in main: not counted are labels, buttons, amounts, code, and what is folded away or only for a page without a script (1.667346ms)
+  AssertionError [ERR_ASSERTION]: 849 words: Two agents agree on a price without showing their limits. Each side seals its limit, a fixed public rule (not an AI model) works out one price, and the arbiter signs a receipt that anyone can check. Settlement is simulated. No money moves here. Drag either foot along the line. From this price, the buyer can work out that the seller’s lowest is above ₦78,400 and at most ₦81,600. That is two price steps. Your own numbers. Nothing you set here leaves this page. Example: one bag of rice, listed at ₦90,000. Each mark on the line is one price step of ₦1,600. Use it from your agent Check a receipt Any number of deals narrows a seller’s lowest price to no less than one price step. An agreed price always says something about the limits behind it. Here that amount has a published bound. One deal. The seller’s sealed lowest is ₦79,000. From a price of ₦83,200, the buyer can work out that it is above ₦78,400 and at most ₦81,600: two steps. ₦78,400 ₦81,600 Any number of deals. More deals, on other terms, can narrow that to one step, above ₦78,400 and at most ₦80,000. They never narrow it to less. ₦78,400 ₦80,000 A step is between 1.25% and 2.5% of the list price of one unit. For very cheap items it is the currency’s smallest step, which can be a larger share. The bound also holds when the seller changes its list price: the smallest step used then counts. This listing can’t seal a lowest price above ₦89,600, the last whole step at or below its list price. What the bound doesn’t cover The arbiter’s operator can see both limits. They are sealed from the other side, not from the operator. One step can be reached. The bound says what is left, not that a deal reveals less. One deal narrows a buyer’s highest price to no less than one step times the quantity. If a seller moves its lowest price to another step, later deals can show that it moved. Check a receipt The check runs in your browser. A receipt you paste isn’t sent anywhere; a receipt number is looked up on this arbiter first. “Valid” means that the holder of the key signed exactly this record while the key was in use. It doesn’t show that anyone paid or delivered. This page takes the keys from the arbiter itself, so it shows that a receipt matches what the arbiter publishes today. For an answer that doesn’t rest on this server, use the offline command. It uses the keys pinned in the public source code, runs the same checking code as this page, and makes no network request: Keys and log Public keys Every receipt names the key that signed it. A retired key signs nothing new, and still vouches for the receipts it signed before it retired. Your browser checks that each id is the hash of its key; one that isn’t is marked as unusable. As data: /.well-known/jwks.json loading… The log Each step of a negotiation goes into a log in which every entry holds the hash of the one before it. A checkpoint is the arbiter’s signature on the log’s length and newest hash. Save one, and a later change to that part of the log can be noticed. One is made at 02:00 UTC after a day with new entries, so an older date is normal. As data: /v1/audit/checkpoint loading… Use it from your site or agent Any website or agent can negotiate through this arbiter. Reading and negotiating need no account. Sellers get a key from the operator. Make your first deals on your own machine, because the log here is kept for good. You need Node 24 or later and git. It is ready when it prints its address: Then pick one of three ways. JavaScript Copy sites/oja/js/arbiter-client.js into your project. It has no dependencies. It makes the buyer’s secret itself and keeps it out of your page’s state and your model’s context. This prints an offer. Accepting it is binding, so a person says yes first: the quickstart goes on from here . HTTP Look at what is on offer: Seal what you want and the most you will pay. max_total_cents is in the smallest unit of the currency, so this is ₦88,000: Asking for offers and accepting one need the token in this answer: the quickstart has both requests . MCP Give your agent the address and two tools: Leave accept_offer out , and let your own code accept after a person agrees. Over MCP your model sees the buyer’s token, and a model that holds both can buy by itself. The same call by hand (amounts here are in naira, not kobo): What is on offer /v1/catalog MCP address /mcp on this host (POST only) Tools loading… Limits loading… Price rule running now loading… For programs This address, read by a program, answers with JSON: the price rule, the tools and the limits Source code github.com/maxchichar/open-arbiter , with the whole quickstart The four currencies. There is no conversion between them anywhere. Currency Decimals Smallest step Id signed in each receipt NGN 2 ₦100 iso4217:NGN USD 2 $0.01 iso4217:USD EUR 2 €0.01 iso4217:EUR USDC 6 0.01 USDC eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:185:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at arbiter/test/page.test.mjs:188:1
+✖ each screen is one heading of few words, at most one sentence under it, and at most one closed fine print, in the native element (0.706129ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'Two agents agree on a price without showing their limits.',
+  +   'Any number of deals narrows a seller’s lowest price to no less than one price step.',
+  +   'What the bound doesn’t cover',
+  +   'Check a receipt',
+  +   'Keys and log',
+  +   'Use it from your site or agent'
+  -   'Agree on a price. Keep your limit sealed.',
+  -   'Now try to find it.',
+  -   'What it can’t hide.',
+  -   'Don’t trust it. Check it.',
+  -   'Every step, chained.',
+  -   'One call away.'
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:191:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Two agents agree on a price without showing their limits.', 'Any number of deals narrows a seller’s lowest price to no less than one price step.', 'What the bound doesn’t cover', 'Check a receipt', 'Keys and log', 'Use it from your site or agent' ],
+    expected: [ 'Agree on a price. Keep your limit sealed.', 'Now try to find it.', 'What it can’t hide.', 'Don’t trust it. Check it.', 'Every step, chained.', 'One call away.' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/page.test.mjs:199:1
+✖ what must stay visible is never folded: the banner, no money moves, the operator, and every place where a verdict or a warning appears (2.153281ms)
+  AssertionError [ERR_ASSERTION]: The operator can see both limits.
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:201:142)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at arbiter/test/page.test.mjs:210:1
+✖ nothing on the page claims more than its fine print (0.341712ms)
+  Error: ENOENT: no such file or directory, open '/tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/public/ui/name.js'
+      at Object.openSync (node:fs:785:18)
+      at readFileSync (node:fs:631:35)
+      at bytes (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:23:22)
+      at text (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:23:67)
+      at Array.map (<anonymous>)
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:211:54)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/public/ui/name.js'
+  }
+
+test at arbiter/test/page.test.mjs:215:1
+✖ the opening drawings are right before any script runs: both feet and the price stand on their marks, and the hunt starts knowing nothing but the listing (12.572402ms)
+  TypeError [Error]: Cannot read properties of null (reading '1')
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:244:55)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+
+test at arbiter/test/page.test.mjs:281:1
+✖ every command on the page is the quickstart's own, whole or up to the step that buys, and its warning stands beside MCP (0.617021ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'start',
+      'deal.mjs',
+  +   'run-deal',
+  +   'catalog',
+      'mandate',
+      'mcp',
+  -   'start',
+  -   'run-deal',
+  -   'catalog',
+      'mcp-negotiate'
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:285:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'start', 'deal.mjs', 'run-deal', 'catalog', 'mandate', 'mcp', 'mcp-negotiate' ],
+    expected: [ 'deal.mjs', 'mandate', 'mcp', 'start', 'run-deal', 'catalog', 'mcp-negotiate' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/page.test.mjs:309:1
+✖ the name in capitals is for one place, plain without a script, and its drawing is hidden from screen readers (0.255651ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:311:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/page.test.mjs:317:1
+✖ the name only listens: it never stops the page from scrolling (0.113313ms)
+  Error: ENOENT: no such file or directory, open '/tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/public/ui/name.js'
+      at Object.openSync (node:fs:785:18)
+      at readFileSync (node:fs:631:35)
+      at bytes (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:23:22)
+      at text (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:23:67)
+      at TestContext.<anonymous> (file:///tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/test/page.test.mjs:318:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/tmp/claude-1000/s/121002367787/scratchpad/red/arbiter/public/ui/name.js'
+  }
+exit: 1

@@ -189,6 +189,17 @@ test("components and pages use tokens, never a colour of their own", () => {
   for (const f of files) assert.deepEqual(read(f).replace(/\/\*[\s\S]*?\*\//g, "").match(/#[0-9a-f]{3,8}\b|\b(?:rgb|hsl|oklch)a?\(|\b(?:bg|text|border|fill|stroke)-(?:white|black|[a-z]+-\d{2,3})\b/gi), null, f);
 });
 
+test("DESIGN.md says what the arbiter's theme says: every token with its light and dark value, and no other colour", () => {
+  const doc = readFileSync(new URL("../DESIGN.md", import.meta.url), "utf8"), css = readFileSync(new URL("../themes/arbiter.css", import.meta.url), "utf8");
+  const brand = readFileSync(new URL("../../brand/README.md", import.meta.url), "utf8").toLowerCase();
+  const [light, dark] = css.split("@media (prefers-color-scheme: dark)").map((part) => Object.fromEntries([...part.matchAll(/(--[\w-]+):\s*(#[0-9a-f]{6});/g)].map((m) => [m[1], m[2]])));
+  const rows = [...doc.matchAll(/^\| `(--[\w-]+)` \| `(#[0-9a-f]{6})` \| `(#[0-9a-f]{6})` \|/gm)];
+  assert.ok(rows.length >= 14, "the table of colours");
+  for (const [, token, l, d] of rows) assert.deepEqual([l, d], [light[token], dark[token]], token);
+  for (const [hex] of doc.matchAll(/#[0-9a-f]{6}\b/gi)) assert.ok(css.includes(hex) || brand.includes(hex.toLowerCase()), `${hex} is in neither the theme nor the brand`);
+  assert.deepEqual([...doc.matchAll(/^## (\d)\. /gm)].map((m) => Number(m[1])), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+});
+
 test("the assistant's main colour, which the runtime takes from the manifest, is the theme's", () => {
   for (const name of ["oja", "tundolari"]) {
     const { theme } = JSON.parse(readFileSync(new URL(`../../sites/${name}/agent-manifest.json`, import.meta.url), "utf8"));

@@ -1,5 +1,7 @@
 # Staging: the quantity cap (draft, waiting for approval)
 
+**Replaced on 30 Dec 2026** by one run together with the arbiter's new page: [what was done](../combined-rollout/staging-results.md).
+
 **From:** `D` = the head of `main` after this pull request is merged with your approval and green CI. Only the arbiter is deployed. No migration, secret, key, listing or KV change.
 
 **One deploy instead of two (differs from runbook R8).** The two steps exist so that an old and a new page never mix. The arbiter's page doesn't change here: its folder is `/ui/v/5436a201222f58ce/` live and in the build (dry run, 30 Dec). T2 checks that again; if the folder differs, stop.

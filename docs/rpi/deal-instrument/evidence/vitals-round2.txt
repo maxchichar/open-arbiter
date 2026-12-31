@@ -1,0 +1,7 @@
+LCP 656 ms SPAN. | CLS on load 0 []
+INP, worst of 14 interactions over 16 ms: 64 ms | CLS in all 0 []
+LCP 652 ms SPAN. | CLS on load 0 []
+INP, worst of 13 interactions over 16 ms: 56 ms | CLS in all 0 []
+LCP 668 ms SPAN. | CLS on load 0 []
+INP, worst of 14 interactions over 16 ms: 56 ms | CLS in all 0 []
+exit: 0

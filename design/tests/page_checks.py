@@ -80,9 +80,11 @@ def long_chat_by_keyboard(page):
     assert page.evaluate(top) < before, "the arrow keys don't scroll the conversation"
 
 
-FOCUSED = """() => { let e = document.activeElement; if (!e || e === document.body) return null;
-  const q = e.getBoundingClientRect(), s = getComputedStyle(e), at = [q.left + Math.min(q.width / 2, 12), q.top + Math.min(q.height / 2, 12)], top = document.elementFromPoint(...at);
-  return { name: e.id || e.getAttribute('href') || e.textContent.trim().slice(0, 40), order: [...document.querySelectorAll('*')].indexOf(e), outline: s.outlineStyle !== 'none' ? parseFloat(s.outlineWidth) : 0,
+FOCUSED = """(standIns) => { let e = document.activeElement; if (!e || e === document.body) return null;
+  // A control that lies unseen under a drawing names the part of it that shows the focus: that part must be in view and on top, at its middle.
+  const s = getComputedStyle(e), own = e, part = standIns?.[e.id]; if (part) e = document.querySelector(part);
+  const q = part ? e.getBoundingClientRect() : e.getClientRects()[0] ?? e.getBoundingClientRect(), at = part ? [q.left + q.width / 2, q.top + q.height / 2] : [q.left + Math.min(q.width / 2, 12), q.top + Math.min(q.height / 2, 12)], top = document.elementFromPoint(...at);
+  return { name: own.id || own.getAttribute('href') || own.textContent.trim().slice(0, 40), order: [...document.querySelectorAll('*')].indexOf(own), outline: s.outlineStyle !== 'none' ? parseFloat(s.outlineWidth) : 0,
     box: `top ${Math.round(q.top)}, bottom ${Math.round(q.bottom)} of ${innerHeight}, under it ${top?.tagName}.${top?.className}, page at ${Math.round(scrollY)}`,
     seen: q.top >= 0 && q.left >= 0 && top !== null && (e.contains(top) || top.contains(e)) }; }"""
 # What Tab must reach: every control that is visible and enabled, also one that was taken out of the order by mistake; of a radio group only one.
@@ -90,20 +92,21 @@ REACHABLE = """() => [...document.querySelectorAll('a[href], button, input, sele
   !e.disabled && e.checkVisibility({ visibilityProperty: true }) && !(e.type === 'radio' && !e.checked)).length"""
 
 
-def keyboard_walk(page, where):
-    """Tab reaches every control in reading order, and each one shows its focus and is in view."""
+def keyboard_walk(page, where, stand_ins=None):
+    """Tab reaches every control in reading order, and each one shows its focus and is in view. stand_ins: the id of a control that
+    can't be seen itself, and the part of the page that shows its focus."""
     want, steps = page.evaluate(REACHABLE), []
     for _ in range(want + 3):
         # Let the browser draw between presses, as it can for a real keyboard. With no gap at all, Firefox
         # sometimes drops a scroll to the focused control (5 of 77 walks; 0 of 179 with a frame between).
         page.evaluate("new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))")
         page.keyboard.press("Tab")
-        f = page.evaluate(FOCUSED)
+        f = page.evaluate(FOCUSED, stand_ins or {})
         for _ in range(20):  # WebKit scrolls to the control a moment later
             if f is None or f["seen"]:
                 break
             page.wait_for_timeout(50)
-            f = page.evaluate(FOCUSED)
+            f = page.evaluate(FOCUSED, stand_ins or {})
         if f is None or (steps and f["order"] <= steps[-1]["order"]):
             break  # past the last one: the browser's own controls, or round to the start
         assert f["outline"] >= 2, f"{where}: no visible focus on {f['name']}"
