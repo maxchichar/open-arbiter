@@ -99,7 +99,7 @@ Then pin the environment in `sites/oja/environments.json`: its arbiter origin as
 **Start with [the quickstart](docs/quickstart.md):** a local arbiter, a deal by JavaScript, HTTP or MCP, a receipt you check yourself, and a page for your own site. `arbiter/test/quickstart.test.mjs` runs its code. Details:
 
 - **Browser:** copy `sites/oja/js/arbiter-client.js`; register `negotiate` and `accept_offer` as `irreversible` site actions so the runtime confirms them. The client keeps buyer tokens out of page state and agent context.
-- **MCP:** list `{"url": "https://<arbiter>/mcp", "tools": ["list_catalog", "negotiate"]}` in an agent's `tools`. Note that over MCP the `buyer_token` is returned to the caller.
+- **MCP:** list `{"url": "https://<arbiter>/mcp", "tools": ["list_catalog", "negotiate"]}` in an agent's `tools`. Note that over MCP the `buyer_token` is returned to the caller. What `/mcp` refuses as a whole (no JSON, too many messages, too many requests) is a JSON-RPC error whose `data.error` is the code below.
 - **Currencies (mechanism 4.0.0, ADR 0007):**
   - Each listing and each mandate has one currency: NGN, USD, EUR or USDC (on Base). There are no exchange rates, so a mandate is priced only against listings in its own currency.
   - `POST /v1/mandates` takes an optional `currency`, NGN when left out. An sku listed only in other currencies is refused with 422 `currency_unavailable`.

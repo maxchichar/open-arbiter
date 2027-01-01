@@ -1,0 +1,49 @@
+
+> open-arbiter@1.0.0 test:worker
+> node arbiter/scripts/worker-harness.mjs
+
+harness: worker at http://127.0.0.1:35079, state in /tmp/open-arbiter-harness-7Cnv9l
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_Wj9kyU-iCeilXNNs created (3 sealed listings)
+Okapemi Provisions: ven_mRsJx_SEHXj_PPcZ created (4 sealed listings)
+Zuvaleko Grains: ven_yxWwXlk3f6vAGuLl created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_Wj9kyU-iCeilXNNs unchanged (3 sealed listings)
+Okapemi Provisions: ven_mRsJx_SEHXj_PPcZ unchanged (4 sealed listings)
+Zuvaleko Grains: ven_yxWwXlk3f6vAGuLl unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== e2e ===
+catalog: 3 rice listings, no floors exposed
+REST offers: Tundolari Foodstuff ₦169,600 (list ₦184,000, 24h); Okapemi Provisions ₦172,800 (list ₦178,000, 6h)
+receipt rct_8mzMumM9Rmms2_eU signed by key d7161dbb845f773e; verifies, tampered copy fails
+same terms, new budget -> 409 identical_terms
+MCP offers: Zuvaleko Grains ₦141,600; Tundolari Foodstuff ₦144,000
+MCP low bid -> agreement=false: "No seller could meet these terms. Neither side's limits are revealed."
+audit chain intact: 21 events
+E2E OK
+
+=== concurrency ===
+PASS chain intact before: {"ok":true,"from_seq":0,"checked":21,"to":{"seq":21,"hash":"923adb24e11cb2e600c47f004d783a2c3af3ed0875e36d64de35f38ee456761b","count":21},"done":true,"next":null}
+PASS F2 daily cap holds under concurrency: most 201s in a round: 20 (cap 20); rounds [{"201":20,"429":5},{"201":20,"429":5},{"201":20,"429":5},{"201":20,"429":5},{"201":20,"429":5},{"201":20,"429":5},{"201":20,"429":5},{"201":20,"429":5}]
+PASS F2 identical terms give one 201 and 409s: statuses {"201":1,"409":4}
+PASS vendor registered: 201
+PASS AC-12.7 concurrent cron invoked: local scheduled handler
+PASS AC-12.7 checkpoint matches independently verified event: seq 193, checkpoint 193
+PASS F3 concurrent writes succeed: statuses {"200":10,"201":10}
+PASS F3 audit chain intact after concurrent writes: {"ok":true,"from_seq":0,"checked":223,"to":{"seq":223,"hash":"bfc14a3519c36ff058a8042d8f125863f7250982b90b5386d4070560acc93cc6","count":223},"done":true,"next":null}
+PASS F4 concurrent accepts settle once: offers 2, statuses {"200":1,"409":1}
+PASS F4 audit chain intact after accepts: {"ok":true,"from_seq":0,"checked":231,"to":{"seq":231,"hash":"0a387848cce8a2ccf073dd5c8a462d86026d88f2f13614940d1fa43ddfd1f30c","count":231},"done":true,"next":null}
+PASS F4 oversell refused as out_of_stock: 409 out_of_stock
+PASS F4 after out_of_stock: mandate RESOLVED, offer VOID, stock unchanged, no receipt: state RESOLVED, offer VOID, stock 2, receipt null
+PASS P0.10 concurrent creates with one secret make one mandate: ids 1, statuses {"200":5,"201":1}
+PASS P0.10 repeat is 200 with the same mandate; the secret works as the token: repeat 200, read 200
+CONCURRENCY OK
+
+harness results: {"seed":true,"e2e":true,"concurrency":true}
+exit: 0
