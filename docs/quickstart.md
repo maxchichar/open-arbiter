@@ -9,7 +9,8 @@ Open Arbiter takes a buyer's most and a seller's least, both sealed, and answers
 You need Node 24 or later and git.
 
 ```shell start
-git clone https://github.com/maxchichar/open-arbiter && cd open-arbiter && npm install
+git clone https://github.com/maxchichar/open-arbiter
+cd open-arbiter && npm install
 node arbiter/scripts/worker-harness.mjs --port 8787 --serve seed
 ```
 
@@ -24,17 +25,25 @@ Pick one of three ways. They reach the same arbiter by the same rules.
 Copy `sites/oja/js/arbiter-client.js` into your project. It has no dependencies. It makes the buyer's secret itself and keeps it out of your page's state and your model's context.
 
 ```js deal.mjs
-import { writeFileSync } from "node:fs";
 import { ArbiterClient } from "./arbiter-client.js";
+import { writeFileSync } from "node:fs";
 
-const arbiter = new ArbiterClient("http://127.0.0.1:8787");
+const arbiter = new ArbiterClient(
+  "http://127.0.0.1:8787");
 
-const asked = await arbiter.negotiate({ sku: "rice-50kg", quantity: 2, maxTotal: 176000, deliverWithinHours: 48 });
+const asked = await arbiter.negotiate({
+  sku: "rice-50kg",
+  quantity: 2,
+  maxTotal: 176000, // naira
+  deliverWithinHours: 48, // change this to ask again
+});
 if (!asked.ok) throw new Error(asked.reason);
-if (!asked.outcome.agreement) throw new Error(asked.outcome.message);
 
-const best = asked.outcome.offers[0];
-console.log(`${best.vendor_name}: ${best.currency} ${best.total} for ${best.quantity} (list price ${best.list_total})`);
+const { agreement, message, offers } = asked.outcome;
+if (!agreement) throw new Error(message);
+
+const best = offers[0];
+console.log(best.vendor_name, best.currency, best.total);
 
 // Accepting is binding. On a real site, a person says yes to this offer before the next line runs.
 const deal = await arbiter.accept(best.offer_id);
@@ -57,14 +66,24 @@ Run it a second time and it is refused with `identical_terms`. That is a rule, n
 Look at what is on offer:
 
 ```shell catalog
-curl -s 'http://127.0.0.1:8787/v1/catalog?sku=rice-50kg'
+A=http://127.0.0.1:8787
+curl -s "$A/v1/catalog?sku=rice-50kg"
 ```
 
-Seal what you want and the most you will pay. `max_total_cents` is in the smallest unit of the currency, so this is ₦88,000:
+Seal what you want and the most you will pay. `max_total_cents` is in the smallest unit of the currency, so this is ₦176,000, the same as in the JavaScript above. Only the hours differ, because the arbiter answers the same question from one address only once:
 
 ```shell mandate
-curl -s http://127.0.0.1:8787/v1/mandates -H 'content-type: application/json' \
-  -d '{"sku":"rice-50kg","quantity":1,"max_total_cents":8800000,"deliver_within_hours":48}'
+A=http://127.0.0.1:8787
+# Kobo: 17600000 is ₦176,000.
+# Change the hours to ask again.
+curl -s "$A/v1/mandates" \
+  -H 'content-type: application/json' \
+  -d '{
+    "sku": "rice-50kg",
+    "quantity": 2,
+    "max_total_cents": 17600000,
+    "deliver_within_hours": 72
+  }'
 ```
 
 Set `MANDATE` to the answer's `mandate_id` and `TOKEN` to its `buyer_token`, then ask for offers:
@@ -84,7 +103,11 @@ curl -s -X POST "http://127.0.0.1:8787/v1/offers/$OFFER/accept" -H "authorizatio
 Give your agent the address and two tools:
 
 ```json mcp
-{ "url": "http://127.0.0.1:8787/mcp", "tools": ["list_catalog", "negotiate"] }
+{
+  "url":
+    "http://127.0.0.1:8787/mcp",
+  "tools": ["list_catalog", "negotiate"]
+}
 ```
 
 Over MCP the `buyer_token` goes to whoever called, so your model sees it. **Leave `accept_offer` out**, and let your own code accept after a person agrees. A model that holds both can buy by itself.
@@ -92,8 +115,12 @@ Over MCP the `buyer_token` goes to whoever called, so your model sees it. **Leav
 The same call by hand (amounts here are in naira, not kobo):
 
 ```shell mcp-negotiate
-curl -s http://127.0.0.1:8787/mcp -H 'content-type: application/json' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"negotiate","arguments":{"sku":"rice-50kg","quantity":3,"max_total":264000,"deliver_within_hours":48}}}'
+A=http://127.0.0.1:8787
+curl -s "$A/mcp" -H 'content-type: application/json' -d '{
+  "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+  "params": { "name": "negotiate", "arguments": {
+    "sku": "rice-50kg", "quantity": 3, "max_total": 264000,
+    "deliver_within_hours": 48 } } }'
 ```
 
 ## 3. Check the receipt yourself
@@ -248,10 +275,12 @@ Every error is JSON with an `error` code. These are the ones a buyer meets; [the
 | Code | What to do |
 | --- | --- |
 | `identical_terms` | You already asked for exactly this. Change the quantity, the delivery time or the sellers |
+| `item_unavailable` | Nobody sells that item, or a seller you named in `vendor_ids` doesn't. The catalogue lists the items and who sells them |
 | `currency_unavailable` | Nobody sells this item in that currency. The catalogue says which they use |
+| `quantity_over_limit` | One bid may ask for 10 units at most. The answer's `max_quantity` says how many |
 | `offer_expired` | Offers last 15 minutes. Negotiate again with other terms |
 | `out_of_stock` | The seller ran out. Nothing changed; another offer may still be open |
-| `rate_limited` | 20 negotiations per item per day from one address |
+| `rate_limited` | 20 negotiations per item per day from one address; the public arbiter may allow fewer, and `GET /` says how many |
 | `rate_limited_ip` | 100 requests a minute from one address. Wait for the time in `retry-after` |
 | `busy` | Too many wrote at once, and nothing of yours was written. Ask again after a moment; `ArbiterClient` does so once by itself |
 | `internal` | Unknown outcome. Read the state again before repeating anything binding |

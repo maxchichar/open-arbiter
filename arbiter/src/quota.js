@@ -12,6 +12,7 @@ import { ArbiterError } from "./errors.js";
 import { sha256Hex } from "./crypto.js";
 import { DEPLOYED_ENVS } from "./health.js";
 import { MANDATE_CAP_DEFAULT } from "./core.js";
+import { LIMITS } from "./mechanism.js";
 
 export const IP_LIMIT_DEFAULT = 100; // requests per IP per 60 s, unless IP_LIMIT_PER_60S says otherwise
 export const IP_PERIOD_S = 60; // the binding allows 10 or 60
@@ -30,9 +31,23 @@ export function callerIp(req, env) {
   return req.headers.get("x-forwarded-for") || "local";
 }
 
-/** The salted IP hash: the anti-probing buyer key, and (prefixed) the rate-limit key. */
+/**
+ * What counts as one caller: an IPv4 address, or an IPv6 /64. A home or a phone gets at least a whole
+ * /64 and may use any address in it, so counting IPv6 by address would be no limit at all. IPv4 written
+ * as IPv6 (::ffff:192.0.2.1) counts as that IPv4 address. Anything else ("unknown", "local") stays as it is.
+ */
+export function callerNetwork(ip) {
+  const v4 = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(ip);
+  if (v4) return v4[1];
+  if (!ip.includes(":")) return ip;
+  const [left, right] = ip.toLowerCase().split("::").map((part) => part.split(":").filter(Boolean));
+  const groups = right ? [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right] : left;
+  return `${groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, "")).join(":")}::/64`;
+}
+
+/** The salted hash of the caller's network: the anti-probing buyer key, and (prefixed) the rate-limit key. */
 export async function ipHash(req, env) {
-  return sha256Hex(`${env.BUYER_SALT || "open-arbiter"}:${callerIp(req, env)}`);
+  return sha256Hex(`${env.BUYER_SALT || "open-arbiter"}:${callerNetwork(callerIp(req, env))}`);
 }
 
 export function ipLimit(env) {
@@ -45,6 +60,19 @@ export function mandateCap(env) {
   const v = env?.MANDATES_PER_ITEM_PER_DAY;
   const n = typeof v === "string" && /^\d{1,4}$/.test(v) ? Number(v) : NaN;
   return n >= 1 && n <= 1000 ? n : MANDATE_CAP_DEFAULT;
+}
+
+export const QUANTITY_CAP_FALLBACK = 10;
+
+/**
+ * The most units one bid may ask for: MAX_QUANTITY_PER_MANDATE. Absent, it is the mechanism's own limit (no
+ * extra cap). A value that can't be used gives 10, so a typing mistake never removes the cap.
+ */
+export function quantityCap(env) {
+  const v = env?.MAX_QUANTITY_PER_MANDATE;
+  if (v === undefined) return LIMITS.maxQuantity;
+  const n = typeof v === "string" && /^\d{1,5}$/.test(v) ? Number(v) : NaN;
+  return n >= 1 && n <= LIMITS.maxQuantity ? n : QUANTITY_CAP_FALLBACK;
 }
 
 /** A fixed window per key. Refuses when count + delta would pass the limit. */

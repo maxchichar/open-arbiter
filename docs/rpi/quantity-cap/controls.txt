@@ -1,0 +1,9 @@
+caught : the maximum itself is refused -> at the cap a bid is taken; one unit over is refused with its own code and the maximum
+caught : one unit over is taken -> at the cap a bid is taken; one unit over is refused with its own code and the maximum
+caught : the answer doesn't carry the maximum -> at the cap a bid is taken; one unit over is refused with its own code and the maximum
+caught : checked before the retry -> at the cap a bid is taken; one unit over is refused with its own code and the maximum
+caught : a typing mistake removes the cap -> the setting: absent means the mechanism's own limit; an unusable value means 10, never no cap
+caught : absent means ten -> the setting: absent means the mechanism's own limit; an unusable value means 10, never no cap
+caught : the setting never reaches the arbiter -> at the cap a bid is taken; one unit over is refused with its own code and the maximum
+caught : another number in the settings -> the top level sets MAX_QUANTITY_PER_MANDATE = "10"
+exit: 0

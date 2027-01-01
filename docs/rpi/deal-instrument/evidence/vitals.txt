@@ -1,0 +1,3 @@
+LCP 1240 ms text. | CLS on load 0 []
+INP, worst of 11 interactions over 16 ms: 96 ms | CLS in all 0 []
+exit: 0

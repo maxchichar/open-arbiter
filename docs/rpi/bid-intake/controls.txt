@@ -1,0 +1,15 @@
+noticed: bids on unlisted items are written -> a bid on an item nobody lists is refused with its own code, and writes nothing however oft
+noticed: sellers that don't list the item are taken -> vendor_ids may name only sellers of the item: padding can't make the same negotiation look
+noticed: a seller of another currency counts -> a seller that lists the item only in another currency isn't one of its sellers
+noticed: a seller named twice is two -> vendor_ids may name only sellers of the item: padding can't make the same negotiation look
+noticed: IPv6 by address again -> one IPv6 /64 is one buyer: the daily cap and the identical-terms rule hold across its addr
+noticed: a /48 instead of a /64 -> one IPv6 /64 is one buyer: the daily cap and the identical-terms rule hold across its addr
+noticed: IPv4 written as IPv6 shares one bucket -> the caller's network: every spelling of an address in one /64 is the same, and IPv4 counts
+noticed: only the length header is checked -> a body over 64 KB is refused also when it comes without a length
+noticed: null is an object -> a body that is JSON but no object is 400 invalid, not 500
+noticed: arguments unchecked -> over MCP, a missing or wrong-typed argument is a tool error that names it, not a 500
+noticed: one failure ends the batch -> one message that breaks doesn't lose the others in its batch: the bid's secret still arriv
+noticed: the batch's failure isn't logged -> one message that breaks doesn't lose the others in its batch: the bid's secret still arriv
+noticed: a message without an id runs -> a message without an id asks for no answer: nothing runs and nothing is answered
+all 13 noticed
+exit: 0

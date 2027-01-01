@@ -5,6 +5,7 @@ One set of tokens and component styles for the arbiter's page, Oja and the Tundo
 | Path | What it holds |
 | --- | --- |
 | `themes/<name>.css` | A theme's two fonts and the light and dark value of every token |
+| `DESIGN.md` | The arbiter's page described for a person or an agent who changes it |
 | `theme.css` | The token structure: names, radii and font roles |
 | `components.css` | Shared styles: page frame, banner, buttons, fields, cards, tables, badges |
 | `pages/<name>.css` | One page's own styles; `site.css` is shared by the two sites |

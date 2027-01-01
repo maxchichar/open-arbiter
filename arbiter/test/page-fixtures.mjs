@@ -22,6 +22,8 @@ export async function pageFixtures() {
       after_retirement: await sign(old, v1({ issued_at: retired })),
       by_a_stranger: await sign(stranger, v1()),
       altered, hostile: { record: await sign(now, v1({ item: { sku: "rice", title: hostile, unit: "bag", quantity: 1 } })), title: hostile.replace(/\u202e/u, "⟨U+202E⟩") },
+      // The page's example exists only on production. This stands in for it: the same number, signed by this run's own key.
+      example: await sign(now, { ...real.find((d) => d.currency === "NGN").record.receipt, receipt_id: "rct_KF7Qt8z4X2JKeTrT" }),
       checkpoint, checkpoint_altered: { ...checkpoint, payload: { ...payload, event_count: 40 } },
       checkpoint_as_receipt: { receipt: payload, signature: checkpoint.signature, key_id: checkpoint.key_id },
     },

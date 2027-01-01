@@ -46,7 +46,7 @@ async function setup({ events = 0, extra = {} } = {}) {
 }
 
 let ipN = 0;
-const get = (env, path, init = {}) => worker.fetch(new Request(`https://arb.test${path}`, { ...init, headers: { "cf-connecting-ip": `2001:db8:c::${(++ipN).toString(16)}`, ...(init.headers || {}) } }), env);
+const get = (env, path, init = {}) => worker.fetch(new Request(`https://arb.test${path}`, { ...init, headers: { "cf-connecting-ip": `2001:db8:c:${(++ipN).toString(16)}::1`, ...(init.headers || {}) } }), env);
 const admin = { authorization: `Bearer ${ADMIN}` };
 const cron = (env) => captureLogs(() => worker.scheduled({ cron: "0 2 * * *", scheduledTime: Date.now() }, env, { waitUntil() {} }));
 const cronLine = (calls) => calls.map((c) => c.args[0]).find((l) => l?.event === "audit_cron");

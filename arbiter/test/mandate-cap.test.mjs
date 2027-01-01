@@ -58,5 +58,5 @@ test("the identical-terms lock is unchanged, far below the cap", async () => {
 test("GET / publishes the limits an agent needs", async () => {
   const env = await setup({ MANDATES_PER_ITEM_PER_DAY: "7" });
   const d = await (await worker.fetch(new Request("https://arb.test/", { headers: { "cf-connecting-ip": "192.0.2.12" } }), env)).json();
-  assert.deepEqual(d.limits, { negotiations_per_item_per_day: 7, requests_per_ip_per_minute: 100000, catalog_page_max: 100 });
+  assert.deepEqual(d.limits, { negotiations_per_item_per_day: 7, max_quantity_per_negotiation: 10000, requests_per_ip_per_minute: 100000, catalog_page_max: 100 });
 });

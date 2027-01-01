@@ -1,0 +1,53 @@
+file:///home/maxchichar/open-arbiter/.claude/worktrees/page-truth/sites/oja/tests/page-truth.test.mjs:9
+import { afterLookingAgain } from "../js/turn-notice.js";
+         ^^^^^^^^^^^^^^^^^
+SyntaxError: The requested module '../js/turn-notice.js' does not provide an export named 'afterLookingAgain'
+    at ModuleJobSync.instantiateSync (node:internal/modules/esm/module_job:635:19)
+    at node:internal/modules/esm/loader:375:11
+    at TracingChannel.traceSync (node:diagnostics_channel:557:14)
+    at ModuleLoader.importForEntryPoint (node:internal/modules/esm/loader:372:21)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:184:34)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.15.1
+✖ sites/oja/tests/page-truth.test.mjs (187.453831ms)
+node:internal/modules/esm/resolve:989
+    throw error;
+    ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/maxchichar/open-arbiter/.claude/worktrees/page-truth/sites/tundolari/js/oja-link.js' imported from /home/maxchichar/open-arbiter/.claude/worktrees/page-truth/sites/tundolari/tests/oja-link.test.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+    at moduleResolve (node:internal/modules/esm/resolve:846:10)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:758:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:778:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:816:56)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+    at ModuleJobSync.syncLink (node:internal/modules/esm/module_job:328:33)
+    at ModuleJobSync.link (node:internal/modules/esm/module_job:626:17)
+    at new ModuleJobSync (node:internal/modules/esm/module_job:616:26) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///home/maxchichar/open-arbiter/.claude/worktrees/page-truth/sites/tundolari/js/oja-link.js'
+}
+
+Node.js v26.15.1
+✖ sites/tundolari/tests/oja-link.test.mjs (126.602689ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 233.263693
+
+✖ failing tests:
+
+test at sites/oja/tests/page-truth.test.mjs:1:1
+✖ sites/oja/tests/page-truth.test.mjs (187.453831ms)
+  'test failed'
+
+test at sites/tundolari/tests/oja-link.test.mjs:1:1
+✖ sites/tundolari/tests/oja-link.test.mjs (126.602689ms)
+  'test failed'
+exit: 1

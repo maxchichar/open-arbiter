@@ -169,10 +169,10 @@ test("every error response uses its code's registry status and carries request_i
   const bad = [];
   for (const r of run.responses) {
     if (r.status < 400 || !r.data || Array.isArray(r.data)) continue;
-    const code = r.data.error;
+    const said = r.path === "/mcp" ? r.data.error.data : r.data, code = said.error; // /mcp answers in JSON-RPC
     if (!(code in ERRORS)) bad.push(`${r.method} ${r.path}: ${r.status} with unregistered code ${JSON.stringify(code)}`);
     else if (ERRORS[code].status !== r.status) bad.push(`${r.method} ${r.path}: ${code} is ${ERRORS[code].status} in the registry, sent ${r.status}`);
-    if (r.data.request_id !== RAY) bad.push(`${r.method} ${r.path}: no request_id`);
+    if (said.request_id !== RAY) bad.push(`${r.method} ${r.path}: no request_id`);
   }
   assert.deepEqual(bad, []);
   assert.ok(run.responses.some((r) => r.data?.error === "rate_limited_ip"), "the drive reached the per-IP limit");

@@ -1,0 +1,233 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-C61MJo
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_kOSFbFoWFtA9a_oI created (3 sealed listings)
+Okapemi Provisions: ven_n5F9ZnSPcrJruN_q created (4 sealed listings)
+Zuvaleko Grains: ven_xDt9wV9btIPjtYL1 created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_kOSFbFoWFtA9a_oI unchanged (3 sealed listings)
+Okapemi Provisions: ven_n5F9ZnSPcrJruN_q unchanged (4 sealed listings)
+Zuvaleko Grains: ven_xDt9wV9btIPjtYL1 unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== page ===
+200 /: the page to a browser, application/json; charset=utf-8 to a program
+200 /ui/page.html: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/favicon.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/openarbiter-seal.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/openarbiter-seal-dark.svg: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/67bc4c94fc3315f8/page.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/67bc4c94fc3315f8/page.css: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/67bc4c94fc3315f8/verify.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/67bc4c94fc3315f8/deal.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/67bc4c94fc3315f8/mechanism.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/67bc4c94fc3315f8/name.js: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/67bc4c94fc3315f8/fonts/Inter.woff2: content-security-policy, x-content-type-options, referrer-policy
+200 /ui/v/67bc4c94fc3315f8/fonts/SpaceGrotesk.woff2: content-security-policy, x-content-type-options, referrer-policy
+404 /_headers: must be absent
+404 /ui/_headers: must be absent
+404 /ui/: must be absent
+404 /ui/page: must be absent
+404 /index.html: must be absent
+404 /wrangler.toml: must be absent
+404 /src/index.js: must be absent
+404 /public/ui/page.js: must be absent
+check-headers: every rule is served
+  ok   chromium: served (0.5 s)
+    390 px: {'at the start': 107, 'after the deals': 116, 'with a receipt that is valid': 147, 'with a receipt that is invalid': 144}
+    1280 px: {'at the start': 107, 'after the deals': 116, 'with a receipt that is valid': 147, 'with a receipt that is invalid': 144}
+  ok   chromium: few words (1.7 s)
+  ok   chromium: three sizes of text (2.7 s)
+  ok   chromium: keys shown (0.3 s)
+  ok   chromium: a problem with a key is never folded mocked (0.8 s)
+  ok   chromium: receipt by number (0.4 s)
+  ok   chromium: four currencies and version 1 (0.5 s)
+  ok   chromium: refused (0.5 s)
+  ok   chromium: not checked (0.6 s)
+  ok   chromium: hostile title (0.3 s)
+  ok   chromium: change one digit (0.6 s)
+  ok   chromium: the example (1.1 s)
+  ok   chromium: nothing sent (0.5 s)
+  ok   chromium: checkpoint real (0.3 s)
+  ok   chromium: log marks (0.8 s)
+  ok   chromium: copy buttons (2.8 s)
+  ok   chromium: three ways (0.6 s)
+  ok   chromium: the name parts and sleeps (10.5 s)
+  ok   chromium: the name is a still picture (1.8 s)
+  ok   chromium: a swipe on the name scrolls (1.9 s)
+  ok   chromium: checkpoint states mocked (0.8 s)
+  ok   chromium: arbiter down mocked (0.7 s)
+  ok   chromium: another receipt mocked (0.2 s)
+  ok   chromium: newest check wins (0.8 s)
+  ok   chromium: policy blocks (0.2 s)
+  ok   chromium: not framed (0.8 s)
+  ok   chromium: small screen and keyboard (0.4 s)
+  ok   chromium: a foot is dragged (3.8 s)
+  ok   chromium: a finger drags a foot (2.3 s)
+  ok   chromium: the price holds then clicks (0.3 s)
+  ok   chromium: the hunt (3.2 s)
+  ok   chromium: the hunt hides the limit (3.9 s)
+  ok   chromium: the hunt stays in place (1.4 s)
+  ok   chromium: the line tells what happened (0.3 s)
+  ok   chromium: no agreement (0.3 s)
+  ok   chromium: instrument by keyboard (1.5 s)
+  ok   chromium: thumbs under feet (2.8 s)
+  ok   chromium: a foot shows the focus (0.6 s)
+  ok   chromium: touch targets (3.7 s)
+  ok   chromium: first screen on a phone (0.9 s)
+  ok   chromium: movement settles and stops (4.0 s)
+  ok   chromium: without javascript (1.1 s)
+  ok   chromium: fonts and banner (0.5 s)
+  ok   chromium: accessible in light (5.5 s)
+  ok   chromium: accessible in dark (5.4 s)
+  ok   chromium: keyboard walk (4.4 s)
+  ok   chromium: reduced motion (1.4 s)
+  ok   chromium: narrow and zoomed (1.8 s)
+PAGE CHECK OK, chromium: 48 of 48
+  ok   webkit: served (1.1 s)
+    390 px: {'at the start': 107, 'after the deals': 116, 'with a receipt that is valid': 147, 'with a receipt that is invalid': 144}
+    1280 px: {'at the start': 107, 'after the deals': 116, 'with a receipt that is valid': 147, 'with a receipt that is invalid': 144}
+  ok   webkit: few words (3.2 s)
+  ok   webkit: three sizes of text (6.6 s)
+  ok   webkit: keys shown (1.1 s)
+  ok   webkit: a problem with a key is never folded mocked (2.4 s)
+  ok   webkit: receipt by number (1.0 s)
+  ok   webkit: four currencies and version 1 (1.0 s)
+  ok   webkit: refused (1.2 s)
+  ok   webkit: not checked (1.3 s)
+  ok   webkit: hostile title (0.9 s)
+  ok   webkit: change one digit (1.3 s)
+  ok   webkit: the example (2.9 s)
+  ok   webkit: nothing sent (1.1 s)
+  ok   webkit: checkpoint real (0.8 s)
+  ok   webkit: log marks (2.6 s)
+  ok   webkit: copy buttons (3.5 s)
+  ok   webkit: three ways (1.8 s)
+  ok   webkit: the name parts and sleeps (11.5 s)
+  ok   webkit: the name is a still picture (3.6 s)
+  ok   webkit: a swipe on the name scrolls (1.0 s)
+  ok   webkit: checkpoint states mocked (4.2 s)
+  ok   webkit: arbiter down mocked (2.9 s)
+  ok   webkit: another receipt mocked (1.1 s)
+  ok   webkit: newest check wins (1.5 s)
+  ok   webkit: policy blocks (0.7 s)
+  ok   webkit: not framed (0.9 s)
+  ok   webkit: small screen and keyboard (0.6 s)
+  ok   webkit: a foot is dragged (2.4 s)
+  ok   webkit: a finger drags a foot (0.0 s)
+  ok   webkit: the price holds then clicks (0.9 s)
+  ok   webkit: the hunt (3.4 s)
+  ok   webkit: the hunt hides the limit (5.7 s)
+  ok   webkit: the hunt stays in place (3.3 s)
+  ok   webkit: the line tells what happened (1.0 s)
+  ok   webkit: no agreement (0.9 s)
+  ok   webkit: instrument by keyboard (2.2 s)
+  ok   webkit: thumbs under feet (5.1 s)
+  ok   webkit: a foot shows the focus (1.5 s)
+  ok   webkit: touch targets (2.6 s)
+  ok   webkit: first screen on a phone (2.0 s)
+  ok   webkit: movement settles and stops (4.6 s)
+  ok   webkit: without javascript (1.5 s)
+  ok   webkit: fonts and banner (1.2 s)
+  ok   webkit: accessible in light (6.4 s)
+  ok   webkit: accessible in dark (6.0 s)
+  ok   webkit: keyboard walk (5.5 s)
+  ok   webkit: reduced motion (2.0 s)
+  ok   webkit: narrow and zoomed (3.7 s)
+PAGE CHECK OK, webkit: 48 of 48
+  ok   firefox: served (2.1 s)
+    390 px: {'at the start': 107, 'after the deals': 116, 'with a receipt that is valid': 147, 'with a receipt that is invalid': 144}
+    1280 px: {'at the start': 107, 'after the deals': 116, 'with a receipt that is valid': 147, 'with a receipt that is invalid': 144}
+  ok   firefox: few words (3.5 s)
+  ok   firefox: three sizes of text (6.7 s)
+  ok   firefox: keys shown (0.5 s)
+  ok   firefox: a problem with a key is never folded mocked (1.9 s)
+  ok   firefox: receipt by number (0.7 s)
+  ok   firefox: four currencies and version 1 (1.1 s)
+  ok   firefox: refused (1.1 s)
+  ok   firefox: not checked (1.4 s)
+  ok   firefox: hostile title (1.2 s)
+  ok   firefox: change one digit (1.4 s)
+  ok   firefox: the example (2.3 s)
+  ok   firefox: nothing sent (1.8 s)
+  ok   firefox: checkpoint real (0.6 s)
+  ok   firefox: log marks (1.7 s)
+  ok   firefox: copy buttons (3.2 s)
+  ok   firefox: three ways (1.4 s)
+  ok   firefox: the name parts and sleeps (11.2 s)
+  ok   firefox: the name is a still picture (3.6 s)
+  ok   firefox: a swipe on the name scrolls (1.0 s)
+  ok   firefox: checkpoint states mocked (2.3 s)
+  ok   firefox: arbiter down mocked (2.3 s)
+  ok   firefox: another receipt mocked (0.8 s)
+  ok   firefox: newest check wins (1.9 s)
+  ok   firefox: policy blocks (0.6 s)
+  ok   firefox: not framed (1.3 s)
+  ok   firefox: small screen and keyboard (0.7 s)
+  ok   firefox: a foot is dragged (5.0 s)
+  ok   firefox: a finger drags a foot (0.0 s)
+  ok   firefox: the price holds then clicks (0.7 s)
+  ok   firefox: the hunt (5.1 s)
+  ok   firefox: the hunt hides the limit (5.6 s)
+  ok   firefox: the hunt stays in place (4.0 s)
+  ok   firefox: the line tells what happened (0.7 s)
+  ok   firefox: no agreement (0.7 s)
+  ok   firefox: instrument by keyboard (1.9 s)
+  ok   firefox: thumbs under feet (5.9 s)
+  ok   firefox: a foot shows the focus (1.1 s)
+  ok   firefox: touch targets (2.1 s)
+  ok   firefox: first screen on a phone (2.5 s)
+  ok   firefox: movement settles and stops (4.2 s)
+  ok   firefox: without javascript (1.5 s)
+  ok   firefox: fonts and banner (1.0 s)
+  ok   firefox: accessible in light (6.9 s)
+  ok   firefox: accessible in dark (6.6 s)
+  ok   firefox: keyboard walk (5.2 s)
+  ok   firefox: reduced motion (2.7 s)
+  ok   firefox: narrow and zoomed (3.3 s)
+PAGE CHECK OK, firefox: 48 of 48
+  ok   3G: arbiter /: 76.8 of 80 KB own files, 1.7 KB data, 14 requests; main content 0.88 s, usable 1.68 s
+LOAD CHECK OK
+  ok   chromium: served (0.5 s)
+  ok   chromium: live keys (0.3 s)
+    rct_e9JoAA-nMyunLpwZ: NGN 166,400.00, key c15e7033d5582074
+  ok   chromium: live receipts (0.4 s)
+  ok   chromium: live altered (0.4 s)
+  ok   chromium: live example (0.4 s)
+  ok   chromium: nothing sent (0.5 s)
+  ok   chromium: checkpoint real (0.4 s)
+  ok   chromium: policy blocks (0.3 s)
+  ok   chromium: not framed (0.8 s)
+  ok   chromium: small screen (0.3 s)
+LIVE PAGE CHECK OK, chromium: 10 of 10
+  ok   webkit: served (1.3 s)
+  ok   webkit: live keys (1.2 s)
+    rct_e9JoAA-nMyunLpwZ: NGN 166,400.00, key c15e7033d5582074
+  ok   webkit: live receipts (1.2 s)
+  ok   webkit: live altered (1.1 s)
+  ok   webkit: live example (1.0 s)
+  ok   webkit: nothing sent (1.1 s)
+  ok   webkit: checkpoint real (0.9 s)
+  ok   webkit: policy blocks (0.9 s)
+  ok   webkit: not framed (0.9 s)
+  ok   webkit: small screen (0.8 s)
+LIVE PAGE CHECK OK, webkit: 10 of 10
+  ok   firefox: served (2.5 s)
+  ok   firefox: live keys (0.7 s)
+    rct_e9JoAA-nMyunLpwZ: NGN 166,400.00, key c15e7033d5582074
+  ok   firefox: live receipts (0.9 s)
+  ok   firefox: live altered (0.7 s)
+  ok   firefox: live example (0.8 s)
+  ok   firefox: nothing sent (0.9 s)
+  ok   firefox: checkpoint real (0.6 s)
+  ok   firefox: policy blocks (0.6 s)
+  ok   firefox: not framed (1.2 s)
+  ok   firefox: small screen (1.2 s)
+LIVE PAGE CHECK OK, firefox: 10 of 10
+
+harness results: {"seed":true,"page":true}
+exit: 0

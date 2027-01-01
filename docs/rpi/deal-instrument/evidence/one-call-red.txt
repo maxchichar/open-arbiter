@@ -1,0 +1,1031 @@
+{
+  ts: '2026-12-30T02:58:23.045Z',
+  level: 'info',
+  request_id: '63cbfef3b5adc0fc15c704f0b6928080',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 24
+}
+{
+  ts: '2026-12-30T02:58:23.052Z',
+  level: 'info',
+  request_id: '386c81886323b353848c83ddb91fee0a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.057Z',
+  level: 'info',
+  request_id: 'd297c1578eee52a1342ef19d678328de',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.062Z',
+  level: 'info',
+  request_id: '8f0a645095592a49d9ab18b0b81db89d',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.066Z',
+  level: 'info',
+  request_id: '43bd742a1c35ac9a067327a953723458',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.069Z',
+  level: 'info',
+  request_id: 'c021aa1c51edd272d04fe555a7a11f6f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.072Z',
+  level: 'info',
+  request_id: 'cc1697aba0149887f9dfb31b6c49d116',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.075Z',
+  level: 'info',
+  request_id: '3d64ac1d7749aa52bae90313d9ddafec',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ a browser gets the page at the root; every program still gets the same JSON (62.578247ms)
+{
+  ts: '2026-12-30T02:58:23.080Z',
+  level: 'info',
+  request_id: 'fb1c425759b1266e23eaee7be87e80b5',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.083Z',
+  level: 'info',
+  request_id: '60580b7b257e9bec9e2729b8cf9e2b43',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.087Z',
+  level: 'info',
+  request_id: 'a8846236c439c30ceead4872ff88a651',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ both answers say that they depend on Accept, so no cache mixes them up (10.571742ms)
+✔ which Accept headers want the page (0.366681ms)
+{
+  ts: '2026-12-30T02:58:23.091Z',
+  level: 'info',
+  request_id: '18c848cb71e9c2744a0c881b9fc8bade',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.094Z',
+  level: 'info',
+  request_id: '4d66098b9f048dbfe8368ba7ffc7219c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.097Z',
+  level: 'info',
+  request_id: 'e7949344a58285264f01e4093a51847c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+✔ without its files, or when one can't be read, the root still answers with the JSON (10.292145ms)
+{
+  ts: '2026-12-30T02:58:23.101Z',
+  level: 'info',
+  request_id: 'e19daa6310c5832c82b0c835227a3b09',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'HEAD',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.105Z',
+  level: 'info',
+  request_id: '6850e3c09f8d39b77130306f6146e6a0',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.108Z',
+  level: 'info',
+  request_id: '76dd84c245c8f8bacaf6db0728c20f37',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.113Z',
+  level: 'info',
+  request_id: '2e4f3b270cc072e1841f79f1ca5f4c95',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/.well-known/jwks.json',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2026-12-30T02:58:23.117Z',
+  level: 'info',
+  request_id: 'eb20c9a9808a14b8d492f09771ca514c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/audit/checkpoint',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.120Z',
+  level: 'info',
+  request_id: 'b5b45011c505f6bf8e296b9df3b5c724',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.123Z',
+  level: 'info',
+  request_id: '8c3bc17b64c2cb6404efea9cd0d18e91',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+✔ only GET and HEAD, only the root: no other address became a page (25.510359ms)
+{
+  ts: '2026-12-30T02:58:23.127Z',
+  level: 'info',
+  request_id: 'ba9554dc8a8bccb6647b7601c2bb8465',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ the page's CSP: only its own origin, no framing, Trusted Types with no policy at all; set by the Worker itself (4.035531ms)
+{
+  ts: '2026-12-30T02:58:23.154Z',
+  level: 'info',
+  request_id: '73c8b0a81ad97e1fb33e1abcd2b60a2b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.166Z',
+  level: 'info',
+  request_id: '67695375a5819e945ff5329cdcadc8f3',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.191Z',
+  level: 'info',
+  request_id: '8ca594a684312c46e85f0d0ed08121d5',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.195Z',
+  level: 'info',
+  request_id: '3e7bc0942c367971ac0c7582397d1bcb',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.199Z',
+  level: 'info',
+  request_id: '1202ffb7b4645a1a11504537611cc1fa',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.203Z',
+  level: 'info',
+  request_id: '700b5cf21bdc7be64faa4c675b632d98',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.207Z',
+  level: 'info',
+  request_id: 'd0cddffa8a8c75e4699091d948ca1378',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.211Z',
+  level: 'info',
+  request_id: '26295d20cc087e5838bc80a115c34156',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.214Z',
+  level: 'info',
+  request_id: '43edfa0ed6cc0331c9aaa759b1a2a7ac',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.218Z',
+  level: 'info',
+  request_id: 'bf233607b3d952eecf5897557ff1bb49',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.228Z',
+  level: 'info',
+  request_id: 'f09fab9cfa238d2ba2a88e56862656a1',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.233Z',
+  level: 'info',
+  request_id: '9ee891fe184e375ab40461b02fc78cd9',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.250Z',
+  level: 'info',
+  request_id: '65221234e283eb790b38d5f1d5078518',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.255Z',
+  level: 'info',
+  request_id: '019e1f4a77c45e7c2f14932f6079b3fb',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.259Z',
+  level: 'info',
+  request_id: '1f5bb7ab07f54de7525bfb817ec7d593',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.263Z',
+  level: 'info',
+  request_id: '329f39ee85b949f853573fa0a9c0363b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.266Z',
+  level: 'info',
+  request_id: '5081c7be98561b584f1f712d0cd3887b',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.271Z',
+  level: 'info',
+  request_id: 'b82ea75cdfee76d24a785536f77d940c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.275Z',
+  level: 'info',
+  request_id: '0afbcc5f6d791fb5908be781e12315e6',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.278Z',
+  level: 'info',
+  request_id: 'dabe371ddc8b0b995f9174f5dc9e7f39',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.285Z',
+  level: 'info',
+  request_id: '2959b2358183613ab81d68e05c4d9203',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.291Z',
+  level: 'info',
+  request_id: '0c0746057629df57ab4f22d472f54086',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.306Z',
+  level: 'info',
+  request_id: '83db2f1cbc38848b3c77056c024f9396',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.309Z',
+  level: 'info',
+  request_id: 'eeafd71353c7cb73bce6c346c805dc4d',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.312Z',
+  level: 'info',
+  request_id: 'b86b6eabffd83773dbd9aaadff59e900',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.317Z',
+  level: 'info',
+  request_id: '1e95240ac7f60f2fb44d5188e166480f',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.321Z',
+  level: 'info',
+  request_id: 'cc68803c8e2bd2a057770a48a6e2ea4c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.324Z',
+  level: 'info',
+  request_id: 'ee61fd761d3f47fc6454193277d4e79c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.327Z',
+  level: 'info',
+  request_id: '908c011282766226dcbf7e1d2b3ce97a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.330Z',
+  level: 'info',
+  request_id: 'f39b3f2e23b8f9ebb961bdc8703d5840',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.337Z',
+  level: 'info',
+  request_id: 'ab7618d98c7dc1510e99eba1f7d167b5',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.341Z',
+  level: 'info',
+  request_id: 'f5124bff1d3d2dbd85c47c4270a02c2d',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.355Z',
+  level: 'info',
+  request_id: '279341dc72c9642fd331ee1e0c4cbaa2',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.358Z',
+  level: 'info',
+  request_id: '6f076dbefbf640dfc0c122bf773e48b9',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.362Z',
+  level: 'info',
+  request_id: '53d3a8fa023dc3c9567dc5f6c8ff96b3',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.366Z',
+  level: 'info',
+  request_id: '39031a0eff3dba42525b9a0e25f162b4',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.371Z',
+  level: 'info',
+  request_id: 'be2fba26ad952f20a43a681415723333',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.374Z',
+  level: 'info',
+  request_id: '831e71612c48ff5ea8a68093d3af892c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.378Z',
+  level: 'info',
+  request_id: 'b72a3997d2bf78a310e76d030fb42b71',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.383Z',
+  level: 'info',
+  request_id: '9aa6ef5783e22b43b41fafabce18eff1',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.389Z',
+  level: 'info',
+  request_id: '2adfae255ddcb0c37a2deaf082c9ed74',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.394Z',
+  level: 'info',
+  request_id: 'b05357550ae598e0791217d111531932',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.408Z',
+  level: 'info',
+  request_id: '88667641585c8f3d15f6fcb228985b57',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.411Z',
+  level: 'info',
+  request_id: '58f7d14915cb4be8a54bf2d535c8be4c',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.415Z',
+  level: 'info',
+  request_id: '1438c7d6c4bae03b786284f4f6e80f9e',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.419Z',
+  level: 'info',
+  request_id: '422f64c81ee241c8238b39b24afbb048',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.423Z',
+  level: 'info',
+  request_id: '99ce99530c6cb400188469d2ee873e5a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.426Z',
+  level: 'info',
+  request_id: 'bd919718d07a20647c9797514e56f119',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+{
+  ts: '2026-12-30T02:58:23.431Z',
+  level: 'info',
+  request_id: '8a09a3f136bc37e29d7abba8f24dc91a',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 1
+}
+{
+  ts: '2026-12-30T02:58:23.434Z',
+  level: 'info',
+  request_id: '5660c92fcfefbb27ebf1cbe9bd19e146',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: 'unmatched',
+  status: 404,
+  code: 'not_found',
+  duration_ms: 0
+}
+✔ check-headers --site arbiter passes on this Worker and notices a lost policy, a page for programs and a published source file (307.172853ms)
+✔ the page has no inline script, style or handler, and no HTML, eval or worker sink (2.138718ms)
+✔ the page only reads five public addresses, and knows nothing of keys that write (1.880391ms)
+✔ the one receipt number on the page is the owner's example, on a button of its own; no other receipt is named (0.92385ms)
+✔ exactly these files are published, all under /ui/, where no API address lives (1.048224ms)
+✔ every file that the page or its stylesheet names is published, and so is every published file named (0.866973ms)
+✔ the mark is the owner's own files, byte for byte, so their content credentials still hold (0.622312ms)
+✔ everything a first visit loads is at most 80 KB compressed, and its style 8 KB (157.366041ms)
+✔ the page says OpenArbiter, one word, starts with the demo banner, and says that no money moves (0.612363ms)
+✔ at most 150 words show in main: not counted are labels, buttons, amounts, code, and what is folded away or only for a page without a script (1.508952ms)
+✔ each screen is one heading of few words, at most one sentence under it, and at most one closed fine print, in the native element (0.833661ms)
+✔ what must stay visible is never folded: the banner, no money moves, the operator, and every place where a verdict or a warning appears (1.419734ms)
+✔ nothing on the page claims more than its fine print (1.265003ms)
+✔ the opening drawings are right before any script runs: both feet and the price stand on their marks, and the hunt starts knowing nothing but the listing (2.516029ms)
+✔ the page states ADR 0001's bound, with an example and a currency table that the mechanism confirms (1.316771ms)
+✖ every command on the page is the quickstart's own, asked of the public arbiter, whole or up to the step that buys, and its warning stands beside MCP (2.283952ms)
+✖ the examples: JavaScript and HTTP ask for the same thing in their own units, within production's limits, and a reader can run every one (0.748029ms)
+✖ above each example stands whose catalogue it is; your own arbiter comes second (0.547561ms)
+✔ the page asks for all its scripts at once: the preloads are exactly what page.js imports (0.37195ms)
+✔ the name in capitals is for one place, plain without a script, and its drawing is hidden from screen readers (0.720176ms)
+✔ the name only listens: it never stops the page from scrolling (0.502797ms)
+{
+  ts: '2026-12-30T02:58:23.624Z',
+  level: 'info',
+  request_id: 'd2f31e1868098f0c3c212b65a7fa6eee',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/.well-known/jwks.json',
+  status: 200,
+  code: null,
+  duration_ms: 6
+}
+{
+  ts: '2026-12-30T02:58:23.627Z',
+  level: 'info',
+  request_id: 'eed55c1c4462e61e2af80eb260716812',
+  env: 'unknown',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/.well-known/jwks.json',
+  status: 200,
+  code: null,
+  duration_ms: 0
+}
+✔ the published key set gives retired_at for every key that has one, the key signing today included (11.9037ms)
+✔ every environment serves the same files the same way, through wrangler's own reading of the config (12.275451ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 26
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1473.57372
+
+✖ failing tests:
+
+test at arbiter/test/page.test.mjs:287:1
+✖ every command on the page is the quickstart's own, asked of the public arbiter, whole or up to the step that buys, and its warning stands beside MCP (2.283952ms)
+  AssertionError [ERR_ASSERTION]: deal.mjs is not what docs/quickstart.md says
+  + actual - expected
+  
+  + 'import { writeFileSync } from "node:fs";\n' +
+  +   'import { ArbiterClient } from "./arbiter-client.js";\n' +
+  - 'import { ArbiterClient } from "./arbiter-client.js";\n' +
+      '\n' +
+  +   'const arbiter = new ArbiterClient("http://127.0.0.1:8787");\n' +
+  -   'const arbiter = new ArbiterClient("https://open-arbiter-production.openarbiter.workers.dev");\n' +
+      '\n' +
+      'const asked = await arbiter.negotiate({ sku: "rice-50kg", quantity: 2, maxTotal: 176000, deliverWithinHours: 48 });\n' +
+      'if (!asked.ok) throw new Error(asked.reason);\n' +
+      'if (!asked.outcome.agreement) throw new Error(asked.outcome.message);\n' +
+      '\n' +
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/page.test.mjs:296:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'import { writeFileSync } from "node:fs";\nimport { ArbiterClient } from "./arbiter-client.js";\n\nconst arbiter = new ArbiterClient("http://127.0.0.1:8787");\n\nconst asked = await arbiter.negotiate({ sku: "rice-50kg", quantity: 2, maxTotal: 176000, deliverWithinHours: 48 });\nif (!asked.ok) throw new Error(asked.reason);\nif (!asked.outcome.agreement) throw new Error(asked.outcome.message);\n\nconst best = asked.outcome.offers[0];\nconsole.log(`${best.vendor_name}: ${best.currency} ${best.total} for ${best.quantity} (list price ${best.list_total})`);',
+    expected: 'import { ArbiterClient } from "./arbiter-client.js";\n\nconst arbiter = new ArbiterClient("https://open-arbiter-production.openarbiter.workers.dev");\n\nconst asked = await arbiter.negotiate({ sku: "rice-50kg", quantity: 2, maxTotal: 176000, deliverWithinHours: 48 });\nif (!asked.ok) throw new Error(asked.reason);\nif (!asked.outcome.agreement) throw new Error(asked.outcome.message);\n\nconst best = asked.outcome.offers[0];\nconsole.log(`${best.vendor_name}: ${best.currency} ${best.total} for ${best.quantity} (list price ${best.list_total})`);',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/page.test.mjs:311:1
+✖ the examples: JavaScript and HTTP ask for the same thing in their own units, within production's limits, and a reader can run every one (0.748029ms)
+  AssertionError [ERR_ASSERTION]: the same item, quantity and maximum
+  + actual - expected
+  
+    {
+  +   kobo: 17600000,
+  +   quantity: 2,
+  +   sku: 'rice-50kg'
+  -   kobo: 8800000,
+  -   quantity: 1,
+  -   sku: undefined
+    }
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/page.test.mjs:315:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { sku: 'rice-50kg', quantity: 2, kobo: 17600000 },
+    expected: { sku: undefined, quantity: 1, kobo: 8800000 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/page.test.mjs:327:1
+✖ above each example stands whose catalogue it is; your own arbiter comes second (0.547561ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   [
+  -     '//',
+  -     'The catalogue is Oja’s demo market; any site can list its own goods.',
+  -     'deal.mjs'
+  -   ],
+  -   [
+  -     '#',
+  -     'The catalogue is Oja’s demo market; any site can list its own goods.',
+  -     'mandate'
+  -   ],
+  -   [
+  -     '//',
+  -     'The catalogue is Oja’s demo market; any site can list its own goods.',
+  -     'mcp'
+  -   ]
+  - ]
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/staging-j/arbiter/test/page.test.mjs:332:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ [ '//', 'The catalogue is Oja’s demo market; any site can list its own goods.', 'deal.mjs' ], [ '#', 'The catalogue is Oja’s demo market; any site can list its own goods.', 'mandate' ], [ '//', 'The catalogue is Oja’s demo market; any site can list its own goods.', 'mcp' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit: 1

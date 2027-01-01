@@ -18,7 +18,7 @@ mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-01T09:00:00.000Z")
 
 let ipSeq = 0;
 /** A fresh documentation-range IP per test, so tests never share a window. */
-const freshIp = () => `2001:db8:1::${(++ipSeq).toString(16)}`;
+const freshIp = () => `2001:db8:1:${(++ipSeq).toString(16)}::1`;
 
 async function env(extra = {}) {
   const { privateJwk } = await generateSigningKey();
@@ -126,7 +126,7 @@ test("in staging and production only cf-connecting-ip identifies the caller (a c
 
 test("the instance window holds a bounded number of keys", async () => {
   const e = await env();
-  for (let i = 0; i < INSTANCE_KEYS_MAX + 500; i++) await get(e, "/", `2001:db8:ffff::${i.toString(16)}`);
+  for (let i = 0; i < INSTANCE_KEYS_MAX + 500; i++) await get(e, "/", `2001:db8:ffff:${i.toString(16)}::1`);
   assert.ok(quota.instanceLimiter?.size <= INSTANCE_KEYS_MAX, `${quota.instanceLimiter?.size} keys`);
 });
 
@@ -151,7 +151,7 @@ test("an MCP batch holds at most one write tool call, and a full batch stays und
   const neg = (id, q) => call(id, "negotiate", { sku: "rice-50kg", quantity: q, max_total: 90_000 * q, deliver_within_hours: 48 });
   const two = await rpc(e, ip, [neg(1, 1), neg(2, 2)]);
   assert.equal(two.status, 400);
-  assert.equal((await two.json()).error, "invalid");
+  assert.equal((await two.json()).error.data.error, "invalid");
   const twoWrites = await rpc(e, ip, [neg(1, 3), call(2, "accept_offer", { offer_id: "off_x", buyer_token: "bt_x" })]);
   assert.equal(twoWrites.status, 400);
   e.sql.length = 0;

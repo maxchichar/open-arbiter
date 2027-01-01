@@ -1,0 +1,1016 @@
+{
+  ts: '2027-01-01T18:13:20.606Z',
+  level: 'info',
+  request_id: '1bb2639825c50d0d57b8e90def0a99b8',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 7
+}
+{
+  ts: '2027-01-01T18:13:20.612Z',
+  level: 'info',
+  request_id: 'c55e3a81bf659e79f1d5c4d9d22b0535',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 4
+}
+{
+  ts: '2027-01-01T18:13:20.614Z',
+  level: 'info',
+  request_id: '815676e1fa80d8485c66635e14bf3505',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.616Z',
+  level: 'info',
+  request_id: '6470b16fcacbea3677bde7ed75a75cb7',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.618Z',
+  level: 'info',
+  request_id: '083b204bc45c0fe40ead960419156cc6',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.619Z',
+  level: 'info',
+  request_id: '4ca8a0ffbd9c388d98dc5a5d3ca4768c',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.620Z',
+  level: 'info',
+  request_id: '33ff1776f27737eaa51cc2a3b92ec53b',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.621Z',
+  level: 'info',
+  request_id: 'b1d2d29674e0dac102659a8a4b6ee371',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 0
+}
+{
+  ts: '2027-01-01T18:13:20.623Z',
+  level: 'info',
+  request_id: '6cffb7b559c5f977c7c3f5584f20448c',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.624Z',
+  level: 'info',
+  request_id: 'e8013365a3aa348fba65bffb4ece0aef',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.625Z',
+  level: 'info',
+  request_id: '86719bc9c8554cc95ab76f0ed2ba99d1',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.626Z',
+  level: 'info',
+  request_id: '06ad5c22ad2252e0762085f1c1fa43fd',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.627Z',
+  level: 'info',
+  request_id: '024036aa814b01df43b330433af5405c',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.628Z',
+  level: 'info',
+  request_id: '6af232a91899b447a7e7154ba0f2700d',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.629Z',
+  level: 'info',
+  request_id: '233c8ef4ef3b8d0e00047d80dcf09b3a',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.630Z',
+  level: 'info',
+  request_id: '68e5c6cab50961111d8e232785cf8293',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.630Z',
+  level: 'info',
+  request_id: '2b01fc5ad33f34f8a8b24ead8b340630',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 0
+}
+{
+  ts: '2027-01-01T18:13:20.631Z',
+  level: 'info',
+  request_id: 'bf31570328d7fc4bf211b50ec4844812',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 0
+}
+{
+  ts: '2027-01-01T18:13:20.632Z',
+  level: 'info',
+  request_id: '337eed20919a15bc2d59911bd7563816',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 0
+}
+{
+  ts: '2027-01-01T18:13:20.633Z',
+  level: 'info',
+  request_id: 'e076c7121845379e43b026615a9904b0',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.635Z',
+  level: 'info',
+  request_id: '843ac74fc4a66a3e08b29a4a9307ea85',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 2
+}
+{
+  ts: '2027-01-01T18:13:20.636Z',
+  level: 'info',
+  request_id: '983fe4f39fe658a1e211b506b81d161d',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.637Z',
+  level: 'info',
+  request_id: 'f608d6ee0d9afe18f1c4496a299226a5',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.637Z',
+  level: 'info',
+  request_id: 'f622b73c24266a6c55b8f6741f15d45c',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 0
+}
+{
+  ts: '2027-01-01T18:13:20.638Z',
+  level: 'info',
+  request_id: '13c8439f1eaf4f74454906f8f499b4e2',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 0
+}
+{
+  ts: '2027-01-01T18:13:20.639Z',
+  level: 'info',
+  request_id: 'aa574ec63ea98989393fd5e6f320f8ca',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.640Z',
+  level: 'info',
+  request_id: '1d84fa2e93e928670656d71a3b9c36f0',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.641Z',
+  level: 'info',
+  request_id: '433644e06f98a33ae7765d28d94cc825',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.641Z',
+  level: 'info',
+  request_id: '63a07053d8c61c3ed2553c3abc884165',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 0
+}
+{
+  ts: '2027-01-01T18:13:20.642Z',
+  level: 'info',
+  request_id: '7a922ecd46815e55ced431f567da566c',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 0
+}
+✔ a bid on an item nobody lists is refused with its own code, and writes nothing however often it is sent (124.434033ms)
+{
+  ts: '2027-01-01T18:13:20.655Z',
+  level: 'info',
+  request_id: '3b8dcdead554d069bed65b3d26b044b5',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2027-01-01T18:13:20.657Z',
+  level: 'info',
+  request_id: 'eec98bf7ce4fb6f11738a8710b0c5e67',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 409,
+  code: 'identical_terms',
+  duration_ms: 2
+}
+{
+  ts: '2027-01-01T18:13:20.658Z',
+  level: 'info',
+  request_id: 'ec33a64bf165a76f860aef9fe53f43fa',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.659Z',
+  level: 'info',
+  request_id: 'a54e24033e64f527d991b2c183a59a52',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.660Z',
+  level: 'info',
+  request_id: '7d9bf79b364858052b9699a8655ef184',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.661Z',
+  level: 'info',
+  request_id: 'e41afd7d005e0c1473fec3a8a8dc616e',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 0
+}
+✔ vendor_ids may name only sellers of the item: padding can't make the same negotiation look new (16.765517ms)
+{
+  ts: '2027-01-01T18:13:20.671Z',
+  level: 'info',
+  request_id: 'de72560cb39636dc82376a1fddcda5b5',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.674Z',
+  level: 'info',
+  request_id: '3a728a2ac732d81816dcf0bb232c19c0',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2027-01-01T18:13:20.677Z',
+  level: 'info',
+  request_id: '0421de0280dc755c8968d491d8cd4889',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 409,
+  code: 'identical_terms',
+  duration_ms: 2
+}
+✔ a list of several real sellers, in any order, still negotiates with each of them (15.113551ms)
+{
+  ts: '2027-01-01T18:13:20.686Z',
+  level: 'info',
+  request_id: '8e49e88adf9b0ae6de7920d732f92e8b',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ a bid written before this rule can still be retried with its own secret (8.804121ms)
+{
+  ts: '2027-01-01T18:13:20.697Z',
+  level: 'info',
+  request_id: '0b8c3bf5c134ea0a704d0d3ccb3d1a3d',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.698Z',
+  level: 'info',
+  request_id: '40bfc2ab531cf2d25acfacbcccef4fc0',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'item_unavailable',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.698Z',
+  level: 'info',
+  request_id: '54833748baa891b81998361b543642b7',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 422,
+  code: 'currency_unavailable',
+  duration_ms: 0
+}
+{
+  ts: '2027-01-01T18:13:20.700Z',
+  level: 'info',
+  request_id: '3ec3b1bb9a783b1c6357d736b2858532',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+✔ a seller that lists the item only in another currency isn't one of its sellers (14.404867ms)
+{
+  ts: '2027-01-01T18:13:20.711Z',
+  level: 'info',
+  request_id: 'db9cf46affa73c56dac48444778c4667',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2027-01-01T18:13:20.713Z',
+  level: 'info',
+  request_id: 'beaf79330133d0733127356892e8ccaa',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 409,
+  code: 'identical_terms',
+  duration_ms: 2
+}
+{
+  ts: '2027-01-01T18:13:20.715Z',
+  level: 'info',
+  request_id: '4fba242386e51828e63b615bb9dd0f53',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.716Z',
+  level: 'info',
+  request_id: 'b0498e45a6106018e3a5b27c47f49fd9',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.718Z',
+  level: 'info',
+  request_id: '3006ce0d836acf4249b490558b896ecb',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.719Z',
+  level: 'info',
+  request_id: '6e8bb4b330a825b4fe62384c12153cae',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.720Z',
+  level: 'info',
+  request_id: '11026217c91fbdb424bddcfa7236dd1d',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 429,
+  code: 'rate_limited',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.722Z',
+  level: 'info',
+  request_id: '555ba76c59ee63e865af9fb5e1d88513',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+✔ one IPv6 /64 is one buyer: the daily cap and the identical-terms rule hold across its addresses (21.05171ms)
+{
+  ts: '2027-01-01T18:13:20.731Z',
+  level: 'info',
+  request_id: '0f11a8ed2e7bb19714d53cccb23b0a78',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2027-01-01T18:13:20.732Z',
+  level: 'info',
+  request_id: 'dc0fc2554c05ef93e233191e06b11646',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.733Z',
+  level: 'info',
+  request_id: '7845b084b91ecbfb3d4360c43f68d3f0',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.734Z',
+  level: 'info',
+  request_id: 'a5a610400a3ec1c8323ae7535031bd52',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 429,
+  code: 'rate_limited_ip',
+  duration_ms: 1,
+  reason: 'ip_limit_instance'
+}
+{
+  ts: '2027-01-01T18:13:20.735Z',
+  level: 'info',
+  request_id: '757b61b187351f9b3783021542ae0aef',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ one IPv6 /64 shares one allowance of requests a minute (12.997981ms)
+✔ the caller's network: every spelling of an address in one /64 is the same, and IPv4 counts by address (0.630266ms)
+{
+  ts: '2027-01-01T18:13:20.747Z',
+  level: 'info',
+  request_id: '6fa2e0658fdc61c1b40ed2b262204b09',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 413,
+  code: 'too_large',
+  duration_ms: 1
+}
+✔ a body over 64 KB is refused also when it comes without a length (11.193155ms)
+{
+  ts: '2027-01-01T18:13:20.758Z',
+  level: 'info',
+  request_id: 'e34669dc2c7b49cea4eaf42fbb183dc3',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.759Z',
+  level: 'info',
+  request_id: '0d733627913bc21f1ba74f1806236af9',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.760Z',
+  level: 'info',
+  request_id: '6b96648f96a7ba02cb0486d00ddd4713',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.761Z',
+  level: 'info',
+  request_id: '53a09cbe118fd7fff281dd8f8da9fd44',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.762Z',
+  level: 'info',
+  request_id: '4862a6740f6367ffadd76fa7fd10d46e',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/receipts/verify',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.762Z',
+  level: 'info',
+  request_id: 'ba475957fb59f5ece06ae181df640308',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/receipts/verify',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T18:13:20.763Z',
+  level: 'info',
+  request_id: '8db6c2071da2fd610aaea555ea87737f',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/receipts/verify',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+{
+  ts: '2027-01-01T18:13:20.764Z',
+  level: 'info',
+  request_id: '8bf3e71c07e9d86cc509792543a4818d',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/receipts/verify',
+  status: 400,
+  code: 'invalid',
+  duration_ms: 0
+}
+✔ a body that is JSON but no object is 400 invalid, not 500 (17.037669ms)
+{
+  ts: '2027-01-01T18:13:20.774Z',
+  level: 'info',
+  request_id: '8d20706442b6d1ad5fca8737cf43943f',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/mcp',
+  status: 200,
+  code: null,
+  duration_ms: 1,
+  mcp: [ { code: 'invalid', method: 'tools/call', tool: 'accept_offer' } ]
+}
+{
+  ts: '2027-01-01T18:13:20.776Z',
+  level: 'info',
+  request_id: '6718946d216a87b4ce92f91431d88ba4',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/mcp',
+  status: 200,
+  code: null,
+  duration_ms: 1,
+  mcp: [ { code: 'invalid', method: 'tools/call', tool: 'accept_offer' } ]
+}
+{
+  ts: '2027-01-01T18:13:20.777Z',
+  level: 'info',
+  request_id: 'd6d54b2020a18288703e893bb5c5b0c2',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/mcp',
+  status: 200,
+  code: null,
+  duration_ms: 0,
+  mcp: [ { code: 'invalid', method: 'tools/call', tool: 'accept_offer' } ]
+}
+{
+  ts: '2027-01-01T18:13:20.781Z',
+  level: 'info',
+  request_id: 'dd97915c6461c3ae360f47edd83ccdce',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/mcp',
+  status: 200,
+  code: null,
+  duration_ms: 3,
+  mcp: [ { code: 'invalid', method: 'tools/call', tool: 'get_receipt' } ]
+}
+{
+  ts: '2027-01-01T18:13:20.782Z',
+  level: 'info',
+  request_id: '302d8cd4b95eea5f5fabde0ae416f36d',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/mcp',
+  status: 200,
+  code: null,
+  duration_ms: 0,
+  mcp: [ { code: 'invalid', method: 'tools/call', tool: 'get_receipt' } ]
+}
+{
+  ts: '2027-01-01T18:13:20.784Z',
+  level: 'info',
+  request_id: '5d18eb3202c206f7a3c151391cff8783',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/mcp',
+  status: 200,
+  code: null,
+  duration_ms: 1,
+  mcp: [ { code: 'invalid', method: 'tools/call', tool: 'list_catalog' } ]
+}
+{
+  ts: '2027-01-01T18:13:20.785Z',
+  level: 'info',
+  request_id: '0287b8c3e1ae0e1b80d843924c830f9b',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/mcp',
+  status: 200,
+  code: null,
+  duration_ms: 0,
+  mcp: [ { code: 'invalid', method: 'tools/call', tool: 'list_catalog' } ]
+}
+{
+  ts: '2027-01-01T18:13:20.786Z',
+  level: 'info',
+  request_id: 'b7ff0ef6eef3c2a74d19b20567ef114c',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/mcp',
+  status: 200,
+  code: null,
+  duration_ms: 0,
+  mcp: [ { code: 'invalid', method: 'tools/call', tool: 'list_catalog' } ]
+}
+{
+  ts: '2027-01-01T18:13:20.788Z',
+  level: 'info',
+  request_id: 'fd86efa4b42e41a21ad87397fb7b1346',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/mcp',
+  status: 200,
+  code: null,
+  duration_ms: 1,
+  mcp: [ { code: null, method: 'tools/call', tool: 'list_catalog' } ]
+}
+✔ over MCP, a missing or wrong-typed argument is a tool error that names it, not a 500 (23.263801ms)
+✔ one message that breaks doesn't lose the others in its batch: the bid's secret still arrives (14.702637ms)
+✖ a single message that breaks is a JSON-RPC error with its own id, not an HTTP 500, and the log still has it (12.948648ms)
+{
+  ts: '2027-01-01T18:13:20.829Z',
+  level: 'info',
+  request_id: 'faedab8a8df838d62e11f4fa92b79960',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/mcp',
+  status: 400,
+  code: 'invalid_json',
+  duration_ms: 0
+}
+✖ what /mcp refuses as a whole is a JSON-RPC error too: the HTTP status stays, and data names the arbiter's own code (13.976371ms)
+{
+  ts: '2027-01-01T18:13:20.839Z',
+  level: 'info',
+  request_id: '3076502504bcea556233d5dfde68a457',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/mcp',
+  status: 202,
+  code: null,
+  duration_ms: 1,
+  mcp: [ { code: null, method: 'tools/call' } ]
+}
+✔ a message without an id asks for no answer: nothing runs and nothing is answered (9.113373ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 13
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 433.333382
+
+✖ failing tests:
+
+test at arbiter/test/bid-intake.test.mjs:172:1
+✖ a single message that breaks is a JSON-RPC error with its own id, not an HTTP 500, and the log still has it (12.948648ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   500,
+  -   200,
+      {
+  +     error: 'internal',
+  +     message: 'Unexpected error.',
+  +     request_id: '1ab72225bcb560471260b59d62efb48c'
+  -     error: {
+  -       code: -32603,
+  -       message: 'Unexpected error.'
+  -     },
+  -     id: 7,
+  -     jsonrpc: '2.0'
+      }
+    ]
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/red-team/arbiter/test/bid-intake.test.mjs:176:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 500, { error: 'internal', message: 'Unexpected error.', request_id: '1ab72225bcb560471260b59d62efb48c' } ],
+    expected: [ 200, { jsonrpc: '2.0', id: 7, error: [Object] } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/bid-intake.test.mjs:180:1
+✖ what /mcp refuses as a whole is a JSON-RPC error too: the HTTP status stays, and data names the arbiter's own code (13.976371ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   message: 'Body must be JSON.',
+  +   request_id: 'faedab8a8df838d62e11f4fa92b79960'
+  -   id: null,
+  -   jsonrpc: '2.0'
+    }
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/red-team/arbiter/test/bid-intake.test.mjs:191:12)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { message: 'Body must be JSON.', request_id: 'faedab8a8df838d62e11f4fa92b79960' },
+    expected: { jsonrpc: '2.0', id: null },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit: 1

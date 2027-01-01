@@ -28,6 +28,13 @@ const tally = (rs) => rs.reduce((m, r) => ({ ...m, [r.status]: (m[r.status] || 0
 const before = await verifyPages(call, admin);
 check("chain intact before", before.data.ok === true, JSON.stringify(before.data));
 
+// A bid must name an item that somebody lists (422 item_unavailable), so the probes list theirs first.
+const probeSeller = await call("POST", "/v1/vendors", { token: admin, body: { name: `Probe items ${tag}` } });
+const list = async (sku) => {
+  const r = await call("PUT", "/v1/listings", { token: probeSeller.data?.api_key, body: { sku, title: "Probe item", unit: "item", ask_cents: 100_000, floor_cents: 50_000, delivery_hours: 1, stock: 5 } });
+  if (r.status !== 200) check(`listed ${sku}`, false, `${r.status} ${JSON.stringify(r.data)}`);
+};
+
 let ipLimited = false;
 // The cap this arbiter enforces (GET / publishes it), and more concurrent attempts than that.
 const CAP = (await call("GET", "/")).data.limits.negotiations_per_item_per_day;
@@ -39,8 +46,9 @@ const N = CAP + 5;
   const rounds = [];
   for (let r = 0; r < 8; r++) {
     const sku = `probe-${tag}-cap${r}`;
+    await list(sku);
     const rs = await Promise.all(Array.from({ length: N }, (_, i) => call("POST", "/v1/mandates", {
-      body: { sku, quantity: i + 1, max_total_cents: 1_000_000, deliver_within_hours: 48 },
+      body: { sku, quantity: 1, max_total_cents: 1_000_000, deliver_within_hours: 48 + i },
     })));
     // A 429 here must be the anti-probing cap, not the per-IP request limit (P1.7).
     if (rs.some((r) => r.status === 429 && r.data?.error !== "rate_limited")) ipLimited = true;
@@ -54,6 +62,7 @@ const N = CAP + 5;
 // F2b: 5 concurrent identical terms -> one 201, rest 409, never 500.
 {
   const sku = `probe-${tag}-dup`;
+  await list(sku);
   const rs = await Promise.all(Array.from({ length: 5 }, () => call("POST", "/v1/mandates", {
     body: { sku, quantity: 1, max_total_cents: 1_000_000, deliver_within_hours: 48 },
   })));
@@ -71,6 +80,7 @@ const N = CAP + 5;
   const trigger = () => fetch(base + "/cdn-cgi/local/scheduled");
   const scheduled = local ? trigger() : null;
   const jobs = [];
+  for (let i = 0; i < 10; i++) await list(`probe-${tag}-chain-${i}`);
   for (let i = 0; i < 10; i++) {
     jobs.push(call("POST", "/v1/mandates", { body: { sku: `probe-${tag}-chain-${i}`, quantity: 1, max_total_cents: 1_000_000, deliver_within_hours: 48 } }));
     jobs.push(call("PUT", "/v1/listings", { token: key, body: { sku: `probe-${tag}-l${i}`, title: "Probe item", unit: "item", ask_cents: 100_000, floor_cents: 50_000, delivery_hours: 1, stock: 5 } }));
@@ -137,6 +147,7 @@ const N = CAP + 5;
 // one mandate; every answer names it; a later repeat is 200, not 201, 409 or 429.
 {
   const sku = `probe-${tag}-idem`;
+  await list(sku);
   const secret = `bt_${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`;
   const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(secret)))].map((b) => b.toString(16).padStart(2, "0")).join("");
   const body = { sku, quantity: 1, max_total_cents: 1_000_000, deliver_within_hours: 48, buyer_token_hash: hash };

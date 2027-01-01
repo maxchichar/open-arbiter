@@ -54,6 +54,13 @@ def axe(page, where, unsure_about=None):
             for (const e of document.querySelectorAll('.scroll')) e.scrollLeft = 0; return out; }); }""")
         got["bad"] += again["bad"]
         got["unsure"] = [u for u in got["unsure"] if u not in again["sure"]]
+    if got["unsure"] and page.locator("dialog[open]").count():
+        # In a box that scrolls, its two buttons stay in view and lie over some of the text: scroll to its end and ask about that text again.
+        again = page.evaluate("""() => { const d = document.querySelector('dialog[open]'), at = d.scrollTop; d.scrollTop = d.scrollHeight;
+          return axe.run(d, { runOnly: { type: 'rule', values: ['color-contrast'] } }).then((r) => { d.scrollTop = at;
+            const name = (v) => v.nodes.map((n) => `color-contrast ${n.target.join(' ')}`); return { bad: r.violations.flatMap(name), sure: r.passes.flatMap(name) }; }); }""")
+        got["bad"] += again["bad"]
+        got["unsure"] = [u for u in got["unsure"] if u not in again["sure"]]
     assert got["bad"] == [], f"{where}: {got['bad']}"
     assert got["passed"] >= 15, f"{where}: axe looked at too little ({got['passed']} rules)"
     left = [u for u in got["unsure"] if not (unsure_about and re.search(unsure_about, u))]
@@ -70,7 +77,10 @@ def long_chat_by_keyboard(page):
     before = page.evaluate(top)
     assert before > 0, "the conversation is too short to scroll: this checks nothing"
     page.focus("#ns-input")
-    page.keyboard.press("Shift+Tab")
+    for _ in range(page.locator("#ns-msgs a").count() + 1):  # the links in the answers come first
+        page.keyboard.press("Shift+Tab")
+        if page.evaluate("document.activeElement.id") == "ns-msgs":
+            break
     page.wait_for_timeout(100)
     assert page.evaluate("document.activeElement.id") == "ns-msgs", "the keyboard can't reach the conversation"
     assert page.evaluate(FOCUSED)["outline"] >= 2, "the conversation doesn't show that it has the focus"
@@ -80,9 +90,11 @@ def long_chat_by_keyboard(page):
     assert page.evaluate(top) < before, "the arrow keys don't scroll the conversation"
 
 
-FOCUSED = """() => { let e = document.activeElement; if (!e || e === document.body) return null;
-  const q = e.getBoundingClientRect(), s = getComputedStyle(e), at = [q.left + Math.min(q.width / 2, 12), q.top + Math.min(q.height / 2, 12)], top = document.elementFromPoint(...at);
-  return { name: e.id || e.getAttribute('href') || e.textContent.trim().slice(0, 40), order: [...document.querySelectorAll('*')].indexOf(e), outline: s.outlineStyle !== 'none' ? parseFloat(s.outlineWidth) : 0,
+FOCUSED = """(standIns) => { let e = document.activeElement; if (!e || e === document.body) return null;
+  // A control that lies unseen under a drawing names the part of it that shows the focus: that part must be in view and on top, at its middle.
+  const s = getComputedStyle(e), own = e, part = standIns?.[e.id]; if (part) e = document.querySelector(part);
+  const q = part ? e.getBoundingClientRect() : e.getClientRects()[0] ?? e.getBoundingClientRect(), at = part ? [q.left + q.width / 2, q.top + q.height / 2] : [q.left + Math.min(q.width / 2, 12), q.top + Math.min(q.height / 2, 12)], top = document.elementFromPoint(...at);
+  return { name: own.id || own.getAttribute('href') || own.textContent.trim().slice(0, 40), order: [...document.querySelectorAll('*')].indexOf(own), outline: s.outlineStyle !== 'none' ? parseFloat(s.outlineWidth) : 0,
     box: `top ${Math.round(q.top)}, bottom ${Math.round(q.bottom)} of ${innerHeight}, under it ${top?.tagName}.${top?.className}, page at ${Math.round(scrollY)}`,
     seen: q.top >= 0 && q.left >= 0 && top !== null && (e.contains(top) || top.contains(e)) }; }"""
 # What Tab must reach: every control that is visible and enabled, also one that was taken out of the order by mistake; of a radio group only one.
@@ -90,20 +102,21 @@ REACHABLE = """() => [...document.querySelectorAll('a[href], button, input, sele
   !e.disabled && e.checkVisibility({ visibilityProperty: true }) && !(e.type === 'radio' && !e.checked)).length"""
 
 
-def keyboard_walk(page, where):
-    """Tab reaches every control in reading order, and each one shows its focus and is in view."""
+def keyboard_walk(page, where, stand_ins=None):
+    """Tab reaches every control in reading order, and each one shows its focus and is in view. stand_ins: the id of a control that
+    can't be seen itself, and the part of the page that shows its focus."""
     want, steps = page.evaluate(REACHABLE), []
     for _ in range(want + 3):
         # Let the browser draw between presses, as it can for a real keyboard. With no gap at all, Firefox
         # sometimes drops a scroll to the focused control (5 of 77 walks; 0 of 179 with a frame between).
         page.evaluate("new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))")
         page.keyboard.press("Tab")
-        f = page.evaluate(FOCUSED)
+        f = page.evaluate(FOCUSED, stand_ins or {})
         for _ in range(20):  # WebKit scrolls to the control a moment later
             if f is None or f["seen"]:
                 break
             page.wait_for_timeout(50)
-            f = page.evaluate(FOCUSED)
+            f = page.evaluate(FOCUSED, stand_ins or {})
         if f is None or (steps and f["order"] <= steps[-1]["order"]):
             break  # past the last one: the browser's own controls, or round to the start
         assert f["outline"] >= 2, f"{where}: no visible focus on {f['name']}"
@@ -214,6 +227,20 @@ def within_view(page, locator, where):
     """A dialog is whole on the screen, or scrolls inside itself."""
     box, view = locator.bounding_box(), page.viewport_size
     assert box["x"] >= 0 and box["y"] >= 0 and box["x"] + box["width"] <= view["width"] and box["y"] + box["height"] <= view["height"], f"{where}: {box} doesn't fit {view}"
+
+
+def buttons_in_view(page, dialog, where):
+    """Both choices of a box can be seen and pressed as soon as it opens, without scrolling inside it."""
+    hidden = dialog.evaluate("""(d) => [...d.querySelectorAll('button')].filter((b) => { const q = b.getBoundingClientRect();
+      return [q.top + 2, (q.top + q.bottom) / 2, q.bottom - 2].some((y) => document.elementFromPoint((q.left + q.right) / 2, y) !== b); }).map((b) => b.textContent)""")
+    assert hidden == [], f"{where}: out of sight when the box opens: {hidden}"
+    # Where the box scrolls, nothing of its text may show in the strip between the buttons and its lower edge.
+    below = dialog.evaluate("""(d) => { const box = d.getBoundingClientRect(), low = Math.max(...[...d.querySelectorAll('button')].map((b) => b.getBoundingClientRect().bottom)), got = new Set();
+      if (d.scrollHeight > d.clientHeight + 1) for (let y = low + 1; y < box.bottom - 2; y += 2) for (const x of [0.1, 0.3, 0.6]) {
+        const e = document.elementFromPoint(box.left + box.width * x, y); if (e !== d && !e?.closest('.assistant-review-actions')) got.add(e?.tagName); }
+      const last = document.elementFromPoint(box.left + box.width / 2, box.bottom - 6); if (d.scrollHeight > d.clientHeight + 1 && !last?.closest('.assistant-review-actions')) got.add('the box itself');
+      return [...got]; }""")
+    assert below == [], f"{where}: text shows below the buttons: {below}"
 
 
 def plain(url):

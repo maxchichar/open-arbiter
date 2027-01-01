@@ -112,9 +112,11 @@ for (const env of [undefined, ...ENVS]) {
   });
 }
 
-// Owner, 2026-11-27: the daily negotiation cap is an environment setting, 20 everywhere.
+// Owner, 2026-11-27: the daily negotiation cap is an environment setting, 20. Owner, 2026-12-30: 5 on production for
+// the judging period, so that with 10 units a bid one address takes at most 50 of an item a day (docs/runbooks/judging.md).
 for (const env of [undefined, ...ENVS]) {
-  test(`${env ? `[env.${env}]` : "the top level"} sets MANDATES_PER_ITEM_PER_DAY = "20"`, () => {
-    assert.equal(read(env).vars.MANDATES_PER_ITEM_PER_DAY, "20");
+  const cap = env === "production" ? "5" : "20";
+  test(`${env ? `[env.${env}]` : "the top level"} sets MANDATES_PER_ITEM_PER_DAY = "${cap}"`, () => {
+    assert.equal(read(env).vars.MANDATES_PER_ITEM_PER_DAY, cap);
   });
 }

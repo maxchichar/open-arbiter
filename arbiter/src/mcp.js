@@ -25,7 +25,7 @@ export const TOOLS = [
       required: ["sku", "quantity", "max_total", "deliver_within_hours"],
       properties: {
         sku: { type: "string" },
-        quantity: { type: "integer", minimum: 1, maximum: 10000 },
+        quantity: { type: "integer", minimum: 1, maximum: 10000, description: "How many units. This arbiter may allow fewer per negotiation: quantity_over_limit then says how many." },
         max_total: { ...money, description: "Most the buyer will pay for the whole quantity, in major units of the item's currency, with at most its decimals (2, or 6 for USDC)." },
         currency: { type: "string", enum: Object.keys(MECHANISM.currencies), description: "The currency to negotiate in: the item's currency in the catalogue. Optional; NGN when left out. A deal is only ever with listings in this currency." },
         deliver_within_hours: { type: "integer", minimum: 0, maximum: 2160 },
@@ -104,8 +104,20 @@ export function presentCatalog(rows) {
   }));
 }
 
+/** Refuse arguments of the wrong shape before they reach the database. Amounts and lists are checked where they are used. */
+function checkArguments(name, args) {
+  const schema = TOOLS.find((t) => t.name === name)?.inputSchema;
+  if (!schema) return; // unknown_tool, below
+  if (typeof args !== "object" || Array.isArray(args)) throw new ArbiterError("invalid", "arguments must be an object.");
+  for (const [field, { type }] of Object.entries(schema.properties)) {
+    if (type !== "string" || args[field] === null) continue;
+    if (args[field] === undefined ? schema.required?.includes(field) : typeof args[field] !== "string") throw new ArbiterError("invalid", `${field} must be a string.`);
+  }
+}
+
 export async function callTool(arb, name, args, ctx) {
-  args = args || {};
+  args = args ?? {};
+  checkArguments(name, args);
   switch (name) {
     case "list_catalog":
       const { items, next } = await arb.catalogPage({ sku: args.sku, after: args.after });
@@ -144,7 +156,9 @@ export async function handleRpc(arb, msg, ctx) {
   const fail = (code, message) => ({ jsonrpc: "2.0", id: msg?.id ?? null, error: { code, message } });
   if (!msg || msg.jsonrpc !== "2.0" || typeof msg.method !== "string") { trace({ method: "invalid" }); return fail(-32600, "Invalid request"); }
   const isNotification = msg.id === undefined;
-  if (msg.method !== "tools/call") trace({ method: RPC_METHODS.has(msg.method) ? msg.method : "unknown" });
+  if (msg.method !== "tools/call" || isNotification) trace({ method: RPC_METHODS.has(msg.method) ? msg.method : "unknown" });
+  // Nobody reads the answer to a message without an id, so a bid would lose its buyer_token and a purchase its receipt.
+  if (isNotification) return null;
   switch (msg.method) {
     case "initialize":
       return reply({
@@ -174,7 +188,6 @@ export async function handleRpc(arb, msg, ctx) {
       }
     }
     default:
-      if (isNotification) return null;
       return fail(-32601, `Method not found: ${msg.method}`);
   }
 }
