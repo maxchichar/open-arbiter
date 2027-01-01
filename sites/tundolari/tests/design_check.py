@@ -65,8 +65,11 @@ def a_question(v, scheme, size):
     card.locator("button[data-d=decline]").click()
     expect(page.locator("#ns-msgs .ns-msg.bot").last).to_contain_text("Oja did not answer", timeout=15_000)
     ask(page).locator("button[data-d=allow]").click()
-    expect(page.locator("#ns-msgs .ns-msg.bot").last).to_contain_text("From Oja:", timeout=30_000)
+    answer = page.locator("#ns-msgs .ns-msg.bot").last
+    expect(answer).to_contain_text("From Oja:", timeout=30_000)
     expect(page.locator("#ns-send")).to_be_enabled()
+    links = answer.evaluate("(a) => [...a.querySelectorAll('a')].map((l) => [l.getAttribute('href'), l.textContent, l.target, l.rel])")
+    assert links and {tuple(l) for l in links} == {(f"{OJA}/", f"{OJA}/", "_blank", "noopener noreferrer")}, f"Oja's address can't be clicked in the answer: {links}"
     if size == PHONE:
         design.long_chat_by_keyboard(page)
     design.axe(page, f"Oja's answer, {where}")
@@ -183,6 +186,7 @@ def change(path, *edits, **options):
 
 # What is broken, what the check must then say, the case, the change.
 CONTROL_CASES = [
+    ("Oja's address in an answer is plain text", "Oja's address can't be clicked", card_in_dark, change("/site.js", ('.linkOja(document.querySelector("#ns-msgs"));', ';'))),
     ("a keyboard can't reach the conversation", "the keyboard can't reach the conversation", card_in_light_on_a_phone, change("/site.js", ('"tabindex", "0"', '"tabindex", "-1"'))),
     ("the policy doesn't allow the page's own fonts", "fonts: ", fonts_and_banner, change("/", policy=("font-src 'self'; ", ""))),
     ("the demo banner scrolls out of view", "demo banner is out of view", fonts_and_banner, change("/styles.css", (".top{z-index:40;position:sticky;top:0}", ""))),

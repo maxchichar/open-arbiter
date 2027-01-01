@@ -30,6 +30,18 @@ export function afterFailure(before, after) {
 }
 
 /**
+ * What became of a purchase from the page's own button whose answer was lost, from Market.getState() after looking
+ * again: { text, error }, or null while nobody knows.
+ */
+export function afterLookingAgain(state, offerId) {
+  const deal = state.negotiations.find((n) => n.offers.some((o) => o.offer_id === offerId));
+  const now = deal?.offers.find((o) => o.offer_id === offerId).state;
+  if (!deal || now === "UNKNOWN") return null;
+  return now === "ACCEPTED" ? { text: `Your purchase went through after all. Receipt ${deal.receipt_id} is on this page.`, error: false }
+    : { text: "That purchase didn't go through: the arbiter has no deal for this offer. Nothing was bought.", error: true };
+}
+
+/**
  * Follow the runtime's own events (runtime/trace.js): a "run" is one message, from its start to its end.
  *
  * :param trace: The engine's trace.

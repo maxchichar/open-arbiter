@@ -54,6 +54,7 @@ export class AssistantMount {
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
       AssistantMount.letKeyboardScroll();
+      (await import("./js/oja-link.js")).linkOja(document.querySelector("#ns-msgs"));
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey
         ? "Assistant needs your AI provider key. Add it in AI model settings below."

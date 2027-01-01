@@ -45,6 +45,9 @@ export class Market {
     }));
   }
 
+  /** The page should ask the arbiter again: the market didn't load, or a purchase got no answer. */
+  unsettled() { return this.catalogError !== null || this.unknownOffers.size > 0; }
+
   skus() { return [...new Set(this.catalog.map((r) => r.sku))]; }
 
   async refreshCatalog() {
@@ -67,11 +70,12 @@ export class Market {
       const fresh = await this.client.outcome(n.mandate_id);
       if (!fresh.ok) continue; // still unknown; keep the mark
       n.outcome = fresh.outcome;
-      if (n.outcome.receipt_id && !this.receipts.some((x) => x.receipt.receipt_id === n.outcome.receipt_id)) {
+      const have = () => this.receipts.some((x) => x.receipt.receipt_id === n.outcome.receipt_id);
+      if (n.outcome.receipt_id && !have()) {
         const r = await this.client.receipt(n.outcome.receipt_id);
         if (!r.ok) continue;
         const v = await this.client.verify(r);
-        this.receipts.unshift({ receipt: r.receipt, signature: r.signature, key_id: r.key_id, verified: v.ok && v.valid, key_source: v.key_source });
+        if (!have()) this.receipts.unshift({ receipt: r.receipt, signature: r.signature, key_id: r.key_id, verified: v.ok && v.valid, key_source: v.key_source });
       }
       for (const o of marked) this.unknownOffers.delete(o.offer_id);
     }
@@ -147,12 +151,14 @@ export class Market {
     if (!Number.isInteger(deliver_within_hours) || deliver_within_hours < 0) return { ok: false, reason: "Give a delivery deadline in whole hours.", field: "deliver_within_hours" };
     if (seller_ids && seller_ids.some((id) => !rows.some((r) => r.vendor_id === id))) return { ok: false, reason: `One of the chosen sellers does not list this item in ${currency}.`, field: "seller_ids" };
     const pool = seller_ids && seller_ids.length ? rows.filter((r) => seller_ids.includes(r.vendor_id)) : rows;
+    // Sellers of one item can sell different goods (ofada, long-grain): the bid covers all of them, so the box names them all.
+    const kinds = [...new Set(pool.map((r) => r.item.split(",")[0].toLowerCase()))], last = kinds.pop();
     const cheapestList = Math.min(...pool.map((r) => r.list_price)) * quantity;
     return {
       ok: true,
       currency,
       details: {
-        Item: `${quantity} × ${rows[0].unit} of ${rows[0].item.split(",")[0].toLowerCase()} (${sku})`,
+        Item: `${quantity} × ${rows[0].unit} of ${kinds.length ? `${kinds.join(", ")} or ${last}` : last} (${sku})`,
         "Your sealed maximum": `${formatAmount(max_total, currency)} in total (sellers never see it)`,
         "Deliver within": hours(deliver_within_hours),
         Sellers: pool.map((r) => r.vendor_name).join(", "),

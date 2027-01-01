@@ -54,6 +54,13 @@ def axe(page, where, unsure_about=None):
             for (const e of document.querySelectorAll('.scroll')) e.scrollLeft = 0; return out; }); }""")
         got["bad"] += again["bad"]
         got["unsure"] = [u for u in got["unsure"] if u not in again["sure"]]
+    if got["unsure"] and page.locator("dialog[open]").count():
+        # In a box that scrolls, its two buttons stay in view and lie over some of the text: scroll to its end and ask about that text again.
+        again = page.evaluate("""() => { const d = document.querySelector('dialog[open]'), at = d.scrollTop; d.scrollTop = d.scrollHeight;
+          return axe.run(d, { runOnly: { type: 'rule', values: ['color-contrast'] } }).then((r) => { d.scrollTop = at;
+            const name = (v) => v.nodes.map((n) => `color-contrast ${n.target.join(' ')}`); return { bad: r.violations.flatMap(name), sure: r.passes.flatMap(name) }; }); }""")
+        got["bad"] += again["bad"]
+        got["unsure"] = [u for u in got["unsure"] if u not in again["sure"]]
     assert got["bad"] == [], f"{where}: {got['bad']}"
     assert got["passed"] >= 15, f"{where}: axe looked at too little ({got['passed']} rules)"
     left = [u for u in got["unsure"] if not (unsure_about and re.search(unsure_about, u))]
@@ -70,7 +77,10 @@ def long_chat_by_keyboard(page):
     before = page.evaluate(top)
     assert before > 0, "the conversation is too short to scroll: this checks nothing"
     page.focus("#ns-input")
-    page.keyboard.press("Shift+Tab")
+    for _ in range(page.locator("#ns-msgs a").count() + 1):  # the links in the answers come first
+        page.keyboard.press("Shift+Tab")
+        if page.evaluate("document.activeElement.id") == "ns-msgs":
+            break
     page.wait_for_timeout(100)
     assert page.evaluate("document.activeElement.id") == "ns-msgs", "the keyboard can't reach the conversation"
     assert page.evaluate(FOCUSED)["outline"] >= 2, "the conversation doesn't show that it has the focus"
@@ -217,6 +227,13 @@ def within_view(page, locator, where):
     """A dialog is whole on the screen, or scrolls inside itself."""
     box, view = locator.bounding_box(), page.viewport_size
     assert box["x"] >= 0 and box["y"] >= 0 and box["x"] + box["width"] <= view["width"] and box["y"] + box["height"] <= view["height"], f"{where}: {box} doesn't fit {view}"
+
+
+def buttons_in_view(page, dialog, where):
+    """Both choices of a box can be seen and pressed as soon as it opens, without scrolling inside it."""
+    hidden = dialog.evaluate("""(d) => [...d.querySelectorAll('button')].filter((b) => { const q = b.getBoundingClientRect();
+      return [q.top + 2, (q.top + q.bottom) / 2, q.bottom - 2].some((y) => document.elementFromPoint((q.left + q.right) / 2, y) !== b); }).map((b) => b.textContent)""")
+    assert hidden == [], f"{where}: out of sight when the box opens: {hidden}"
 
 
 def plain(url):
