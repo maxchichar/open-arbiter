@@ -169,6 +169,36 @@ test("one message that breaks doesn't lose the others in its batch: the bid's se
   assert.ok(line.error_fingerprint, "the failure can still be found in the log");
 });
 
+test("a single message that breaks is a JSON-RPC error with its own id, not an HTTP 500, and the log still has it", async () => {
+  const { env } = await setup();
+  env.DB.setFault((sql) => /FROM receipts WHERE id/.test(sql));
+  const { result, calls } = await captureLogs(() => rpc(env, tool("get_receipt", { receipt_id: "rct_x" }, 7)));
+  assert.deepEqual([result.status, result.body], [200, { jsonrpc: "2.0", id: 7, error: { code: -32603, message: "Unexpected error." } }]);
+  assert.ok(calls[0].args[0].error_fingerprint);
+});
+
+test("what /mcp refuses as a whole is a JSON-RPC error too: the HTTP status stays, and data names the arbiter's own code", async () => {
+  const { env } = await setup();
+  const ping = (n) => Array.from({ length: n }, (_, id) => ({ jsonrpc: "2.0", id, method: "ping" }));
+  const two = [tool("negotiate", {}), tool("accept_offer", {}, 2)];
+  for (const [options, status, code, own] of [
+    [{ raw: "{oops" }, 400, -32700, "invalid_json"], [{ raw: "" }, 400, -32700, "invalid_json"], [{ raw: `"${"y".repeat(70_000)}"` }, 413, -32600, "too_large"],
+    [{ body: ping(21) }, 400, -32600, "invalid"], [{ body: two }, 400, -32600, "invalid"],
+  ]) {
+    const r = await call(env, "POST", "/mcp", options);
+    assert.equal(r.status, status, own);
+    const { error, ...rest } = r.body;
+    assert.deepEqual(rest, { jsonrpc: "2.0", id: null });
+    assert.deepEqual([error.code, error.data.error], [code, own]);
+    assert.ok(error.message && error.data.request_id);
+  }
+  const limited = { ...env, IP_LIMIT_PER_60S: "1" }, ip = "198.51.100.77";
+  await rpc(limited, tool("list_catalog", {}), ip);
+  const r = await rpc(limited, tool("list_catalog", {}), ip);
+  assert.deepEqual([r.status, r.body.error.code, r.body.error.data.error], [429, -32600, "rate_limited_ip"]);
+  assert.equal((await call(env, "POST", "/v1/mandates", { raw: "{oops" })).body.error, "invalid_json", "REST answers stay as they are");
+});
+
 test("a message without an id asks for no answer: nothing runs and nothing is answered", async () => {
   const { env } = await setup();
   const before = rows(env);

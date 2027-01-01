@@ -93,15 +93,16 @@ export default {
     try {
       res = await route(req, env, rec);
     } catch (e) {
-      if (e instanceof ArbiterError) {
-        code = e.code;
-        if (e.reason) extra.reason = e.reason;
-        res = json({ error: e.code, message: e.message, request_id: requestId, ...(e.details || {}) }, e.status, e.headers);
-      } else {
-        code = "internal";
-        extra = await failure(e);
-        res = json({ error: "internal", message: "Unexpected error.", request_id: requestId }, 500);
-      }
+      const known = e instanceof ArbiterError;
+      code = known ? e.code : "internal";
+      if (!known) extra = await failure(e);
+      else if (e.reason) extra.reason = e.reason;
+      const message = known ? e.message : "Unexpected error.";
+      const own = { request_id: requestId, ...(known ? e.details : {}) };
+      // An MCP client reads JSON-RPC only, so a request that is refused as a whole is one of its errors, without an id.
+      res = json(routeOf(req) === "/mcp"
+        ? { jsonrpc: "2.0", id: null, error: { code: known ? (code === "invalid_json" ? -32700 : -32600) : -32603, message, data: { error: code, ...own } } }
+        : { error: code, message, ...own }, known ? e.status : 500, known ? e.headers : {});
     }
     res.headers.set("x-request-id", requestId);
     if (rec.failed) extra = { ...extra, ...(await failure(rec.failed)) };
@@ -146,6 +147,10 @@ async function route(req, env, rec) {
         if (req.method !== "POST") throw new ArbiterError("method_not_allowed", "This server answers POST only (no SSE stream).", { headers: { allow: "POST" } });
         const msg = await body(req);
         const ctx = { buyerKey: await buyerKey(req, env), callerOrigin: callerOrigin(req), trace: (t) => rec.mcp.push(t) };
+        const answer = (m) => handleRpc(arb, m, ctx).catch((e) => {
+          rec.failed ??= e;
+          return { jsonrpc: "2.0", id: m?.id ?? null, error: { code: -32603, message: "Unexpected error." } };
+        });
         if (Array.isArray(msg)) {
           if (msg.length > MCP_BATCH_MAX) throw new ArbiterError("invalid", `A batch holds at most ${MCP_BATCH_MAX} messages.`);
           // D1 Free: 50 queries per invocation; one negotiate costs up to 15 (P1.7).
@@ -154,13 +159,10 @@ async function route(req, env, rec) {
           }
           if (msg.length > 1) await enforceIpLimit(req, env, rec, msg.length - 1);
           // One message that breaks must not lose the others' answers: a bid's buyer_token is given only once.
-          const out = (await Promise.all(msg.map((m) => handleRpc(arb, m, ctx).catch((e) => {
-            rec.failed ??= e;
-            return { jsonrpc: "2.0", id: m?.id ?? null, error: { code: -32603, message: "Unexpected error." } };
-          })))).filter(Boolean);
+          const out = (await Promise.all(msg.map(answer))).filter(Boolean);
           return out.length ? json(out) : new Response(null, { status: 202, headers: CORS });
         }
-        const out = await handleRpc(arb, msg, ctx);
+        const out = await answer(msg);
         return out ? json(out) : new Response(null, { status: 202, headers: CORS });
       }
 
