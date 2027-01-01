@@ -151,7 +151,7 @@ test("an MCP batch holds at most one write tool call, and a full batch stays und
   const neg = (id, q) => call(id, "negotiate", { sku: "rice-50kg", quantity: q, max_total: 90_000 * q, deliver_within_hours: 48 });
   const two = await rpc(e, ip, [neg(1, 1), neg(2, 2)]);
   assert.equal(two.status, 400);
-  assert.equal((await two.json()).error, "invalid");
+  assert.equal((await two.json()).error.data.error, "invalid");
   const twoWrites = await rpc(e, ip, [neg(1, 3), call(2, "accept_offer", { offer_id: "off_x", buyer_token: "bt_x" })]);
   assert.equal(twoWrites.status, 400);
   e.sql.length = 0;

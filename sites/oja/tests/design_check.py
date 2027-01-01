@@ -565,6 +565,7 @@ def change(path, *edits, **options):
 
 # What is broken, what the check must then say, the case, the change.
 CONTROL_CASES = [
+    ("text shows in a strip below a box's buttons", "text shows below the buttons", chat_in_light_on_a_phone, change("/assistant.css", ("position: sticky; bottom: -24px;", "position: sticky; bottom: 0;"))),
     ("a box's buttons scroll out of sight on a phone", "out of sight when the box opens", chat_in_light_on_a_phone, change("/assistant.css", (".assistant-review-actions { position: sticky;", ".assistant-review-actions { position: static;"))),
     ("the page never asks again", "the page doesn't ask again by itself", a_lost_answer, change("/js/app.js", ("renderNegotiations(m); lookAgain(); }", "renderNegotiations(m); }"))),
     ("the page doesn't say what became of the purchase", "went through after all", a_lost_answer, change("/js/app.js", ("renderReceipts(m); sayWhatBecameOfIt(m); }", "renderReceipts(m); }"))),

@@ -1,0 +1,124 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-ZM0HBC
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_Zxd3fyn5zigB3tmN created (3 sealed listings)
+Okapemi Provisions: ven_Nr5vEmRgc2xH52kI created (4 sealed listings)
+Zuvaleko Grains: ven_wWUMTjtpTe2Q0hg5 created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_Zxd3fyn5zigB3tmN unchanged (3 sealed listings)
+Okapemi Provisions: ven_Nr5vEmRgc2xH52kI unchanged (4 sealed listings)
+Zuvaleko Grains: ven_wWUMTjtpTe2Q0hg5 unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== oja ===
+node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8799
+    at Server.setupListenHandle [as _listen2] (node:net:2392:16)
+    at listenInCluster (node:net:2506:12)
+    at Server.listen (node:net:2631:7)
+    at file:///home/maxchichar/open-arbiter/.claude/worktrees/page-truth/sites/oja/tests/fake-llm.mjs:127:4
+    at #evaluateSync (node:internal/modules/esm/module_job:702:24)
+    at ModuleJobSync.runSync (node:internal/modules/esm/module_job:717:43)
+    at node:internal/modules/esm/loader:383:11
+    at TracingChannel.traceSync (node:diagnostics_channel:557:14)
+    at ModuleLoader.importForEntryPoint (node:internal/modules/esm/loader:372:21)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:184:34)
+Emitted 'error' event on Server instance at:
+    at emitErrorNT (node:net:2485:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 8799
+}
+
+Node.js v26.15.1
+  ok   chromium: market page (4.4 s)
+  ok   chromium: deal in light (2.6 s)
+  ok   chromium: deal in dark on a phone (2.5 s)
+  ok   chromium: busy arbiter (2.3 s)
+  ok   chromium: a lost answer (1.2 s)
+  ok   chromium: too many requests (0.4 s)
+  ok   chromium: chat in light on a phone (3.6 s)
+  ok   chromium: chat in dark (2.6 s)
+  ok   chromium: offers in the chat on a phone (0.8 s)
+  ok   chromium: failed message (2.2 s)
+  ok   chromium: failed message in dark on a phone (2.3 s)
+  ok   chromium: google key (0.4 s)
+  ok   chromium: seller page (2.5 s)
+  ok   chromium: keyboard walk (3.7 s)
+  ok   chromium: confirm by keyboard (0.6 s)
+  ok   chromium: receipt gets the focus (3.7 s)
+  ok   chromium: receipt leaves a busy visitor alone (2.2 s)
+  ok   chromium: fonts and banner (1.2 s)
+  ok   chromium: arbiter badge (0.7 s)
+  ok   chromium: price counts once (4.5 s)
+  ok   chromium: price without the counter (6.6 s)
+  ok   chromium: announces only news (1.8 s)
+  ok   chromium: reduced motion (0.5 s)
+  ok   chromium: narrow and zoomed (1.4 s)
+OJA DESIGN CHECK OK, chromium: 24 of 24
+  ok   webkit: market page (7.7 s)
+  ok   webkit: deal in light (3.4 s)
+  ok   webkit: deal in dark on a phone (3.5 s)
+  ok   webkit: busy arbiter (2.9 s)
+  ok   webkit: a lost answer (1.9 s)
+  ok   webkit: too many requests (1.1 s)
+  ok   webkit: chat in light on a phone (5.0 s)
+  ok   webkit: chat in dark (3.7 s)
+  ok   webkit: offers in the chat on a phone (1.5 s)
+  ok   webkit: failed message (3.4 s)
+  ok   webkit: failed message in dark on a phone (3.5 s)
+  ok   webkit: google key (1.5 s)
+  ok   webkit: seller page (3.4 s)
+  ok   webkit: keyboard walk (5.6 s)
+  ok   webkit: confirm by keyboard (1.2 s)
+  ok   webkit: receipt gets the focus (5.8 s)
+  ok   webkit: receipt leaves a busy visitor alone (3.6 s)
+  ok   webkit: fonts and banner (2.5 s)
+  ok   webkit: arbiter badge (1.5 s)
+  ok   webkit: price counts once (4.5 s)
+  ok   webkit: price without the counter (7.1 s)
+  ok   webkit: announces only news (2.1 s)
+  ok   webkit: reduced motion (1.9 s)
+  ok   webkit: narrow and zoomed (4.2 s)
+OJA DESIGN CHECK OK, webkit: 24 of 24
+  ok   firefox: market page (8.1 s)
+  ok   firefox: deal in light (4.2 s)
+  ok   firefox: deal in dark on a phone (4.2 s)
+  ok   firefox: busy arbiter (3.3 s)
+  ok   firefox: a lost answer (2.3 s)
+  ok   firefox: too many requests (1.0 s)
+  ok   firefox: chat in light on a phone (5.9 s)
+  ok   firefox: chat in dark (4.3 s)
+  ok   firefox: offers in the chat on a phone (1.5 s)
+  ok   firefox: failed message (4.3 s)
+  ok   firefox: failed message in dark on a phone (3.9 s)
+  ok   firefox: google key (1.1 s)
+  ok   firefox: seller page (3.8 s)
+  ok   firefox: keyboard walk (7.1 s)
+  ok   firefox: confirm by keyboard (1.2 s)
+  ok   firefox: receipt gets the focus (5.6 s)
+  ok   firefox: receipt leaves a busy visitor alone (3.9 s)
+  ok   firefox: fonts and banner (3.0 s)
+  ok   firefox: arbiter badge (3.2 s)
+  ok   firefox: price counts once (4.7 s)
+  ok   firefox: price without the counter (7.0 s)
+  ok   firefox: announces only news (3.2 s)
+  ok   firefox: reduced motion (1.4 s)
+  ok   firefox: narrow and zoomed (4.9 s)
+OJA DESIGN CHECK OK, firefox: 24 of 24
+  ok   3G: oja /: 87.6 of 95 KB own files, 135.1 KB chat runtime, 1.6 KB data, 55 requests; main content 0.89 s, usable 1.73 s, assistant ready 4.67 s
+  ok   3G: oja /vendor.html: 52.8 of 70 KB own files, 0.8 KB data, 8 requests; main content 0.79 s, usable 1.68 s
+LOAD CHECK OK
+
+harness results: {"seed":true,"oja":true}
+exit: 0
