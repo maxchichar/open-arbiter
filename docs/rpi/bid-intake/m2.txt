@@ -1,0 +1,61 @@
+
+> open-arbiter@1.0.0 test:m2
+> node scripts/run-tests.mjs arbiter/test/m2/*.test.mjs
+
+✔ HEAD's migrations: v0.0's own tests pass against the migrated database (1599.54701ms)
+✔ negative: a migration that drops a column v0.0 reads is caught (1028.92982ms)
+✔ negative: an 'additive' column on a table v0.0 inserts positionally is caught (996.593807ms)
+✔ default: every release tag and every deployed rollback target is checked (54254.468337ms)
+✔ a release whose tests read files outside arbiter/ and use git runs as a checkout of its tag (27567.907156ms)
+✔ an unknown ref is a usage error, not a pass (122.865655ms)
+✔ a release's per-minute limit tests begin with room left in the clock minute (0.787198ms)
+✔ v0.1 (the last release tag; production's arbiter runs this commit (0f1219e, Worker eb4b561f)) is a 3.0.0 Worker (26.786733ms)
+✔ rolled back to v0.1: NGN deals are unchanged (same offers as HEAD), accept and receipt work, the chain verifies (79.436815ms)
+✔ rolled back to v0.1, runbook followed: a non-NGN listing at stock 0 is never offered (14.231991ms)
+✔ rolled back to v0.1, runbook not followed: its cross-currency offer is refused by the database; nothing is written (14.17254ms)
+✔ rolled back to v0.1: its listing upsert (a missing currency means NGN) cannot change a USD listing's currency (12.488086ms)
+{
+  ts: '2027-01-01T13:19:40.145Z',
+  level: 'info',
+  request_id: '6d25ce14d3b4dac2ae79d77b00fd9f1f',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/health',
+  status: 200,
+  code: null,
+  duration_ms: 10
+}
+✔ rolled back to v0.1: its /health is 200 and ok on a 0005 database, latest 0004 (its own) and applied 0005 (72.273564ms)
+✔ rolled back to v0.1: it still refuses writes when one of its own required migrations is missing, 0005 present or not (12.957683ms)
+✔ v0.1's own rebuild template predates 0005's triggers, and HEAD's (AC-2.6) is the one later migrations follow (10.972841ms)
+✔ b72389a (staging's arbiter (Worker e5974407), mechanism 3.0.0, migrations to 0004) is a 3.0.0 Worker (0.293675ms)
+✔ rolled back to b72389a: NGN deals are unchanged (same offers as HEAD), accept and receipt work, the chain verifies (27.850034ms)
+✔ rolled back to b72389a, runbook followed: a non-NGN listing at stock 0 is never offered (12.439454ms)
+✔ rolled back to b72389a, runbook not followed: its cross-currency offer is refused by the database; nothing is written (12.842205ms)
+✔ rolled back to b72389a: its listing upsert (a missing currency means NGN) cannot change a USD listing's currency (10.666362ms)
+{
+  ts: '2027-01-01T13:19:40.250Z',
+  level: 'info',
+  request_id: '9e50f7cdfe2feabf5042cd378ee7cea8',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '3.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/health',
+  status: 200,
+  code: null,
+  duration_ms: 4
+}
+✔ rolled back to b72389a: its /health is 200 and ok on a 0005 database, latest 0004 (its own) and applied 0005 (12.859908ms)
+✔ rolled back to b72389a: it still refuses writes when one of its own required migrations is missing, 0005 present or not (17.513365ms)
+✔ b72389a's own rebuild template predates 0005's triggers, and HEAD's (AC-2.6) is the one later migrations follow (14.873334ms)
+✔ m2-check skips only tests named exactly, each found once in each rollback target, each with a replacement here (1149.383836ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85730.129388
+exit: 0

@@ -32,7 +32,7 @@ async function bigEnv() {
 }
 
 let ip = 0;
-const call = (env, path, init = {}) => worker.fetch(new Request(`https://arb.test${path}`, { ...init, headers: { "cf-connecting-ip": `2001:db8:2::${(++ip).toString(16)}`, ...(init.headers || {}) } }), env);
+const call = (env, path, init = {}) => worker.fetch(new Request(`https://arb.test${path}`, { ...init, headers: { "cf-connecting-ip": `2001:db8:2:${(++ip).toString(16)}::1`, ...(init.headers || {}) } }), env);
 
 /** Each statement's plan lines that read a business table without a bound. */
 function unboundedScans(raw, sql) {

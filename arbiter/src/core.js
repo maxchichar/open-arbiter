@@ -414,7 +414,8 @@ export class Arbiter {
       quantity: input.quantity,
       max_total_cents: input.max_total_cents,
       deliver_within_hours: input.deliver_within_hours,
-      ...(input.vendor_ids ? { vendor_ids: input.vendor_ids } : {}),
+      // Each seller once, so that naming one twice is not another negotiation.
+      ...(input.vendor_ids ? { vendor_ids: Array.isArray(input.vendor_ids) ? [...new Set(input.vendor_ids)] : input.vendor_ids } : {}),
       currency: input.currency === undefined ? "NGN" : input.currency, // older clients name none: NGN
     };
     const problems = checkMandate(m);
@@ -444,12 +445,20 @@ export class Arbiter {
       throw new ArbiterError("quantity_over_limit", `At most ${this.quantityCap} units per negotiation. Nothing was written: ask for ${this.quantityCap} or fewer.`, { details: { max_quantity: this.quantityCap } });
     }
 
-    // Listed, but not in this currency: refused before anything is written, so it never counts against
-    // the daily cap. The catalogue is public, so the answer reveals nothing. An sku nobody lists is
-    // left as before (a mandate that resolves to no agreement).
-    const listed = (await this.q("SELECT DISTINCT currency FROM listings WHERE sku = ? ORDER BY currency", m.sku).all()).results.map((r) => r.currency);
-    if (listed.length && !listed.includes(m.currency)) {
-      throw new ArbiterError("currency_unavailable", `No seller lists ${m.sku} in ${m.currency}; it is listed in ${listed.join(", ")}. Nothing was written.`);
+    // A bid that no listing could meet is refused before anything is written, so it never counts against
+    // the daily cap, and nobody fills the log with it: the cap is per item, so invented items would have
+    // no cap at all. The catalogue is public, so these answers reveal nothing. Listings are never
+    // deleted, and a listing keeps its currency, so this can't turn false before the insert.
+    const rows = (await this.q("SELECT vendor_id, currency FROM listings WHERE sku = ?", m.sku).all()).results;
+    if (!rows.length) throw new ArbiterError("item_unavailable", `No seller lists ${m.sku}. Nothing was written: see the catalogue for the items.`);
+    const currencies = [...new Set(rows.map((r) => r.currency))].sort();
+    if (!currencies.includes(m.currency)) {
+      throw new ArbiterError("currency_unavailable", `No seller lists ${m.sku} in ${m.currency}; it is listed in ${currencies.join(", ")}. Nothing was written.`);
+    }
+    // Made-up sellers beside a real one would make the same negotiation look like a new one.
+    const sellers = new Set(rows.filter((r) => r.currency === m.currency).map((r) => r.vendor_id));
+    if (m.vendor_ids && !m.vendor_ids.every((v) => sellers.has(v))) {
+      throw new ArbiterError("item_unavailable", `vendor_ids names a seller that doesn't list ${m.sku} in ${m.currency}. Nothing was written: see the catalogue for who does.`);
     }
 
     // Both anti-probing limits are enforced by the database in one statement, so concurrent requests

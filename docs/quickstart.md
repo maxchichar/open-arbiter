@@ -275,6 +275,7 @@ Every error is JSON with an `error` code. These are the ones a buyer meets; [the
 | Code | What to do |
 | --- | --- |
 | `identical_terms` | You already asked for exactly this. Change the quantity, the delivery time or the sellers |
+| `item_unavailable` | Nobody sells that item, or a seller you named in `vendor_ids` doesn't. The catalogue lists the items and who sells them |
 | `currency_unavailable` | Nobody sells this item in that currency. The catalogue says which they use |
 | `quantity_over_limit` | One bid may ask for 10 units at most. The answer's `max_quantity` says how many |
 | `offer_expired` | Offers last 15 minutes. Negotiate again with other terms |
