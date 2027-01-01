@@ -2,6 +2,7 @@
 import { App, formatAmount } from "./market.js";
 import { CURRENCY_DECIMALS } from "./money.js";
 import { News } from "./news.js";
+import { afterLookingAgain } from "./turn-notice.js";
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => {
@@ -153,12 +154,26 @@ async function manualAccept(offerId, button) {
       const r = await App.page.acceptOffer({ offer_id: offerId });
       flash(r.ok ? `Deal settled with ${r.seller}. Receipt ${r.receipt_id}.` : r.reason, !r.ok);
       if (r.ok) focusReceipt(r.receipt_id, button);
-    } catch (error) {
-      // Outcome unknown (the arbiter's answer was lost). Never retried; the next refresh shows the truth.
-      flash(error.message, true);
+    } catch {
+      // Outcome unknown (the arbiter's answer was lost). The purchase is never sent again; the page looks until it knows.
+      flash("No answer from the arbiter, so it isn't known yet whether this purchase went through. Don't accept again: this page keeps asking and will say.", true);
+      waiting = offerId;
       App.page.refreshCatalog();
     }
   }, { once: true });
+}
+
+let waiting = null; // the offer whose purchase got no answer
+function sayWhatBecameOfIt(m) {
+  const told = waiting && afterLookingAgain(m.getState(), waiting);
+  if (!told) return;
+  waiting = null;
+  flash(told.text, told.error);
+}
+
+/** Ask the arbiter again when the market didn't load or a purchase got no answer. */
+function lookAgain() {
+  if (App.page.unsettled()) App.page.refreshCatalog();
 }
 
 function flash(text, isError = false) {
@@ -203,7 +218,7 @@ async function loadPrices() {
 
 export function start() {
   const m = App.page;
-  m.onChange(() => { renderCatalog(m); renderNegotiations(m); renderReceipts(m); });
+  m.onChange(() => { renderCatalog(m); renderNegotiations(m); renderReceipts(m); sayWhatBecameOfIt(m); });
   $("#haggle-form").addEventListener("submit", onHaggle);
   $("#h-sku").addEventListener("change", syncCurrency);
   $("#verify-form").addEventListener("submit", onVerify);
@@ -216,11 +231,13 @@ export function start() {
     const status = $("#checkpoint-status");
     if (r.status === "rewound") status.textContent = "The arbiter reports that the audit log was rewound.";
     else if (r.valid) status.textContent = `Checkpoint for ${r.event_count} events at ${r.at}. Verified with ${r.key_source === "pinned" ? "the pinned key" : "a local development key (unpinned)"}.`;
-    else if (r.ok && r.checkpoint === null) status.textContent = "No checkpoint has been published yet.";
+    else if (!r.ok) status.textContent = "The latest checkpoint could not be loaded. Reload the page to try again.";
+    else if (r.checkpoint === null) status.textContent = "No checkpoint has been published yet.";
     else status.textContent = "The latest checkpoint could not be verified.";
   }).catch(() => { $("#checkpoint-status").textContent = "Checkpoint unavailable."; });
   m.refreshCatalog();
-  setInterval(() => renderNegotiations(m), 30_000); // offers expire
+  setInterval(() => { renderNegotiations(m); lookAgain(); }, 30_000); // offers expire
+  addEventListener("online", lookAgain);
 }
 
 start();

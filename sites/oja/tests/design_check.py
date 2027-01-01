@@ -82,6 +82,7 @@ def a_deal(v, scheme, size):
     expect(dialog).to_be_visible()
     design.axe(page, f"the confirm box, {where}")
     design.within_view(page, dialog, f"the confirm box, {where}")
+    design.buttons_in_view(page, dialog, f"the confirm box, {where}")
     dialog.get_by_role("button", name="Don't accept").click()
     expect(dialog).to_be_hidden()
     assert page.locator(".receipt").count() == 0, "declined, and there is a receipt"
@@ -128,6 +129,59 @@ def busy_arbiter(v):
     v.done(page, "a deal with a busy arbiter")
 
 
+def a_lost_answer(v):
+    """The arbiter makes the purchase, its answer is lost, and it stays away for a while. The page asks again by itself, and then says so."""
+    page, away, sent, asked = market(v, clock=True), [False], [], []
+
+    def go(route):
+        if route.request.method == "POST" and route.request.url.endswith("/accept"):
+            sent.append(route.fetch().status)
+            away[0] = True
+        asked.append(route.request.url)
+        return route.abort() if away[0] else route.continue_()
+
+    page.route(f"{ARBITER}/**", go)
+    ask(page, v)
+    page.locator(".offers button").first.click()
+    page.locator("#confirm").get_by_role("button", name="Accept and settle").click()
+    expect(page.locator("#flash.error")).to_contain_text("it isn't known yet whether this purchase went through")
+    expect(page.locator("#catalog-body .error")).to_be_visible()  # it looked once, at once, and the arbiter was away
+    before = len(asked)
+    page.clock.run_for(31_000)
+    page.wait_for_timeout(300)
+    assert len(asked) > before, "the page doesn't ask again by itself"
+    assert page.locator(".receipt").count() == 0
+    expect(page.locator("#flash.error")).to_contain_text("it isn't known yet")
+    away[0] = False
+    page.clock.run_for(31_000)
+    expect(page.locator(".receipt .badge")).to_contain_text("Signature verified")
+    expect(page.locator("#flash")).to_contain_text("Your purchase went through after all. Receipt rct_")
+    expect(page.locator(".item-card").first).to_be_visible()
+    assert sent == [200], f"the purchase was sent {len(sent)} times: {sent}"
+    v.done(page, "a lost answer")
+
+
+def too_many_requests(v):
+    """Somebody behind the same address used up the arbiter's 100 requests a minute: the page says so, and recovers without a reload."""
+    page, full = v.open("/vendor.html", clock=True), [True]
+
+    def go(route):
+        if not full[0]:
+            return route.continue_()
+        route.fulfill(status=429, headers={"access-control-allow-origin": "*", "content-type": "application/json", "retry-after": "60"},
+                      body=json.dumps({"error": "rate_limited_ip", "message": "Too many requests from this address. Retry in 60 s."}))
+
+    page.route(f"{ARBITER}/**", go)
+    page.goto(BASE + "/")
+    expect(page.locator("#catalog-body .error")).to_contain_text("Too many requests from this address")
+    expect(page.locator("#checkpoint-status")).to_contain_text("could not be loaded")
+    expect(page.locator("#checkpoint-status")).not_to_contain_text("verified")
+    full[0] = False
+    page.clock.run_for(61_000)
+    expect(page.locator(".item-card").first).to_be_visible()
+    v.done(page, "too many requests")
+
+
 def a_chat(v, scheme, size, send):
     where = f"{scheme}, {size[0]} px"
     page = market(v, assistant=True, scheme=scheme, size=size)
@@ -137,6 +191,7 @@ def a_chat(v, scheme, size, send):
     expect(dialog).to_contain_text("Send this sealed bid", timeout=15_000)
     design.axe(page, f"the bid box, {where}")
     design.within_view(page, dialog, f"the bid box, {where}")
+    design.buttons_in_view(page, dialog, f"the bid box, {where}")
     dialog.get_by_role("button", name="Seal and negotiate" if send else "Don't send").click()
     expect(page.locator("#ns-msgs .ns-msg.bot").last).to_contain_text("Which one" if send else "No agreement", timeout=15_000)
     expect(page.locator("#ns-send")).to_be_enabled()
@@ -499,7 +554,7 @@ def narrow_and_zoomed(v):
             v.done(page, "zoomed")
 
 
-CASES = [market_page, deal_in_light, deal_in_dark_on_a_phone, busy_arbiter, chat_in_light_on_a_phone, chat_in_dark, offers_in_the_chat_on_a_phone, failed_message, failed_message_in_dark_on_a_phone, google_key, seller_page, keyboard_walk, confirm_by_keyboard,
+CASES = [market_page, deal_in_light, deal_in_dark_on_a_phone, busy_arbiter, a_lost_answer, too_many_requests, chat_in_light_on_a_phone, chat_in_dark, offers_in_the_chat_on_a_phone, failed_message, failed_message_in_dark_on_a_phone, google_key, seller_page, keyboard_walk, confirm_by_keyboard,
          receipt_gets_the_focus, receipt_leaves_a_busy_visitor_alone,
          fonts_and_banner, arbiter_badge, price_counts_once, price_without_the_counter, announces_only_news, reduced_motion, narrow_and_zoomed]
 
@@ -510,6 +565,10 @@ def change(path, *edits, **options):
 
 # What is broken, what the check must then say, the case, the change.
 CONTROL_CASES = [
+    ("a box's buttons scroll out of sight on a phone", "out of sight when the box opens", chat_in_light_on_a_phone, change("/assistant.css", (".assistant-review-actions { position: sticky;", ".assistant-review-actions { position: static;"))),
+    ("the page never asks again", "the page doesn't ask again by itself", a_lost_answer, change("/js/app.js", ("renderNegotiations(m); lookAgain(); }", "renderNegotiations(m); }"))),
+    ("the page doesn't say what became of the purchase", "went through after all", a_lost_answer, change("/js/app.js", ("renderReceipts(m); sayWhatBecameOfIt(m); }", "renderReceipts(m); }"))),
+    ("a checkpoint that didn't load is called unverified", "could not be loaded", too_many_requests, change("/js/app.js", ("else if (!r.ok) status.textContent", "else if (false) status.textContent"))),
     ("the policy doesn't allow the page's own fonts", "fonts: ", fonts_and_banner, change("/", policy=("font-src 'self'; ", ""))),
     ("the demo banner scrolls out of view", "demo banner is out of view", fonts_and_banner, change("/styles.css", (".top{z-index:40;position:sticky;top:0}", ""))),
     ("secondary text is too pale in light mode", "color-contrast", market_page, change("/styles.css", ("--muted-foreground:#65574a", "--muted-foreground:#a89a8c"))),

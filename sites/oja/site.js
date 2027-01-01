@@ -299,7 +299,10 @@ export class AssistantMount {
     declineButton.addEventListener("click", dialog.close.bind(dialog, "decline"));
     // Escape also closes the dialog, without "confirm".
     dialog.addEventListener("close", AssistantMount.finishDialog.bind(null, dialog, resolve));
-    dialog.append(exact, confirmButton, declineButton);
+    const actions = document.createElement("div");
+    actions.className = "assistant-review-actions";
+    actions.append(confirmButton, declineButton);
+    dialog.append(exact, actions);
     document.body.append(dialog);
     dialog.showModal();
   }
