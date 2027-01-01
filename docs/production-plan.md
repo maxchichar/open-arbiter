@@ -366,6 +366,7 @@ Schema guard (from slice 4): `commit()` refuses writes when the CHECK or the `pr
 | P6.7 | Retention job: delete expired mandates and hashed IPs after the ADR's window | M | Test proves deletion and that receipts still verify |
 | P6.8 | `SECURITY.md` with disclosure contact | S | Linked from README and site footer |
 | P6.9 | Independent review with no prior context (agent or person) | M | Findings triaged; highs fixed and retested |
+| P6.10 | **After the submission (owner, 1 Jan 2027).** Test the IPv6 /64 rule on staging from a host that has IPv6 (a small cloud server for an hour, or a phone on mobile data). Until then it is [proven on a local Worker only](rpi/bid-intake/README.md), which the owner accepted | S | From two addresses of one /64: the second equal bid is 409 `identical_terms`, and the request limit is shared. From another /64 the same bid is made. The staging events are counted |
 
 **Verify (gate)**
 
