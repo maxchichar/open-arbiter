@@ -1,0 +1,495 @@
+{
+  ts: '2027-01-01T13:16:45.588Z',
+  level: 'info',
+  request_id: '3d2eccde191fc473aee551643ed053bd',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 8
+}
+✖ a bid on an item nobody lists is refused with its own code, and writes nothing however often it is sent (82.354119ms)
+{
+  ts: '2027-01-01T13:16:45.607Z',
+  level: 'info',
+  request_id: 'bfc3433bdb22c189eca3513e421ce0a6',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2027-01-01T13:16:45.609Z',
+  level: 'info',
+  request_id: 'f01ee98d48e986871d35c244c9cad3de',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+✖ vendor_ids may name only sellers of the item: padding can't make the same negotiation look new (16.608173ms)
+{
+  ts: '2027-01-01T13:16:45.621Z',
+  level: 'info',
+  request_id: '3d28588bd215cf755d58129ee9e44bf8',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2027-01-01T13:16:45.624Z',
+  level: 'info',
+  request_id: '2344e5307013da7982622a58ea4d8203',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates/:id/resolve',
+  status: 200,
+  code: null,
+  duration_ms: 3
+}
+{
+  ts: '2027-01-01T13:16:45.628Z',
+  level: 'info',
+  request_id: 'a6ec82804a8589d65f82ebfb9f4469e9',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+✖ a list of several real sellers, in any order, still negotiates with each of them (18.057453ms)
+{
+  ts: '2027-01-01T13:16:45.639Z',
+  level: 'info',
+  request_id: '5c42f7d3cea7f4e3e24f6053a1e057ed',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✔ a bid written before this rule can still be retried with its own secret (10.346307ms)
+{
+  ts: '2027-01-01T13:16:45.648Z',
+  level: 'info',
+  request_id: 'ea9fc84223a1faf0682c7b7b16818659',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+{
+  ts: '2027-01-01T13:16:45.649Z',
+  level: 'info',
+  request_id: 'fbe23af127248887836121658857f24f',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 1
+}
+✖ one IPv6 /64 is one buyer: the daily cap and the identical-terms rule hold across its addresses (10.658557ms)
+{
+  ts: '2027-01-01T13:16:45.661Z',
+  level: 'info',
+  request_id: 'ec6faa05b827af49f1bb85394607d1a4',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T13:16:45.662Z',
+  level: 'info',
+  request_id: '79520c4ca534dd170093963a336898f7',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T13:16:45.663Z',
+  level: 'info',
+  request_id: 'd13aee8bba698bd5e6d706259476046e',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+{
+  ts: '2027-01-01T13:16:45.664Z',
+  level: 'info',
+  request_id: '144fa91b5fbf5dc86f082deafd0f043d',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'GET',
+  route: '/v1/catalog',
+  status: 200,
+  code: null,
+  duration_ms: 1
+}
+✖ one IPv6 /64 shares one allowance of requests a minute (14.181747ms)
+✖ the caller's network: every spelling of an address in one /64 is the same, and IPv4 counts by address (0.252837ms)
+{
+  ts: '2027-01-01T13:16:45.676Z',
+  level: 'info',
+  request_id: '21148521b4dc1422113c803d05174a18',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 201,
+  code: null,
+  duration_ms: 2
+}
+✖ a body over 64 KB is refused also when it comes without a length (12.852193ms)
+{
+  ts: '2027-01-01T13:16:45.687Z',
+  level: 'error',
+  request_id: '37ba6c32c5ef14c2137b8304e968b9b4',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/v1/mandates',
+  status: 500,
+  code: 'internal',
+  duration_ms: 2,
+  error_class: 'TypeError',
+  error_fingerprint: '3a9f262da31c'
+}
+✖ a body that is JSON but no object is 400 invalid, not 500 (10.139706ms)
+{
+  ts: '2027-01-01T13:16:45.698Z',
+  level: 'info',
+  request_id: 'abf063f43c695f53520a63703dfad606',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/mcp',
+  status: 200,
+  code: null,
+  duration_ms: 2,
+  mcp: [ { code: 'not_found', method: 'tools/call', tool: 'accept_offer' } ]
+}
+✖ over MCP, a missing or wrong-typed argument is a tool error that names it, not a 500 (11.193368ms)
+✖ one message that breaks doesn't lose the others in its batch: the bid's secret still arrives (11.197746ms)
+{
+  ts: '2027-01-01T13:16:45.724Z',
+  level: 'info',
+  request_id: '1c20d2fd8774cd60d5db942987c781ce',
+  env: 'staging',
+  version: { worker: 'local', mechanism: '4.0.0', git: 'unknown' },
+  method: 'POST',
+  route: '/mcp',
+  status: 200,
+  code: null,
+  duration_ms: 3,
+  mcp: [ { code: null, method: 'tools/call', tool: 'negotiate' } ]
+}
+✖ a message without an id asks for no answer: nothing runs and nothing is answered (14.454182ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 1
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 328.369506
+
+✖ failing tests:
+
+test at arbiter/test/bid-intake.test.mjs:42:1
+✖ a bid on an item nobody lists is refused with its own code, and writes nothing however often it is sent (82.354119ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 422
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/red-team/arbiter/test/bid-intake.test.mjs:47:12)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/bid-intake.test.mjs:54:1
+✖ vendor_ids may name only sellers of the item: padding can't make the same negotiation look new (16.608173ms)
+  AssertionError [ERR_ASSERTION]: named twice is named once
+  + actual - expected
+  
+  + undefined
+  - 'identical_terms'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/red-team/arbiter/test/bid-intake.test.mjs:58:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'identical_terms',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/bid-intake.test.mjs:67:1
+✖ a list of several real sellers, in any order, still negotiates with each of them (18.057453ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'identical_terms'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/red-team/arbiter/test/bid-intake.test.mjs:73:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'identical_terms',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/bid-intake.test.mjs:86:1
+✖ one IPv6 /64 is one buyer: the daily cap and the identical-terms rule hold across its addresses (10.658557ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'identical_terms'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/red-team/arbiter/test/bid-intake.test.mjs:90:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'identical_terms',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/bid-intake.test.mjs:96:1
+✖ one IPv6 /64 shares one allowance of requests a minute (14.181747ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'rate_limited_ip'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/red-team/arbiter/test/bid-intake.test.mjs:99:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'rate_limited_ip',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/bid-intake.test.mjs:103:1
+✖ the caller's network: every spelling of an address in one /64 is the same, and IPv4 counts by address (0.252837ms)
+  TypeError [Error]: undefined is not a function
+      at Array.map (<anonymous>)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/red-team/arbiter/test/bid-intake.test.mjs:105:37)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+
+test at arbiter/test/bid-intake.test.mjs:116:1
+✖ a body over 64 KB is refused also when it comes without a length (12.852193ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   201,
+  +   undefined
+  -   413,
+  -   'too_large'
+    ]
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/red-team/arbiter/test/bid-intake.test.mjs:121:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 201, undefined ],
+    expected: [ 413, 'too_large' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/bid-intake.test.mjs:124:1
+✖ a body that is JSON but no object is 400 invalid, not 500 (10.139706ms)
+  AssertionError [ERR_ASSERTION]: /v1/mandates null
+  + actual - expected
+  
+    [
+  +   500,
+  +   'internal'
+  -   400,
+  -   'invalid'
+    ]
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/red-team/arbiter/test/bid-intake.test.mjs:128:12)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 500, 'internal' ],
+    expected: [ 400, 'invalid' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/bid-intake.test.mjs:132:1
+✖ over MCP, a missing or wrong-typed argument is a tool error that names it, not a 500 (11.193368ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^invalid: /. Input:
+  
+  'not_found: Unknown offer.'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/red-team/arbiter/test/bid-intake.test.mjs:142:12)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'not_found: Unknown offer.',
+    expected: /^invalid: /,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at arbiter/test/bid-intake.test.mjs:148:1
+✖ one message that breaks doesn't lose the others in its batch: the bid's secret still arrives (11.197746ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  500 !== 200
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/red-team/arbiter/test/bid-intake.test.mjs:153:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/bid-intake.test.mjs:161:1
+✖ a message without an id asks for no answer: nothing runs and nothing is answered (14.454182ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   200,
+  +   {
+  +     jsonrpc: '2.0',
+  +     result: {
+  +       content: [
+  +         {
+  +           text: '{"buyer_token":"bt_ZRdsF-Rv2FxTdHdmIG3W23D0puYNCANAR8oFptuSqvM","mandate_id":"man_V6opwG-soCCvjkAM","state":"RESOLVED","agreement":true,"mechanism":"open-arbiter/nash-midpoint-grid 4.0.0","offers":[{"offer_id":"off_rJqZpgMjR2mTnWxx","vendor_id":"ven_GGlx_-Q-w2aeyamG","vendor_name":"B","vendor_origin":null,"item":"rice-50kg","unit":"bag","quantity":1,"currency":"NGN","currency_decimals":2,"total":83200,"list_total":90000,"saving":6800,"price_step":1600,"delivery_hours":24,"expires_at":"2027-01-01T13:31:45.000Z","state":"OPEN"},{"offer_id":"off_ptQutTtuc8u3FQeA","vendor_id":"ven_YP1B4iBI0ygNyEdZ","vendor_name":"A","vendor_origin":null,"item":"rice-50kg","unit":"bag","quantity":1,"currency":"NGN","currency_decimals":2,"total":83200,"list_total":90000,"saving":6800,"price_step":1600,"delivery_hours":24,"expires_at":"2027-01-01T13:31:45.000Z","state":"OPEN"}],"receipt_id":null}',
+  +           type: 'text'
+  +         }
+  +       ],
+  +       structuredContent: {
+  +         agreement: true,
+  +         buyer_token: 'bt_ZRdsF-Rv2FxTdHdmIG3W23D0puYNCANAR8oFptuSqvM',
+  +         mandate_id: 'man_V6opwG-soCCvjkAM',
+  +         mechanism: 'open-arbiter/nash-midpoint-grid 4.0.0',
+  +         offers: [
+  +           {
+  +             currency: 'NGN',
+  +             currency_decimals: 2,
+  +             delivery_hours: 24,
+  +             expires_at: '2027-01-01T13:31:45.000Z',
+  +             item: 'rice-50kg',
+  +             list_total: 90000,
+  +             offer_id: 'off_rJqZpgMjR2mTnWxx',
+  +             price_step: 1600,
+  +             quantity: 1,
+  +             saving: 6800,
+  +             state: 'OPEN',
+  +             total: 83200,
+  +             unit: 'bag',
+  +             vendor_id: 'ven_GGlx_-Q-w2aeyamG',
+  +             vendor_name: 'B',
+  +             vendor_origin: null
+  +           },
+  +           {
+  +             currency: 'NGN',
+  +             currency_decimals: 2,
+  +             delivery_hours: 24,
+  +             expires_at: '2027-01-01T13:31:45.000Z',
+  +             item: 'rice-50kg',
+  +             list_total: 90000,
+  +             offer_id: 'off_ptQutTtuc8u3FQeA',
+  +             price_step: 1600,
+  +             quantity: 1,
+  +             saving: 6800,
+  +             state: 'OPEN',
+  +             total: 83200,
+  +             unit: 'bag',
+  +             vendor_id: 'ven_YP1B4iBI0ygNyEdZ',
+  +             vendor_name: 'A',
+  +             vendor_origin: null
+  +           }
+  +         ],
+  +         receipt_id: null,
+  +         state: 'RESOLVED'
+  +       }
+  +     }
+  +   }
+  -   202,
+  -   null
+    ]
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/red-team/arbiter/test/bid-intake.test.mjs:165:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 200, { jsonrpc: '2.0', result: [Object] } ],
+    expected: [ 202, null ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit: 1

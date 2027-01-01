@@ -69,11 +69,9 @@ test("422 currency_unavailable: the sku is listed, but not in that currency; not
   assert.match(ok.mandate_id, /^man_/);
 });
 
-test("an sku nobody lists behaves as before (no currency_unavailable)", async () => {
+test("an sku nobody lists is item_unavailable, not currency_unavailable", async () => {
   const { arb } = await market();
-  const m = await arb.createMandate(terms("no-such-sku", 9_000), { buyerKey: "b" });
-  const out = await arb.resolveMandate(m.mandate_id, m.buyer_token);
-  assert.equal(out.state, "NO_AGREEMENT");
+  await assert.rejects(arb.createMandate(terms("no-such-sku", 9_000), { buyerKey: "b" }), (e) => e.code === "item_unavailable");
 });
 
 test("an unknown currency on a mandate is 400 invalid", async () => {

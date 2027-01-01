@@ -31,9 +31,23 @@ export function callerIp(req, env) {
   return req.headers.get("x-forwarded-for") || "local";
 }
 
-/** The salted IP hash: the anti-probing buyer key, and (prefixed) the rate-limit key. */
+/**
+ * What counts as one caller: an IPv4 address, or an IPv6 /64. A home or a phone gets at least a whole
+ * /64 and may use any address in it, so counting IPv6 by address would be no limit at all. IPv4 written
+ * as IPv6 (::ffff:192.0.2.1) counts as that IPv4 address. Anything else ("unknown", "local") stays as it is.
+ */
+export function callerNetwork(ip) {
+  const v4 = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(ip);
+  if (v4) return v4[1];
+  if (!ip.includes(":")) return ip;
+  const [left, right] = ip.toLowerCase().split("::").map((part) => part.split(":").filter(Boolean));
+  const groups = right ? [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right] : left;
+  return `${groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, "")).join(":")}::/64`;
+}
+
+/** The salted hash of the caller's network: the anti-probing buyer key, and (prefixed) the rate-limit key. */
 export async function ipHash(req, env) {
-  return sha256Hex(`${env.BUYER_SALT || "open-arbiter"}:${callerIp(req, env)}`);
+  return sha256Hex(`${env.BUYER_SALT || "open-arbiter"}:${callerNetwork(callerIp(req, env))}`);
 }
 
 export function ipLimit(env) {

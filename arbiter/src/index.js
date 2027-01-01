@@ -27,9 +27,20 @@ const bearer = (req) => {
   return h.startsWith("Bearer ") ? h.slice(7).trim() : null;
 };
 
+const BODY_MAX = 64_000;
 async function body(req) {
-  if (Number(req.headers.get("content-length") || 0) > 64_000) throw new ArbiterError("too_large", "Body over 64 KB.");
-  try { return await req.json(); } catch { throw new ArbiterError("invalid_json", "Body must be JSON."); }
+  const tooLarge = () => new ArbiterError("too_large", "Body over 64 KB.");
+  if (Number(req.headers.get("content-length") || 0) > BODY_MAX) throw tooLarge();
+  // A body sent in pieces may name no length, so what arrives is counted too.
+  const bytes = await req.arrayBuffer();
+  if (bytes.byteLength > BODY_MAX) throw tooLarge();
+  try { return JSON.parse(new TextDecoder().decode(bytes)); } catch { throw new ArbiterError("invalid_json", "Body must be JSON."); }
+}
+/** The body of a REST call: an object with the call's fields. */
+async function fields(req) {
+  const b = await body(req);
+  if (b === null || typeof b !== "object") throw new ArbiterError("invalid", "Body must be a JSON object.");
+  return b;
 }
 
 /** Caller identity for anti-probing limits: a salted hash of the client IP, never stored raw. */
@@ -41,6 +52,9 @@ function callerOrigin(req) {
   if (!o || o === "null") return null;
   try { return new URL(o).origin; } catch { return null; }
 }
+
+/** What the log may say about an unexpected error: its class and where it came from, never its message. */
+const failure = async (e) => ({ error_class: e?.constructor?.name || typeof e, error_fingerprint: await errorFingerprint(e) });
 
 // Databases whose schema this Worker instance has checked (Arbiter.ensureSchema), so the check
 // costs one query per database binding per instance, not one per write.
@@ -85,11 +99,12 @@ export default {
         res = json({ error: e.code, message: e.message, request_id: requestId, ...(e.details || {}) }, e.status, e.headers);
       } else {
         code = "internal";
-        extra = { error_class: e?.constructor?.name || typeof e, error_fingerprint: await errorFingerprint(e) };
+        extra = await failure(e);
         res = json({ error: "internal", message: "Unexpected error.", request_id: requestId }, 500);
       }
     }
     res.headers.set("x-request-id", requestId);
+    if (rec.failed) extra = { ...extra, ...(await failure(rec.failed)) };
     if (rec.mcp.length) extra.mcp = rec.mcp.slice(0, 20);
     if (rec.rateLimit) extra.rate_limit = rec.rateLimit;
     console.log(logLine({ requestId, env, method: req.method, route: routeOf(req), status: res.status, code, started, extra }));
@@ -138,7 +153,11 @@ async function route(req, env, rec) {
             throw new ArbiterError("invalid", "A batch holds at most one negotiate or accept_offer call.");
           }
           if (msg.length > 1) await enforceIpLimit(req, env, rec, msg.length - 1);
-          const out = (await Promise.all(msg.map((m) => handleRpc(arb, m, ctx)))).filter(Boolean);
+          // One message that breaks must not lose the others' answers: a bid's buyer_token is given only once.
+          const out = (await Promise.all(msg.map((m) => handleRpc(arb, m, ctx).catch((e) => {
+            rec.failed ??= e;
+            return { jsonrpc: "2.0", id: m?.id ?? null, error: { code: -32603, message: "Unexpected error." } };
+          })))).filter(Boolean);
           return out.length ? json(out) : new Response(null, { status: 202, headers: CORS });
         }
         const out = await handleRpc(arb, msg, ctx);
@@ -154,7 +173,7 @@ async function route(req, env, rec) {
       }
       let m;
       if (req.method === "GET" && (m = path.match(/^\/v1\/receipts\/(rct_[\w-]+)$/))) return json(await arb.getReceipt(m[1]));
-      if (req.method === "POST" && path === "/v1/receipts/verify") return json(await arb.verifyReceipt(await body(req)));
+      if (req.method === "POST" && path === "/v1/receipts/verify") return json(await arb.verifyReceipt(await fields(req)));
       if (req.method === "GET" && path === "/v1/audit/checkpoint") return json(await publicCheckpoint(arb));
       if (req.method === "GET" && path === "/v1/audit/verify") {
         if (!env.ADMIN_TOKEN || bearer(req) !== env.ADMIN_TOKEN) throw new ArbiterError("unauthorized", "Admin token required.");
@@ -175,7 +194,7 @@ async function route(req, env, rec) {
       // ---- admin ----
       if (req.method === "POST" && path === "/v1/vendors") {
         if (!env.ADMIN_TOKEN || bearer(req) !== env.ADMIN_TOKEN) throw new ArbiterError("unauthorized", "Admin token required.");
-        const made = await arb.createVendor(await body(req));
+        const made = await arb.createVendor(await fields(req));
         return json(made, made.created === false ? 200 : 201);
       }
 
@@ -183,12 +202,12 @@ async function route(req, env, rec) {
       if (path === "/v1/listings") {
         const vendor = await arb.vendorByKey(bearer(req));
         if (req.method === "GET") return json({ vendor, listings: await arb.vendorListings(vendor) });
-        if (req.method === "PUT") return json(await arb.upsertListing(vendor, await body(req)));
+        if (req.method === "PUT") return json(await arb.upsertListing(vendor, await fields(req)));
       }
 
       // ---- buyers (Bearer bt_...) ----
       if (req.method === "POST" && path === "/v1/mandates") {
-        const b = await body(req);
+        const b = await fields(req);
         const made = await arb.createMandate(b, { buyerKey: await buyerKey(req, env), callerOrigin: callerOrigin(req) });
         return json(made, made.replayed ? 200 : 201);
       }

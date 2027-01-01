@@ -18,7 +18,7 @@ mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-01T09:00:00.000Z")
 
 let ipSeq = 0;
 /** A fresh documentation-range IP per test, so tests never share a window. */
-const freshIp = () => `2001:db8:1::${(++ipSeq).toString(16)}`;
+const freshIp = () => `2001:db8:1:${(++ipSeq).toString(16)}::1`;
 
 async function env(extra = {}) {
   const { privateJwk } = await generateSigningKey();
@@ -126,7 +126,7 @@ test("in staging and production only cf-connecting-ip identifies the caller (a c
 
 test("the instance window holds a bounded number of keys", async () => {
   const e = await env();
-  for (let i = 0; i < INSTANCE_KEYS_MAX + 500; i++) await get(e, "/", `2001:db8:ffff::${i.toString(16)}`);
+  for (let i = 0; i < INSTANCE_KEYS_MAX + 500; i++) await get(e, "/", `2001:db8:ffff:${i.toString(16)}::1`);
   assert.ok(quota.instanceLimiter?.size <= INSTANCE_KEYS_MAX, `${quota.instanceLimiter?.size} keys`);
 });
 

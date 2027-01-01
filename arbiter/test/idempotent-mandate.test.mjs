@@ -101,7 +101,7 @@ test("a malformed hash is refused", async () => {
 });
 
 test("over HTTP: 201 when created, 200 when replayed, never a token in the body", async () => {
-  const env = { DB: memoryD1(), ADMIN_TOKEN: "admin", DEV: "1" };
+  const env = { DB: (await setup()).db, ADMIN_TOKEN: "admin", DEV: "1" };
   const s = await secret();
   const post = () => worker.fetch(new Request("https://arb.test/v1/mandates", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...TERMS, buyer_token_hash: s.hash }) }), env);
   const a = await post(), b = await post();
