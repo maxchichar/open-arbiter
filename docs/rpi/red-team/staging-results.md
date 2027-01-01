@@ -50,17 +50,33 @@ Also: the whole video path once on desktop and phone (Chromium), the storefront 
 
 ## The second run: #94 and #95
 
-From 19:11 UTC on 1 Jan 2027, from `50dc84aa` (#94 and #95 merged, CI green). Approval: the owner's message of that evening. Outputs: `~/oa-evidence/red-team-staging-2/`.
+19:11 to 22:26 UTC on 1 Jan 2027, most of it waiting for a steady connection, from `50dc84aa` (#94 and #95 merged, CI green). Approval: the owner's message of that evening. Outputs: `~/oa-evidence/red-team-staging-2/`.
 
 | Site | Before, the undo target | First step, files only | Second step |
 | --- | --- | --- | --- |
 | Arbiter | `8cf50802-7e48-4db7-8808-2c4b1f81a3bf` | `32c882ec-01c8-4b79-b61f-5243ccb33cd2` | `815dd255-ea8a-4af4-bfc1-431c1927ad1a`, **live** |
 | Storefront (Pages) | `39d8f74d-32c3-44a6-96d6-2da679dd380f` | `00d4dc2c-5890-4085-a3a8-eb0b1fc8e526` | `fc2bced8-53ff-40b2-9be9-f0cf7b01643e`, **live** |
-| Oja | `5f9527e9-e677-46d6-8079-1eac0910dc55` | `2181407d-bea2-46f5-a08a-f2de7c9cec94`, **live** | **not yet: see below** |
+| Oja | `5f9527e9-e677-46d6-8079-1eac0910dc55` | `2181407d-bea2-46f5-a08a-f2de7c9cec94` | `a3ec31ed-c477-42c0-a5cd-03956a212c73`, **live** |
 
 Undo as in the first run: to the first step's version, then to the one before.
 
 - After each first step: the old pages byte for byte, every new file as built, every header rule served, on all three.
 - **The arbiter, second step:** 32 of 32 reads the same page, and healthy. Afterwards every file is as built.
-- **The connection dropped during the second steps of Oja and the storefront.** Oja's upload timed out, and the version list shows that nothing came. The storefront's went out, but its watch saw nothing, so there is no record of that changeover.
+- **Oja, second step:** it took three tries. The connection dropped during the first (the upload timed out) and the second (it stopped before the upload); after the first the version list showed that nothing had come, and before the third that the first step's version was still live. The third, at 22:12 UTC: 24 visits watched, 12 the old page and 12 the new one, no file missing or of another version.
+- **The storefront, second step: its changeover was not watched.** It went out while the connection dropped, and the watch finished none of its 237 visits. What is shown is the end state.
+- **End state, all three:** every file as built (arbiter 13, Oja 161, storefront 144, and the pages three times in a row), every header rule served.
 - **Locally, at the same commit:** the address rules (IPv6 and IPv4) and all 20 MCP error cases pass on a real Worker.
+
+### The cases again, on staging
+
+| Case | On `c2aa7ee2`, before | On `50dc84aa` |
+| --- | --- | --- |
+| 20 kinds of bad input to `/mcp`, the request limit among them | 5 answered in the REST form: not JSON, an empty body, 70 KB, 21 messages, two bids in one batch | all 20 pass; the five are JSON-RPC errors (`-32700` or `-32600`) with the HTTP status as before |
+| The bid and the purchase box on a phone (390 px wide, 844, 664 and for the purchase 560 high), in Chromium, Firefox and WebKit | the bid box in WebKit: text below the buttons at both heights | no text below the buttons and both in view, in all three; declined, nothing is sent |
+| The bid rules of #92: 25 invented items, a batch with one bid and bad messages, the same terms in other spellings | passed in the first run | pass |
+| The link in the storefront's answer | passed in the first run | passes in all three browsers |
+
+- **Not shown on staging:** the `-32603` answer to a single message that fails unexpectedly. No input from outside is known to cause it; a unit test does.
+- **Not repeated:** the lost answer and the request limit on Oja's page. They passed in the first run, and #94 and #95 don't touch that code.
+- **Log:** 8 events added by four bids, no deal: 344 before, 352 after, and the full verify is `ok`.
+- **GitHub's runner, on `50dc84aa`:** CI and the load check on staging pass; cross-site passes in all three browsers, and the conformance check with it.

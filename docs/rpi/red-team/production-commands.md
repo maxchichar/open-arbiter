@@ -35,7 +35,7 @@ No migration, secret, key, listing, stock or KV change. **No bid and no deal is 
 | P16 | `MODE=production CASES="bid link" python3 $C/staging_pages.py` with `B=chromium`, `firefox`, `webkit` (scripted model, started here) | read: the bid is declined, so nothing is sent | buttons in view at 390 × 844 and 390 × 664, no text below them; three kinds named; the link opens Oja |
 | P17 | full verify; `node scripts/check-receipts.mjs production rct_VJXtQOeDgBoOXDVB=1:NGN:91200 rct_teq9yHBcimqPq7mr=2:USD:42.24 rct_LkBAHAAlSPlyU8uZ=2:USDC:11.84 rct_-9veHsIx_WD1Twxx=2:NGN:45600`; `gh workflow run load-check.yml --ref main -f where=production`; `gh workflow run conformance.yml --ref main` | read | `ok`, `n` events unless a visitor dealt; four valid; every page within its size and time; PASS |
 
-**Time:** staging took 42 minutes with every check. Not between 01:55 and 02:10 UTC.
+**Time:** the first staging run took 42 minutes with every check; the second took over three hours, because of the connection. Not between 01:55 and 02:10 UTC.
 
 ## Undo: only after a failed check, with your approval at the time
 
@@ -58,6 +58,6 @@ The three sites don't depend on each other's new version, so one can be undone a
 ## Rules
 
 - Stop at the first unexpected result and report. A read that fails on the network may be repeated; every output is kept.
-- **A steady connection first:** `bash $C/steady.sh` must say STEADY (the largest file whole five times in a row, then 15 small reads) before P3, P6, P8, P10, P12 and P14. On staging the connection dropped during a second step on 1 Jan 2027: one deploy timed out, and two watches saw nothing.
+- **A steady connection first:** `bash $C/steady.sh` must say STEADY (the largest file whole five times in a row, then 15 small reads) before P3, P6, P8, P10, P12 and P14. On staging the connection dropped during a second step on 1 Jan 2027: two tries of Oja's deploy failed, and the storefront's changeover went unwatched.
 - A deploy that fails on the network is repeated only after the deployments list shows that no new version came. Before repeating P10 or P14, run that site's deploy with `--files --dry-run`: the failed try has already built the new page over the folder that the watch reads at its start, and the watch would then report a false mix.
 - Nobody else deploys during the run. Any step not listed is named before it is run.

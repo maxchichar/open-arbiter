@@ -21,4 +21,4 @@ Tier: critical (`arbiter/src/`). It completes the owner's condition for #92: "re
 
 **Evidence:** red first ([red](red.txt): the two new tests fail); all unit tests ([green](green.txt)); seed, e2e and concurrency on a local Worker ([worker](worker.txt)); the older releases' tests ([m2](m2.txt)). Two older tests read the code and the request id from their new place, and check the same things.
 
-**Release:** not merged and not deployed. Undo: deploy the previous Worker.
+**Release:** on staging since 1 Jan 2027 ([results](../red-team/staging-results.md)), not on production. Production needs the owner's approval. Undo: deploy the previous Worker.
