@@ -8,4 +8,4 @@ Tier: standard (styles). Found on staging on 1 Jan 2027, in a picture of #93 at 
 
 **Evidence:** the browser check now looks at that strip: red first ([red](red.txt)); all unit tests ([green](green.txt)); [Oja](oja.txt) and [the storefront](tundolari.txt) in Chromium, Firefox and WebKit; each protection broken in turn, with the new one 45 of 45 in each browser ([oja-controls](oja-controls.txt)).
 
-**Release:** on staging since 1 Jan 2027 ([results](../red-team/staging-results.md)), not on production. Production needs the owner's approval. Oja and the storefront, two steps each. Undo: deploy the previous build.
+**Release:** live on staging ([results](../red-team/staging-results.md)) and on production ([results](../red-team/production-results.md)) since 1 Jan 2027. Oja and the storefront, two steps each. Undo: deploy the previous build.

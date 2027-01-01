@@ -1,6 +1,6 @@
-# Production: the red-team fixes (one list; draft, waiting for approval)
+# Production: the red-team fixes (one list; done)
 
-**Nothing here has run.** It needs the owner's go. Staging had the same steps twice on 1 Jan 2027, the second time from this commit: [results](staging-results.md).
+**All of it ran on 1 Jan 2027, 23:19 to 23:56 UTC, with the owner's go: [results](production-results.md).** The text below is the list as approved. Staging had the same steps twice on 1 Jan 2027, the second time from this commit: [results](staging-results.md).
 
 **What changes for visitors**
 

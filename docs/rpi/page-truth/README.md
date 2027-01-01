@@ -17,4 +17,4 @@ Tier: critical (`sites/oja/site.js` builds the confirmation box). Found in the r
 
 **Evidence:** red first ([red](red.txt)); all unit tests ([green](green.txt)); [Oja](oja.txt) and [the storefront](tundolari.txt) in Chromium, Firefox and WebKit, with slow-network loads; each protection broken in turn ([Oja](oja-controls.txt), [storefront](tundolari-controls.txt)); the storefront asking Oja across two sites ([crosssite](crosssite.txt)). All with the scripted model.
 
-**Release:** on staging since 1 Jan 2027 ([results](../red-team/staging-results.md)), not on production. Production needs the owner's approval. Oja and the storefront each deploy in two steps (runbook R8). Undo: deploy the previous build.
+**Release:** live on staging ([results](../red-team/staging-results.md)) and on production ([results](../red-team/production-results.md)) since 1 Jan 2027. Oja and the storefront each deploy in two steps (runbook R8). Undo: deploy the previous build.

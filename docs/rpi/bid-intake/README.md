@@ -31,4 +31,4 @@ Tier: critical (`arbiter/src/`). Found in the red-team pass of 1 Jan 2027, on a 
 
 **Evidence:** red first ([red](red.txt): 11 of 12 failed); all unit tests ([green](green.txt)); seed, e2e and concurrency on a real local Worker ([worker](worker.txt)); each protection broken in turn, 13 of 13 noticed ([controls](controls.txt)); the older releases' tests ([m2](m2.txt)). Six older tests and `concurrency.mjs` bid on items that nobody listed; they now list them first, and what they check is the same.
 
-**Release:** on staging since 1 Jan 2027 ([results](../red-team/staging-results.md)), not on production. Production needs the owner's approval. Undo: deploy the previous Worker; there is nothing to undo in the database.
+**Release:** live on staging ([results](../red-team/staging-results.md)) and on production ([results](../red-team/production-results.md)) since 1 Jan 2027. Undo: deploy the previous Worker; there is nothing to undo in the database.
