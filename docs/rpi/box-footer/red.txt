@@ -1,0 +1,55 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-0RVaAt
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_HUlRLNVWmdiNwuc4 created (3 sealed listings)
+Okapemi Provisions: ven_7fcfbWKhs--yrabI created (4 sealed listings)
+Zuvaleko Grains: ven_MerMy7Ly4WQUkUwQ created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_HUlRLNVWmdiNwuc4 unchanged (3 sealed listings)
+Okapemi Provisions: ven_7fcfbWKhs--yrabI unchanged (4 sealed listings)
+Zuvaleko Grains: ven_MerMy7Ly4WQUkUwQ unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== oja ===
+node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: listen EADDRINUSE: address already in use :::8799
+    at Server.setupListenHandle [as _listen2] (node:net:2392:16)
+    at listenInCluster (node:net:2506:12)
+    at Server.listen (node:net:2631:7)
+    at file:///home/maxchichar/open-arbiter/.claude/worktrees/page-truth/sites/oja/tests/fake-llm.mjs:127:4
+    at #evaluateSync (node:internal/modules/esm/module_job:702:24)
+    at ModuleJobSync.runSync (node:internal/modules/esm/module_job:717:43)
+    at node:internal/modules/esm/loader:383:11
+    at TracingChannel.traceSync (node:diagnostics_channel:557:14)
+    at ModuleLoader.importForEntryPoint (node:internal/modules/esm/loader:372:21)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:184:34)
+Emitted 'error' event on Server instance at:
+    at emitErrorNT (node:net:2485:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 8799
+}
+
+Node.js v26.15.1
+  FAIL chromium: chat in light on a phone (1.9 s): the bid box, light, 390 px: text shows below the buttons: ['DT', 'the box itself']
+OJA DESIGN CHECK FAILED, chromium: 0 of 1
+  FAIL webkit: chat in light on a phone (3.4 s): the bid box, light, 390 px: text shows below the buttons: ['DD', 'the box itself']
+OJA DESIGN CHECK FAILED, webkit: 0 of 1
+  FAIL firefox: chat in light on a phone (5.5 s): the bid box, light, 390 px: text shows below the buttons: ['DD', 'the box itself']
+OJA DESIGN CHECK FAILED, firefox: 0 of 1
+  ok   3G: oja /: 87.6 of 95 KB own files, 135.1 KB chat runtime, 1.6 KB data, 55 requests; main content 0.88 s, usable 1.69 s, assistant ready 4.57 s
+  ok   3G: oja /vendor.html: 52.8 of 70 KB own files, 0.8 KB data, 8 requests; main content 0.79 s, usable 1.66 s
+LOAD CHECK OK
+
+harness results: {"seed":true,"oja":false}
+exit: 1

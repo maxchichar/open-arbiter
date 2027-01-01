@@ -82,7 +82,7 @@ body > dialog { margin: auto; background: var(--card); color: var(--foreground);
 .assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 /* On a small screen the details scroll inside the box; its two buttons stay in view at the bottom. */
 .assistant-review { scroll-padding-bottom: 130px; } /* what has the keyboard's focus isn't left behind them */
-.assistant-review-actions { position: sticky; bottom: 0; margin-bottom: -12px; padding-bottom: 12px; background: var(--card); }
+.assistant-review-actions { position: sticky; bottom: -24px; margin-bottom: -24px; padding-bottom: 24px; background: var(--card); } /* 24px: the box's padding, so that no text shows below the buttons */
 .assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
 
 @media (max-width: 760px) {

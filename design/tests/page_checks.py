@@ -234,6 +234,13 @@ def buttons_in_view(page, dialog, where):
     hidden = dialog.evaluate("""(d) => [...d.querySelectorAll('button')].filter((b) => { const q = b.getBoundingClientRect();
       return [q.top + 2, (q.top + q.bottom) / 2, q.bottom - 2].some((y) => document.elementFromPoint((q.left + q.right) / 2, y) !== b); }).map((b) => b.textContent)""")
     assert hidden == [], f"{where}: out of sight when the box opens: {hidden}"
+    # Where the box scrolls, nothing of its text may show in the strip between the buttons and its lower edge.
+    below = dialog.evaluate("""(d) => { const box = d.getBoundingClientRect(), low = Math.max(...[...d.querySelectorAll('button')].map((b) => b.getBoundingClientRect().bottom)), got = new Set();
+      if (d.scrollHeight > d.clientHeight + 1) for (let y = low + 1; y < box.bottom - 2; y += 2) for (const x of [0.1, 0.3, 0.6]) {
+        const e = document.elementFromPoint(box.left + box.width * x, y); if (e !== d && !e?.closest('.assistant-review-actions')) got.add(e?.tagName); }
+      const last = document.elementFromPoint(box.left + box.width / 2, box.bottom - 6); if (d.scrollHeight > d.clientHeight + 1 && !last?.closest('.assistant-review-actions')) got.add('the box itself');
+      return [...got]; }""")
+    assert below == [], f"{where}: text shows below the buttons: {below}"
 
 
 def plain(url):
