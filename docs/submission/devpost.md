@@ -1,12 +1,12 @@
-# Devpost text (draft, 30 Dec 2026)
+# Devpost text (draft, 30 Dec 2026; brought up to date with `main` on 1 Jan 2027)
 
 For the owner to review, then paste into the form. It follows the four judging criteria that you named on 30 Dec: Technological Implementation, Design, Potential Impact, Quality of the Idea. Facts come from this repository. **Don't paste the last two sections;** they are your list of what is still missing.
 
 - **[OWNER TO FILL]**: only you can answer.
 - **[UNVERIFIED]**: no recorded evidence yet. Check it, or take the sentence out, before you submit.
-- **[CHECK]**: not verified. Devpost refuses automated reading, so the requirements below are the repository's list of 27 Nov 2026. Read the rules page once more before you submit.
+- **[CHECK]**: not verified. The challenge's overview page was read once on 1 Jan 2027, through a fetch service: its deadline and its list of what to submit agree with this text. The full rules and the form itself weren't read. Read them once more before you submit.
 
-**Deadline: 11 Jan 2027, 16:00 UTC.**
+**Deadline: 11 Jan 2027, 16:00 UTC (17:00 in Lagos), from the overview page on 1 Jan 2027.**
 
 ## Name and tagline
 
@@ -59,7 +59,7 @@ The sellers and prices are invented, and no money moves. The pages say so.
 - Before another site's agents are asked, a card shows which site it is and the exact request.
 - After a purchase the focus goes to the receipt, and the page says it once for screen readers.
 - Each page says that it is a demo and that no money moves.
-- **[UNVERIFIED]** OpenArbiter's page lets you pull both limits, see the price move in steps, and then try to find a sealed limit yourself. It isn't on production yet; take this out if it doesn't go live.
+- **[UNVERIFIED]** OpenArbiter's own page opens with a deal that you work yourself. Then you play the buyer and hunt for a sealed limit: each deal narrows it to one price step, never less. The same page checks any receipt in your browser. It has been on staging since 30 Dec 2026 and reaches production with the next production run; take this out if it doesn't go live.
 
 **Evidence**
 
@@ -133,7 +133,7 @@ Many agents can chat about a price. What matters here is what happens to the lim
 | Model and key settings | The visitor's own key, by sign-in (Otari, OpenRouter) or pasted. The key stays in the browser and goes only to the chosen provider. Sign-in is tested against a stand-in; with a real account it is **[UNVERIFIED]** |
 | Interacts with other agentic websites | Tundolari Foodstuff calls Oja's network from another address. Oja shares its catalogue with every site |
 | Safe composition (spec section 6) | The key never reaches the other site, private fields only if the network names them, and a broken network, a cycle, too many calls or a refused origin is stopped. With a scripted model, 13 of 13 checks passed on production in Chrome and Firefox on 25 Dec 2026, with the version of that day, and on staging in three browsers on 29 Dec, with today's. Today's version on production: **[UNVERIFIED]**. One known gap in the challenge's runtime isn't counted: it runs a network in which two agents have the same name ([summary](https://github.com/maxchichar/open-arbiter/blob/main/docs/rpi/sprint-2/interop-summary.md)) |
-| Video under 2 minutes, with the entrant on camera | **[OWNER TO FILL: YouTube link]** ([script](https://github.com/maxchichar/open-arbiter/blob/main/docs/submission/video-script.md)) |
+| Video under 2 minutes, public on YouTube, with you explaining it and not AI-generated | **[OWNER TO FILL: YouTube link]** ([script](https://github.com/maxchichar/open-arbiter/blob/main/docs/submission/video-script.md)) |
 | Screenshots | **[UNVERIFIED]** none taken yet ([plan](https://github.com/maxchichar/open-arbiter/blob/main/docs/submission/screenshots.md)) |
 | Source code | [github.com/maxchichar/open-arbiter](https://github.com/maxchichar/open-arbiter), Apache 2.0 |
 
@@ -143,6 +143,7 @@ Many agents can chat about a price. What matters here is what happens to the lim
 - OpenArbiter's operator can see both sealed limits. They are sealed from the other side.
 - Sellers get their key from the operator. Nobody checks who they are.
 - One log orders every write, so it suits a small market today, not a large one.
+- **[UNVERIFIED]** During judging, one bid asks for at most 10 units, and one address can start 5 negotiations per item a day, so that the demo stock lasts for every judge. Both reach production with the next production run.
 
 ## Earlier work in this repository
 
@@ -170,7 +171,7 @@ JavaScript, Cloudflare Workers, D1, KV and Pages, Web Crypto (ECDSA P-256), MCP,
 | **Technological Implementation** | A run with a real model on production, with Oja and with the shop | You, with your key, after the production run |
 | | A sign-in with a real Otari or OpenRouter account | You; it also gives the Otari feedback |
 | | The 13 checks between the two sites on production with today's version | Claude, read only, if you allow it |
-| **Design** | The arbiter's new page on production | Your test on staging, then the production list, before 7 Jan |
+| **Design** | The arbiter's new page, and the caps of 10 units a bid and 5 negotiations a day, on production | On staging since 30 Dec. Your approval of the [combined production list](../rpi/combined-rollout/production-commands.md), before the code freeze on 7 Jan |
 | | A real phone, a real screen reader, real Safari | You; [the checklist for the arbiter's page](https://github.com/maxchichar/open-arbiter/pull/91) is in #91. Oja has none yet |
 | | Screenshots | You, after the production run ([plan](screenshots.md)) |
 | **Potential Impact** | The two sites on the challenge's community list | Ready on your fork; you open it |

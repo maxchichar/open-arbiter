@@ -59,3 +59,12 @@ Request: owner: the Devpost text follows Technological Implementation, Design, P
 - **Other entries:** the community list and its open requests on 30 Dec hold at least three with an arbiter or sealed bids. So the text claims neither "first" nor "only".
 - **Kept out of the text:** anything that needs the next production run. OpenArbiter's new page is one marked sentence.
 - **Video:** the script is in the first person, names the criterion that each shot serves, and forbids AI narration.
+
+## Brought up to date with `main`, 1 Jan 2027
+
+Request: owner, 1 Jan 2027 ("Update the drafts"). `main` at `50dc84a` merged in, without conflicts (#89 to #95). Texts only; nothing deployed, captured or sent.
+
+- **Deadline and requirements:** the challenge's overview page, read once through a fetch service on 1 Jan 2027, says 11 Jan 2027 at 8:00 am PST (16:00 UTC, 17:00 in Lagos). Its list agrees with the text: the site's address, a description, a video under two minutes on YouTube with the entrant explaining it and not AI-generated, one or more screenshots, and the Otari email and feedback for Otari users. The full rules and the form weren't read, so `[CHECK]` stays on what depends on them.
+- **OpenArbiter's page (#91):** the marked sentence now describes the page as ADR 0008 does (a deal to work, the hunt for a sealed limit, the receipt check). Still `[UNVERIFIED]`: it is on staging since 30 Dec 2026, and production waits for the owner's approval of the [combined production list](../combined-rollout/production-commands.md).
+- **Caps (#89):** a new marked line under Limits: 10 units a bid, 5 negotiations per item per address a day on production, once the same run has deployed them.
+- **Not changed:** the evidence tables and their dates; they are brought up to date after the production run.
