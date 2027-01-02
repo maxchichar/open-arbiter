@@ -27,6 +27,8 @@ Tier: critical (`arbiter/src/`). Found in the red-team pass of 1 Jan 2027, on a 
 
 **What it doesn't do.** Somebody with many networks (a /48 has 65,536 /64s) can still spend the quotas or the stock. On deploy, IPv6 visitors get a new buyer key once, so their count for that day starts again.
 
+**IPv6 is proven on a local Worker only; the owner accepted that on 1 Jan 2027.** Neither the owner's machine nor GitHub's runners have IPv6, and on a deployed Worker Cloudflare sets the caller's address itself, so staging couldn't show it. Locally, with staging's settings: from 25 addresses of one /64, 1 of 25 equal bids and 20 of 25 different ones were made (the cap), and 100 of 130 requests answered; five other /64s weren't affected. What stays unproven is that Cloudflare gives the Worker the full IPv6 address in `cf-connecting-ip` in the form that the code expects. The test from a host with IPv6 is P6.10 in the [production plan](../../production-plan.md), after the submission.
+
 **Evidence:** red first ([red](red.txt): 11 of 12 failed); all unit tests ([green](green.txt)); seed, e2e and concurrency on a real local Worker ([worker](worker.txt)); each protection broken in turn, 13 of 13 noticed ([controls](controls.txt)); the older releases' tests ([m2](m2.txt)). Six older tests and `concurrency.mjs` bid on items that nobody listed; they now list them first, and what they check is the same.
 
-**Release:** not deployed. Staging first, then production with the owner's approval. Undo: deploy the previous Worker; there is nothing to undo in the database.
+**Release:** live on staging ([results](../red-team/staging-results.md)) and on production ([results](../red-team/production-results.md)) since 1 Jan 2027. Undo: deploy the previous Worker; there is nothing to undo in the database.
