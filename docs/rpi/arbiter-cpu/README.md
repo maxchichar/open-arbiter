@@ -23,6 +23,43 @@ Cloudflare's own numbers (Workers Analytics, 26 Dec 2026 to 2 Jan 2027, medians)
 
 Rejected: minifying (no effect); trusting stored event text without parsing it again (would change what counts as a broken chain); importing the real key at start-up (the rehearsal shouldn't be near it).
 
-Proof that nothing else changes: `arbiter/test/same-records.test.mjs` compares a whole story, byte for byte, with what the code before this work wrote and answered. The existing receipt and chain tests stay as they are.
+Proof that nothing else changes: `arbiter/test/same-records.test.mjs` compares a whole story, byte for byte, with what the code before this work wrote and answered. The existing receipt and chain tests stay as they are, with one exception named below.
 
 **Red first:** [red](red.txt), 6 of 10 fail; the other four guard what must stay.
+
+## Result
+
+Medians in ms. "Here" is the local profile of a first call in a fresh instance, 20 trials each ([before](before-local.txt), [after](after-local.txt)). The last column multiplies Cloudflare's own "before" by the local ratio. **It is an estimate, not a measurement: the real "after" comes from staging.**
+
+| Call | Here, before | Here, after | Ratio | Production, before | Target | Production, estimated |
+|---|---|---|---|---|---|---|
+| Accept | 3.52 | 1.55 | 0.44 | 9.7 | under 5 | 4.3 |
+| Resolve | 3.30 | 1.55 | 0.47 | 8.8 | under 5 | 4.1 |
+| New bid | 2.83 | 1.35 | 0.48 | 6.6 | | 3.1 |
+| Nightly check | 3.60 | 1.88 | 0.52 | 12.1 | under 8 | 6.3 |
+
+The production medians rest on few calls (accept 5, resolve 5, bid 7, nightly 7). Trips to the database: bid 5 to 2, resolve 8 to 2, accept 7 to 2, nightly 8 to 3.
+
+**What it costs:** start-up takes about 26 ms of CPU here instead of about 12 (`wrangler check startup`, three runs each; one old run read 1.1). Start-up isn't part of any request's 10 ms. The deploy prints Cloudflare's own start-up time; compare it.
+
+## Found on the way
+
+- **A false rewind alarm, caused by my first version and fixed before this commit.** It read the checkpoints before the anchor. Another nightly run that finished in between left an anchor newer than the checkpoint just read, which looks like a rewound log. The anchor is read first again, and a test runs two checks at once at both points.
+- Rehearsing an MCP call as well made no call faster and the nightly check slower (2.20 ms against 1.85), so it was left out.
+- Cloudflare's clock can read 0 during start-up. The rehearsal is tested that way too.
+
+## Evidence
+
+| Check | Result |
+|---|---|
+| Unit, property and page tests | [green](green.txt), all pass |
+| Same story, byte for byte, as the code before | part of the above (`same-records.test.mjs`) |
+| Seed, end to end, concurrency, rehearsal in workerd | [worker](worker.txt), all pass |
+| Older releases' tests on today's migrations | [m2](m2.txt), 24 of 24 |
+| Migrations on a local D1 | [migrations-d1](migrations-d1.txt), 6 of 6 |
+| Ten protections broken on purpose | nine caught at once; the tenth (an outdated database taken as checked) got a test, which catches it |
+| A broken rehearsal inside workerd | `worker-harness.mjs` now fails on it; the Worker kept answering |
+
+**One existing test changed.** AC-12.7 (`checkpoint.test.mjs`) has another writer extend the log between the nightly check's verification and its write. It did so at the first database batch, which is now a read, so it waits for the batch after the events were read. Its assertions are the same, and it also passes on the old code.
+
+Not done here: nothing is deployed, and the "after" on Cloudflare is not measured yet.

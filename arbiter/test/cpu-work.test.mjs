@@ -104,6 +104,16 @@ test("a checkpoint is only taken as verified when it is the anchor's own record:
   put(good); assert.equal((await runAuditCron(m.fresh(), m.env)).outcome, "unchanged");
 });
 
+test("two nightly checks at once: the slower one never takes the faster one's newer anchor for a rewind", async () => {
+  for (const point of ["batch", "get"]) { // the other run finishes right after this one's first database trip, or its KV read
+    const m = await market(); await m.deal(); await runAuditCron(m.fresh(), m.env); await m.deal();
+    const owner = point === "batch" ? m.DB : m.KV, real = owner[point]; let others = 0;
+    owner[point] = async (...a) => { const r = await real.apply(owner, a); if (!others++) { owner[point] = real; assert.equal((await runAuditCron(m.fresh(), m.env)).outcome, "checkpoint"); } return r; };
+    assert.match((await runAuditCron(m.fresh(), m.env)).outcome, /^(raced|unchanged|checkpoint)$/, `the other run came after the first ${point}`); // "checkpoint": the same anchor, published again
+    assert.equal(m.DB.raw.prepare("SELECT rewound FROM audit_public").get().rewound, null); assert.equal((await runAuditCron(m.fresh(), m.env)).outcome, "unchanged");
+  }
+});
+
 test("a request hashes its caller's address once, and an accept hashes nothing twice", async () => {
   const m = await market(); await m.deal(); const body = await m.terms("s"); // warm: the key's id is known
   const bid = await cryptoCalls(() => m.http("POST", "/v1/mandates", body)); assert.equal(bid.digest, 2, "the address and the event");
@@ -122,12 +132,28 @@ test("a stale chain head is only ever a retry: a write that lands between the re
   assert.equal(m.DB.raw.prepare("SELECT hash FROM events WHERE kind = 'OFFER_ACCEPTED'").get().hash, done.receipt.audit_hash);
 });
 
+test("an outdated database is refused by every call that reads the migration list on the way, and nothing is written", async () => {
+  for (const [how, sql] of Object.entries({ "one migration missing": "DELETE FROM d1_migrations WHERE name = '0004_seller_keys.sql'", "never migrated": "DROP TABLE d1_migrations" })) {
+    const m = await market(), s = secretOf(), open = await m.fresh().createMandate(await m.terms(s), { buyerKey: "b" });
+    const s2 = secretOf(), { offers } = await m.fresh().resolveMandate((await m.fresh().createMandate(await m.terms(s2), { buyerKey: "b" })).mandate_id, s2);
+    m.DB.raw.exec(sql); const state = () => JSON.stringify(["events", "mandates", "offers", "receipts", "checkpoints", "listings"].map((t) => m.DB.raw.prepare(`SELECT * FROM ${t}`).all())), before = state();
+    const arb = m.fresh(), refused = (e) => e.code === "misconfigured" && e.reason === "migrations_missing"; // one instance, so a wrong "checked" would stick
+    for (let i = 0; i < 2; i++) {
+      await assert.rejects(async () => arb.createMandate(await m.terms(secretOf()), { buyerKey: "b" }), refused, `${how}: bid`);
+      await assert.rejects(() => arb.resolveMandate(open.mandate_id, s), refused, `${how}: resolve`); await assert.rejects(() => arb.acceptOffer(offers[0].offer_id, s2), refused, `${how}: accept`);
+      const night = await runAuditCron(arb, m.env); assert.deepEqual([night.outcome, night.reason], ["misconfigured", "migrations_missing"], `${how}: nightly`);
+    }
+    assert.equal(state(), before); assert.equal(m.KV.store.size, 0);
+  }
+});
+
 // Under workerd's start-up rules: no random values, no timer, no fetch, and no request or response with a body.
-const startup = (after) => spawnSync(process.execPath, ["--no-warnings", "--input-type=module", "-e", `
+const startup = (after, before = "") => spawnSync(process.execPath, ["--no-warnings", "--input-type=module", "-e", `
   const no = (what) => () => { used.push(what); throw new Error("Disallowed operation called within global scope: " + what); }; const used = [], said = [];
   const real = { fetch: globalThis.fetch, setTimeout: globalThis.setTimeout, Response: globalThis.Response, Request: globalThis.Request, random: crypto.getRandomValues, log: console.log };
   globalThis.fetch = no("fetch"); globalThis.setTimeout = no("setTimeout"); globalThis.Response = class { constructor() { no("Response")(); } }; globalThis.Request = class { constructor() { no("Request")(); } };
   Object.defineProperty(crypto, "getRandomValues", { configurable: true, writable: true, value: no("random") }); for (const k of ["log", "warn", "error"]) console[k] = (...a) => said.push(a);
+  ${before}
   const worker = (await import(${JSON.stringify(new URL("../src/index.js", import.meta.url).href)})).default;
   const { rehearsal } = await import(${JSON.stringify(new URL("../src/rehearse.js", import.meta.url).href)});
   Object.assign(globalThis, { fetch: real.fetch, setTimeout: real.setTimeout, Response: real.Response, Request: real.Request }); Object.defineProperty(crypto, "getRandomValues", { configurable: true, writable: true, value: real.random }); console.log = real.log;
@@ -136,7 +162,21 @@ const startup = (after) => spawnSync(process.execPath, ["--no-warnings", "--inpu
 test("start-up rehearses a whole deal and a nightly check under the runtime's rules, and says nothing when it works", () => {
   const r = startup(`const quota = await import(${JSON.stringify(new URL("../src/quota.js", import.meta.url).href)}); console.log(JSON.stringify({ rehearsal, used: [...new Set(used)], said, callers: quota.instanceLimiter.size }));`);
   assert.equal(r.status, 0, r.stderr); const got = JSON.parse(r.stdout);
-  assert.deepEqual(got.rehearsal, { done: ["bid", "resolve", "accept", "negotiate", "nightly"], failed: null });
+  assert.deepEqual(got.rehearsal, { done: ["bid", "resolve", "accept", "nightly"], failed: null });
   assert.deepEqual(got.used.filter((u) => u !== "Response"), [], "only the answer itself can't be built at start-up");
   assert.deepEqual(got.said, []); assert.equal(got.callers, 0, "the rehearsal counts as nobody's request");
+});
+
+test("the rehearsal also runs to its end when the clock reads 0, as it can while a Worker starts on Cloudflare", () => {
+  const r = startup(`console.log(JSON.stringify(rehearsal));`, `const Real = Date; globalThis.Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(0); } static now() { return 0; } };`);
+  assert.equal(r.status, 0, r.stderr); assert.deepEqual(JSON.parse(r.stdout), { done: ["bid", "resolve", "accept", "nightly"], failed: null });
+});
+
+test("a rehearsal that fails changes nothing: the Worker answers as usual, and the log names the failure without its message", () => {
+  const r = startup(`const answer = await worker.fetch(new Request("https://arb.test/"), { ENVIRONMENT: "local" }); console.log(JSON.stringify({ failed: rehearsal.failed, said, status: answer.status, name: (await answer.json()).name }));`,
+    `const digest = crypto.subtle.digest; let n = 0; crypto.subtle.digest = function (...a) { if (++n === 3) { crypto.subtle.digest = digest; throw new TypeError("SECRET WORDS"); } return digest.apply(crypto.subtle, a); };`);
+  assert.equal(r.status, 0, r.stderr); const got = JSON.parse(r.stdout.trim().split("\n").at(-1));
+  assert.match(got.failed, /SECRET WORDS/); assert.deepEqual([got.status, got.name], [200, "Open Arbiter"]);
+  assert.equal(got.said.length, 1); const line = got.said[0][0];
+  assert.deepEqual([line.event, line.level, line.error_class], ["rehearsal_failed", "warn", "TypeError"]); assert.match(line.error_fingerprint, /^[0-9a-f]{12}$/); assert.doesNotMatch(JSON.stringify(got.said), /SECRET/);
 });

@@ -1,0 +1,81 @@
+first bid      median   1.35 ms   (1.15 to 1.65, 20 trials)
+      on average: the arbiter's code 0.40, the D1 client 0.59, the runtime (crypto, streams, collector) 0.36
+      0.12  (anonymous)  cloudflare-internal:d1-api:120
+      0.11  _send  cloudflare-internal:d1-api:199
+      0.08  fetch
+      0.08  (program)
+      0.08  q  script-0.mjs:345
+      0.06  enterSpan
+      0.05  _sendOrThrow  cloudflare-internal:d1-api:186
+      0.05  addAggregatedD1MetaToSpan  cloudflare-internal:d1-api:621
+first resolve  median   1.55 ms   (1.45 to 1.80, 20 trials)
+      on average: the arbiter's code 0.53, the D1 client 0.71, the runtime (crypto, streams, collector) 0.34
+      0.11  fetch
+      0.10  (anonymous)  cloudflare-internal:d1-api:120
+      0.09  _send  cloudflare-internal:d1-api:199
+      0.08  (program)
+      0.06  _sendOrThrow  cloudflare-internal:d1-api:186
+      0.06  addAggregatedD1MetaToSpan  cloudflare-internal:d1-api:621
+      0.06  enterSpan
+      0.06  (anonymous)  cloudflare-internal:d1-api:594
+first accept   median   1.55 ms   (1.40 to 2.05, 20 trials)
+      on average: the arbiter's code 0.58, the D1 client 0.65, the runtime (crypto, streams, collector) 0.40
+      0.14  (anonymous)  cloudflare-internal:d1-api:120
+      0.10  _send  cloudflare-internal:d1-api:199
+      0.10  fetch
+      0.08  (program)
+      0.07  q  script-0.mjs:345
+      0.06  enterSpan
+      0.05  _sendOrThrow  cloudflare-internal:d1-api:186
+      0.05  acceptOffer  script-0.mjs:908
+first negotiate median   2.27 ms   (1.95 to 2.55, 20 trials)
+      on average: the arbiter's code 0.94, the D1 client 0.85, the runtime (crypto, streams, collector) 0.43
+      0.15  _send  cloudflare-internal:d1-api:199
+      0.12  (anonymous)  cloudflare-internal:d1-api:120
+      0.11  fetch
+      0.11  callTool  script-0.mjs:1180
+      0.09  (anonymous)  cloudflare-internal:d1-api:594
+      0.09  (program)
+      0.09  answer  script-0.mjs:2042
+      0.09  handleRpc  script-0.mjs:1211
+first nightly  median   1.88 ms   (1.60 to 2.50, 20 trials)
+      on average: the arbiter's code 0.60, the D1 client 0.70, the runtime (crypto, streams, collector) 0.62
+      0.19  (program)
+      0.12  (anonymous)  cloudflare-internal:d1-api:120
+      0.12  _send  cloudflare-internal:d1-api:199
+      0.10  fetch
+      0.08  checkRange  script-0.mjs:1495
+      0.07  sha256Hex  script-0.mjs:154
+      0.06  canonicalJson  script-0.mjs:129
+      0.06  runAuditCron  script-0.mjs:1554
+warm bid       median   0.40 ms   (0.25 to 0.60, 20 trials)
+      on average: the arbiter's code 0.13, the D1 client 0.07, the runtime (crypto, streams, collector) 0.20
+      0.07  fetch
+      0.03  (program)
+      0.03  toJson  cloudflare-internal:d1-api:612
+      0.02  enterSpan
+      0.02  createMandate  script-0.mjs:707
+      0.01  sha256Hex  script-0.mjs:154
+      0.01  _send  cloudflare-internal:d1-api:199
+      0.01  logLine  script-0.mjs:1432
+warm resolve   median   0.45 ms   (0.30 to 0.70, 20 trials)
+      on average: the arbiter's code 0.14, the D1 client 0.11, the runtime (crypto, streams, collector) 0.20
+      0.06  fetch
+      0.04  (program)
+      0.03  toJson  cloudflare-internal:d1-api:612
+      0.02  enterSpan
+      0.02  sha256Hex  script-0.mjs:154
+      0.02  _send  cloudflare-internal:d1-api:199
+      0.01  canonicalJson  script-0.mjs:129
+      0.01  route  script-0.mjs:2011
+warm accept    median   0.50 ms   (0.35 to 0.90, 20 trials)
+      on average: the arbiter's code 0.19, the D1 client 0.11, the runtime (crypto, streams, collector) 0.23
+      0.08  fetch
+      0.04  (program)
+      0.03  sha256Hex  script-0.mjs:154
+      0.03  canonicalJson  script-0.mjs:129
+      0.03  toJson  cloudflare-internal:d1-api:612
+      0.02  setAttributes
+      0.02  sign
+      0.02  (anonymous)  cloudflare-internal:d1-api:120
+exit: 0

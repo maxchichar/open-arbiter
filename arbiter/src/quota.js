@@ -79,6 +79,7 @@ export function quantityCap(env) {
 class InstanceWindow {
   #map = new Map(); // key -> { w: window number, n: count }; insertion order = age
   get size() { return this.#map.size; }
+  clear() { this.#map.clear(); }
   take(key, delta, limit, now) {
     const w = Math.floor(now / (IP_PERIOD_S * 1000));
     let e = this.#map.get(key);
@@ -103,12 +104,15 @@ export const instanceLimiter = new InstanceWindow();
 
 const refuse = (reason) => new ArbiterError("rate_limited_ip", `Too many requests from this address. Retry in ${IP_PERIOD_S} s.`, { reason, headers: { "retry-after": String(IP_PERIOD_S) } });
 
+/** This request's caller, hashed once: `rec` lives as long as the request. */
+export const callerOf = async (req, env, rec) => (rec ? (rec.caller ??= await ipHash(req, env)) : ipHash(req, env));
+
 /**
  * Counts `delta` requests for this caller; throws 429 rate_limited_ip over the limit. A binding that
  * throws is noted in `rec` and skipped: the instance window still applies.
  */
 export async function enforceIpLimit(req, env, rec, delta = 1) {
-  const key = `ip:${await ipHash(req, env)}`;
+  const key = `ip:${await callerOf(req, env, rec)}`;
   if (!instanceLimiter.take(key, delta, ipLimit(env), Date.now())) throw refuse("ip_limit_instance");
   if (env?.IP_RATE_LIMIT?.limit) {
     let ok = true;

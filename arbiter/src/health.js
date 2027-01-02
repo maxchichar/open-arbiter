@@ -5,7 +5,7 @@
 import { ArbiterError } from "./errors.js";
 import { REQUIRED_MIGRATIONS } from "./core.js";
 import { MECHANISM } from "./mechanism.js";
-import { keyId, publicFromPrivate, retiredAtMs } from "./crypto.js";
+import { identityOf, retiredAtMs } from "./crypto.js";
 
 export const DEPLOYED_ENVS = new Set(["staging", "production"]);
 
@@ -20,6 +20,12 @@ export function versionOf(env) {
   };
 }
 
+/** Remembers the last text it read and what it gave, so an instance parses a setting once. An error is never remembered. */
+function lastRead(parse) {
+  let last = null;
+  return (text) => (last?.text === text ? last : (last = { text, value: parse(text) })).value;
+}
+
 /**
  * The configured private signing key, or null when none is set. Throws misconfigured when the
  * secret is set but is not a private P-256 JWK, so no route crashes on it as internal.
@@ -27,13 +33,16 @@ export function versionOf(env) {
 export function signingJwkOf(env) {
   const raw = env?.ARBITER_SIGNING_JWK;
   if (raw === undefined || raw === null || raw === "") return null;
+  return readSigningJwk(raw);
+}
+const readSigningJwk = lastRead((raw) => {
   let jwk;
   try { jwk = JSON.parse(raw); } catch { jwk = null; }
   if (!jwk || jwk.kty !== "EC" || jwk.crv !== "P-256" || typeof jwk.d !== "string" || typeof jwk.x !== "string" || typeof jwk.y !== "string") {
     throw new ArbiterError("misconfigured", "Signing key not configured.", { reason: "signing_key_invalid" });
   }
-  return jwk;
-}
+  return Object.freeze(jwk);
+});
 
 /**
  * ARBITER_VERIFY_KEYS: a JSON list of the environment's pinned public keys (retired_at optional), put there by deploy.mjs from
@@ -42,13 +51,16 @@ export function signingJwkOf(env) {
 export function verifyKeysOf(env) {
   const raw = env?.ARBITER_VERIFY_KEYS;
   if (raw === undefined || raw === null || raw === "") return [];
+  return readVerifyKeys(raw);
+}
+const readVerifyKeys = lastRead((raw) => {
   let keys;
   try { keys = JSON.parse(raw); } catch { keys = null; }
   const ok = Array.isArray(keys) && keys.every((k) => k && Object.keys(k).filter((f) => f !== "retired_at").sort().join() === "crv,kid,kty,x,y"
     && k.kty === "EC" && k.crv === "P-256" && [k.kid, k.x, k.y].every((v) => typeof v === "string" && v) && (!("retired_at" in k) || retiredAtMs(k.retired_at) > 0));
   if (!ok) throw new ArbiterError("misconfigured", "Signing key not configured.", { reason: "verify_keys_invalid" });
-  return keys;
-}
+  return Object.freeze(keys.map(Object.freeze));
+});
 
 /** One literal ArbiterError per /health code (the registry test scans for literals). */
 const FAILURES = {
@@ -139,7 +151,7 @@ async function runChecks(db, env, now) {
       fail("key_invalid");
     }
     if (jwk) {
-      out.key = { loaded: true, kid: await keyId(publicFromPrivate(jwk)), source: "secret" };
+      out.key = { loaded: true, kid: (await identityOf(jwk)).kid, source: "secret" };
       const own = listed.find((k) => k.kid === out.key.kid);
       if (own && "retired_at" in own && now >= retiredAtMs(own.retired_at)) fail("key_retired");
     } else if (out.key.source === null && env?.DEV === "1") {

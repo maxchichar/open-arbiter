@@ -102,6 +102,7 @@ const first = {
   bid: async (_, call) => () => bid(call, 50, `b-${Math.random()}`),
   resolve: async (_, call) => () => settle(call, waiting.open, secrets.open),
   accept: async (_, call) => () => accept(call, waiting.resolved, secrets.resolved),
+  negotiate: async (_, call) => async () => { const r = await call("POST", "/mcp", { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "negotiate", arguments: { sku: "rice-50kg", quantity: 3, max_total: 270_000, deliver_within_hours: 90 } } }); if (!r.result?.structuredContent?.agreement) throw new Error(JSON.stringify(r)); }, // a bid and its answer in one call
 };
 const queue = Array.from({ length: TRIALS }, (_, i) => Object.keys(first).map((kind) => [i, kind])).flat();
 await Promise.all(Array.from({ length: LANES }, async () => {
@@ -122,7 +123,7 @@ await Promise.all(Array.from({ length: LANES }, async () => {
 }));
 const median = (v) => { const s = [...v].sort((a, b) => a - b); return (s[Math.floor((s.length - 1) / 2)] + s[Math.ceil((s.length - 1) / 2)]) / 2; };
 const summary = {};
-for (const k of ["first bid", "first resolve", "first accept", "first nightly", "warm bid", "warm resolve", "warm accept"]) { const v = results[k]; summary[k] = { trials: v.length, median_ms: +median(v).toFixed(2), min_ms: +Math.min(...v).toFixed(2), max_ms: +Math.max(...v).toFixed(2) };
+for (const k of ["first bid", "first resolve", "first accept", "first negotiate", "first nightly", "warm bid", "warm resolve", "warm accept"]) { const v = results[k]; summary[k] = { trials: v.length, median_ms: +median(v).toFixed(2), min_ms: +Math.min(...v).toFixed(2), max_ms: +Math.max(...v).toFixed(2) };
   console.log(`${k.padEnd(14)} median ${summary[k].median_ms.toFixed(2).padStart(6)} ms   (${summary[k].min_ms.toFixed(2)} to ${summary[k].max_ms.toFixed(2)}, ${v.length} trials)`);
   console.log("      on average: " + Object.entries(places[k]).map(([w, n]) => `${w} ${(n * INTERVAL_US / 1000 / v.length).toFixed(2)}`).join(", "));
   if (TOP) console.log([...selfs[k]].sort((a, b) => b[1] - a[1]).slice(0, TOP).map(([f, n]) => `    ${(n * INTERVAL_US / 1000 / v.length).toFixed(2).padStart(6)}  ${f}`).join("\n")); }

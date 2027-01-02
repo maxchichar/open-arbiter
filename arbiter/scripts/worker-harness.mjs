@@ -233,5 +233,8 @@ async function withSites(name, sites, check, env = {}) {
 }
 
 stop();
+// The start-up rehearsal (src/rehearse.js) only saves time, so nothing else would notice it failing under the real runtime's rules.
+results.rehearsal = !/rehearsal_failed/.test(serverLog);
+if (!results.rehearsal) console.error(`\nFAIL the start-up rehearsal failed in workerd:\n${serverLog.slice(0, 2000)}`);
 console.log("\nharness results:", JSON.stringify(results));
 process.exit(Object.values(results).every(Boolean) ? 0 : 1);

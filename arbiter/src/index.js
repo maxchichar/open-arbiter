@@ -2,12 +2,12 @@
 import { Arbiter, ArbiterError } from "./core.js";
 import { handleRpc, presentOutcome, presentCatalog, TOOLS } from "./mcp.js";
 import { MECHANISM } from "./mechanism.js";
-import { sha256Hex } from "./crypto.js";
 import { requestIdFor, routeOf, errorFingerprint, logLine } from "./log.js";
 import { adminVerify, publicCheckpoint, runAuditCron, acknowledgeRewind } from "./audit.js";
 import { invalidateHealth, health, verifyKeysOf, signingJwkOf } from "./health.js";
 import { page, wantsPage } from "./page.js";
-import { enforceIpLimit, ipHash, ipLimit, mandateCap, MCP_BATCH_MAX, quantityCap } from "./quota.js";
+import { callerOf, enforceIpLimit, ipLimit, mandateCap, MCP_BATCH_MAX, quantityCap } from "./quota.js";
+import { rehearse } from "./rehearse.js";
 const WRITE_TOOLS = new Set(["negotiate", "accept_offer"]);
 import { CATALOG_PAGE_MAX } from "./core.js";
 
@@ -45,7 +45,7 @@ async function fields(req) {
 
 /** Caller identity for anti-probing limits: a salted hash of the client IP, never stored raw. */
 /** The anti-probing buyer key: the salted IP hash (quota.js; only cf-connecting-ip when deployed). */
-const buyerKey = (req, env) => ipHash(req, env);
+const buyerKey = (req, env, rec) => callerOf(req, env, rec);
 
 function callerOrigin(req) {
   const o = req.headers.get("origin");
@@ -60,8 +60,8 @@ const failure = async (e) => ({ error_class: e?.constructor?.name || typeof e, e
 // costs one query per database binding per instance, not one per write.
 const schemaVerified = new WeakSet();
 
-function arbiterFor(env) {
-  return new Arbiter(env.DB, {
+function arbiterFor(env, Kind = Arbiter) {
+  return new Kind(env.DB, {
     signingJwk: signingJwkOf(env) ?? undefined,
     verifyKeys: verifyKeysOf(env),
     allowGeneratedKey: env.DEV === "1", // only local development may generate a key
@@ -113,7 +113,7 @@ export default {
   },
 };
 
-async function route(req, env, rec) {
+async function route(req, env, rec, makeArbiter = arbiterFor) {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     // P1.7: before any body or database read. An MCP batch is counted per message below.
     await enforceIpLimit(req, env, rec);
@@ -126,7 +126,7 @@ async function route(req, env, rec) {
       const shown = await page(req, env);
       if (shown) return shown;
     }
-    const arb = arbiterFor(env);
+    const arb = makeArbiter(env);
       // ---- discovery ----
       if (req.method === "GET" && path === "/") {
         return json({
@@ -146,7 +146,7 @@ async function route(req, env, rec) {
       if (path === "/mcp") {
         if (req.method !== "POST") throw new ArbiterError("method_not_allowed", "This server answers POST only (no SSE stream).", { headers: { allow: "POST" } });
         const msg = await body(req);
-        const ctx = { buyerKey: await buyerKey(req, env), callerOrigin: callerOrigin(req), trace: (t) => rec.mcp.push(t) };
+        const ctx = { buyerKey: await buyerKey(req, env, rec), callerOrigin: callerOrigin(req), trace: (t) => rec.mcp.push(t) };
         const answer = (m) => handleRpc(arb, m, ctx).catch((e) => {
           rec.failed ??= e;
           return { jsonrpc: "2.0", id: m?.id ?? null, error: { code: -32603, message: "Unexpected error." } };
@@ -210,7 +210,7 @@ async function route(req, env, rec) {
       // ---- buyers (Bearer bt_...) ----
       if (req.method === "POST" && path === "/v1/mandates") {
         const b = await fields(req);
-        const made = await arb.createMandate(b, { buyerKey: await buyerKey(req, env), callerOrigin: callerOrigin(req) });
+        const made = await arb.createMandate(b, { buyerKey: await buyerKey(req, env, rec), callerOrigin: callerOrigin(req) });
         return json(made, made.replayed ? 200 : 201);
       }
       if ((m = path.match(/^\/v1\/mandates\/(man_[\w-]+)(\/resolve|\/audit)?$/))) {
@@ -224,3 +224,6 @@ async function route(req, env, rec) {
       }
       throw new ArbiterError("not_found", `No route for ${req.method} ${path}`);
 }
+
+// Before the first request, outside every request's time.
+await rehearse({ route, arbiterFor });

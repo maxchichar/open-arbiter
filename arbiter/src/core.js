@@ -1,7 +1,7 @@
 // Open Arbiter service logic over a D1-compatible database.
 // `db` needs prepare(sql).bind(...).first() / .all() / .run(), as Cloudflare D1 provides.
 import { MECHANISM, LIMITS, checkListing, checkMandate, termsKey, resolve, canonicalJson, unitStep } from "./mechanism.js";
-import { newId, newToken, sha256Hex, generateSigningKey, publicFromPrivate, keyId, RECEIPT_TYPE, signPayload, verifyPayload, retiredAtMs, issuedAtMs } from "./crypto.js";
+import { newId, newToken, sha256Hex, generateSigningKey, identityOf, RECEIPT_TYPE, signPayload, verifyPayload, retiredAtMs, issuedAtMs } from "./crypto.js";
 
 import { ArbiterError } from "./errors.js";
 import { plainTextProblem } from "./plain-text.js";
@@ -17,6 +17,8 @@ const CHAIN_BACKOFF_MS = 4;
 const CHAIN_BACKOFF_CAP_MS = 128;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const EVENT_COLUMNS = "mandate_id, kind, payload, prev_hash, hash, created_at";
+/** The chain's head, for a statement that reads something else too: a write then needs no trip of its own to find it. */
+const HEAD = "(SELECT hash FROM events WHERE seq = (SELECT MAX(seq) FROM events)) AS chain_head";
 
 /** D1 wraps SQLite's message ("D1_ERROR: UNIQUE constraint failed: …"); node:sqlite does not. Match both. */
 const sqliteMessage = (e) => `${e?.message ?? ""} ${e?.cause?.message ?? ""}`;
@@ -61,6 +63,7 @@ function decodeCursor(c) {
   return { sku: v[0], ask_cents: v[1], vendor_id: v[2] };
 }
 const isNoMigrationsTable = (e) => /no such table: d1_migrations/.test(sqliteMessage(e));
+const missingMigrations = (rows) => { const applied = new Set(rows.map((r) => r.name)); return REQUIRED_MIGRATIONS.filter((name) => !applied.has(name)); };
 const HEX64 = /^[0-9a-f]{64}$/;
 /** The price step an offer was made on, from the list total it stored (ask × quantity). */
 const steps = (o) => {
@@ -100,6 +103,30 @@ export class Arbiter {
     return this.db.prepare(sql).bind(...args);
   }
 
+  /** What the arbiter makes up or signs. The start-up rehearsal (rehearse.js) replaces these two. */
+  id(prefix) { return newId(prefix); }
+  sign(privateJwk, payload, text) { return signPayload(privateJwk, payload, text); }
+
+  /**
+   * Several reads in one trip, as one consistent snapshot: every trip costs CPU in the D1 client (docs/rpi/arbiter-cpu).
+   * Until this instance has checked the database's level, the migration list comes along, so the write that follows needs
+   * no trip for it either; an outdated database is left for ensureSchema() to refuse.
+   * @returns each statement's rows
+   */
+  async read(...statements) {
+    let results;
+    if (!this.schemaVerified.has(this.db)) {
+      try {
+        const [list, ...rest] = await this.db.batch([this.q("SELECT name FROM d1_migrations"), ...statements]);
+        if (!missingMigrations(list.results).length) this.schemaVerified.add(this.db);
+        results = rest;
+      } catch (e) {
+        if (!isNoMigrationsTable(e)) throw e;
+      }
+    }
+    return (results ?? await this.db.batch(statements)).map((r) => r.results);
+  }
+
   async key() {
     if (this._key) return this._key;
     let priv = this._signingJwk;
@@ -112,16 +139,13 @@ export class Arbiter {
       else {
         const k = await generateSigningKey();
         priv = k.privateJwk;
-        const kid = await keyId(k.publicJwk);
+        const { kid } = await identityOf(priv);
         await this.q("INSERT OR IGNORE INTO signing_keys VALUES (?,?,?,?)", kid, JSON.stringify(priv), JSON.stringify(k.publicJwk), this.clock()).run();
         const winner = await this.q("SELECT private_jwk FROM signing_keys ORDER BY created_at LIMIT 1").first();
         priv = JSON.parse(winner.private_jwk);
       }
     }
-    const pub = publicFromPrivate(priv);
-    const kid = await keyId(pub);
-    this._key = { privateJwk: priv, publicJwk: { ...pub, kid }, kid };
-    return this._key;
+    return (this._key = await identityOf(priv));
   }
 
   /** The current key, for signing. Refuses once the key's own retired_at has passed (a missed or undone rotation). */
@@ -174,13 +198,18 @@ export class Arbiter {
    * @param guard optional { sql, args }: a boolean SQL expression; the events are written only if
    *   it holds when they are inserted. It is evaluated once per event, so it must not depend on the
    *   events this commit writes (then it holds for all of them or none).
-   * @returns { results: the business statements' results, hashes, written: whether events were written }
+   * @param head the chain's head as the caller has just read it (null: an empty log), for the first
+   *   attempt only. If another writer has extended it since, UNIQUE (prev_hash) refuses the batch and
+   *   the retry reads it again, like any other lost race. Left out, it is read here.
+   * @param after statements to read with once everything is written, in the same transaction
+   * @returns { results: the business statements' results, hashes, written: whether events were written,
+   *   after: the rows of each `after` statement }
    */
-  async commit({ events, statements = () => [], guard = null }) {
+  async commit({ events, statements = () => [], guard = null, head, after = [] }) {
     await this.ensureSchema();
+    const texts = events.map((e) => canonicalJson(e.payload));
     for (let attempt = 0; attempt < CHAIN_ATTEMPTS; attempt++) {
-      const last = await this.q("SELECT hash FROM events ORDER BY seq DESC LIMIT 1").first();
-      let prev = last ? last.hash : "genesis";
+      let prev = (attempt === 0 && head !== undefined ? head : (await this.q("SELECT hash FROM events ORDER BY seq DESC LIMIT 1").first())?.hash) ?? "genesis";
       const at = this.clock();
       const rows = [];
       for (const e of events) {
@@ -190,16 +219,20 @@ export class Arbiter {
       }
       const hashes = rows.map((r) => r.hash);
       const business = await statements(hashes);
-      const inserts = rows.map((r) => {
-        const values = [r.mandateId, r.kind, canonicalJson(r.payload), r.prev, r.hash, at];
+      const inserts = rows.map((r, i) => {
+        const values = [r.mandateId, r.kind, texts[i], r.prev, r.hash, at];
         return guard
           ? this.q(`INSERT INTO events (${EVENT_COLUMNS}) SELECT ?,?,?,?,?,? WHERE ${guard.sql}`, ...values, ...guard.args)
           : this.q(`INSERT INTO events (${EVENT_COLUMNS}) VALUES (?,?,?,?,?,?)`, ...values);
       });
       try {
-        const results = await this.db.batch([...business, ...inserts]);
-        const eventResults = results.slice(business.length);
-        return { results: results.slice(0, business.length), hashes, written: eventResults.every((r) => r.meta.changes === 1) };
+        const results = await this.db.batch([...business, ...inserts, ...after]);
+        const eventsEnd = business.length + inserts.length;
+        return {
+          results: results.slice(0, business.length), hashes,
+          written: results.slice(business.length, eventsEnd).every((r) => r.meta.changes === 1),
+          after: results.slice(eventsEnd).map((r) => r.results),
+        };
       } catch (e) {
         if (!isPrevHashConflict(e)) throw e;
         // Jitter is not pricing: mechanism.js stays free of randomness and clocks.
@@ -221,20 +254,23 @@ export class Arbiter {
     if (this.schemaVerified.has(this.db)) return;
     let applied;
     try {
-      applied = new Set((await this.q("SELECT name FROM d1_migrations").all()).results.map((r) => r.name));
+      applied = (await this.q("SELECT name FROM d1_migrations").all()).results;
     } catch (e) {
       if (!isNoMigrationsTable(e)) throw e;
-      applied = new Set();
+      applied = [];
     }
-    const missing = REQUIRED_MIGRATIONS.filter((name) => !applied.has(name));
-    if (missing.length) {
+    if (missingMigrations(applied).length) {
       throw new ArbiterError("misconfigured", "The arbiter's database schema is out of date. It must be migrated or reset before it can accept writes.", { reason: "migrations_missing" });
     }
     this.schemaVerified.add(this.db);
   }
 
   async mandateFor(mandateId, token) {
-    const m = await this.q("SELECT * FROM mandates WHERE id = ?", mandateId).first();
+    return this.ownedBy(token, await this.q("SELECT * FROM mandates WHERE id = ?", mandateId).first());
+  }
+
+  /** The mandate, if this is its buyer's secret. An unknown mandate and a wrong secret get the same answer. */
+  async ownedBy(token, m) {
     if (!m || typeof token !== "string" || m.token_hash !== (await sha256Hex(token))) {
       throw new ArbiterError("not_found", "Unknown mandate or wrong buyer token.");
     }
@@ -428,16 +464,20 @@ export class Arbiter {
     const tk = termsKey(m);
 
     // A retry of a create whose answer was lost: same secret, same terms and budget.
-    const replay = async () => {
-      if (clientHash === undefined) return null;
-      const row = await this.q("SELECT id, state, terms_key, max_total_cents FROM mandates WHERE token_hash = ?", clientHash).first();
+    const byToken = () => this.q("SELECT id, state, terms_key, max_total_cents FROM mandates WHERE token_hash = ?", clientHash);
+    const same = (row) => {
       if (!row) return null;
       if (row.terms_key !== tk || row.max_total_cents !== m.max_total_cents) {
         throw new ArbiterError("token_reused", "This buyer secret already belongs to a negotiation with other terms. Use a new secret for new terms.");
       }
       return { mandate_id: row.id, state: row.state, replayed: true };
     };
-    const earlier = await replay();
+    const replay = async () => (clientHash === undefined ? null : same(await byToken().first()));
+    const [rows, known = []] = await this.read(
+      this.q(`SELECT vendor_id, currency, ${HEAD} FROM listings WHERE sku = ?`, m.sku),
+      ...(clientHash === undefined ? [] : [byToken()]),
+    );
+    const earlier = same(known[0]);
     if (earlier) return earlier;
 
     // The demo's stock protection. After the replay, so that a bid made before the cap can still be retried.
@@ -449,7 +489,6 @@ export class Arbiter {
     // the daily cap, and nobody fills the log with it: the cap is per item, so invented items would have
     // no cap at all. The catalogue is public, so these answers reveal nothing. Listings are never
     // deleted, and a listing keeps its currency, so this can't turn false before the insert.
-    const rows = (await this.q("SELECT vendor_id, currency FROM listings WHERE sku = ?", m.sku).all()).results;
     if (!rows.length) throw new ArbiterError("item_unavailable", `No seller lists ${m.sku}. Nothing was written: see the catalogue for the items.`);
     const currencies = [...new Set(rows.map((r) => r.currency))].sort();
     if (!currencies.includes(m.currency)) {
@@ -465,7 +504,7 @@ export class Arbiter {
     // cannot slip past a check made earlier: the daily cap by the INSERT's WHERE (0 rows = capped),
     // identical terms by UNIQUE (buyer_key, terms_key). The cap is checked first, as before.
     const now = this.clock();
-    const id = newId("man");
+    const id = this.id("man");
     const token = clientHash === undefined ? newToken("bt") : null;
     const tokenHash = clientHash ?? (await sha256Hex(token));
     let created;
@@ -480,6 +519,7 @@ export class Arbiter {
           m.vendor_ids ? JSON.stringify(m.vendor_ids) : null, callerOrigin, now,
           buyerKey, m.sku, now - DAY, this.mandateCap)],
         guard: { sql: "EXISTS (SELECT 1 FROM mandates WHERE id = ?)", args: [id] },
+        head: rows[0].chain_head,
       });
     } catch (e) {
       if (isTokenConflict(e) || isTermsConflict(e)) {
@@ -507,9 +547,12 @@ export class Arbiter {
    * the others return the stored outcome.
    */
   async resolveMandate(mandateId, token) {
-    const m = await this.mandateFor(mandateId, token);
+    const [[found], listings] = await this.read(
+      this.q(`SELECT *, ${HEAD} FROM mandates WHERE id = ?`, mandateId),
+      this.q("SELECT * FROM listings WHERE sku = (SELECT sku FROM mandates WHERE id = ?)", mandateId),
+    );
+    const m = await this.ownedBy(token, found);
     if (m.state === "OPEN") {
-      const listings = (await this.q("SELECT * FROM listings WHERE sku = ?", m.sku).all()).results;
       const mandate = {
         sku: m.sku, quantity: m.quantity, max_total_cents: m.max_total_cents,
         deliver_within_hours: m.deliver_within_hours, currency: m.currency,
@@ -520,13 +563,13 @@ export class Arbiter {
       const next = out.agreement ? "RESOLVED" : "NO_AGREEMENT";
       const kind = next === "RESOLVED" ? "BARGAINING_RESOLVED" : "NO_AGREEMENT";
       const stillOpen = "EXISTS (SELECT 1 FROM mandates WHERE id = ? AND state = 'OPEN')";
-      await this.commit({
+      const { after } = await this.commit({
         events: [{ mandateId: m.id, kind, payload: { mechanism: MECHANISM, considered: out.considered, agreements: out.offers.map((o) => o.vendor_id) } }],
         statements: () => [
           ...out.offers.map((o, rank) => this.q(
             `INSERT INTO offers (id, mandate_id, rank, vendor_id, sku, quantity, currency, total_cents, list_total_cents, delivery_hours, expires_at, state)
              SELECT ?,?,?,?,?,?,?,?,?,?,?,'OPEN' WHERE ${stillOpen}`,
-            newId("off"), m.id, rank, o.vendor_id, o.sku, o.quantity, o.currency, o.total_cents, o.list_total_cents, o.delivery_hours, expires, m.id)),
+            this.id("off"), m.id, rank, o.vendor_id, o.sku, o.quantity, o.currency, o.total_cents, o.list_total_cents, o.delivery_hours, expires, m.id)),
           this.q("UPDATE mandates SET state = ? WHERE id = ? AND state = 'OPEN'", next, m.id),
         ],
         // Written only by the resolve that moved the mandate out of OPEN in this batch.
@@ -534,22 +577,34 @@ export class Arbiter {
           sql: "NOT EXISTS (SELECT 1 FROM events WHERE mandate_id = ? AND kind IN ('BARGAINING_RESOLVED', 'NO_AGREEMENT'))",
           args: [m.id],
         },
+        head: m.chain_head,
+        after: this.outcomeReads(m.id),
       });
+      return this.outcomeOf(after);
     }
     return this.outcome(m.id);
   }
 
   async outcome(mandateId) {
-    const m = await this.q("SELECT id, sku, quantity, currency, deliver_within_hours, state, created_at FROM mandates WHERE id = ?", mandateId).first();
-    const offers = (await this.q(
-      `SELECT o.id AS offer_id, o.vendor_id, v.name AS vendor_name, v.origin AS vendor_origin, o.sku, o.quantity,
-              o.total_cents, o.list_total_cents, o.list_total_cents - o.total_cents AS saving_cents,
-              o.delivery_hours, o.expires_at, o.state, o.currency, l.title, l.unit
-       FROM offers o JOIN vendors v ON v.id = o.vendor_id
-       LEFT JOIN listings l ON l.vendor_id = o.vendor_id AND l.sku = o.sku
-       WHERE o.mandate_id = ? ORDER BY o.rank`, mandateId).all()).results;
+    return this.outcomeOf(await this.read(...this.outcomeReads(mandateId)));
+  }
+
+  outcomeReads(mandateId) {
+    return [
+      this.q("SELECT id, sku, quantity, currency, deliver_within_hours, state, created_at FROM mandates WHERE id = ?", mandateId),
+      this.q(
+        `SELECT o.id AS offer_id, o.vendor_id, v.name AS vendor_name, v.origin AS vendor_origin, o.sku, o.quantity,
+                o.total_cents, o.list_total_cents, o.list_total_cents - o.total_cents AS saving_cents,
+                o.delivery_hours, o.expires_at, o.state, o.currency, l.title, l.unit
+         FROM offers o JOIN vendors v ON v.id = o.vendor_id
+         LEFT JOIN listings l ON l.vendor_id = o.vendor_id AND l.sku = o.sku
+         WHERE o.mandate_id = ? ORDER BY o.rank`, mandateId),
+      this.q("SELECT id FROM receipts WHERE mandate_id = ?", mandateId),
+    ];
+  }
+
+  outcomeOf([[m], offers, [receipt]]) {
     const now = this.clock();
-    const receipt = await this.q("SELECT id FROM receipts WHERE mandate_id = ?", mandateId).first();
     return {
       mandate_id: m.id,
       state: m.state,
@@ -581,21 +636,23 @@ export class Arbiter {
    */
   async acceptOffer(offerId, token) {
     await this.signingKey(); // fail closed on a missing or retired signing key before anything is written
-    const o = await this.q("SELECT * FROM offers WHERE id = ?", offerId).first();
+    const [[o]] = await this.read(this.q(
+      `SELECT o.*, m.state AS mandate_state, m.token_hash, m.caller_origin, v.name AS vendor_name, v.origin AS vendor_origin, l.title, l.unit, ${HEAD}
+       FROM offers o JOIN mandates m ON m.id = o.mandate_id JOIN vendors v ON v.id = o.vendor_id
+       LEFT JOIN listings l ON l.vendor_id = o.vendor_id AND l.sku = o.sku
+       WHERE o.id = ?`, offerId));
     if (!o) throw new ArbiterError("not_found", "Unknown offer.");
-    const m = await this.mandateFor(o.mandate_id, token);
+    const m = await this.ownedBy(token, { id: o.mandate_id, state: o.mandate_state, token_hash: o.token_hash, caller_origin: o.caller_origin });
     // Early, friendly answers. The batch below re-checks all of these itself.
     if (m.state === "SETTLED") throw new ArbiterError("already_settled", "This mandate already has an accepted offer.");
     if (o.state !== "OPEN") throw new ArbiterError("offer_closed", "This offer is no longer open.");
     const now = this.clock();
     if (o.expires_at <= now) throw new ArbiterError("offer_expired", "This offer expired; offers last 15 minutes.");
 
-    const vendor = await this.q("SELECT id, name, origin FROM vendors WHERE id = ?", o.vendor_id).first();
-    const listing = await this.q("SELECT title, unit FROM listings WHERE vendor_id = ? AND sku = ?", o.vendor_id, o.sku).first();
     const money = MECHANISM.currencies[o.currency]; // the offer's own currency (0005: equal to its mandate's and listing's)
     const step = steps(o);
     const { privateJwk, kid } = await this.signingKey();
-    const receiptId = newId("rct");
+    const receiptId = this.id("rct");
     const receipt = (auditHash) => ({
       type: RECEIPT_TYPE,
       // 2: currency from the offer, plus currency_id and currency_decimals; amounts are *_minor, minor units
@@ -606,8 +663,8 @@ export class Arbiter {
       offer_id: o.id,
       issued_at: now,
       mechanism: MECHANISM,
-      vendor: { id: vendor.id, name: vendor.name, origin: vendor.origin },
-      item: { sku: o.sku, title: listing?.title ?? o.sku, unit: listing?.unit ?? "item", quantity: o.quantity },
+      vendor: { id: o.vendor_id, name: o.vendor_name, origin: o.vendor_origin },
+      item: { sku: o.sku, title: o.title ?? o.sku, unit: o.unit ?? "item", quantity: o.quantity },
       currency: o.currency,
       currency_id: money.id,
       currency_decimals: money.decimals,
@@ -624,7 +681,7 @@ export class Arbiter {
     // a mandate left SETTLED without a receipt by an older accept can never take stock or a receipt.
     const settledByUs = "EXISTS (SELECT 1 FROM mandates WHERE id = ? AND state = 'SETTLED' AND settle_attempt = ?) AND NOT EXISTS (SELECT 1 FROM receipts WHERE mandate_id = ?)";
 
-    let payload, signature, done;
+    let payload, text, signature, done;
     try {
       done = await this.commit({
         events: [
@@ -633,7 +690,8 @@ export class Arbiter {
         ],
         statements: async ([acceptedHash]) => {
           payload = receipt(acceptedHash);
-          signature = await signPayload(privateJwk, payload); // signed before anything is written
+          text = canonicalJson(payload);
+          signature = await this.sign(privateJwk, payload, text); // signed before anything is written
           return [
             this.q(`UPDATE mandates SET state = 'SETTLED', settle_attempt = ? WHERE id = ? AND state = 'RESOLVED'
                     AND EXISTS (SELECT 1 FROM offers WHERE id = ? AND mandate_id = ? AND state = 'OPEN' AND expires_at > ?)`,
@@ -644,10 +702,11 @@ export class Arbiter {
               o.id, m.id, m.id, receiptId, m.id),
             this.q(`INSERT INTO receipts (id, mandate_id, payload, signature, key_id, created_at)
                     SELECT ?,?,?,?,?,? WHERE ${settledByUs} AND EXISTS (SELECT 1 FROM offers WHERE id = ? AND state = 'ACCEPTED')`,
-              receiptId, m.id, canonicalJson(payload), signature, kid, now, m.id, receiptId, m.id, o.id),
+              receiptId, m.id, text, signature, kid, now, m.id, receiptId, m.id, o.id),
           ];
         },
         guard: { sql: "EXISTS (SELECT 1 FROM receipts WHERE id = ?)", args: [receiptId] },
+        head: o.chain_head,
       });
     } catch (e) {
       if (isStockCheck(e)) {
