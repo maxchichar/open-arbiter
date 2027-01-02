@@ -1,4 +1,4 @@
-# Devpost text (draft, 30 Dec 2026; brought up to date with `main` on 1 Jan 2027)
+# Devpost text (draft, 30 Dec 2026; brought up to date with `main` and production on 2 Jan 2027)
 
 For the owner to review, then paste into the form. It follows the four judging criteria that you named on 30 Dec: Technological Implementation, Design, Potential Impact, Quality of the Idea. Facts come from this repository. **Don't paste the last two sections;** they are your list of what is still missing.
 
@@ -59,7 +59,7 @@ The sellers and prices are invented, and no money moves. The pages say so.
 - Before another site's agents are asked, a card shows which site it is and the exact request.
 - After a purchase the focus goes to the receipt, and the page says it once for screen readers.
 - Each page says that it is a demo and that no money moves.
-- **[UNVERIFIED]** OpenArbiter's own page opens with a deal that you work yourself. Then you play the buyer and hunt for a sealed limit: each deal narrows it to one price step, never less. The same page checks any receipt in your browser. It has been on staging since 30 Dec 2026 and reaches production with the next production run; take this out if it doesn't go live.
+- OpenArbiter's own page opens with a deal that you work yourself. Then you play the buyer and hunt for a sealed limit: each deal narrows it to one price step, never less. The same page checks any receipt in your browser. It is live on production ([record](https://github.com/maxchichar/open-arbiter/blob/main/docs/rpi/red-team/production-results.md)).
 
 **Evidence**
 
@@ -143,7 +143,7 @@ Many agents can chat about a price. What matters here is what happens to the lim
 - OpenArbiter's operator can see both sealed limits. They are sealed from the other side.
 - Sellers get their key from the operator. Nobody checks who they are.
 - One log orders every write, so it suits a small market today, not a large one.
-- **[UNVERIFIED]** During judging, one bid asks for at most 10 units, and one address can start 5 negotiations per item a day, so that the demo stock lasts for every judge. Both reach production with the next production run.
+- During judging, one bid asks for at most 10 units, and one address can start 5 negotiations per item a day, so that the demo stock lasts for every judge. Production's arbiter reports both limits.
 
 ## Earlier work in this repository
 
@@ -168,12 +168,11 @@ JavaScript, Cloudflare Workers, D1, KV and Pages, Web Crypto (ECDSA P-256), MCP,
 
 | Criterion | Missing | Who, and by when |
 | --- | --- | --- |
-| **Technological Implementation** | A run with a real model on production, with Oja and with the shop | You, with your key, after the production run |
+| **Technological Implementation** | A run with a real model on production, with Oja and with the shop | You, with your key |
 | | A sign-in with a real Otari or OpenRouter account | You; it also gives the Otari feedback |
 | | The 13 checks between the two sites on production with today's version | Claude, read only, if you allow it |
-| **Design** | The arbiter's new page, and the caps of 10 units a bid and 5 negotiations a day, on production | On staging since 30 Dec. Your approval of the [combined production list](../rpi/combined-rollout/production-commands.md), before the code freeze on 7 Jan |
-| | A real phone, a real screen reader, real Safari | You; [the checklist for the arbiter's page](https://github.com/maxchichar/open-arbiter/pull/91) is in #91. Oja has none yet |
-| | Screenshots | You, after the production run ([plan](screenshots.md)) |
+| **Design** | A real phone, a real screen reader, real Safari | You; [the checklist for the arbiter's page](https://github.com/maxchichar/open-arbiter/pull/91) is in #91. Oja has none yet |
+| | Screenshots | You ([plan](screenshots.md)) |
 | **Potential Impact** | The two sites on the challenge's community list | Ready on your fork; you open it |
 | | Somebody else who has tried it | You: one person or one other team before 9 Jan would say more than any text here. A post for "Show and tell" is drafted |
 | | A judge who has no key can only haggle by hand | The free assistant (#80) waits for your Google billing steps; without it, the text has to say so clearly |

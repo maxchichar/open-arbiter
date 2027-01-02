@@ -68,3 +68,11 @@ Request: owner, 1 Jan 2027 ("Update the drafts"). `main` at `50dc84a` merged in,
 - **OpenArbiter's page (#91):** the marked sentence now describes the page as ADR 0008 does (a deal to work, the hunt for a sealed limit, the receipt check). Still `[UNVERIFIED]`: it is on staging since 30 Dec 2026, and production waits for the owner's approval of the [combined production list](../combined-rollout/production-commands.md).
 - **Caps (#89):** a new marked line under Limits: 10 units a bid, 5 negotiations per item per address a day on production, once the same run has deployed them.
 - **Not changed:** the evidence tables and their dates; they are brought up to date after the production run.
+
+## Production caught up, 2 Jan 2027
+
+Request: owner, 2 Jan 2027 ("Update the drafts"). `main` at `31a19db` merged in, without conflicts (#96). Texts only; nothing deployed, captured or sent.
+
+- **OpenArbiter's page:** no longer marked. The red-team production list expected its folder `/ui/v/0da3fca65b61d81f/` "as now" on production and found the page byte for byte the same after each step, on 1 Jan 2027 ([results](../red-team/production-results.md)). That folder is the combined build's, first deployed to staging on 30 Dec. The combined rollout's own production list still says that nothing there has run; the production side of that rollout isn't recorded in this repository.
+- **Caps:** no longer marked. Production's arbiter answered `GET /` on 2 Jan 2027 with `negotiations_per_item_per_day: 5` and `max_quantity_per_negotiation: 10` (read once through a fetch service).
+- **"Still missing":** the row for the production run is gone, and "after the production run" is dropped from the rows for the real-model run and the screenshots.
