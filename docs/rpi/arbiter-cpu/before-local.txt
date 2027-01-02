@@ -1,0 +1,14 @@
+first bid      median   2.83 ms   (2.50 to 3.20, 20 trials)
+      on average: the arbiter's code 1.55, the D1 client 0.75, the runtime (crypto, streams, collector) 0.56
+first resolve  median   3.30 ms   (2.85 to 4.20, 20 trials)
+      on average: the arbiter's code 1.73, the D1 client 0.91, the runtime (crypto, streams, collector) 0.70
+first accept   median   3.52 ms   (3.25 to 3.95, 20 trials)
+      on average: the arbiter's code 1.86, the D1 client 0.85, the runtime (crypto, streams, collector) 0.83
+first nightly  median   3.60 ms   (3.40 to 4.55, 20 trials)
+      on average: the arbiter's code 1.75, the D1 client 0.92, the runtime (crypto, streams, collector) 1.00
+warm bid       median   0.50 ms   (0.40 to 0.80, 20 trials)
+      on average: the arbiter's code 0.10, the D1 client 0.12, the runtime (crypto, streams, collector) 0.30
+warm resolve   median   1.10 ms   (0.85 to 1.45, 20 trials)
+      on average: the arbiter's code 0.20, the D1 client 0.19, the runtime (crypto, streams, collector) 0.72
+warm accept    median   0.75 ms   (0.65 to 1.05, 20 trials)
+      on average: the arbiter's code 0.17, the D1 client 0.19, the runtime (crypto, streams, collector) 0.41

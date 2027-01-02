@@ -1,0 +1,638 @@
+{
+ "answers": [
+  {
+   "name": "seller iya",
+   "status": 201,
+   "text": "{\n  \"vendor_id\": \"ven_Ag_6soVndz2NukIn\",\n  \"created\": true,\n  \"changed\": true\n}"
+  },
+  {
+   "name": "seller oka",
+   "status": 201,
+   "text": "{\n  \"vendor_id\": \"ven_w4QyXkuIS_o_4DAk\",\n  \"created\": true,\n  \"changed\": true\n}"
+  },
+  {
+   "name": "list rice-50kg NGN",
+   "status": 200,
+   "text": "{\n  \"vendor_id\": \"ven_Ag_6soVndz2NukIn\",\n  \"sku\": \"rice-50kg\",\n  \"title\": \"Rice, 50 kg “long grain”\",\n  \"unit\": \"bag\",\n  \"currency\": \"NGN\",\n  \"ask_cents\": 9000000,\n  \"delivery_hours\": 24,\n  \"stock\": 5\n}"
+  },
+  {
+   "name": "list rice-50kg NGN",
+   "status": 200,
+   "text": "{\n  \"vendor_id\": \"ven_w4QyXkuIS_o_4DAk\",\n  \"sku\": \"rice-50kg\",\n  \"title\": \"Ọkà rice 50 kg\",\n  \"unit\": \"bag\",\n  \"currency\": \"NGN\",\n  \"ask_cents\": 8850000,\n  \"delivery_hours\": 48,\n  \"stock\": 2\n}"
+  },
+  {
+   "name": "list shea-butter-1kg USDC",
+   "status": 200,
+   "text": "{\n  \"vendor_id\": \"ven_Ag_6soVndz2NukIn\",\n  \"sku\": \"shea-butter-1kg\",\n  \"title\": \"Shea butter\",\n  \"unit\": \"jar\",\n  \"currency\": \"USDC\",\n  \"ask_cents\": 12500000,\n  \"delivery_hours\": 24,\n  \"stock\": 5\n}"
+  },
+  {
+   "name": "bid A",
+   "status": 201,
+   "text": "{\n  \"mandate_id\": \"man_J0qMwxPpjZ-u95_r\",\n  \"state\": \"OPEN\",\n  \"replayed\": false\n}"
+  },
+  {
+   "name": "bid A again",
+   "status": 200,
+   "text": "{\n  \"mandate_id\": \"man_J0qMwxPpjZ-u95_r\",\n  \"state\": \"OPEN\",\n  \"replayed\": true\n}"
+  },
+  {
+   "name": "bid A, other terms",
+   "status": 409,
+   "text": "{\n  \"error\": \"token_reused\",\n  \"message\": \"This buyer secret already belongs to a negotiation with other terms. Use a new secret for new terms.\",\n  \"request_id\": \"0123456789abcdef-LOS\"\n}"
+  },
+  {
+   "name": "same terms, other secret",
+   "status": 409,
+   "text": "{\n  \"error\": \"identical_terms\",\n  \"message\": \"These exact terms were already negotiated. Change the quantity, deadline or vendors to negotiate again; changing only the budget is not allowed.\",\n  \"request_id\": \"0123456789abcdef-LOS\"\n}"
+  },
+  {
+   "name": "resolve A",
+   "status": 200,
+   "text": "{\n  \"mandate_id\": \"man_J0qMwxPpjZ-u95_r\",\n  \"state\": \"RESOLVED\",\n  \"agreement\": true,\n  \"mechanism\": \"open-arbiter/nash-midpoint-grid 4.0.0\",\n  \"offers\": [\n    {\n      \"offer_id\": \"off_tLBUWyMi6VIwoVYL\",\n      \"vendor_id\": \"ven_Ag_6soVndz2NukIn\",\n      \"vendor_name\": \"Iya Basira\",\n      \"vendor_origin\": \"https://iya.example\",\n      \"item\": \"Rice, 50 kg “long grain”\",\n      \"unit\": \"bag\",\n      \"quantity\": 2,\n      \"currency\": \"NGN\",\n      \"currency_decimals\": 2,\n      \"total\": 166400,\n      \"list_total\": 180000,\n      \"saving\": 13600,\n      \"price_step\": 3200,\n      \"delivery_hours\": 24,\n      \"expires_at\": \"2027-01-15T08:15:09.000Z\",\n      \"state\": \"OPEN\"\n    },\n    {\n      \"offer_id\": \"off_r-uM06frHYem5PXW\",\n      \"vendor_id\": \"ven_w4QyXkuIS_o_4DAk\",\n      \"vendor_name\": \"Okapemi\",\n      \"vendor_origin\": \"https://oka.example\",\n      \"item\": \"Ọkà rice 50 kg\",\n      \"unit\": \"bag\",\n      \"quantity\": 2,\n      \"currency\": \"NGN\",\n      \"currency_decimals\": 2,\n      \"total\": 169600,\n      \"list_total\": 177000,\n      \"saving\": 7400,\n      \"price_step\": 3200,\n      \"delivery_hours\": 48,\n      \"expires_at\": \"2027-01-15T08:15:09.000Z\",\n      \"state\": \"OPEN\"\n    }\n  ],\n  \"receipt_id\": null\n}"
+  },
+  {
+   "name": "resolve A again",
+   "status": 200,
+   "text": "{\n  \"mandate_id\": \"man_J0qMwxPpjZ-u95_r\",\n  \"state\": \"RESOLVED\",\n  \"agreement\": true,\n  \"mechanism\": \"open-arbiter/nash-midpoint-grid 4.0.0\",\n  \"offers\": [\n    {\n      \"offer_id\": \"off_tLBUWyMi6VIwoVYL\",\n      \"vendor_id\": \"ven_Ag_6soVndz2NukIn\",\n      \"vendor_name\": \"Iya Basira\",\n      \"vendor_origin\": \"https://iya.example\",\n      \"item\": \"Rice, 50 kg “long grain”\",\n      \"unit\": \"bag\",\n      \"quantity\": 2,\n      \"currency\": \"NGN\",\n      \"currency_decimals\": 2,\n      \"total\": 166400,\n      \"list_total\": 180000,\n      \"saving\": 13600,\n      \"price_step\": 3200,\n      \"delivery_hours\": 24,\n      \"expires_at\": \"2027-01-15T08:15:09.000Z\",\n      \"state\": \"OPEN\"\n    },\n    {\n      \"offer_id\": \"off_r-uM06frHYem5PXW\",\n      \"vendor_id\": \"ven_w4QyXkuIS_o_4DAk\",\n      \"vendor_name\": \"Okapemi\",\n      \"vendor_origin\": \"https://oka.example\",\n      \"item\": \"Ọkà rice 50 kg\",\n      \"unit\": \"bag\",\n      \"quantity\": 2,\n      \"currency\": \"NGN\",\n      \"currency_decimals\": 2,\n      \"total\": 169600,\n      \"list_total\": 177000,\n      \"saving\": 7400,\n      \"price_step\": 3200,\n      \"delivery_hours\": 48,\n      \"expires_at\": \"2027-01-15T08:15:09.000Z\",\n      \"state\": \"OPEN\"\n    }\n  ],\n  \"receipt_id\": null\n}"
+  },
+  {
+   "name": "resolve A, wrong secret",
+   "status": 404,
+   "text": "{\n  \"error\": \"not_found\",\n  \"message\": \"Unknown mandate or wrong buyer token.\",\n  \"request_id\": \"0123456789abcdef-LOS\"\n}"
+  },
+  {
+   "name": "bid B",
+   "status": 201,
+   "text": "{\n  \"mandate_id\": \"man_mPb3jNEBhFO5jMH6\",\n  \"state\": \"OPEN\",\n  \"replayed\": false\n}"
+  },
+  {
+   "name": "resolve B",
+   "status": 200,
+   "text": "{\n  \"mandate_id\": \"man_mPb3jNEBhFO5jMH6\",\n  \"state\": \"RESOLVED\",\n  \"agreement\": true,\n  \"mechanism\": \"open-arbiter/nash-midpoint-grid 4.0.0\",\n  \"offers\": [\n    {\n      \"offer_id\": \"off_jtJupL2NTzwCBvHV\",\n      \"vendor_id\": \"ven_w4QyXkuIS_o_4DAk\",\n      \"vendor_name\": \"Okapemi\",\n      \"vendor_origin\": \"https://oka.example\",\n      \"item\": \"Ọkà rice 50 kg\",\n      \"unit\": \"bag\",\n      \"quantity\": 1,\n      \"currency\": \"NGN\",\n      \"currency_decimals\": 2,\n      \"total\": 83200,\n      \"list_total\": 88500,\n      \"saving\": 5300,\n      \"price_step\": 1600,\n      \"delivery_hours\": 48,\n      \"expires_at\": \"2027-01-15T08:15:13.000Z\",\n      \"state\": \"OPEN\"\n    }\n  ],\n  \"receipt_id\": null\n}"
+  },
+  {
+   "name": "accept A, wrong secret",
+   "status": 404,
+   "text": "{\n  \"error\": \"not_found\",\n  \"message\": \"Unknown mandate or wrong buyer token.\",\n  \"request_id\": \"0123456789abcdef-LOS\"\n}"
+  },
+  {
+   "name": "accept A",
+   "status": 200,
+   "text": "{\n  \"receipt\": {\n    \"type\": \"open-arbiter/receipt\",\n    \"version\": 2,\n    \"receipt_id\": \"rct_oQOemLf-R_ymzp_U\",\n    \"mandate_id\": \"man_J0qMwxPpjZ-u95_r\",\n    \"offer_id\": \"off_r-uM06frHYem5PXW\",\n    \"issued_at\": 1800000015,\n    \"mechanism\": {\n      \"name\": \"open-arbiter/nash-midpoint-grid\",\n      \"version\": \"4.0.0\",\n      \"buyer_weight\": \"1/2\",\n      \"seller_weight\": \"1/2\",\n      \"grid_bps\": 250,\n      \"grid_rule\": \"pow2\",\n      \"tie\": \"buyer\",\n      \"currencies\": {\n        \"NGN\": {\n          \"id\": \"iso4217:NGN\",\n          \"decimals\": 2,\n          \"grid_base\": 10000,\n          \"max_amount\": 1000000000\n        },\n        \"USD\": {\n          \"id\": \"iso4217:USD\",\n          \"decimals\": 2,\n          \"grid_base\": 1,\n          \"max_amount\": 1000000000\n        },\n        \"EUR\": {\n          \"id\": \"iso4217:EUR\",\n          \"decimals\": 2,\n          \"grid_base\": 1,\n          \"max_amount\": 1000000000\n        },\n        \"USDC\": {\n          \"id\": \"eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\n          \"decimals\": 6,\n          \"grid_base\": 10000,\n          \"max_amount\": 10000000000000\n        }\n      }\n    },\n    \"vendor\": {\n      \"id\": \"ven_w4QyXkuIS_o_4DAk\",\n      \"name\": \"Okapemi\",\n      \"origin\": \"https://oka.example\"\n    },\n    \"item\": {\n      \"sku\": \"rice-50kg\",\n      \"title\": \"Ọkà rice 50 kg\",\n      \"unit\": \"bag\",\n      \"quantity\": 2\n    },\n    \"currency\": \"NGN\",\n    \"currency_id\": \"iso4217:NGN\",\n    \"currency_decimals\": 2,\n    \"total_minor\": 16960000,\n    \"list_total_minor\": 17700000,\n    \"unit_step_minor\": 160000,\n    \"grid_step_minor\": 320000,\n    \"delivery_hours\": 48,\n    \"caller_origin\": \"https://oja.example\",\n    \"audit_hash\": \"923b2ef6e3e45b3b2eab422f41778ffd2cc52f2affc5cb7fd81fc1f8e0971c36\",\n    \"settlement\": \"simulated\"\n  },\n  \"signature\": \"<signature>\",\n  \"key_id\": \"<kid>\"\n}"
+  },
+  {
+   "name": "accept A again",
+   "status": 409,
+   "text": "{\n  \"error\": \"already_settled\",\n  \"message\": \"This mandate already has an accepted offer.\",\n  \"request_id\": \"0123456789abcdef-LOS\"\n}"
+  },
+  {
+   "name": "accept B, out of stock",
+   "status": 409,
+   "text": "{\n  \"error\": \"out_of_stock\",\n  \"message\": \"The seller no longer has enough stock; choose another offer.\",\n  \"request_id\": \"0123456789abcdef-LOS\"\n}"
+  },
+  {
+   "name": "accept B again",
+   "status": 409,
+   "text": "{\n  \"error\": \"offer_closed\",\n  \"message\": \"This offer is no longer open.\",\n  \"request_id\": \"0123456789abcdef-LOS\"\n}"
+  },
+  {
+   "name": "bid C, too low",
+   "status": 201,
+   "text": "{\n  \"mandate_id\": \"man_m7z0fTqVy9owjnqG\",\n  \"state\": \"OPEN\",\n  \"replayed\": false\n}"
+  },
+  {
+   "name": "resolve C",
+   "status": 200,
+   "text": "{\n  \"mandate_id\": \"man_m7z0fTqVy9owjnqG\",\n  \"state\": \"NO_AGREEMENT\",\n  \"agreement\": false,\n  \"message\": \"No seller could meet these terms. Neither side's limits are revealed.\",\n  \"mechanism\": \"open-arbiter/nash-midpoint-grid 4.0.0\",\n  \"offers\": [],\n  \"receipt_id\": null\n}"
+  },
+  {
+   "name": "first night",
+   "kv": null
+  },
+  {
+   "name": "bid in USDC",
+   "status": 201,
+   "text": "{\n  \"mandate_id\": \"man_LkBweisALAYb4PsP\",\n  \"state\": \"OPEN\",\n  \"replayed\": false\n}"
+  },
+  {
+   "name": "resolve in USDC",
+   "status": 200,
+   "text": "{\n  \"mandate_id\": \"man_LkBweisALAYb4PsP\",\n  \"state\": \"RESOLVED\",\n  \"agreement\": true,\n  \"mechanism\": \"open-arbiter/nash-midpoint-grid 4.0.0\",\n  \"offers\": [\n    {\n      \"offer_id\": \"off_LGd_u15cyrXMh8xp\",\n      \"vendor_id\": \"ven_Ag_6soVndz2NukIn\",\n      \"vendor_name\": \"Iya Basira\",\n      \"vendor_origin\": \"https://iya.example\",\n      \"item\": \"Shea butter\",\n      \"unit\": \"jar\",\n      \"quantity\": 3,\n      \"currency\": \"USDC\",\n      \"currency_decimals\": 6,\n      \"total\": 29.76,\n      \"list_total\": 37.5,\n      \"saving\": 7.74,\n      \"price_step\": 0.48,\n      \"delivery_hours\": 24,\n      \"expires_at\": \"2027-01-16T08:15:22.000Z\",\n      \"state\": \"OPEN\"\n    }\n  ],\n  \"receipt_id\": null\n}"
+  },
+  {
+   "name": "accept in USDC",
+   "status": 200,
+   "text": "{\n  \"receipt\": {\n    \"type\": \"open-arbiter/receipt\",\n    \"version\": 2,\n    \"receipt_id\": \"rct_kEqGxhRA09PGblvr\",\n    \"mandate_id\": \"man_LkBweisALAYb4PsP\",\n    \"offer_id\": \"off_LGd_u15cyrXMh8xp\",\n    \"issued_at\": 1800086423,\n    \"mechanism\": {\n      \"name\": \"open-arbiter/nash-midpoint-grid\",\n      \"version\": \"4.0.0\",\n      \"buyer_weight\": \"1/2\",\n      \"seller_weight\": \"1/2\",\n      \"grid_bps\": 250,\n      \"grid_rule\": \"pow2\",\n      \"tie\": \"buyer\",\n      \"currencies\": {\n        \"NGN\": {\n          \"id\": \"iso4217:NGN\",\n          \"decimals\": 2,\n          \"grid_base\": 10000,\n          \"max_amount\": 1000000000\n        },\n        \"USD\": {\n          \"id\": \"iso4217:USD\",\n          \"decimals\": 2,\n          \"grid_base\": 1,\n          \"max_amount\": 1000000000\n        },\n        \"EUR\": {\n          \"id\": \"iso4217:EUR\",\n          \"decimals\": 2,\n          \"grid_base\": 1,\n          \"max_amount\": 1000000000\n        },\n        \"USDC\": {\n          \"id\": \"eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\n          \"decimals\": 6,\n          \"grid_base\": 10000,\n          \"max_amount\": 10000000000000\n        }\n      }\n    },\n    \"vendor\": {\n      \"id\": \"ven_Ag_6soVndz2NukIn\",\n      \"name\": \"Iya Basira\",\n      \"origin\": \"https://iya.example\"\n    },\n    \"item\": {\n      \"sku\": \"shea-butter-1kg\",\n      \"title\": \"Shea butter\",\n      \"unit\": \"jar\",\n      \"quantity\": 3\n    },\n    \"currency\": \"USDC\",\n    \"currency_id\": \"eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\n    \"currency_decimals\": 6,\n    \"total_minor\": 29760000,\n    \"list_total_minor\": 37500000,\n    \"unit_step_minor\": 160000,\n    \"grid_step_minor\": 480000,\n    \"delivery_hours\": 24,\n    \"caller_origin\": \"https://oja.example\",\n    \"audit_hash\": \"ec6e5ddc2cecc4c467714c2cd01ead3be6e7a7db0510a798bfa0e5a1cbacfc14\",\n    \"settlement\": \"simulated\"\n  },\n  \"signature\": \"<signature>\",\n  \"key_id\": \"<kid>\"\n}"
+  },
+  {
+   "name": "state after the deal",
+   "status": 200,
+   "text": "{\n  \"mandate_id\": \"man_LkBweisALAYb4PsP\",\n  \"state\": \"SETTLED\",\n  \"agreement\": true,\n  \"mechanism\": \"open-arbiter/nash-midpoint-grid 4.0.0\",\n  \"offers\": [\n    {\n      \"offer_id\": \"off_LGd_u15cyrXMh8xp\",\n      \"vendor_id\": \"ven_Ag_6soVndz2NukIn\",\n      \"vendor_name\": \"Iya Basira\",\n      \"vendor_origin\": \"https://iya.example\",\n      \"item\": \"Shea butter\",\n      \"unit\": \"jar\",\n      \"quantity\": 3,\n      \"currency\": \"USDC\",\n      \"currency_decimals\": 6,\n      \"total\": 29.76,\n      \"list_total\": 37.5,\n      \"saving\": 7.74,\n      \"price_step\": 0.48,\n      \"delivery_hours\": 24,\n      \"expires_at\": \"2027-01-16T08:15:22.000Z\",\n      \"state\": \"ACCEPTED\"\n    }\n  ],\n  \"receipt_id\": \"rct_kEqGxhRA09PGblvr\"\n}"
+  },
+  {
+   "name": "the buyer's log",
+   "status": 200,
+   "text": "{\n  \"events\": [\n    {\n      \"seq\": 14,\n      \"kind\": \"MANDATE_CREATED\",\n      \"payload\": {\n        \"caller_origin\": \"https://oja.example\",\n        \"deliver_within_hours\": 72,\n        \"quantity\": 3,\n        \"sku\": \"shea-butter-1kg\"\n      },\n      \"prev_hash\": \"d447fc5ea2a6cf64c14a94e1f45db0d344bb789528361526e4d40575c0c4f061\",\n      \"hash\": \"672bfd909c03a6650c17df75a4a1ece2bbd3085ffb5132ac33bd90aebea5fbbd\",\n      \"created_at\": 1800086421\n    },\n    {\n      \"seq\": 15,\n      \"kind\": \"BARGAINING_RESOLVED\",\n      \"payload\": {\n        \"agreements\": [\n          \"ven_Ag_6soVndz2NukIn\"\n        ],\n        \"considered\": 1,\n        \"mechanism\": {\n          \"buyer_weight\": \"1/2\",\n          \"currencies\": {\n            \"EUR\": {\n              \"decimals\": 2,\n              \"grid_base\": 1,\n              \"id\": \"iso4217:EUR\",\n              \"max_amount\": 1000000000\n            },\n            \"NGN\": {\n              \"decimals\": 2,\n              \"grid_base\": 10000,\n              \"id\": \"iso4217:NGN\",\n              \"max_amount\": 1000000000\n            },\n            \"USD\": {\n              \"decimals\": 2,\n              \"grid_base\": 1,\n              \"id\": \"iso4217:USD\",\n              \"max_amount\": 1000000000\n            },\n            \"USDC\": {\n              \"decimals\": 6,\n              \"grid_base\": 10000,\n              \"id\": \"eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\n              \"max_amount\": 10000000000000\n            }\n          },\n          \"grid_bps\": 250,\n          \"grid_rule\": \"pow2\",\n          \"name\": \"open-arbiter/nash-midpoint-grid\",\n          \"seller_weight\": \"1/2\",\n          \"tie\": \"buyer\",\n          \"version\": \"4.0.0\"\n        }\n      },\n      \"prev_hash\": \"672bfd909c03a6650c17df75a4a1ece2bbd3085ffb5132ac33bd90aebea5fbbd\",\n      \"hash\": \"b7bc7412cc16af8c5ca0b3c1fec907c01407133b506da9845458ae1db1013bf8\",\n      \"created_at\": 1800086422\n    },\n    {\n      \"seq\": 16,\n      \"kind\": \"OFFER_ACCEPTED\",\n      \"payload\": {\n        \"offer_id\": \"off_LGd_u15cyrXMh8xp\",\n        \"total_cents\": 29760000,\n        \"vendor_id\": \"ven_Ag_6soVndz2NukIn\"\n      },\n      \"prev_hash\": \"b7bc7412cc16af8c5ca0b3c1fec907c01407133b506da9845458ae1db1013bf8\",\n      \"hash\": \"ec6e5ddc2cecc4c467714c2cd01ead3be6e7a7db0510a798bfa0e5a1cbacfc14\",\n      \"created_at\": 1800086423\n    },\n    {\n      \"seq\": 17,\n      \"kind\": \"RECEIPT_ISSUED\",\n      \"payload\": {\n        \"receipt_id\": \"rct_kEqGxhRA09PGblvr\"\n      },\n      \"prev_hash\": \"ec6e5ddc2cecc4c467714c2cd01ead3be6e7a7db0510a798bfa0e5a1cbacfc14\",\n      \"hash\": \"14dc39f154ec841da8695786da5d828e4a9386c8426826d2e567cbb9e43eee3b\",\n      \"created_at\": 1800086423\n    }\n  ]\n}"
+  },
+  {
+   "name": "receipt read",
+   "status": 200,
+   "text": "{\n  \"receipt\": {\n    \"audit_hash\": \"923b2ef6e3e45b3b2eab422f41778ffd2cc52f2affc5cb7fd81fc1f8e0971c36\",\n    \"caller_origin\": \"https://oja.example\",\n    \"currency\": \"NGN\",\n    \"currency_decimals\": 2,\n    \"currency_id\": \"iso4217:NGN\",\n    \"delivery_hours\": 48,\n    \"grid_step_minor\": 320000,\n    \"issued_at\": 1800000015,\n    \"item\": {\n      \"quantity\": 2,\n      \"sku\": \"rice-50kg\",\n      \"title\": \"Ọkà rice 50 kg\",\n      \"unit\": \"bag\"\n    },\n    \"list_total_minor\": 17700000,\n    \"mandate_id\": \"man_J0qMwxPpjZ-u95_r\",\n    \"mechanism\": {\n      \"buyer_weight\": \"1/2\",\n      \"currencies\": {\n        \"EUR\": {\n          \"decimals\": 2,\n          \"grid_base\": 1,\n          \"id\": \"iso4217:EUR\",\n          \"max_amount\": 1000000000\n        },\n        \"NGN\": {\n          \"decimals\": 2,\n          \"grid_base\": 10000,\n          \"id\": \"iso4217:NGN\",\n          \"max_amount\": 1000000000\n        },\n        \"USD\": {\n          \"decimals\": 2,\n          \"grid_base\": 1,\n          \"id\": \"iso4217:USD\",\n          \"max_amount\": 1000000000\n        },\n        \"USDC\": {\n          \"decimals\": 6,\n          \"grid_base\": 10000,\n          \"id\": \"eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\n          \"max_amount\": 10000000000000\n        }\n      },\n      \"grid_bps\": 250,\n      \"grid_rule\": \"pow2\",\n      \"name\": \"open-arbiter/nash-midpoint-grid\",\n      \"seller_weight\": \"1/2\",\n      \"tie\": \"buyer\",\n      \"version\": \"4.0.0\"\n    },\n    \"offer_id\": \"off_r-uM06frHYem5PXW\",\n    \"receipt_id\": \"rct_oQOemLf-R_ymzp_U\",\n    \"settlement\": \"simulated\",\n    \"total_minor\": 16960000,\n    \"type\": \"open-arbiter/receipt\",\n    \"unit_step_minor\": 160000,\n    \"vendor\": {\n      \"id\": \"ven_w4QyXkuIS_o_4DAk\",\n      \"name\": \"Okapemi\",\n      \"origin\": \"https://oka.example\"\n    },\n    \"version\": 2\n  },\n  \"signature\": \"<signature>\",\n  \"key_id\": \"<kid>\"\n}"
+  },
+  {
+   "name": "unknown offer",
+   "status": 404,
+   "text": "{\n  \"error\": \"not_found\",\n  \"message\": \"Unknown offer.\",\n  \"request_id\": \"0123456789abcdef-LOS\"\n}"
+  },
+  {
+   "name": "unknown item",
+   "status": 422,
+   "text": "{\n  \"error\": \"item_unavailable\",\n  \"message\": \"No seller lists moon-rock. Nothing was written: see the catalogue for the items.\",\n  \"request_id\": \"0123456789abcdef-LOS\"\n}"
+  },
+  {
+   "name": "item in another currency",
+   "status": 422,
+   "text": "{\n  \"error\": \"currency_unavailable\",\n  \"message\": \"No seller lists rice-50kg in USD; it is listed in NGN. Nothing was written.\",\n  \"request_id\": \"0123456789abcdef-LOS\"\n}"
+  },
+  {
+   "name": "too many units",
+   "status": 422,
+   "text": "{\n  \"error\": \"quantity_over_limit\",\n  \"message\": \"At most 10 units per negotiation. Nothing was written: ask for 10 or fewer.\",\n  \"request_id\": \"0123456789abcdef-LOS\",\n  \"max_quantity\": 10\n}"
+  },
+  {
+   "name": "negotiate over MCP",
+   "status": 200,
+   "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"result\": {\n    \"content\": [\n      {\n        \"type\": \"text\",\n        \"text\": \"{\\\"buyer_token\\\":\\\"bt_kvzXfm-y7oyoKbFknNtiSxeuu_ZRQhG47cjU9jn6SIk\\\",\\\"mandate_id\\\":\\\"man_QFx61Gf5jW9WiUvi\\\",\\\"state\\\":\\\"RESOLVED\\\",\\\"agreement\\\":true,\\\"mechanism\\\":\\\"open-arbiter/nash-midpoint-grid 4.0.0\\\",\\\"offers\\\":[{\\\"offer_id\\\":\\\"off_ZLbCn7mfmEXUeyO4\\\",\\\"vendor_id\\\":\\\"ven_Ag_6soVndz2NukIn\\\",\\\"vendor_name\\\":\\\"Iya Basira\\\",\\\"vendor_origin\\\":\\\"https://iya.example\\\",\\\"item\\\":\\\"Rice, 50 kg “long grain”\\\",\\\"unit\\\":\\\"bag\\\",\\\"quantity\\\":3,\\\"currency\\\":\\\"NGN\\\",\\\"currency_decimals\\\":2,\\\"total\\\":254400,\\\"list_total\\\":270000,\\\"saving\\\":15600,\\\"price_step\\\":4800,\\\"delivery_hours\\\":24,\\\"expires_at\\\":\\\"2027-01-16T08:15:31.000Z\\\",\\\"state\\\":\\\"OPEN\\\"}],\\\"receipt_id\\\":null}\"\n      }\n    ],\n    \"structuredContent\": {\n      \"buyer_token\": \"bt_kvzXfm-y7oyoKbFknNtiSxeuu_ZRQhG47cjU9jn6SIk\",\n      \"mandate_id\": \"man_QFx61Gf5jW9WiUvi\",\n      \"state\": \"RESOLVED\",\n      \"agreement\": true,\n      \"mechanism\": \"open-arbiter/nash-midpoint-grid 4.0.0\",\n      \"offers\": [\n        {\n          \"offer_id\": \"off_ZLbCn7mfmEXUeyO4\",\n          \"vendor_id\": \"ven_Ag_6soVndz2NukIn\",\n          \"vendor_name\": \"Iya Basira\",\n          \"vendor_origin\": \"https://iya.example\",\n          \"item\": \"Rice, 50 kg “long grain”\",\n          \"unit\": \"bag\",\n          \"quantity\": 3,\n          \"currency\": \"NGN\",\n          \"currency_decimals\": 2,\n          \"total\": 254400,\n          \"list_total\": 270000,\n          \"saving\": 15600,\n          \"price_step\": 4800,\n          \"delivery_hours\": 24,\n          \"expires_at\": \"2027-01-16T08:15:31.000Z\",\n          \"state\": \"OPEN\"\n        }\n      ],\n      \"receipt_id\": null\n    }\n  }\n}"
+  },
+  {
+   "name": "second night",
+   "kv": null
+  },
+  {
+   "name": "a quiet night",
+   "kv": null
+  },
+  {
+   "name": "the public checkpoint",
+   "status": 200,
+   "text": "{\n  \"status\": \"ok\",\n  \"checkpoint\": {\n    \"payload\": {\n      \"at\": \"2027-01-16T08:00:32.000Z\",\n      \"env\": \"staging\",\n      \"event_count\": 19,\n      \"head_hash\": \"77b9975e91b80c04da3a0156f9c3e5d9c640111ccc45e55c85dc4ad66c29b881\",\n      \"last_seq\": 19,\n      \"prev_checkpoint_hash\": \"906740d716d47b45542193d44a7afe0967a31d1269297cd9d583a8b104b59304\",\n      \"type\": \"open-arbiter/checkpoint\",\n      \"v\": 1\n    },\n    \"signature\": \"<signature>\",\n    \"key_id\": \"<kid>\"\n  }\n}"
+  },
+  {
+   "name": "full verify",
+   "status": 200,
+   "text": "{\n  \"ok\": true,\n  \"from_seq\": 0,\n  \"checked\": 19,\n  \"to\": {\n    \"seq\": 19,\n    \"hash\": \"77b9975e91b80c04da3a0156f9c3e5d9c640111ccc45e55c85dc4ad66c29b881\",\n    \"count\": 19\n  },\n  \"done\": true,\n  \"next\": null\n}"
+  }
+ ],
+ "tables": {
+  "events": [
+   {
+    "seq": 1,
+    "mandate_id": null,
+    "kind": "VENDOR_REGISTERED",
+    "payload": "{\"name\":\"Iya Basira\",\"origin\":\"https://iya.example\",\"seller_key\":\"iya\",\"vendor_id\":\"ven_Ag_6soVndz2NukIn\"}",
+    "prev_hash": "genesis",
+    "hash": "9130a140b4e19652aaae30ce27fed8b0ed53d7009d87bd77b8194bfea1fe4ec3",
+    "created_at": 1800000000
+   },
+   {
+    "seq": 2,
+    "mandate_id": null,
+    "kind": "VENDOR_REGISTERED",
+    "payload": "{\"name\":\"Okapemi\",\"origin\":\"https://oka.example\",\"seller_key\":\"oka\",\"vendor_id\":\"ven_w4QyXkuIS_o_4DAk\"}",
+    "prev_hash": "9130a140b4e19652aaae30ce27fed8b0ed53d7009d87bd77b8194bfea1fe4ec3",
+    "hash": "85b57b6b19744032d83fa2c393494284e13a9ca3887c100ecaa758c4a4fc4d91",
+    "created_at": 1800000001
+   },
+   {
+    "seq": 3,
+    "mandate_id": null,
+    "kind": "LISTING_SEALED",
+    "payload": "{\"sku\":\"rice-50kg\",\"vendor_id\":\"ven_Ag_6soVndz2NukIn\"}",
+    "prev_hash": "85b57b6b19744032d83fa2c393494284e13a9ca3887c100ecaa758c4a4fc4d91",
+    "hash": "c9b1f1c407f3d817ead020716458ee7431efe30158536fd6d8e3142ec8c8c713",
+    "created_at": 1800000002
+   },
+   {
+    "seq": 4,
+    "mandate_id": null,
+    "kind": "LISTING_SEALED",
+    "payload": "{\"sku\":\"rice-50kg\",\"vendor_id\":\"ven_w4QyXkuIS_o_4DAk\"}",
+    "prev_hash": "c9b1f1c407f3d817ead020716458ee7431efe30158536fd6d8e3142ec8c8c713",
+    "hash": "5ed59e876bfecd16f48ca35a969d7cc30d9e55e69b44f5dd9cd977ffccfae41d",
+    "created_at": 1800000003
+   },
+   {
+    "seq": 5,
+    "mandate_id": null,
+    "kind": "LISTING_SEALED",
+    "payload": "{\"sku\":\"shea-butter-1kg\",\"vendor_id\":\"ven_Ag_6soVndz2NukIn\"}",
+    "prev_hash": "5ed59e876bfecd16f48ca35a969d7cc30d9e55e69b44f5dd9cd977ffccfae41d",
+    "hash": "d9e628b3ab020bb8c130aacd61cdfad004a621b42462298135f3255c9ac8f6f5",
+    "created_at": 1800000004
+   },
+   {
+    "seq": 6,
+    "mandate_id": "man_J0qMwxPpjZ-u95_r",
+    "kind": "MANDATE_CREATED",
+    "payload": "{\"caller_origin\":\"https://oja.example\",\"deliver_within_hours\":72,\"quantity\":2,\"sku\":\"rice-50kg\"}",
+    "prev_hash": "d9e628b3ab020bb8c130aacd61cdfad004a621b42462298135f3255c9ac8f6f5",
+    "hash": "c713fb9e43249fb42e2ee15aadac044c38e69fe8dd96834bdceff4b13b3332fd",
+    "created_at": 1800000005
+   },
+   {
+    "seq": 7,
+    "mandate_id": "man_J0qMwxPpjZ-u95_r",
+    "kind": "BARGAINING_RESOLVED",
+    "payload": "{\"agreements\":[\"ven_Ag_6soVndz2NukIn\",\"ven_w4QyXkuIS_o_4DAk\"],\"considered\":2,\"mechanism\":{\"buyer_weight\":\"1/2\",\"currencies\":{\"EUR\":{\"decimals\":2,\"grid_base\":1,\"id\":\"iso4217:EUR\",\"max_amount\":1000000000},\"NGN\":{\"decimals\":2,\"grid_base\":10000,\"id\":\"iso4217:NGN\",\"max_amount\":1000000000},\"USD\":{\"decimals\":2,\"grid_base\":1,\"id\":\"iso4217:USD\",\"max_amount\":1000000000},\"USDC\":{\"decimals\":6,\"grid_base\":10000,\"id\":\"eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\"max_amount\":10000000000000}},\"grid_bps\":250,\"grid_rule\":\"pow2\",\"name\":\"open-arbiter/nash-midpoint-grid\",\"seller_weight\":\"1/2\",\"tie\":\"buyer\",\"version\":\"4.0.0\"}}",
+    "prev_hash": "c713fb9e43249fb42e2ee15aadac044c38e69fe8dd96834bdceff4b13b3332fd",
+    "hash": "1ffbf1a84319aa9e2a21277548e8ec24025e14e85cec8b9605274b2698abdd2a",
+    "created_at": 1800000009
+   },
+   {
+    "seq": 8,
+    "mandate_id": "man_mPb3jNEBhFO5jMH6",
+    "kind": "MANDATE_CREATED",
+    "payload": "{\"caller_origin\":\"https://oja.example\",\"deliver_within_hours\":72,\"quantity\":1,\"sku\":\"rice-50kg\"}",
+    "prev_hash": "1ffbf1a84319aa9e2a21277548e8ec24025e14e85cec8b9605274b2698abdd2a",
+    "hash": "e1bdd8f706fd2b3533c92b765d63c6fc397f833b3b9ac98129fddec2ca5b8ce9",
+    "created_at": 1800000012
+   },
+   {
+    "seq": 9,
+    "mandate_id": "man_mPb3jNEBhFO5jMH6",
+    "kind": "BARGAINING_RESOLVED",
+    "payload": "{\"agreements\":[\"ven_w4QyXkuIS_o_4DAk\"],\"considered\":1,\"mechanism\":{\"buyer_weight\":\"1/2\",\"currencies\":{\"EUR\":{\"decimals\":2,\"grid_base\":1,\"id\":\"iso4217:EUR\",\"max_amount\":1000000000},\"NGN\":{\"decimals\":2,\"grid_base\":10000,\"id\":\"iso4217:NGN\",\"max_amount\":1000000000},\"USD\":{\"decimals\":2,\"grid_base\":1,\"id\":\"iso4217:USD\",\"max_amount\":1000000000},\"USDC\":{\"decimals\":6,\"grid_base\":10000,\"id\":\"eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\"max_amount\":10000000000000}},\"grid_bps\":250,\"grid_rule\":\"pow2\",\"name\":\"open-arbiter/nash-midpoint-grid\",\"seller_weight\":\"1/2\",\"tie\":\"buyer\",\"version\":\"4.0.0\"}}",
+    "prev_hash": "e1bdd8f706fd2b3533c92b765d63c6fc397f833b3b9ac98129fddec2ca5b8ce9",
+    "hash": "52519867cb5953c3e8b5aef0eaf0d644f2a9e222d3512b2aad8bb658000ff5c8",
+    "created_at": 1800000013
+   },
+   {
+    "seq": 10,
+    "mandate_id": "man_J0qMwxPpjZ-u95_r",
+    "kind": "OFFER_ACCEPTED",
+    "payload": "{\"offer_id\":\"off_r-uM06frHYem5PXW\",\"total_cents\":16960000,\"vendor_id\":\"ven_w4QyXkuIS_o_4DAk\"}",
+    "prev_hash": "52519867cb5953c3e8b5aef0eaf0d644f2a9e222d3512b2aad8bb658000ff5c8",
+    "hash": "923b2ef6e3e45b3b2eab422f41778ffd2cc52f2affc5cb7fd81fc1f8e0971c36",
+    "created_at": 1800000015
+   },
+   {
+    "seq": 11,
+    "mandate_id": "man_J0qMwxPpjZ-u95_r",
+    "kind": "RECEIPT_ISSUED",
+    "payload": "{\"receipt_id\":\"rct_oQOemLf-R_ymzp_U\"}",
+    "prev_hash": "923b2ef6e3e45b3b2eab422f41778ffd2cc52f2affc5cb7fd81fc1f8e0971c36",
+    "hash": "2c3297f17e4ecf59132b59f19d779966300cb1c00f35c894eee1d6ec489cac37",
+    "created_at": 1800000015
+   },
+   {
+    "seq": 12,
+    "mandate_id": "man_m7z0fTqVy9owjnqG",
+    "kind": "MANDATE_CREATED",
+    "payload": "{\"caller_origin\":\"https://oja.example\",\"deliver_within_hours\":72,\"quantity\":1,\"sku\":\"rice-50kg\"}",
+    "prev_hash": "2c3297f17e4ecf59132b59f19d779966300cb1c00f35c894eee1d6ec489cac37",
+    "hash": "0518c1a1ce6e479652abd8f1f8570600dc95510e420e43d98bc82036b6d88704",
+    "created_at": 1800000019
+   },
+   {
+    "seq": 13,
+    "mandate_id": "man_m7z0fTqVy9owjnqG",
+    "kind": "NO_AGREEMENT",
+    "payload": "{\"agreements\":[],\"considered\":2,\"mechanism\":{\"buyer_weight\":\"1/2\",\"currencies\":{\"EUR\":{\"decimals\":2,\"grid_base\":1,\"id\":\"iso4217:EUR\",\"max_amount\":1000000000},\"NGN\":{\"decimals\":2,\"grid_base\":10000,\"id\":\"iso4217:NGN\",\"max_amount\":1000000000},\"USD\":{\"decimals\":2,\"grid_base\":1,\"id\":\"iso4217:USD\",\"max_amount\":1000000000},\"USDC\":{\"decimals\":6,\"grid_base\":10000,\"id\":\"eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\"max_amount\":10000000000000}},\"grid_bps\":250,\"grid_rule\":\"pow2\",\"name\":\"open-arbiter/nash-midpoint-grid\",\"seller_weight\":\"1/2\",\"tie\":\"buyer\",\"version\":\"4.0.0\"}}",
+    "prev_hash": "0518c1a1ce6e479652abd8f1f8570600dc95510e420e43d98bc82036b6d88704",
+    "hash": "d447fc5ea2a6cf64c14a94e1f45db0d344bb789528361526e4d40575c0c4f061",
+    "created_at": 1800000020
+   },
+   {
+    "seq": 14,
+    "mandate_id": "man_LkBweisALAYb4PsP",
+    "kind": "MANDATE_CREATED",
+    "payload": "{\"caller_origin\":\"https://oja.example\",\"deliver_within_hours\":72,\"quantity\":3,\"sku\":\"shea-butter-1kg\"}",
+    "prev_hash": "d447fc5ea2a6cf64c14a94e1f45db0d344bb789528361526e4d40575c0c4f061",
+    "hash": "672bfd909c03a6650c17df75a4a1ece2bbd3085ffb5132ac33bd90aebea5fbbd",
+    "created_at": 1800086421
+   },
+   {
+    "seq": 15,
+    "mandate_id": "man_LkBweisALAYb4PsP",
+    "kind": "BARGAINING_RESOLVED",
+    "payload": "{\"agreements\":[\"ven_Ag_6soVndz2NukIn\"],\"considered\":1,\"mechanism\":{\"buyer_weight\":\"1/2\",\"currencies\":{\"EUR\":{\"decimals\":2,\"grid_base\":1,\"id\":\"iso4217:EUR\",\"max_amount\":1000000000},\"NGN\":{\"decimals\":2,\"grid_base\":10000,\"id\":\"iso4217:NGN\",\"max_amount\":1000000000},\"USD\":{\"decimals\":2,\"grid_base\":1,\"id\":\"iso4217:USD\",\"max_amount\":1000000000},\"USDC\":{\"decimals\":6,\"grid_base\":10000,\"id\":\"eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\"max_amount\":10000000000000}},\"grid_bps\":250,\"grid_rule\":\"pow2\",\"name\":\"open-arbiter/nash-midpoint-grid\",\"seller_weight\":\"1/2\",\"tie\":\"buyer\",\"version\":\"4.0.0\"}}",
+    "prev_hash": "672bfd909c03a6650c17df75a4a1ece2bbd3085ffb5132ac33bd90aebea5fbbd",
+    "hash": "b7bc7412cc16af8c5ca0b3c1fec907c01407133b506da9845458ae1db1013bf8",
+    "created_at": 1800086422
+   },
+   {
+    "seq": 16,
+    "mandate_id": "man_LkBweisALAYb4PsP",
+    "kind": "OFFER_ACCEPTED",
+    "payload": "{\"offer_id\":\"off_LGd_u15cyrXMh8xp\",\"total_cents\":29760000,\"vendor_id\":\"ven_Ag_6soVndz2NukIn\"}",
+    "prev_hash": "b7bc7412cc16af8c5ca0b3c1fec907c01407133b506da9845458ae1db1013bf8",
+    "hash": "ec6e5ddc2cecc4c467714c2cd01ead3be6e7a7db0510a798bfa0e5a1cbacfc14",
+    "created_at": 1800086423
+   },
+   {
+    "seq": 17,
+    "mandate_id": "man_LkBweisALAYb4PsP",
+    "kind": "RECEIPT_ISSUED",
+    "payload": "{\"receipt_id\":\"rct_kEqGxhRA09PGblvr\"}",
+    "prev_hash": "ec6e5ddc2cecc4c467714c2cd01ead3be6e7a7db0510a798bfa0e5a1cbacfc14",
+    "hash": "14dc39f154ec841da8695786da5d828e4a9386c8426826d2e567cbb9e43eee3b",
+    "created_at": 1800086423
+   },
+   {
+    "seq": 18,
+    "mandate_id": "man_QFx61Gf5jW9WiUvi",
+    "kind": "MANDATE_CREATED",
+    "payload": "{\"caller_origin\":\"https://oja.example\",\"deliver_within_hours\":30,\"quantity\":3,\"sku\":\"rice-50kg\"}",
+    "prev_hash": "14dc39f154ec841da8695786da5d828e4a9386c8426826d2e567cbb9e43eee3b",
+    "hash": "2a7fcf9c1346540cc4de1df10a7e5ce8d1f0672720e546e70015ce8b4581cea6",
+    "created_at": 1800086431
+   },
+   {
+    "seq": 19,
+    "mandate_id": "man_QFx61Gf5jW9WiUvi",
+    "kind": "BARGAINING_RESOLVED",
+    "payload": "{\"agreements\":[\"ven_Ag_6soVndz2NukIn\"],\"considered\":2,\"mechanism\":{\"buyer_weight\":\"1/2\",\"currencies\":{\"EUR\":{\"decimals\":2,\"grid_base\":1,\"id\":\"iso4217:EUR\",\"max_amount\":1000000000},\"NGN\":{\"decimals\":2,\"grid_base\":10000,\"id\":\"iso4217:NGN\",\"max_amount\":1000000000},\"USD\":{\"decimals\":2,\"grid_base\":1,\"id\":\"iso4217:USD\",\"max_amount\":1000000000},\"USDC\":{\"decimals\":6,\"grid_base\":10000,\"id\":\"eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\"max_amount\":10000000000000}},\"grid_bps\":250,\"grid_rule\":\"pow2\",\"name\":\"open-arbiter/nash-midpoint-grid\",\"seller_weight\":\"1/2\",\"tie\":\"buyer\",\"version\":\"4.0.0\"}}",
+    "prev_hash": "2a7fcf9c1346540cc4de1df10a7e5ce8d1f0672720e546e70015ce8b4581cea6",
+    "hash": "77b9975e91b80c04da3a0156f9c3e5d9c640111ccc45e55c85dc4ad66c29b881",
+    "created_at": 1800086431
+   }
+  ],
+  "receipts": [
+   {
+    "id": "rct_oQOemLf-R_ymzp_U",
+    "mandate_id": "man_J0qMwxPpjZ-u95_r",
+    "payload": "{\"audit_hash\":\"923b2ef6e3e45b3b2eab422f41778ffd2cc52f2affc5cb7fd81fc1f8e0971c36\",\"caller_origin\":\"https://oja.example\",\"currency\":\"NGN\",\"currency_decimals\":2,\"currency_id\":\"iso4217:NGN\",\"delivery_hours\":48,\"grid_step_minor\":320000,\"issued_at\":1800000015,\"item\":{\"quantity\":2,\"sku\":\"rice-50kg\",\"title\":\"Ọkà rice 50 kg\",\"unit\":\"bag\"},\"list_total_minor\":17700000,\"mandate_id\":\"man_J0qMwxPpjZ-u95_r\",\"mechanism\":{\"buyer_weight\":\"1/2\",\"currencies\":{\"EUR\":{\"decimals\":2,\"grid_base\":1,\"id\":\"iso4217:EUR\",\"max_amount\":1000000000},\"NGN\":{\"decimals\":2,\"grid_base\":10000,\"id\":\"iso4217:NGN\",\"max_amount\":1000000000},\"USD\":{\"decimals\":2,\"grid_base\":1,\"id\":\"iso4217:USD\",\"max_amount\":1000000000},\"USDC\":{\"decimals\":6,\"grid_base\":10000,\"id\":\"eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\"max_amount\":10000000000000}},\"grid_bps\":250,\"grid_rule\":\"pow2\",\"name\":\"open-arbiter/nash-midpoint-grid\",\"seller_weight\":\"1/2\",\"tie\":\"buyer\",\"version\":\"4.0.0\"},\"offer_id\":\"off_r-uM06frHYem5PXW\",\"receipt_id\":\"rct_oQOemLf-R_ymzp_U\",\"settlement\":\"simulated\",\"total_minor\":16960000,\"type\":\"open-arbiter/receipt\",\"unit_step_minor\":160000,\"vendor\":{\"id\":\"ven_w4QyXkuIS_o_4DAk\",\"name\":\"Okapemi\",\"origin\":\"https://oka.example\"},\"version\":2}",
+    "created_at": 1800000015
+   },
+   {
+    "id": "rct_kEqGxhRA09PGblvr",
+    "mandate_id": "man_LkBweisALAYb4PsP",
+    "payload": "{\"audit_hash\":\"ec6e5ddc2cecc4c467714c2cd01ead3be6e7a7db0510a798bfa0e5a1cbacfc14\",\"caller_origin\":\"https://oja.example\",\"currency\":\"USDC\",\"currency_decimals\":6,\"currency_id\":\"eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\"delivery_hours\":24,\"grid_step_minor\":480000,\"issued_at\":1800086423,\"item\":{\"quantity\":3,\"sku\":\"shea-butter-1kg\",\"title\":\"Shea butter\",\"unit\":\"jar\"},\"list_total_minor\":37500000,\"mandate_id\":\"man_LkBweisALAYb4PsP\",\"mechanism\":{\"buyer_weight\":\"1/2\",\"currencies\":{\"EUR\":{\"decimals\":2,\"grid_base\":1,\"id\":\"iso4217:EUR\",\"max_amount\":1000000000},\"NGN\":{\"decimals\":2,\"grid_base\":10000,\"id\":\"iso4217:NGN\",\"max_amount\":1000000000},\"USD\":{\"decimals\":2,\"grid_base\":1,\"id\":\"iso4217:USD\",\"max_amount\":1000000000},\"USDC\":{\"decimals\":6,\"grid_base\":10000,\"id\":\"eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\"max_amount\":10000000000000}},\"grid_bps\":250,\"grid_rule\":\"pow2\",\"name\":\"open-arbiter/nash-midpoint-grid\",\"seller_weight\":\"1/2\",\"tie\":\"buyer\",\"version\":\"4.0.0\"},\"offer_id\":\"off_LGd_u15cyrXMh8xp\",\"receipt_id\":\"rct_kEqGxhRA09PGblvr\",\"settlement\":\"simulated\",\"total_minor\":29760000,\"type\":\"open-arbiter/receipt\",\"unit_step_minor\":160000,\"vendor\":{\"id\":\"ven_Ag_6soVndz2NukIn\",\"name\":\"Iya Basira\",\"origin\":\"https://iya.example\"},\"version\":2}",
+    "created_at": 1800086423
+   }
+  ],
+  "mandates": [
+   {
+    "id": "man_J0qMwxPpjZ-u95_r",
+    "token_hash": "5b53b6c789e6c0cddd464a8ae1b55cb04d0ad8f643d3fe7e0eefe76e00fbd69b",
+    "buyer_key": "cf7f478f6f9811f05a7e17027e13e761328a07cd429c92eab9da4c190ed8c880",
+    "terms_key": "rice-50kg|2|72|*",
+    "sku": "rice-50kg",
+    "quantity": 2,
+    "max_total_cents": 17600000,
+    "deliver_within_hours": 72,
+    "vendor_ids": null,
+    "caller_origin": "https://oja.example",
+    "state": "SETTLED",
+    "created_at": 1800000005,
+    "settle_attempt": "rct_oQOemLf-R_ymzp_U",
+    "currency": "NGN"
+   },
+   {
+    "id": "man_mPb3jNEBhFO5jMH6",
+    "token_hash": "ba8b37e5b948c6332bc594df42bb4d088f250ca51683e3f347c97d0798d36f99",
+    "buyer_key": "cf7f478f6f9811f05a7e17027e13e761328a07cd429c92eab9da4c190ed8c880",
+    "terms_key": "rice-50kg|1|72|ven_w4QyXkuIS_o_4DAk",
+    "sku": "rice-50kg",
+    "quantity": 1,
+    "max_total_cents": 8500000,
+    "deliver_within_hours": 72,
+    "vendor_ids": "[\"ven_w4QyXkuIS_o_4DAk\"]",
+    "caller_origin": "https://oja.example",
+    "state": "RESOLVED",
+    "created_at": 1800000012,
+    "settle_attempt": null,
+    "currency": "NGN"
+   },
+   {
+    "id": "man_m7z0fTqVy9owjnqG",
+    "token_hash": "7cb7d2b6b2208e2b77567b45d42590a55c4e13e7a2eec8ee26497f036bd8e02c",
+    "buyer_key": "cf7f478f6f9811f05a7e17027e13e761328a07cd429c92eab9da4c190ed8c880",
+    "terms_key": "rice-50kg|1|72|*",
+    "sku": "rice-50kg",
+    "quantity": 1,
+    "max_total_cents": 1000000,
+    "deliver_within_hours": 72,
+    "vendor_ids": null,
+    "caller_origin": "https://oja.example",
+    "state": "NO_AGREEMENT",
+    "created_at": 1800000019,
+    "settle_attempt": null,
+    "currency": "NGN"
+   },
+   {
+    "id": "man_LkBweisALAYb4PsP",
+    "token_hash": "5fe603d029a8865c35e2b9090567aa0cfc69916115ee421d68b6110ce6cd0064",
+    "buyer_key": "cf7f478f6f9811f05a7e17027e13e761328a07cd429c92eab9da4c190ed8c880",
+    "terms_key": "shea-butter-1kg|3|72|*|USDC",
+    "sku": "shea-butter-1kg",
+    "quantity": 3,
+    "max_total_cents": 33000000,
+    "deliver_within_hours": 72,
+    "vendor_ids": null,
+    "caller_origin": "https://oja.example",
+    "state": "SETTLED",
+    "created_at": 1800086421,
+    "settle_attempt": "rct_kEqGxhRA09PGblvr",
+    "currency": "USDC"
+   },
+   {
+    "id": "man_QFx61Gf5jW9WiUvi",
+    "token_hash": "cdb63800dc4184e1dc88ce137ff7d6bb912aa728583dee4f077fe2ba3cf19953",
+    "buyer_key": "b3bb354abb1baa79ec738e5fb26c05f33e197257fa5758901a23ee84ee578c7d",
+    "terms_key": "rice-50kg|3|30|*",
+    "sku": "rice-50kg",
+    "quantity": 3,
+    "max_total_cents": 27000000,
+    "deliver_within_hours": 30,
+    "vendor_ids": null,
+    "caller_origin": "https://oja.example",
+    "state": "RESOLVED",
+    "created_at": 1800086431,
+    "settle_attempt": null,
+    "currency": "NGN"
+   }
+  ],
+  "offers": [
+   {
+    "id": "off_tLBUWyMi6VIwoVYL",
+    "mandate_id": "man_J0qMwxPpjZ-u95_r",
+    "rank": 0,
+    "vendor_id": "ven_Ag_6soVndz2NukIn",
+    "sku": "rice-50kg",
+    "quantity": 2,
+    "total_cents": 16640000,
+    "list_total_cents": 18000000,
+    "delivery_hours": 24,
+    "expires_at": 1800000909,
+    "state": "VOID",
+    "currency": "NGN"
+   },
+   {
+    "id": "off_r-uM06frHYem5PXW",
+    "mandate_id": "man_J0qMwxPpjZ-u95_r",
+    "rank": 1,
+    "vendor_id": "ven_w4QyXkuIS_o_4DAk",
+    "sku": "rice-50kg",
+    "quantity": 2,
+    "total_cents": 16960000,
+    "list_total_cents": 17700000,
+    "delivery_hours": 48,
+    "expires_at": 1800000909,
+    "state": "ACCEPTED",
+    "currency": "NGN"
+   },
+   {
+    "id": "off_LGd_u15cyrXMh8xp",
+    "mandate_id": "man_LkBweisALAYb4PsP",
+    "rank": 0,
+    "vendor_id": "ven_Ag_6soVndz2NukIn",
+    "sku": "shea-butter-1kg",
+    "quantity": 3,
+    "total_cents": 29760000,
+    "list_total_cents": 37500000,
+    "delivery_hours": 24,
+    "expires_at": 1800087322,
+    "state": "ACCEPTED",
+    "currency": "USDC"
+   },
+   {
+    "id": "off_ZLbCn7mfmEXUeyO4",
+    "mandate_id": "man_QFx61Gf5jW9WiUvi",
+    "rank": 0,
+    "vendor_id": "ven_Ag_6soVndz2NukIn",
+    "sku": "rice-50kg",
+    "quantity": 3,
+    "total_cents": 25440000,
+    "list_total_cents": 27000000,
+    "delivery_hours": 24,
+    "expires_at": 1800087331,
+    "state": "OPEN",
+    "currency": "NGN"
+   },
+   {
+    "id": "off_jtJupL2NTzwCBvHV",
+    "mandate_id": "man_mPb3jNEBhFO5jMH6",
+    "rank": 0,
+    "vendor_id": "ven_w4QyXkuIS_o_4DAk",
+    "sku": "rice-50kg",
+    "quantity": 1,
+    "total_cents": 8320000,
+    "list_total_cents": 8850000,
+    "delivery_hours": 48,
+    "expires_at": 1800000913,
+    "state": "VOID",
+    "currency": "NGN"
+   }
+  ],
+  "listings": [
+   {
+    "vendor_id": "ven_Ag_6soVndz2NukIn",
+    "sku": "rice-50kg",
+    "title": "Rice, 50 kg “long grain”",
+    "unit": "bag",
+    "currency": "NGN",
+    "ask_cents": 9000000,
+    "floor_cents": 8000000,
+    "delivery_hours": 24,
+    "stock": 5,
+    "updated_at": 1800000002
+   },
+   {
+    "vendor_id": "ven_Ag_6soVndz2NukIn",
+    "sku": "shea-butter-1kg",
+    "title": "Shea butter",
+    "unit": "jar",
+    "currency": "USDC",
+    "ask_cents": 12500000,
+    "floor_cents": 9000000,
+    "delivery_hours": 24,
+    "stock": 2,
+    "updated_at": 1800000004
+   },
+   {
+    "vendor_id": "ven_w4QyXkuIS_o_4DAk",
+    "sku": "rice-50kg",
+    "title": "Ọkà rice 50 kg",
+    "unit": "bag",
+    "currency": "NGN",
+    "ask_cents": 8850000,
+    "floor_cents": 8100000,
+    "delivery_hours": 48,
+    "stock": 0,
+    "updated_at": 1800000003
+   }
+  ],
+  "checkpoints": [
+   {
+    "id": 1,
+    "last_seq": 13,
+    "event_count": 13,
+    "head_hash": "d447fc5ea2a6cf64c14a94e1f45db0d344bb789528361526e4d40575c0c4f061",
+    "payload": "{\"at\":\"2027-01-15T08:00:21.000Z\",\"env\":\"staging\",\"event_count\":13,\"head_hash\":\"d447fc5ea2a6cf64c14a94e1f45db0d344bb789528361526e4d40575c0c4f061\",\"last_seq\":13,\"prev_checkpoint_hash\":\"genesis\",\"type\":\"open-arbiter/checkpoint\",\"v\":1}",
+    "prev_checkpoint_hash": "genesis",
+    "hash": "906740d716d47b45542193d44a7afe0967a31d1269297cd9d583a8b104b59304",
+    "created_at": 1800000021
+   },
+   {
+    "id": 2,
+    "last_seq": 19,
+    "event_count": 19,
+    "head_hash": "77b9975e91b80c04da3a0156f9c3e5d9c640111ccc45e55c85dc4ad66c29b881",
+    "payload": "{\"at\":\"2027-01-16T08:00:32.000Z\",\"env\":\"staging\",\"event_count\":19,\"head_hash\":\"77b9975e91b80c04da3a0156f9c3e5d9c640111ccc45e55c85dc4ad66c29b881\",\"last_seq\":19,\"prev_checkpoint_hash\":\"906740d716d47b45542193d44a7afe0967a31d1269297cd9d583a8b104b59304\",\"type\":\"open-arbiter/checkpoint\",\"v\":1}",
+    "prev_checkpoint_hash": "906740d716d47b45542193d44a7afe0967a31d1269297cd9d583a8b104b59304",
+    "hash": "1b3ed160dbc1ed70aa56ea3fdf1afac96e5df76d75855cca252eabf5e944afec",
+    "created_at": 1800086432
+   }
+  ],
+  "audit_state": [],
+  "audit_public": [
+   {
+    "id": 1,
+    "rewound": null,
+    "payload": "{\"at\":\"2027-01-16T08:00:32.000Z\",\"env\":\"staging\",\"event_count\":19,\"head_hash\":\"77b9975e91b80c04da3a0156f9c3e5d9c640111ccc45e55c85dc4ad66c29b881\",\"last_seq\":19,\"prev_checkpoint_hash\":\"906740d716d47b45542193d44a7afe0967a31d1269297cd9d583a8b104b59304\",\"type\":\"open-arbiter/checkpoint\",\"v\":1}"
+   }
+  ],
+  "anchors": [
+   [
+    "checkpoint:13",
+    {
+     "type": "open-arbiter/checkpoint",
+     "v": 1,
+     "env": "staging",
+     "head_hash": "d447fc5ea2a6cf64c14a94e1f45db0d344bb789528361526e4d40575c0c4f061",
+     "event_count": 13,
+     "last_seq": 13,
+     "at": "2027-01-15T08:00:21.000Z",
+     "prev_checkpoint_hash": "genesis"
+    }
+   ],
+   [
+    "checkpoint:latest",
+    {
+     "type": "open-arbiter/checkpoint",
+     "v": 1,
+     "env": "staging",
+     "head_hash": "77b9975e91b80c04da3a0156f9c3e5d9c640111ccc45e55c85dc4ad66c29b881",
+     "event_count": 19,
+     "last_seq": 19,
+     "at": "2027-01-16T08:00:32.000Z",
+     "prev_checkpoint_hash": "906740d716d47b45542193d44a7afe0967a31d1269297cd9d583a8b104b59304"
+    }
+   ],
+   [
+    "checkpoint:19",
+    {
+     "type": "open-arbiter/checkpoint",
+     "v": 1,
+     "env": "staging",
+     "head_hash": "77b9975e91b80c04da3a0156f9c3e5d9c640111ccc45e55c85dc4ad66c29b881",
+     "event_count": 19,
+     "last_seq": 19,
+     "at": "2027-01-16T08:00:32.000Z",
+     "prev_checkpoint_hash": "906740d716d47b45542193d44a7afe0967a31d1269297cd9d583a8b104b59304"
+    }
+   ]
+  ]
+ }
+}
