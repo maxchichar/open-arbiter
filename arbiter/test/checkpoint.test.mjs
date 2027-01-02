@@ -268,10 +268,11 @@ test("the cron without a signing key or KV binding refuses loudly and writes not
   }
 });
 test("AC-12.7: a writer advances the head between verification and checkpoint insertion", async () => {
-  const { env, DB, raw, KV } = await setup({ events: 3 });
+  const { env, DB, raw, KV, sql } = await setup({ events: 3 });
   const writer = new Arbiter(DB, { signingJwk: JSON.parse(env.ARBITER_SIGNING_JWK) });
   const batch = DB.batch.bind(DB);
   DB.batch = async (statements) => {
+    if (!sql.some((s) => /FROM events WHERE seq > \?/.test(s))) return batch(statements); // the reads before the verification
     DB.batch = batch;
     await writer.createVendor({ name: "Concurrent writer" });
     return batch(statements);

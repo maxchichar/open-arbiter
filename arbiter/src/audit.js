@@ -8,7 +8,7 @@
 // D1 behind the KV anchor, and the next cron run sees it.
 import { ArbiterError } from "./errors.js";
 import { canonicalJson } from "./mechanism.js";
-import { CHECKPOINT_TYPE, sha256Hex, signPayload } from "./crypto.js";
+import { CHECKPOINT_TYPE, sha256Hex } from "./crypto.js";
 
 export const VERIFY_LIMIT_DEFAULT = 1000;
 export const VERIFY_LIMIT_MAX = 5000;
@@ -44,13 +44,11 @@ export function decodeCursor(c) {
 
 // ---------- reads ----------
 async function latestCheckpoint(arb) {
-  const r = await arb.q("SELECT last_seq, event_count, head_hash, hash, payload, signature, key_id FROM checkpoints ORDER BY id DESC LIMIT 1").first();
-  return r || null;
+  return (await latestCheckpointRead(arb).first()) || null;
 }
-async function stateGet(arb, name) {
-  const r = await arb.q("SELECT value FROM audit_state WHERE name = ?", name).first();
-  return r ? JSON.parse(r.value) : null;
-}
+/** The latest checkpoint, with the hash its event has now (null when that event is gone). */
+const latestCheckpointRead = (arb) => arb.q(`SELECT last_seq, event_count, head_hash, hash, payload, signature, key_id,
+  (SELECT e.hash FROM events e WHERE e.seq = c.last_seq) AS event_hash FROM checkpoints c ORDER BY id DESC LIMIT 1`);
 async function rewindFlag(arb) {
   const row = await arb.q("SELECT rewound FROM audit_public WHERE id = 1").first();
   return JSON.parse(row.rewound);
@@ -64,7 +62,10 @@ const stateSet = (arb, name, value, now) => arb.q(
  * Returns {ok, checked, to, done} or {ok: false, broken_at, checked}.
  */
 export async function verifyRange(arb, from, limit) {
-  const rows = (await arb.q("SELECT seq, mandate_id, kind, payload, prev_hash, hash, created_at, (SELECT MAX(seq) FROM events) AS head_seq FROM events WHERE seq > ? ORDER BY seq LIMIT ?", from.seq, limit).all()).results;
+  return checkRange((await rangeRead(arb, from, limit).all()).results, from);
+}
+const rangeRead = (arb, from, limit) => arb.q("SELECT seq, mandate_id, kind, payload, prev_hash, hash, created_at, (SELECT MAX(seq) FROM events) AS head_seq FROM events WHERE seq > ? ORDER BY seq LIMIT ?", from.seq, limit);
+async function checkRange(rows, from) {
   let { seq, hash: prev, count } = from;
   for (const e of rows) {
     let payload;
@@ -77,18 +78,22 @@ export async function verifyRange(arb, from, limit) {
   return { ok: true, checked: count - from.count, to: { seq, hash: prev, count }, done: !rows.length || seq === rows[0].head_seq };
 }
 
-/** The verified starting point after the latest checkpoint: the checkpoint's event must still carry its hash. */
-async function fromCheckpoint(arb, ck) {
+/**
+ * The verified starting point after the latest checkpoint: the checkpoint's event must still carry its hash. `verified`: a
+ * record {payload, signature, key_id} whose signature this run has checked already. A checkpoint that is that very record,
+ * to the byte, isn't checked a second time; any other is.
+ */
+async function fromCheckpoint(arb, ck, verified = null) {
   if (!ck) return { from: GENESIS };
   let payload;
   try { payload = JSON.parse(ck.payload); } catch { return { broken_at: ck.last_seq }; }
+  const known = verified !== null && verified.signature === ck.signature && verified.key_id === ck.key_id && canonicalJson(verified.payload) === ck.payload;
   if (!isCheckpointPayload(payload) || payload.last_seq !== ck.last_seq || payload.head_hash !== ck.head_hash
       || payload.event_count !== ck.event_count || await sha256Hex(canonicalJson(payload)) !== ck.hash
-      || !await arb.verifyRecord(payload, ck.signature, ck.key_id, CHECKPOINT_TYPE)) {
+      || !(known || await arb.verifyRecord(payload, ck.signature, ck.key_id, CHECKPOINT_TYPE))) {
     return { broken_at: ck.last_seq };
   }
-  const ev = await arb.q("SELECT hash FROM events WHERE seq = ?", ck.last_seq).first();
-  if (!ev || ev.hash !== ck.head_hash) return { broken_at: ck.last_seq };
+  if (ck.event_hash !== ck.head_hash) return { broken_at: ck.last_seq };
   return { from: { seq: ck.last_seq, hash: ck.head_hash, count: ck.event_count } };
 }
 
@@ -131,31 +136,49 @@ export async function publicCheckpoint(arb) {
 export async function runAuditCron(arb, env, now = Date.now()) {
   const kv = env?.AUDIT_ANCHOR;
   if (!kv?.get || !kv?.put) return { outcome: "misconfigured", reason: "audit_anchor_unbound" };
+  // The anchor is read before the checkpoints, always: a run writes its checkpoint first and its anchor second, so in this
+  // order another run that finishes in between can't leave an anchor here that is newer than the checkpoint (a false rewind).
+  const stored = await kv.get(ANCHOR_LATEST).then((raw) => ({ raw }), (error) => ({ error }));
+  let state, ck, failed = null;
+  try {
+    // The start of the night in one trip: the rewind flag, where an unfinished run stopped, and the latest checkpoint.
+    [[state], [ck = null]] = await arb.read(
+      arb.q("SELECT rewound, (SELECT value FROM audit_state WHERE name = 'verify_cursor') AS verify_cursor FROM audit_public WHERE id = 1"),
+      latestCheckpointRead(arb));
+  } catch (e) { failed = e; }
   let key;
   try { await arb.ensureSchema(); key = await arb.signingKey(now); } catch (e) {
     return { outcome: "misconfigured", reason: e?.reason || "unavailable" };
   }
+  if (failed) throw failed; // not an older database, which may not have these tables yet
   const secs = Math.floor(now / 1000);
 
   // 1. A rewind already recorded stays until an admin acknowledges it.
-  const flagged = await rewindFlag(arb);
+  const flagged = JSON.parse(state.rewound);
   if (flagged) return { outcome: "rewound", alert: "AUDIT_REWOUND", reason: flagged.reason, anchor_last_seq: flagged.anchor_last_seq };
 
-  // 2. Rewind check against the KV anchor. A stale (older) anchor is consistent and passes.
-  const raw = await kv.get(ANCHOR_LATEST);
-  const ck = await latestCheckpoint(arb);
-  let anchoredSeq = null;
+  // 2. Rewind check against the KV anchor. A stale (older) anchor is consistent and passes. Its event is read together
+  // with the batch to verify (3), which starts from the cursor, the latest checkpoint or genesis.
+  if (stored.error) throw stored.error;
+  const { raw } = stored;
+  const cursor = state.verify_cursor ? JSON.parse(state.verify_cursor) : null;
+  let anchor = null, reason = null, anchoredSeq = null;
   if (raw) {
-    let anchor = null, reason = null;
     try { anchor = JSON.parse(raw); } catch { reason = "anchor_unreadable"; }
     if (!reason) {
       const ok = anchor && isCheckpointPayload(anchor.payload)
         && await arb.verifyRecord(anchor.payload, anchor.signature, anchor.key_id, CHECKPOINT_TYPE);
       if (!ok) reason = "anchor_signature_invalid";
     }
+  }
+  const resumed = cursor && cursor.seq > (ck?.last_seq ?? 0) ? { from: cursor } : null;
+  const start = reason ? null : resumed ?? await fromCheckpoint(arb, ck, anchor);
+  const [[ev], range] = reason ? [[]] : await arb.read(
+    arb.q("SELECT hash FROM events WHERE seq = ?", anchor ? anchor.payload.last_seq : null),
+    ...(start.from ? [rangeRead(arb, start.from, batchSize(env))] : []));
+  if (raw) {
     if (!reason) {
       anchoredSeq = anchor.payload.last_seq;
-      const ev = await arb.q("SELECT hash FROM events WHERE seq = ?", anchor.payload.last_seq).first();
       if (!ev) reason = "anchor_event_missing";
       else if (ev.hash !== anchor.payload.head_hash) reason = "anchor_hash_mismatch";
       else if (!ck || ck.last_seq < anchor.payload.last_seq) reason = "checkpoints_behind_anchor";
@@ -167,15 +190,9 @@ export async function runAuditCron(arb, env, now = Date.now()) {
     }
   }
 
-  // 3. Verify a bounded batch from the cursor (or the latest checkpoint, or genesis).
-  const cursor = await stateGet(arb, "verify_cursor");
-  let from = cursor && cursor.seq > (ck?.last_seq ?? 0) ? cursor : null;
-  if (!from) {
-    const start = await fromCheckpoint(arb, ck);
-    if (start.broken_at !== undefined) return { outcome: "broken", broken_at: start.broken_at };
-    from = start.from;
-  }
-  const r = await verifyRange(arb, from, batchSize(env));
+  // 3. Verify the bounded batch.
+  if (start.broken_at !== undefined) return { outcome: "broken", broken_at: start.broken_at };
+  const r = await checkRange(range, start.from);
   if (!r.ok) return { outcome: "broken", broken_at: r.broken_at, checked: r.checked };
   if (!r.done) {
     await arb.db.batch([stateSet(arb, "verify_cursor", r.to, secs)]);
@@ -199,8 +216,9 @@ export async function runAuditCron(arb, env, now = Date.now()) {
     head_hash: r.to.hash, event_count: r.to.count, last_seq: r.to.seq,
     at: new Date(now).toISOString(), prev_checkpoint_hash: ck ? ck.hash : "genesis",
   };
-  const signature = await signPayload(key.privateJwk, payload);
-  const hash = await sha256Hex(canonicalJson(payload));
+  const text = canonicalJson(payload);
+  const signature = await arb.sign(key.privateJwk, payload, text);
+  const hash = await sha256Hex(text);
   let written;
   try {
     [written] = await arb.db.batch([
@@ -208,7 +226,7 @@ export async function runAuditCron(arb, env, now = Date.now()) {
              SELECT ?,?,?,?,?,?,?,?,? WHERE (SELECT hash FROM events ORDER BY seq DESC LIMIT 1) = ?
                AND EXISTS (SELECT 1 FROM events WHERE seq = ? AND hash = ?)
                AND (SELECT rewound FROM audit_public WHERE id = 1) IS NULL`,
-        payload.last_seq, payload.event_count, payload.head_hash, canonicalJson(payload), signature, key.kid, payload.prev_checkpoint_hash, hash, secs,
+        payload.last_seq, payload.event_count, payload.head_hash, text, signature, key.kid, payload.prev_checkpoint_hash, hash, secs,
         payload.head_hash, payload.last_seq, payload.head_hash),
       arb.q("DELETE FROM audit_state WHERE name = 'verify_cursor' AND changes() > 0"),
     ]);

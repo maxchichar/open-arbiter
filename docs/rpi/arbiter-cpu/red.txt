@@ -1,0 +1,152 @@
+✖ a bid, its answer and its acceptance each read in one trip and write in one, also first in an instance (34.524381ms)
+✖ the nightly check takes at most three trips, and two when nothing is new (69.039044ms)
+✖ an instance imports its signing key once and reads the key settings once (18.569352ms)
+✔ keeping keys never mixes them up: another key, a broken one, and a retirement are all seen at once (21.030237ms)
+✖ the nightly check verifies one signature when the anchor is the latest checkpoint, and both when they differ (15.290509ms)
+✔ a checkpoint is only taken as verified when it is the anchor's own record: any change to it is still broken (18.528365ms)
+✖ a request hashes its caller's address once, and an accept hashes nothing twice (13.848006ms)
+✔ a stale chain head is only ever a retry: a write that lands between the read and the write keeps one chain (14.214491ms)
+✖ start-up rehearses a whole deal and a nightly check under the runtime's rules, and says nothing when it works (101.170458ms)
+✔ the same story gives the same events, hashes, receipts, checkpoints and answers as before, byte for byte (129.976883ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 4
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 417.006434
+
+✖ failing tests:
+
+test at arbiter/test/cpu-work.test.mjs:49:1
+✖ a bid, its answer and its acceptance each read in one trip and write in one, also first in an instance (34.524381ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   accept: 7,
+  +   bid: 5,
+  +   resolve: 8
+  -   accept: 2,
+  -   bid: 2,
+  -   resolve: 2
+    }
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/red-team/arbiter/test/cpu-work.test.mjs:55:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { bid: 5, resolve: 8, accept: 7 },
+    expected: { bid: 2, resolve: 2, accept: 2 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/cpu-work.test.mjs:60:1
+✖ the nightly check takes at most three trips, and two when nothing is new (69.039044ms)
+  AssertionError [ERR_ASSERTION]: with new events 8, with none 7
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/red-team/arbiter/test/cpu-work.test.mjs:64:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at arbiter/test/cpu-work.test.mjs:67:1
+✖ an instance imports its signing key once and reads the key settings once (18.569352ms)
+  AssertionError [ERR_ASSERTION]: the second deal imports the key again
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/red-team/arbiter/test/cpu-work.test.mjs:70:40)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/cpu-work.test.mjs:87:1
+✖ the nightly check verifies one signature when the anchor is the latest checkpoint, and both when they differ (15.290509ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/red-team/arbiter/test/cpu-work.test.mjs:89:125)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/cpu-work.test.mjs:107:1
+✖ a request hashes its caller's address once, and an accept hashes nothing twice (13.848006ms)
+  AssertionError [ERR_ASSERTION]: the address and the event
+  
+  3 !== 2
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/red-team/arbiter/test/cpu-work.test.mjs:109:85)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at arbiter/test/cpu-work.test.mjs:136:1
+✖ start-up rehearses a whole deal and a nightly check under the runtime's rules, and says nothing when it works (101.170458ms)
+  AssertionError [ERR_ASSERTION]: node:internal/modules/esm/resolve:241
+      throw new ERR_MODULE_NOT_FOUND(
+            ^
+  
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/maxchichar/open-arbiter/.claude/worktrees/red-team/arbiter/src/rehearse.js' imported from /home/maxchichar/open-arbiter/.claude/worktrees/red-team/[eval1]
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:758:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:778:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:816:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:693:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:689:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///home/maxchichar/open-arbiter/.claude/worktrees/red-team/arbiter/src/rehearse.js'
+  }
+  
+  Node.js v26.15.1
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/red-team/arbiter/test/cpu-work.test.mjs:138:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit: 1

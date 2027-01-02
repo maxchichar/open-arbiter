@@ -69,16 +69,34 @@ function hasSignedType(payload) {
     && typeof payload.type === "string" && payload.type.trim().length > 0;
 }
 
-export async function signPayload(privateJwk, payload) {
+/**
+ * Keys already imported, and ids already worked out, for the life of the Worker instance. Both are kept by the JWK object
+ * itself, never by a kid or a text, so one key can't stand in for another; health.js hands out the same frozen object
+ * as long as the setting's text is the same. A failed import is not kept.
+ */
+const signers = new WeakMap(), verifiers = new WeakMap(), identities = new WeakMap();
+async function kept(map, jwk, make) {
+  let v = map.get(jwk);
+  if (v === undefined) { v = await make(); map.set(jwk, v); }
+  return v;
+}
+
+/** What a private JWK signs as: { privateJwk, publicJwk (with its kid), kid }. */
+export const identityOf = (privateJwk) => kept(identities, privateJwk, async () => {
+  const pub = publicFromPrivate(privateJwk), kid = await keyId(pub);
+  return Object.freeze({ privateJwk, publicJwk: Object.freeze({ ...pub, kid }), kid });
+});
+
+/** `text` is the payload's canonical JSON, for a caller that needs it too. */
+export async function signPayload(privateJwk, payload, text = canonicalJson(payload)) {
   if (!hasSignedType(payload)) throw new TypeError("A signed payload requires a type.");
-  const key = await crypto.subtle.importKey("jwk", { ...privateJwk, key_ops: ["sign"] }, ALG, false, ["sign"]);
-  const sig = await crypto.subtle.sign(SIGN, key, enc.encode(canonicalJson(payload)));
-  return b64url(sig);
+  const key = await kept(signers, privateJwk, () => crypto.subtle.importKey("jwk", { ...privateJwk, key_ops: ["sign"] }, ALG, false, ["sign"]));
+  return b64url(await crypto.subtle.sign(SIGN, key, enc.encode(text)));
 }
 
 export async function verifyPayload(publicJwk, payload, signature, expectedType) {
   if (!hasSignedType(payload) || payload.type !== expectedType) return false;
   const { kty, crv, x, y } = publicJwk;
-  const key = await crypto.subtle.importKey("jwk", { kty, crv, x, y, key_ops: ["verify"] }, ALG, false, ["verify"]);
+  const key = await kept(verifiers, publicJwk, () => crypto.subtle.importKey("jwk", { kty, crv, x, y, key_ops: ["verify"] }, ALG, false, ["verify"]));
   return crypto.subtle.verify(SIGN, key, fromB64url(signature), enc.encode(canonicalJson(payload)));
 }
