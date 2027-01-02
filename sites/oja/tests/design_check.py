@@ -295,6 +295,31 @@ def google_key(v):
     v.done(page, "a Google key")
 
 
+def free_key_guide(v):
+    """A visitor without a key finds the way to a free one beside the key field, and it goes away once there is a key."""
+    for scheme, size in (("light", PHONE), ("dark", WIDE)):
+        where = f"the free key guide, {scheme}, {size[0]} px"
+        page = market(v, assistant=True, scheme=scheme, size=size)
+        page.locator(".ns-settings > summary").first.click()
+        guide = page.locator(".ns-key-help #oja-key-guide")
+        expect(guide).to_be_hidden()  # the visitor has a key
+        page.fill("#ns-key", "")
+        summary = guide.get_by_text("No key? Get a free Google AI Studio key")
+        expect(summary).to_be_visible()
+        expect(guide.locator("li").first).to_be_hidden()
+        summary.focus()
+        page.keyboard.press("Enter")
+        expect(guide.locator("li")).to_have_count(3)
+        expect(guide.locator("li").last).to_be_visible()
+        assert guide.locator("ol").evaluate("l => getComputedStyle(l).listStyleType") == "decimal", "the steps have no numbers"
+        link = guide.get_by_role("link")
+        got = [link.get_attribute(a) for a in ("href", "target", "rel")]
+        assert got == ["https://aistudio.google.com/apikey", "_blank", "noopener noreferrer"], f"the guide's link: {got}"
+        design.axe(page, where)
+        design.fits(page, where)
+        v.done(page, where, f"oja-key-guide-{scheme}-{size[0]}")
+
+
 def seller_page(v):
     for scheme, size in (("light", PHONE), ("dark", WIDE)):
         where = f"the seller page, {scheme}, {size[0]} px"
@@ -554,7 +579,7 @@ def narrow_and_zoomed(v):
             v.done(page, "zoomed")
 
 
-CASES = [market_page, deal_in_light, deal_in_dark_on_a_phone, busy_arbiter, a_lost_answer, too_many_requests, chat_in_light_on_a_phone, chat_in_dark, offers_in_the_chat_on_a_phone, failed_message, failed_message_in_dark_on_a_phone, google_key, seller_page, keyboard_walk, confirm_by_keyboard,
+CASES = [market_page, deal_in_light, deal_in_dark_on_a_phone, busy_arbiter, a_lost_answer, too_many_requests, chat_in_light_on_a_phone, chat_in_dark, offers_in_the_chat_on_a_phone, failed_message, failed_message_in_dark_on_a_phone, google_key, free_key_guide, seller_page, keyboard_walk, confirm_by_keyboard,
          receipt_gets_the_focus, receipt_leaves_a_busy_visitor_alone,
          fonts_and_banner, arbiter_badge, price_counts_once, price_without_the_counter, announces_only_news, reduced_motion, narrow_and_zoomed]
 
@@ -604,6 +629,8 @@ CONTROL_CASES = [
     ("the page doesn't hear that a message failed", "expected to contain text 'your bid went through'", failed_message, change("/js/turn-notice.js", ('status === "error"', 'status === "never"'))),
     ("the offers table is cut off on a phone", "of the offers table are out of view", offers_in_the_chat_on_a_phone, change("/styles.css", ("#agent-app .ns-msg:has(table){max-width:100%}", ""))),
     ("a Google key gets the runtime's slower model", "a Google key gets models/gemini-3.8-flash", google_key, change("/site.js", ("preferFastModels();", ""))),
+    ("the guide to a free key leads somewhere else", "the guide's link:", free_key_guide, change("/js/provider-guard.js", ("link.href = FREE_KEY_GUIDE.url;", 'link.href = "https://example.com/";'))),
+    ("the guide's steps have no numbers", "the steps have no numbers", free_key_guide, change("/styles.css", ("#oja-key-guide ol{list-style:decimal", "#oja-key-guide ol{list-style:none"))),
     ("Oja doesn't ask again when the arbiter is busy", "expected to be visible", busy_arbiter, change("/js/arbiter-client.js", ('created.code === "busy" && attempt === 0', "false"))),
     ("scrolling glides for everyone", "scrolling glides", reduced_motion, change("/styles.css", ("@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}", "@media all{html{scroll-behavior:smooth}"))),
     ("the cards don't shrink on a small phone", "scrolls sideways", narrow_and_zoomed, change("/styles.css", ("minmax(min(100%,19rem),1fr)", "minmax(19rem,1fr)"))),
