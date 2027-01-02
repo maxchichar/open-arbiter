@@ -97,6 +97,7 @@ function decide(messages, tools) {
 function sse(res, chunks) {
   res.writeHead(200, { "content-type": "text/event-stream", "access-control-allow-origin": "*" });
   for (const c of chunks) res.write(`data: ${JSON.stringify({ model: "fake-1", choices: [c] })}\n\n`);
+  if (process.env.FAKE_USAGE === "1") res.write(`data: ${JSON.stringify({ choices: [], usage: { prompt_tokens: 9000, completion_tokens: 80, total_tokens: 9120 } })}\n\n`); // made-up numbers, for a rehearsal
   res.end("data: [DONE]\n\n");
 }
 

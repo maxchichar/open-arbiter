@@ -38,6 +38,12 @@ export class AssistantMount {
   };
 
   /**
+   * The note by the chat while the site pays for the model (llm-proxy/): who reads the messages is then another matter
+   * than with the visitor's own key, which is what the page's own text says.
+   */
+  static FREE_NOTE = "Free for you: this site pays for the model, up to a daily limit. Your messages and this page's data go through this site's server to Google, so both see any maximum you type in the chat. Sellers never see it. The server doesn't keep your messages. You confirm every bid and every purchase. When the model is busy, a reply can pause up to 15 seconds. You can use your own key instead, in the settings below.";
+
+  /**
    * Boot the runtime and report the result in the status line.
    *
    * :return: The runtime engine, or null when boot failed.
@@ -48,7 +54,7 @@ export class AssistantMount {
     try {
       // Load the runtime here, so a missing or broken runtime is reported too.
       const { boot } = await import("./runtime/index.js");
-      const { guardProviderUrl, noteFastModels, preferFastModels } = await import("./js/provider-guard.js");
+      const { allowRouter, guardProviderUrl, noteFastModels, preferFastModels } = await import("./js/provider-guard.js");
       preferFastModels();
       const booted = await boot("#agent-app", {
         originUrl: siteBase,
@@ -60,6 +66,7 @@ export class AssistantMount {
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
       AssistantMount.letKeyboardScroll();
+      AssistantMount.sayWhoPays(booted.engine);
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey
         ? "Assistant needs your AI provider key. Add it in AI model settings below."
@@ -68,6 +75,7 @@ export class AssistantMount {
         AssistantMount.greet();
       }
       // The page CSP blocks a custom Provider URL; say so in the settings panel.
+      allowRouter(booted.engine.top?.manifest?.llm_router?.base_url);
       guardProviderUrl(document);
       noteFastModels(document);
       // When a message fails, the chat says only that. The page says what went through.
@@ -92,6 +100,15 @@ export class AssistantMount {
    */
   static needsKey(engine) {
     return !engine.mockLLM && !engine.publisherFundedLLM && (!engine.byokKey || engine.byokKey === "demo");
+  }
+
+  /**
+   * Put FREE_NOTE by the chat when the site pays. A saved key reloads the page, so once is enough.
+   *
+   * :param engine: The booted runtime engine.
+   */
+  static sayWhoPays(engine, doc = document) {
+    if (engine.publisherFundedLLM) doc.querySelector(".assistant-note").textContent = AssistantMount.FREE_NOTE;
   }
 
   /**

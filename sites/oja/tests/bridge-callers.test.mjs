@@ -21,8 +21,8 @@ async function pub() {
 }
 async function fixture() {
   return {
-    staging: { arbiter_url: "https://open-arbiter-staging.example.workers.dev", bridge_callers: [STOREFRONT], keys: [await pub()] },
-    production: { arbiter_url: "https://open-arbiter-production.example.workers.dev", bridge_callers: [], keys: [await pub()] },
+    staging: { arbiter_url: "https://open-arbiter-staging.example.workers.dev", bridge_callers: [STOREFRONT], free_model: null, keys: [await pub()] },
+    production: { arbiter_url: "https://open-arbiter-production.example.workers.dev", bridge_callers: [], free_model: null, keys: [await pub()] },
   };
 }
 const shared = () => { const defs = []; registerActions({ register: (d) => defs.push(d) }); return defs; };

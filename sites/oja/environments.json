@@ -1,6 +1,7 @@
 {
   "staging": {
     "arbiter_url": "https://open-arbiter-staging.openarbiter.workers.dev",
+    "free_model": "https://oja-llm-staging.openarbiter.workers.dev",
     "bridge_callers": ["https://tundolari-foodstuff-staging.pages.dev"],
     "keys": [
       {
@@ -22,6 +23,7 @@
   },
   "production": {
     "arbiter_url": "https://open-arbiter-production.openarbiter.workers.dev",
+    "free_model": null,
     "bridge_callers": ["https://tundolari-foodstuff.pages.dev"],
     "keys": [
       {

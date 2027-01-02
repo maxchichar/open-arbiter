@@ -1,0 +1,76 @@
+✔ amounts are whole nano-dollars; anything but a plain amount up to 99.99 is 0 (1.08428ms)
+✔ prices: $0.30 per million tokens in, $2.50 per million out (0.177023ms)
+✔ thinking counts as output, also when completion_tokens leaves it out (0.10593ms)
+✔ a report that isn't whole counts has no cost, so the hold stands (0.144182ms)
+✔ the hold is an upper bound: every byte a token, and the whole output length (0.114094ms)
+✔ a call holds its highest cost, then costs what the provider reports (37.089726ms)
+✔ without a report the hold stands; an answer cut short too (4.743086ms)
+✔ a visitor who leaves in the middle of an answer still costs the hold (2.068202ms)
+✖ [DONE] is what makes an answer complete: a visitor who leaves after it pays what was reported, an answer that stops before it costs the hold (3.685175ms)
+✔ a refusal by the provider costs nothing; a connection that broke may have cost the whole hold (3.295462ms)
+✔ 50 calls at once never pass the site's cap, and each one that was refused sent nothing (20.053628ms)
+✔ 50 calls at once from one address never pass its cap, and another address goes on (23.821238ms)
+✔ a new day (UTC) starts from nothing, and an answer that ends after midnight is settled on the day it began (2.36984ms)
+✔ a call is settled once: a second settlement changes nothing (1.393643ms)
+✔ if the database fails before the call, nothing is sent; if it fails after, the visitor still gets the answer and the hold stands (1.750444ms)
+✔ one address: an IPv6 household is one, two IPv4 addresses are two, and tomorrow's hash is another (1.844932ms)
+✔ the provider gets the site's key, the known fields, a highest output length, and nothing else of the visitor's (40.052932ms)
+✔ a tool call goes back with its signature, which Gemini demands, and without fields we don't know (2.619079ms)
+✔ the provider's key goes to Google only: a deployed Worker ignores another address, a local one takes a loopback one (7.871442ms)
+✖ the log names an answer without a token count: its hold stands (2.164743ms)
+✔ the runtime's own client reads the answer: text, a tool call with its signature, and the tokens, however the bytes are cut (4.658397ms)
+✔ one retry after 429 or 503, after the wait the provider asks for, never more than 15 s (6.474433ms)
+✔ busy twice: the visitor is told so, with no second retry; another failure is not repeated (5.849117ms)
+✔ the provider's error text, headers and ids reach neither the visitor nor the log (7.039888ms)
+✔ an error in the middle of an answer breaks the answer off, so the chat reports a failure and not half a reply (1.163249ms)
+✔ every answer may be read by Oja and by nobody else, and is never stored (2.108668ms)
+✔ the log says what a call cost, and holds no message, answer, address or key (1.274277ms)
+✔ /health says which commit runs and whether the switch is on, and nothing about money or visitors (1.189508ms)
+✔ the model is the one that Oja's network names (0.188485ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 27
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 174.359795
+
+✖ failing tests:
+
+test at llm-proxy/test/money.test.mjs:65:1
+✖ [DONE] is what makes an answer complete: a visitor who leaves after it pays what was reported, an answer that stops before it costs the hold (3.685175ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 2625700
+  - 550000
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/money.test.mjs:72:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2625700,
+    expected: 550000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at llm-proxy/test/provider.test.mjs:47:1
+✖ the log names an answer without a token count: its hold stands (2.164743ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'cut' !== 'uncounted'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/llm-proxy/test/provider.test.mjs:50:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'cut',
+    expected: 'uncounted',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit: 1

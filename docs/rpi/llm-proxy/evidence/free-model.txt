@@ -1,0 +1,39 @@
+harness: worker at http://127.0.0.1:8787, state in /tmp/open-arbiter-harness-3HYkgu
+
+=== seed ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_RpuB4nDfbbxOfUvF created (3 sealed listings)
+Okapemi Provisions: ven_b-9rKMlRGI4ORw7Y created (4 sealed listings)
+Zuvaleko Grains: ven_xV53UDq-TrVEPeWk created (3 sealed listings)
+seed: {"sellers":{"created":3,"updated":0,"unchanged":0},"listings":{"created":10,"updated":0,"unchanged":0}}
+
+=== seed again: nothing changes ===
+floors: committed fixtures (local or staging)
+Tundolari Foodstuff: ven_RpuB4nDfbbxOfUvF unchanged (3 sealed listings)
+Okapemi Provisions: ven_b-9rKMlRGI4ORw7Y unchanged (4 sealed listings)
+Zuvaleko Grains: ven_xV53UDq-TrVEPeWk unchanged (3 sealed listings)
+seed: {"sellers":{"created":0,"updated":0,"unchanged":3},"listings":{"created":0,"updated":0,"unchanged":10}}
+
+=== free ===
+  ok   chromium: switched off (0.8 s)
+FREE MODEL CHECK OK, chromium: 1 of 1
+  ok   webkit: switched off (1.6 s)
+FREE MODEL CHECK OK, webkit: 1 of 1
+  ok   firefox: switched off (2.4 s)
+FREE MODEL CHECK OK, firefox: 1 of 1
+  ok   50 calls at once, room for 19: 19 answered, 31 refused, then 429: Today's free allowance is used up. It starts again at 00:00 UTC. To go on now, a
+  ok   chromium: a deal without a key (1.5 s)
+  ok   chromium: a deal with ones own key (1.3 s)
+  ok   chromium: note and settings (2.9 s)
+FREE MODEL CHECK OK, chromium: 3 of 3
+  ok   webkit: a deal without a key (2.3 s)
+  ok   webkit: a deal with ones own key (2.3 s)
+  ok   webkit: note and settings (3.9 s)
+FREE MODEL CHECK OK, webkit: 3 of 3
+  ok   firefox: a deal without a key (4.2 s)
+  ok   firefox: a deal with ones own key (1.7 s)
+  ok   firefox: note and settings (3.3 s)
+FREE MODEL CHECK OK, firefox: 3 of 3
+
+harness results: {"seed":true,"free":true}
+exit: 0

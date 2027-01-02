@@ -12,6 +12,8 @@
 // configuration (arbiter/wrangler.toml). It refuses an environment without a URL or keys, a URL
 // that is not public https, private key fields, a kid that is not its key's thumbprint, and a kid
 // that appears in both environments (staging keys never verify production receipts, invariant 12).
+// free_model is the origin of the environment's free model (llm-proxy/, P5.7), or null for none. With one, the manifest
+// says that the site pays for the default router, and the pages with the chat may call it.
 import { readFileSync, writeFileSync, cpSync, existsSync, rmSync, mkdtempSync, renameSync, readdirSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve, relative, basename } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,6 +27,7 @@ const ENVS = ["staging", "production"];
 const ARBITER_TOML = join(REPO, "arbiter", "wrangler.toml");
 const MARKER = ".oja-build";
 const PAGE_RULES = ["/", "/index.html", "/vendor", "/vendor.html", "/bridge/*"];
+const CHAT_RULES = ["/", "/index.html"];
 const LOOPBACK = /^(localhost|127\.0\.0\.1|\[::1\])$/;
 
 /** Top-level entries of sites/oja/ that are not part of the published site. Dotfiles are left out too. */
@@ -42,7 +45,7 @@ export function validateEnvironments(envs) {
   const owner = new Map();
   for (const name of ENVS) {
     const env = envs[name];
-    if (!isDeepStrictEqual(Object.keys(env ?? {}).sort(), ["arbiter_url", "bridge_callers", "keys"])) fail(`${name}: needs exactly arbiter_url, bridge_callers and keys`);
+    if (!isDeepStrictEqual(Object.keys(env ?? {}).sort(), ["arbiter_url", "bridge_callers", "free_model", "keys"])) fail(`${name}: needs exactly arbiter_url, free_model, bridge_callers and keys`);
     validateBridgeCallers(name, env.bridge_callers);
     if (env.arbiter_url !== null) {
       let u;
@@ -52,6 +55,7 @@ export function validateEnvironments(envs) {
       if (u.username || u.password || u.search || u.hash || u.pathname !== "/") fail(`${name}: arbiter_url must be a bare origin`);
       if (env.arbiter_url !== u.origin) fail(`${name}: arbiter_url must be written as its origin (${u.origin})`);
     }
+    validateFreeModel(name, env, owner);
     if (!Array.isArray(env.keys)) fail(`${name}: keys must be a list`);
     for (const k of env.keys) {
       const { retired_at, ...fields } = k ?? {};
@@ -81,6 +85,16 @@ function validateBridgeCallers(name, callers) {
     if (LOOPBACK.test(u.hostname)) fail(`${name}: bridge_callers entry ${c} must not be loopback`);
     if (c !== u.origin) fail(`${name}: bridge_callers entry ${c} must be an exact origin (${u.origin})`);
   }
+}
+
+/** The free model's own Worker: null, or a bare public https origin that isn't the arbiter's or the other environment's. */
+function validateFreeModel(name, { free_model: free, arbiter_url: arbiter }, owner) {
+  if (free === null) return;
+  let u;
+  try { u = new URL(free); } catch { fail(`${name}: free_model is not a URL`); }
+  if (u.protocol !== "https:" || LOOPBACK.test(u.hostname) || free !== u.origin) fail(`${name}: free_model must be a public https origin`);
+  if (free === arbiter || owner.has(free)) fail(`${name}: free_model must be a Worker of its own`);
+  owner.set(free, name);
 }
 
 /** Each kid must be the thumbprint of its key, as the arbiter computes it. */
@@ -124,6 +138,34 @@ export const directives = (csp) => Object.fromEntries(csp.split(";").map((d) => 
 }));
 const connectSrc = (csp) => (csp.split(";").map((d) => d.trim().split(/\s+/)).find(([n]) => n === "connect-src") || []).slice(1);
 
+/**
+ * Make a built site offer the free model at this origin: the manifest's default router is the one the site pays for, and
+ * the pages with the chat may call it. A visitor's own key still goes to byok_router (runtime/engine.js, selectTopRouter).
+ */
+export function offerFreeModel(dir, origin) {
+  const manifestPath = join(dir, "agent-manifest.json"), manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  manifest.llm_router = { ...manifest.llm_router, base_url: `${origin}/v1`, publisher_funded: true };
+  writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+  let rule = "", added = 0;
+  const headersPath = join(dir, "_headers"), headers = readFileSync(headersPath, "utf8").split("\n").map((line) => {
+    if (/^[^\s#]/.test(line)) rule = line.trim();
+    if (!CHAT_RULES.includes(rule) || !/^\s+Content-Security-Policy:/i.test(line)) return line;
+    return line.replace("connect-src 'self'", () => (added++, `connect-src 'self' ${origin}`));
+  }).join("\n");
+  if (added !== CHAT_RULES.length) fail(`_headers: the free model was added to ${added} policies, expected ${CHAT_RULES.length}`);
+  writeFileSync(headersPath, headers);
+}
+
+/** The manifest and every policy agree on the free model, or on there being none. */
+function checkFreeModel(manifest, rules, free) {
+  const { base_url, publisher_funded: funded, byok_router: byok } = manifest.llm_router;
+  if (free ? base_url !== `${free}/v1` || funded !== true || byok === base_url : funded !== undefined) fail("agent-manifest.json: llm_router differs from the free model in environments.json");
+  for (const rule of PAGE_RULES) {
+    const named = connectSrc(rules[rule]?.["content-security-policy"] ?? "").filter((o) => /^https:\/\/oja-llm\b/.test(o) || o === free);
+    if (!isDeepStrictEqual(named, free && CHAT_RULES.includes(rule) ? [free] : [])) fail(`_headers ${rule}: connect-src disagrees with the free model in environments.json`);
+  }
+}
+
 /** The daily cap this environment's arbiter enforces, read as wrangler and the Worker read it. */
 async function dailyCap(name, configPath) {
   const { unstable_readConfig } = await import("wrangler"); // only a build needs it; other scripts import this file
@@ -151,6 +193,7 @@ export function checkBuiltSite(dir, env, cap) {
   const badge = readFileSync(join(dir, "index.html"), "utf8").match(BADGE)?.[1];
   if (badge !== `${origin}/`) fail(`index.html: the OpenArbiter badge leads to ${badge}, expected ${origin}/`);
   const rules = parseHeaders(readFileSync(join(dir, "_headers"), "utf8"));
+  checkFreeModel(manifest, rules, env.free_model ?? null);
   for (const r of PAGE_RULES) {
     const csp = rules[r]?.["content-security-policy"];
     if (!csp || !connectSrc(csp).includes(origin)) fail(`_headers ${r}: connect-src lacks the arbiter ${origin}`);
@@ -211,6 +254,8 @@ export async function buildOja(name, { environments, outDir, arbiterToml = ARBIT
     }).join("\n");
     if (swapped < PAGE_RULES.length) fail(`_headers: the local arbiter ${from} was in ${swapped} connect-src directives, expected at least ${PAGE_RULES.length}`);
     writeFileSync(headersPath, headers);
+
+    if (env.free_model) offerFreeModel(tmp, env.free_model);
 
     writeFileSync(join(tmp, MARKER), `${name}\n`);
     writeFileSync(join(tmp, ".assetsignore"), `${MARKER}\n`); // wrangler itself leaves out _headers and .assetsignore

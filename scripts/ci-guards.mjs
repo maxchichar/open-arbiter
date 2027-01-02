@@ -23,7 +23,7 @@ const FORBIDDEN = [
   [/--env[\s=]+production\b|confirm-production|\bproduction\b[^\n]*\b(deploy|migrations|wrangler)\b|\b(deploy|migrations|wrangler)\b[^\n]*\bproduction\b/i, "mentions production in a deploy, migration or wrangler command (AC-3.4)"],
   [/migrations\s+apply[^\n]*--remote/, "applies migrations to a remote D1 (AC-3.4, M1)"],
   [/wrangler-action/, "uses cloudflare/wrangler-action (P1.4)"],
-  [/\bwrangler\s+(deploy|versions|secret|publish)\b|deploy:arbiter/, "deploys or changes a Worker (P1.4)"],
+  [/\bwrangler\s+(deploy|versions|secret|publish)\b|deploy:(?:arbiter|llm|oja|tundolari)\b/, "deploys or changes a Worker (P1.4)"],
   [/CLOUDFLARE_(API_TOKEN|ACCOUNT_ID)/, "sets a Cloudflare credential (P1.4/A4)"],
   [/upload-artifact|BROWSER_OUT|GITHUB_STEP_SUMMARY|actions\/cache\/save/, "saves or uploads test output (no screenshots, traces or page dumps leave the runner)"],
   [/:\s*write\b/, "grants a write permission"],

@@ -14,8 +14,10 @@
         ]
     },
 
+    # The free model that the site pays for (llm-proxy/): without a key, the runtime sends and shows this name. A visitor's
+    # own key gets its provider's model, which the settings fill in.
     "llm_config": {
-        "model_name": "alibaba/qwen3.8-flash"
+        "model_name": "gemini-3.5-flash-lite"
     },
 
     "max_steps": 12,

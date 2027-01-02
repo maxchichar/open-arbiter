@@ -13,6 +13,11 @@ export const ALLOWED_PROVIDER_NAMES = [...new Set(API_KEY_PROVIDERS.map((p) => p
 /** Origins the page CSP lets the assistant call for a model. */
 export const ALLOWED_PROVIDER_ORIGINS = new Set(API_KEY_PROVIDERS.map((p) => new URL(p.router).origin));
 
+/** Take the site's own default router (the manifest's base_url) as allowed: with a free model it is none of the providers. */
+export function allowRouter(url) {
+  if (URL.canParse(url)) ALLOWED_PROVIDER_ORIGINS.add(new URL(url).origin);
+}
+
 /**
  * Origins the runtime's key sign-ins fetch a key from (Connect with Otari, US and EU; Connect with OpenRouter).
  * The page CSP allows them too, but they are not model routers: a blocked call to one is a sign-in

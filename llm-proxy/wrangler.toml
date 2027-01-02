@@ -1,0 +1,93 @@
+# Oja's free model (P5.7, docs/rpi/llm-proxy/plan.md). The top level is LOCAL DEVELOPMENT ONLY; deploy with
+# `npm run deploy:llm -- <staging|production>`. Bindings and vars are not inherited, so each environment lists them all.
+#
+# Secrets, one per environment, never in the repo:
+#   PROVIDER_KEY   the owner's Google key, restricted to the Gemini API, in a Google project of its own
+#   IP_SALT        salt for hashing callers' addresses
+#
+# THE SWITCH: DAILY_USD = "0" turns the free model off; visitors are told to add their own key.
+# `npm run deploy:llm -- <env> --off` does it without a commit.
+
+name = "oja-llm"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+preview_urls = false # an older version would spend against the same database
+
+[vars]
+ENVIRONMENT = "local"
+SITE_ORIGIN = "http://127.0.0.1:8080"
+DAILY_USD = "2"
+ADDRESS_DAILY_USD = "0.20"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "oja-llm"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# One local address makes every call of the checks.
+[[ratelimits]]
+name = "CALLS"
+namespace_id = "1101"
+simple = { limit = 1000, period = 60 }
+
+# ---------- staging ----------
+[env.staging]
+workers_dev = true
+
+[env.staging.secrets]
+required = ["PROVIDER_KEY", "IP_SALT"]
+
+[env.staging.vars]
+ENVIRONMENT = "staging"
+SITE_ORIGIN = "https://oja-staging.openarbiter.workers.dev"
+# Owner, 28 Dec 2026: $2 a day for the site, $0.20 for one address, during judging.
+DAILY_USD = "2"
+ADDRESS_DAILY_USD = "0.20"
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "oja-llm-staging"
+database_id = "00000000-0000-0000-0000-00000000000a" # placeholder until the staging list creates it
+
+[[env.staging.ratelimits]]
+name = "CALLS"
+namespace_id = "2101"
+simple = { limit = 40, period = 60 }
+
+[env.staging.observability]
+enabled = true
+head_sampling_rate = 1
+
+[env.staging.observability.logs]
+invocation_logs = false # Cloudflare's own lines may hold headers; ours (src/proxy.js) hold no address and no text
+
+# ---------- production ----------
+[env.production]
+workers_dev = true
+
+[env.production.secrets]
+required = ["PROVIDER_KEY", "IP_SALT"]
+
+[env.production.vars]
+ENVIRONMENT = "production"
+SITE_ORIGIN = "https://oja-production.openarbiter.workers.dev"
+DAILY_USD = "2"
+ADDRESS_DAILY_USD = "0.20"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "oja-llm-production"
+database_id = "00000000-0000-0000-0000-00000000000b" # placeholder until the production list creates it
+
+[[env.production.ratelimits]]
+name = "CALLS"
+namespace_id = "3101"
+simple = { limit = 40, period = 60 }
+
+[env.production.observability]
+enabled = true
+head_sampling_rate = 1
+
+[env.production.observability.logs]
+invocation_logs = false

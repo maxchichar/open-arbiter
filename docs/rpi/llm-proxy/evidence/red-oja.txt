@@ -1,0 +1,151 @@
+✖ the network names the model that answers without a key; every key still gets its own provider's model (4.679632ms)
+✖ built with a free model: the manifest says who pays, a visitor's key goes where it went, and only the page with the chat may call it (3.571762ms)
+✖ built without one: the manifest's router and the policy are as they were (1.484382ms)
+✖ the build refuses a site whose manifest and policy disagree about it (0.981473ms)
+✖ environments: a free model is null or a bare public https origin, never the arbiter's, never shared (1.745334ms)
+✖ staging's free model is staging's own Worker; production has none until its own list (0.463074ms)
+✖ the page says who reads the messages: with the free model this site's server and Google, with a key the provider (22.950548ms)
+✖ the settings don't call the free model's own address blocked (0.463915ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 0
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 163.503185
+
+✖ failing tests:
+
+test at sites/oja/tests/free-model.test.mjs:26:1
+✖ the network names the model that answers without a key; every key still gets its own provider's model (4.679632ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'alibaba/qwen3.8-flash'
+  - 'gemini-3.5-flash-lite'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/free-model.test.mjs:27:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'alibaba/qwen3.8-flash',
+    expected: 'gemini-3.5-flash-lite',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/free-model.test.mjs:32:1
+✖ built with a free model: the manifest says who pays, a visitor's key goes where it went, and only the page with the chat may call it (3.571762ms)
+  Error: staging: needs exactly arbiter_url, bridge_callers and keys
+      at fail (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/scripts/build-oja.mjs:36:31)
+      at validateEnvironments (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/scripts/build-oja.mjs:45:103)
+      at buildOja (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/scripts/build-oja.mjs:168:3)
+      at built (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/free-model.test.mjs:21:23)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/free-model.test.mjs:34:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+
+test at sites/oja/tests/free-model.test.mjs:43:1
+✖ built without one: the manifest's router and the policy are as they were (1.484382ms)
+  Error: staging: needs exactly arbiter_url, bridge_callers and keys
+      at fail (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/scripts/build-oja.mjs:36:31)
+      at validateEnvironments (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/scripts/build-oja.mjs:45:103)
+      at buildOja (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/scripts/build-oja.mjs:168:3)
+      at built (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/free-model.test.mjs:21:23)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/free-model.test.mjs:44:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+
+test at sites/oja/tests/free-model.test.mjs:51:1
+✖ the build refuses a site whose manifest and policy disagree about it (0.981473ms)
+  Error: staging: needs exactly arbiter_url, bridge_callers and keys
+      at fail (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/scripts/build-oja.mjs:36:31)
+      at validateEnvironments (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/scripts/build-oja.mjs:45:103)
+      at buildOja (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/scripts/build-oja.mjs:168:3)
+      at built (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/free-model.test.mjs:21:23)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/free-model.test.mjs:52:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+
+test at sites/oja/tests/free-model.test.mjs:64:1
+✖ environments: a free model is null or a bare public https origin, never the arbiter's, never shared (1.745334ms)
+  AssertionError [ERR_ASSERTION]: http://x.example
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/free-model.test.mjs:69:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: Error: staging: needs exactly arbiter_url, bridge_callers and keys
+        at fail (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/scripts/build-oja.mjs:36:31)
+        at validateEnvironments (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/scripts/build-oja.mjs:45:103)
+        at file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/free-model.test.mjs:69:25
+        at getActual (node:assert:580:5)
+        at strict.throws (node:assert:728:24)
+        at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/free-model.test.mjs:69:12)
+        at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+        at Test.run (node:internal/test_runner/test:1446:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+        at Test.postRun (node:internal/test_runner/test:1588:19),
+    expected: /free_model/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/free-model.test.mjs:76:1
+✖ staging's free model is staging's own Worker; production has none until its own list (0.463074ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'https://oja-llm-staging.openarbiter.workers.dev'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/free-model.test.mjs:77:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'https://oja-llm-staging.openarbiter.workers.dev',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/free-model.test.mjs:81:1
+✖ the page says who reads the messages: with the free model this site's server and Google, with a key the provider (22.950548ms)
+  TypeError [Error]: AssistantMount.sayWhoPays is not a function
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/free-model.test.mjs:84:18)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+
+test at sites/oja/tests/free-model.test.mjs:90:1
+✖ the settings don't call the free model's own address blocked (0.463915ms)
+  TypeError [Error]: guard.allowRouter is not a function
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/p57-proxy/sites/oja/tests/free-model.test.mjs:93:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+exit: 1
