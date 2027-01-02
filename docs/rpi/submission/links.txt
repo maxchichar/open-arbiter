@@ -1,0 +1,31 @@
+URLError http://localhost:8081/ [README.md] 
+200 https://aistudio.google.com/apikey [README.md] 
+200 https://build.nvidia.com [README.md] 
+200 https://github.com/cognizant-ai-labs/agentic-web/issues/391 [devpost.md] 
+200 https://github.com/maxchichar/open-arbiter [README.md, devpost.md] 
+200 https://github.com/maxchichar/open-arbiter#check-a-receipt-yourself-offline [devpost.md] 
+200 https://github.com/maxchichar/open-arbiter/blob/main/docs/decisions/0001-price-leakage-policy.md [devpost.md] on main
+200 https://github.com/maxchichar/open-arbiter/blob/main/docs/otari-feedback.md [devpost.md] on main
+200 https://github.com/maxchichar/open-arbiter/blob/main/docs/production-plan.md [devpost.md] on main
+200 https://github.com/maxchichar/open-arbiter/blob/main/docs/production-plan.md#business-after-submission [devpost.md] on main
+200 https://github.com/maxchichar/open-arbiter/blob/main/docs/quickstart.md [devpost.md] on main
+200 https://github.com/maxchichar/open-arbiter/blob/main/docs/rpi/design-overhaul/production-results.md [devpost.md] on main
+200 https://github.com/maxchichar/open-arbiter/blob/main/docs/rpi/receipt-focus/results.md [devpost.md] on main
+200 https://github.com/maxchichar/open-arbiter/blob/main/docs/rpi/sprint-2/interop-summary.md [devpost.md] on main
+404 https://github.com/maxchichar/open-arbiter/blob/main/docs/submission/screenshots.md [devpost.md] comes with this pull request
+404 https://github.com/maxchichar/open-arbiter/blob/main/docs/submission/video-script.md [devpost.md] comes with this pull request
+200 https://github.com/maxchichar/open-arbiter/blob/main/sites/oja/js/arbiter-client.js [devpost.md] on main
+200 https://github.com/maxchichar/open-arbiter/blob/main/sites/oja/tests/injection.test.mjs [devpost.md] on main
+200 https://github.com/maxchichar/open-arbiter/commit/7a81755 [devpost.md] 
+200 https://oja-production.openarbiter.workers.dev/ [README.md, devpost.md, screenshots.md] 
+200 https://oja-production.openarbiter.workers.dev/oja_market.network.json [devpost.md] 
+200 https://oja-production.openarbiter.workers.dev/runtime/index.js [devpost.md] 
+200 https://open-arbiter-production.openarbiter.workers.dev/ [README.md, devpost.md, screenshots.md] 
+200 https://open-arbiter-production.openarbiter.workers.dev/v1/receipts/rct_VJXtQOeDgBoOXDVB [README.md] 
+200 https://tundolari-foodstuff-staging.pages.dev [README.md] 
+200 https://tundolari-foodstuff.pages.dev/ [README.md, devpost.md, screenshots.md] 
+200 https://tundolari-foodstuff.pages.dev/tundolari_shop.network.json [devpost.md] 
+200 https://worldwideagenticweb.org [README.md] 
+200 https://www.cognizant.com/us/en/ai-lab/blog/ai-agent-negotiation-open-agentic-web [README.md] 
+26 of 29 answer 200
+exit: 0

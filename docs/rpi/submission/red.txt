@@ -1,0 +1,68 @@
+✖ README: both example bids always get two offers in the range it names (2.567526ms)
+✖ README: the dialogs, the buttons and the model are the page's own (0.667973ms)
+✖ README: its addresses are the deployed ones, and its files exist (0.55508ms)
+✔ the video script: every take gets the offers it names, and no two takes share their terms (46.410943ms)
+✔ the submission's links into this repository exist (1.026832ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 2
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 199.646
+
+✖ failing tests:
+
+test at sites/oja/tests/judge-guide.test.mjs:41:1
+✖ README: both example bids always get two offers in the range it names (2.567526ms)
+  AssertionError [ERR_ASSERTION]: both examples are in the README
+      at TestContext.<anonymous> (file://<repo>/sites/oja/tests/judge-guide.test.mjs:44:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/judge-guide.test.mjs:49:1
+✖ README: the dialogs, the buttons and the model are the page's own (0.667973ms)
+  AssertionError [ERR_ASSERTION]: Send this sealed bid to the arbiter?
+      at TestContext.<anonymous> (file://<repo>/sites/oja/tests/judge-guide.test.mjs:51:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/judge-guide.test.mjs:58:1
+✖ README: its addresses are the deployed ones, and its files exist (0.55508ms)
+  AssertionError [ERR_ASSERTION]: https://tundolari-foodstuff.pages.dev
+      at TestContext.<anonymous> (file://<repo>/sites/oja/tests/judge-guide.test.mjs:60:70)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+exit: 1
