@@ -26,3 +26,7 @@
   #agent-app .ns-msg:has(table) { max-width: 100%; }
   #agent-app .ns-msg table :is(th, td) { padding: 8px 5px; }
 }
+/* The guide to a free key, in the runtime's box for visitors without one. */
+#agent-app #oja-key-guide summary { padding: 4px 0; color: var(--link); font-weight: 600; }
+#oja-key-guide ol { list-style: decimal; margin: 4px 0 8px; padding-left: 1.6em; }
+#oja-key-guide li { margin-top: 4px; }

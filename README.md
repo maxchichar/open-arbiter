@@ -45,6 +45,16 @@ sites/tundolari/        a seller's storefront (demo), a second agentic site that
   tests/                Node tests, the two-site browser check (cross_site_check.py)
 ```
 
+## No key? Get a free Google AI Studio key
+
+Oja's assistant runs on your own AI provider key. Without one, you can still use the form on the page. To chat for free:
+
+1. Open [Google AI Studio](https://aistudio.google.com/apikey) and sign in with a Google account. You must be 18 or older.
+2. Select **Create API key** and copy the key. A new account may already have one.
+3. On Oja, paste it under **AI model settings** and select **Save and start**. The page fills in `gemini-3.5-flash-lite`, a Flash-Lite model with a free tier.
+
+The free tier has daily limits. Google may use what you write there to improve its products, and people may read it, so leave out personal details. If a new key is refused, wait a minute and try again. In the EEA, Switzerland or the UK, [Google's terms](https://aistudio.google.com/docs/terms) allow only a paid key on a site like this, so choose another provider.
+
 ## Run locally
 
 Needs Node 22+.

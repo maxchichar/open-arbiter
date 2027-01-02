@@ -48,7 +48,7 @@ export class AssistantMount {
     try {
       // Load the runtime here, so a missing or broken runtime is reported too.
       const { boot } = await import("./runtime/index.js");
-      const { guardProviderUrl, noteFastModels, preferFastModels } = await import("./js/provider-guard.js");
+      const { guardProviderUrl, guideToFreeKey, noteFastModels, preferFastModels } = await import("./js/provider-guard.js");
       preferFastModels();
       const booted = await boot("#agent-app", {
         originUrl: siteBase,
@@ -70,6 +70,7 @@ export class AssistantMount {
       // The page CSP blocks a custom Provider URL; say so in the settings panel.
       guardProviderUrl(document);
       noteFastModels(document);
+      guideToFreeKey(document);
       // When a message fails, the chat says only that. The page says what went through.
       const notice = document.querySelector("#assistant-notice");
       watchTurns(booted.engine.trace, () => App.page.getState(), writeNotice.bind(null, notice), () => App.page.refreshCatalog());

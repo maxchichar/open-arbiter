@@ -630,7 +630,7 @@ CONTROL_CASES = [
     ("the offers table is cut off on a phone", "of the offers table are out of view", offers_in_the_chat_on_a_phone, change("/styles.css", ("#agent-app .ns-msg:has(table){max-width:100%}", ""))),
     ("a Google key gets the runtime's slower model", "a Google key gets models/gemini-3.8-flash", google_key, change("/site.js", ("preferFastModels();", ""))),
     ("the guide to a free key leads somewhere else", "the guide's link:", free_key_guide, change("/js/provider-guard.js", ("link.href = FREE_KEY_GUIDE.url;", 'link.href = "https://example.com/";'))),
-    ("the guide's steps have no numbers", "the steps have no numbers", free_key_guide, change("/styles.css", ("#oja-key-guide ol{list-style:decimal", "#oja-key-guide ol{list-style:none"))),
+    ("the guide's steps have no numbers", "the steps have no numbers", free_key_guide, change("/styles.css", ("padding-left:1.6em;list-style:decimal}#oja-key-guide li", "padding-left:1.6em;list-style:none}#oja-key-guide li"))),
     ("Oja doesn't ask again when the arbiter is busy", "expected to be visible", busy_arbiter, change("/js/arbiter-client.js", ('created.code === "busy" && attempt === 0', "false"))),
     ("scrolling glides for everyone", "scrolling glides", reduced_motion, change("/styles.css", ("@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}", "@media all{html{scroll-behavior:smooth}"))),
     ("the cards don't shrink on a small phone", "scrolls sideways", narrow_and_zoomed, change("/styles.css", ("minmax(min(100%,19rem),1fr)", "minmax(19rem,1fr)"))),
