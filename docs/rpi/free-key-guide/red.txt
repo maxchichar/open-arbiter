@@ -1,0 +1,59 @@
+✖ the guide is short: a title, three steps and one note (3.542317ms)
+✖ it leads to Google's key page, the one the runtime's own button opens, and to the model this page fills in (0.650528ms)
+✔ the settings panel recognises the keys that Google makes now, and the older ones (0.419742ms)
+✖ it says what a free key costs the visitor: who may read it, its limits, its age limit, and where it may not be used (0.293714ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 133.56995
+
+✖ failing tests:
+
+test at sites/oja/tests/free-key-guide.test.mjs:13:1
+✖ the guide is short: a title, three steps and one note (3.542317ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'No key? Get a free Google AI Studio key'
+  
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/page-truth/sites/oja/tests/free-key-guide.test.mjs:15:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'No key? Get a free Google AI Studio key',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at sites/oja/tests/free-key-guide.test.mjs:20:1
+✖ it leads to Google's key page, the one the runtime's own button opens, and to the model this page fills in (0.650528ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'url')
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/page-truth/sites/oja/tests/free-key-guide.test.mjs:24:37)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3)
+
+test at sites/oja/tests/free-key-guide.test.mjs:33:1
+✖ it says what a free key costs the visitor: who may read it, its limits, its age limit, and where it may not be used (0.293714ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'title')
+      at words (file:///home/maxchichar/open-arbiter/.claude/worktrees/page-truth/sites/oja/tests/free-key-guide.test.mjs:10:43)
+      at TestContext.<anonymous> (file:///home/maxchichar/open-arbiter/.claude/worktrees/page-truth/sites/oja/tests/free-key-guide.test.mjs:34:45)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+exit: 1

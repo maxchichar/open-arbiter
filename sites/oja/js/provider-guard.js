@@ -63,6 +63,41 @@ export function noteFastModels(doc = document) {
   return note;
 }
 
+/**
+ * For a visitor without a key: how to get a free one from Google. What it says about Google is from Google's own pages
+ * (docs/rpi/free-key-guide/README.md), and the README's guide says the same. The model is the one this page fills in.
+ */
+export const FREE_KEY_GUIDE = {
+  title: "No key? Get a free Google AI Studio key",
+  url: API_KEY_PROVIDERS.find((p) => p.name === "Google AI Studio")?.keyUrl,
+  steps: [
+    "Open Google AI Studio and sign in with a Google account. You must be 18 or older.",
+    "Select Create API key and copy the key. A new account may already have one.",
+    "Paste it under API key below and select Save and start. This page fills in gemini-3.5-flash-lite, a Flash-Lite model with a free tier.",
+  ],
+  note: "The free tier has daily limits. Google may use what you write there to improve its products, and people may read it, so leave out personal details. If a new key is refused, wait a minute and try again. In the EEA, Switzerland or the UK, Google's terms allow only a paid key on a site like this, so choose another provider.",
+};
+
+/** Put the guide in the runtime's box for visitors without a key, which the runtime hides once the key field has one. */
+export function guideToFreeKey(doc = document) {
+  const box = doc.querySelector(".ns-key-help");
+  if (!box || !FREE_KEY_GUIDE.url) return null;
+  const add = (to, tag, text = "") => { const el = doc.createElement(tag); el.textContent = text; to.append(el); return el; };
+  const guide = add(box, "details");
+  guide.id = "oja-key-guide";
+  add(guide, "summary", FREE_KEY_GUIDE.title);
+  const steps = add(guide, "ol");
+  const [open, ...rest] = FREE_KEY_GUIDE.steps, name = "Google AI Studio", at = open.indexOf(name);
+  const first = add(steps, "li", open.slice(0, at)), link = add(first, "a", name);
+  link.href = FREE_KEY_GUIDE.url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  first.append(open.slice(at + name.length));
+  for (const step of rest) add(steps, "li", step);
+  add(guide, "p", FREE_KEY_GUIDE.note);
+  return guide;
+}
+
 /** The visitor-facing sentence for a blocked origin. */
 export function blockedProviderMessage(origin) {
   return `This site's security policy blocks ${origin}, so the assistant cannot use it. `
